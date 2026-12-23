@@ -1,0 +1,27 @@
+[
+  {
+    "category": "本地版使用说明",
+    "items": [
+      {
+        "title": "本地版与联网范围",
+        "file": "desktop.md",
+        "author": "本地版"
+      },
+      {
+        "title": "启动时自动签到",
+        "file": "signin.md",
+        "author": "本地版"
+      },
+      {
+        "title": "数据与备份",
+        "file": "profile.md",
+        "author": "本地版"
+      },
+      {
+        "title": "背景与帧率",
+        "file": "display.md",
+        "author": "本地版"
+      }
+    ]
+  }
+]

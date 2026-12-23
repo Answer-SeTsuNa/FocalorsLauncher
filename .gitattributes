@@ -1,0 +1,7 @@
+* -text
+*.png binary
+*.gif binary
+*.ttf binary
+*.ico binary
+*.sig binary
+*.cer binary

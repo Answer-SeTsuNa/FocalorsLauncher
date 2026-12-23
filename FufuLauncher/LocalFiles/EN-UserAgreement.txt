@@ -1,0 +1,22 @@
+FufuLauncher · Local Edition V4
+User Agreement and Disclaimer · Revision 1.0
+
+IMPORTANT — Game plugins may lead to account restrictions or a ban
+This source edition starts the game without loading plugins. Frame rate settings only save preferences. Using third-party plugins separately may violate game rules.
+
+1. About this edition
+This independently maintained edition is based on the open-source FufuLauncher project. It is a third-party modification with no endorsement from the original project team, miHoYo or the operator of Genshin Impact. These terms apply only to this edition. The licenses of the original project and third-party components remain in effect.
+
+2. Account and device safety
+Frame rate and camera plugins can change how the game runs and may violate its rules. Follow the game agreement and fair play rules. This edition cannot guarantee plugin safety, continued compatibility or protection from account penalties.
+Third-party plugins can run code on your device. Verify the source of files and the purpose of permission requests. Decline untrusted plugins, certificates and requests for administrator access.
+
+3. Local data and online services
+The launcher stores settings, sign-in sessions and usage records locally. It does not automatically copy accounts from other editions on first launch. Protect your data folder and backups. Never share your credentials.
+Fufu cloud sync and remote announcements are disabled. Game login, updates, community check-in and wish history retrieval still contact their respective services. Automatic check-in can use a saved session to submit requests on your behalf. You can turn it off in Settings.
+
+4. Responsibility
+Game updates, network interruptions and service changes may cause features to stop working, crashes or data loss. Back up important data before an update or migration. Continued maintenance and any specific frame rate are not guaranteed.
+Each party remains responsible as required by applicable law. Nothing here excludes or limits liability that the law does not allow to be excluded or limited, including liability for personal injury or for property damage caused intentionally or by gross negligence.
+
+Continue only if you understand and accept these terms. Minors should review them with a guardian. If you disagree, close this window to exit.
