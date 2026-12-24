@@ -1,5 +1,5 @@
-﻿#ifndef WorkDir
-  #error WorkDir must point to work/installer-v4
+#ifndef WorkDir
+  #error WorkDir must point to artifacts/installer
 #endif
 #define PayloadDir WorkDir + "\Payload"
 #define PrereqDir WorkDir + "\downloads"
@@ -36,7 +36,7 @@ SolidCompression=yes
 LZMAUseSeparateProcess=yes
 WizardStyle=modern
 ShowLanguageDialog=no
-InfoBeforeFile=安装说明.txt
+InfoBeforeFile=InstallerReadme.txt
 
 [Languages]
 Name: "zhcn"; MessagesFile: "ChineseSimplified.isl"
