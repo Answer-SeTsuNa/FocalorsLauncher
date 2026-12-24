@@ -133,7 +133,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="Plugins\**\*">
+        <Content Include="Plugins\FuFuPlugin\config.ini">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
@@ -221,8 +221,6 @@
     <ItemGroup>
         <Compile Remove="Services/UID/**/*.cs;Contracts/Services/IUidLookupService.cs;Services/Plugins/PluginAuditReporter.cs" />
         <None Remove="CaptureApp.exe" />
-        <None Remove="Launcher.dll;Launcher_2.exe" />
-        <Content Include="Launcher.dll;Launcher_2.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
         <Content Include="CaptureApp.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
         <Content Include="LocalFiles/**/*" Exclude="LocalFiles/Unlock.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>

@@ -1,35 +1,70 @@
-﻿param([string]$Compiler = (Join-Path $PSScriptRoot '..\..\work\installer-v4\InnoSetup\ISCC.exe'), [switch]$SkipRebuild)
+param(
+    [string]$Compiler = '',
+    [string]$RuntimeDirectory = '',
+    [string]$Feed = '',
+    [switch]$SkipRebuild,
+    [switch]$WithPlugins
+)
 $ErrorActionPreference = 'Stop'
-$work = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'artifacts\installer'))
-$downloads = Join-Path $work 'downloads'
-$cache = Join-Path $PSScriptRoot '..\..\work\installer-v4\downloads'
-if (!(Test-Path -LiteralPath $downloads) -and (Test-Path -LiteralPath $cache)) {
-    [void][IO.Directory]::CreateDirectory($downloads)
-    foreach ($file in 'windowsdesktop-runtime-win-x64.exe','vc_redist.x64.exe','MicrosoftEdgeWebView2RuntimeInstallerX64.exe','dotnet-metadata.json') {
-        Copy-Item -LiteralPath (Join-Path $cache $file) -Destination $downloads
+$work = Join-Path $PSScriptRoot 'artifacts\installer'
+if (!$Compiler) {
+    $Compiler = (Get-Command ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    if (!$Compiler) {
+        $Compiler = @(
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe')
+            (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+        ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
     }
 }
-if (!$SkipRebuild) {
-    & (Join-Path $PSScriptRoot 'build.ps1') -Destination (Join-Path $work 'CleanRelease')
+if (!$Compiler -or !(Test-Path -LiteralPath $Compiler -PathType Leaf)) {
+    throw 'Install Inno Setup 6 or specify -Compiler with the full path to ISCC.exe.'
 }
-python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\prepare.py')
+if (!$SkipRebuild) {
+    & (Join-Path $PSScriptRoot 'build.ps1') -Feed $Feed
+}
+$modeArgs = @()
+$variant = '主程序'
+if ($WithPlugins) {
+    $modeArgs = @('--with-plugins')
+    $variant = '完整'
+}
+python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\prepare.py') @modeArgs
 if ($LASTEXITCODE) { throw 'Preparing installer payload failed.' }
-python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\audit.py')
+python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\audit.py') @modeArgs
 if ($LASTEXITCODE) { throw 'Distribution privacy audit failed.' }
-foreach ($name in @('windowsdesktop-runtime-win-x64.exe', 'vc_redist.x64.exe', 'MicrosoftEdgeWebView2RuntimeInstallerX64.exe')) {
-    $file = Join-Path $work ('downloads\' + $name)
-    $signature = Get-AuthenticodeSignature -LiteralPath $file
+
+# No repository, credentials or personal build cache is required for the desktop installer.
+$downloads = Join-Path $work 'downloads'
+[void][IO.Directory]::CreateDirectory($downloads)
+$net = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'FufuLauncher.Installer\dotnet-metadata.json') -Raw | ConvertFrom-Json
+$sources = [ordered]@{
+    'windowsdesktop-runtime-win-x64.exe' = $net.url
+    'vc_redist.x64.exe' = 'https://aka.ms/vs/17/release/vc_redist.x64.exe'
+    'MicrosoftEdgeWebView2RuntimeInstallerX64.exe' = 'https://go.microsoft.com/fwlink/?linkid=2124701'
+}
+foreach ($name in $sources.Keys) {
+    $file = Join-Path $downloads $name
+    $candidate = $file
+    if ($RuntimeDirectory) {
+        $candidate = (Resolve-Path -LiteralPath (Join-Path $RuntimeDirectory $name)).Path
+    } elseif (!(Test-Path -LiteralPath $file -PathType Leaf)) {
+        $candidate = "$file.partial.exe"
+        curl.exe -fSL --silent --show-error --retry 3 --proto '=https' --proto-redir '=https' -o $candidate $sources[$name]
+        if ($LASTEXITCODE) { throw "Download failed: $name. Supply -RuntimeDirectory to build offline." }
+    }
+    $signature = Get-AuthenticodeSignature -LiteralPath $candidate
     if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
         throw "Microsoft prerequisite verification failed: $name"
     }
+    if ($name -eq $net.name -and (Get-FileHash -LiteralPath $candidate -Algorithm SHA512).Hash -ne $net.hash) {
+        throw '.NET runtime digest differs from Microsoft release metadata.'
+    }
+    if ($candidate -ne $file) { Copy-Item -LiteralPath $candidate -Destination $file -Force }
 }
-$runtimeMetadata = Get-Content -LiteralPath (Join-Path $work 'downloads\dotnet-metadata.json') -Raw | ConvertFrom-Json
-if ((Get-FileHash -LiteralPath (Join-Path $work 'downloads\windowsdesktop-runtime-win-x64.exe') -Algorithm SHA512).Hash -ne $runtimeMetadata.hash) {
-    throw '.NET runtime digest differs from Microsoft release metadata.'
-}
-& $Compiler ("/DWorkDir=" + $work) (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
+$stem = "芙卡洛斯启动器-离线本地版V1.1-$variant-安装包"
+& $Compiler "/DWorkDir=$work" "/F$stem" (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
 if ($LASTEXITCODE) { throw 'Inno Setup compilation failed.' }
-$installer = Join-Path $PSScriptRoot '芙卡洛斯启动器-离线本地版V1.1-安装包.exe'
+$installer = Join-Path $PSScriptRoot "$stem.exe"
 $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText($installer + '.sha256', $hash + '  ' + [IO.Path]::GetFileName($installer) + "`n")
 Get-Item -LiteralPath $installer | Select-Object FullName, Length, LastWriteTime

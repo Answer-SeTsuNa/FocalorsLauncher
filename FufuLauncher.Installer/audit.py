@@ -3,6 +3,16 @@ import hashlib
 import json
 import re
 import zipfile
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--with-plugins', action='store_true')
+args = parser.parse_args()
+modules = ('Launcher.dll', 'Launcher_2.exe', 'Plugins/FuFuPlugin/FufuLauncher.UnlockerIsland.dll')
+extras = {*modules, 'NativePluginSource.zip', 'LICENSE-NativePlugin.txt'}
+if not __debug__:
+    raise RuntimeError('Run the audit without Python optimization.')
+
 
 out = Path(__file__).resolve().parents[1]
 payload = out / 'artifacts/installer/Payload'
@@ -31,19 +41,29 @@ for item in manifest:
         if any(pattern.search(data) for pattern in credential_patterns):
             findings.append(item['path'])
 assert not findings, f'Credential-like values require review in: {findings}'
-with zipfile.ZipFile(payload / 'NativePluginSource.zip') as source:
-    assert source.testzip() is None
-    for name in source.namelist():
-        rel = Path(name)
-        assert not any(part.lower() in forbidden_parts | {'x64', 'win32', 'debug', 'release'} for part in rel.parts[:-1]), name
-        assert rel.suffix.lower() not in forbidden_suffixes, name
-        data = source.read(name)
-        assert str(Path.home()).encode('utf-8') not in data, name
+required = {'FufuLauncher.exe', 'FufuLauncher.dll', 'FufuLauncher.pri', 'App.xbf',
+            'MainWindow.xbf', 'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
+assert required <= actual_paths, required - actual_paths
+if args.with_plugins:
+    assert extras <= actual_paths, extras - actual_paths
+    with zipfile.ZipFile(payload / 'NativePluginSource.zip') as source:
+        assert source.testzip() is None
+        for name in source.namelist():
+            rel = Path(name)
+            assert not any(part.lower() in forbidden_parts | {'x64', 'win32', 'debug', 'release'} for part in rel.parts[:-1]), name
+            assert rel.suffix.lower() not in forbidden_suffixes, name
+            data = source.read(name)
+            assert str(Path.home()).encode('utf-8') not in data, name
+else:
+    assert not extras.intersection(actual_paths)
+    assert not any(p.lower().startswith('plugins/') and p != 'Plugins/FuFuPlugin/config.ini'
+                   for p in actual_paths)
 
 report = {
     'payload_files': len(manifest),
     'payload_bytes': sum(item['size'] for item in manifest),
-    'source': 'fresh CleanRelease publish and source-controlled defaults',
+    'source': 'desktop publish and source-controlled defaults',
+    'include_plugins': args.with_plugins,
     'private_data_files': 0,
     'credential_pattern_findings': findings,
     'embedded_private_build_paths': 0,

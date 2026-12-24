@@ -1,16 +1,13 @@
-﻿param([string]$Destination = (Join-Path $PSScriptRoot "artifacts\desktop"), [string]$Cache = "")
-$ErrorActionPreference="Stop"
-$project=Join-Path $PSScriptRoot 'FufuLauncher\FufuLauncher.csproj'
-$packages=Join-Path $PSScriptRoot '..\..\outputs\Packages'
-if (!(Test-Path -LiteralPath $packages)) { $packages='https://api.nuget.org/v3/index.json' }
-$dependencies=Join-Path $PSScriptRoot '..\FocalorsLauncher-Plugins\LocalV1.1'
-foreach($file in @('Launcher.dll','Launcher_2.exe','Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll')){
-    $target=Join-Path (Split-Path $project) $file
-    $inputFile=Join-Path $dependencies $file
-    if(!(Test-Path -LiteralPath $inputFile)){throw "Missing distribution dependency: $file"}
-    if(!(Test-Path -LiteralPath $target)){Copy-Item -LiteralPath $inputFile -Destination $target}
-    if((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath $inputFile).Hash){throw "Local dependency differs from the selected release: $file"}
-}
+param(
+    [string]$Destination = (Join-Path $PSScriptRoot 'artifacts\desktop'),
+    [string]$Cache = '',
+    [string]$Feed = ''
+)
+$ErrorActionPreference = 'Stop'
+$Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+$project = Join-Path $PSScriptRoot 'FufuLauncher\FufuLauncher.csproj'
+$restoreArgs = @()
+if ($Feed) { $restoreArgs = @('--source', $Feed) }
 if($Cache){$env:NUGET_PACKAGES=$Cache}
 function Assert-CaptureBundle([string]$Directory) {
     $file = Join-Path $Directory "CaptureApp.exe"
@@ -54,19 +51,24 @@ if (Test-Path -LiteralPath $existingPlugins) {
     }
 }
 try {
-dotnet restore $project --source $packages @common
-if ($LASTEXITCODE) { throw "Offline restore failed." }
+dotnet restore $project @restoreArgs @common
+if ($LASTEXITCODE) { throw "NuGet restore failed." }
 dotnet build $project --no-restore -c Release @common
 if ($LASTEXITCODE) { throw "Build failed." }
 dotnet publish $project --no-restore --no-build -c Release @common -o $Destination
 if ($LASTEXITCODE) { throw "Publish failed." }
+# A main-only build must not inherit plugin binaries from an earlier full package.
+foreach($stale in @('Launcher.dll','Launcher_2.exe','Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll')) {
+    $stalePath = Join-Path $Destination $stale
+    if (Test-Path -LiteralPath $stalePath -PathType Leaf) { Remove-Item -LiteralPath $stalePath -Force }
+}
 # WinUI publish omits some generated XBF and PRI-related content. Mirror the
 # compiled resources from the same Release build used by the upstream workflow.
 $bin=Join-Path (Split-Path $project) 'bin\x64\Release\net8.0-windows10.0.26100.0\win-x64'
 foreach($dir in @("Assets","Controls","Strings","Styles","Tray","Views")){
   Copy-Item -LiteralPath (Join-Path $bin $dir) -Destination $Destination -Recurse -Force
 }
-foreach($file in @("MainWindow.xbf","App.xbf")){
+foreach($file in @("MainWindow.xbf","App.xbf","FufuLauncher.pri")){
   Copy-Item -LiteralPath (Join-Path $bin $file) -Destination $Destination -Force
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination (Join-Path $Destination 'LICENSE.txt') -Force
@@ -75,7 +77,7 @@ if (!(Test-Path -LiteralPath $pluginConfig)) {
     New-Item -ItemType Directory -Path (Split-Path $pluginConfig) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $sourceDir 'Plugins\FuFuPlugin\config.ini') -Destination $pluginConfig
 }
-foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\config.ini','Microsoft.UI.Xaml.dll','Launcher.dll','Launcher_2.exe','Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll')){
+foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\config.ini','Microsoft.UI.Xaml.dll')){
  if(!(Test-Path -LiteralPath (Join-Path $Destination $n) -PathType Leaf)){ throw "Missing $n" }
 }
 Copy-Item -LiteralPath (Join-Path $sourceDir 'CaptureApp.exe') -Destination $Destination -Force
@@ -83,12 +85,6 @@ Copy-Item -LiteralPath (Join-Path $sourceDir 'Assets\Launcher\hash.txt') -Destin
 Copy-Item -Path (Join-Path $sourceDir 'Assets\Trust\*') -Destination (Join-Path $Destination 'Assets\Trust') -Force
 Assert-LocalTrustAssets $Destination
 Assert-CaptureBundle $Destination
-foreach ($nativeFile in @('Launcher.dll','Launcher_2.exe','Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll')) {
-    if ((Get-FileHash -LiteralPath (Join-Path $sourceDir $nativeFile)).Hash -ne
-        (Get-FileHash -LiteralPath (Join-Path $Destination $nativeFile)).Hash) {
-        throw "Published native module differs from source bundle: $nativeFile"
-    }
-}
 } finally {
     foreach ($configPath in $preservedConfigs.Keys) {
         [IO.Directory]::CreateDirectory((Split-Path $configPath)) | Out-Null
