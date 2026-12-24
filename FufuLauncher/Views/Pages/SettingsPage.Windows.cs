@@ -243,7 +243,7 @@ public sealed partial class SettingsPage
             Title = "本地运行状态",
             Content = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true,
                 Text = $"{summary}\n启动时自动签到　{state}（需要联网及有效登录）\n" +
-                    "已移除芙芙公告弹窗。米游社签到和游戏官方公告仍可联网。\n芙芙云同步、插件分发和遥测已停用。开源版使用普通启动，不加载游戏插件。修改帧率仅保存配置。\n\n" +
+                    "已移除芙芙公告弹窗。米游社签到和游戏官方公告仍可联网。\n芙芙云同步、插件分发和遥测已停用。目标帧率是设置值，实际帧率以游戏测量为准。\n\n" +
                     $"数据目录\n{AppPaths.DataDir}" },
             CloseButtonText = "关闭"
         };

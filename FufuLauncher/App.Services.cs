@@ -99,6 +99,7 @@ public partial class App
                 services.AddSingleton<Services.MiHoYo.DailyNote.DailyNoteCardService>();
                 services.AddSingleton<GameSettingsViewModel>();
                 services.AddTransient<GameSettingsPage>();
+                services.AddSingleton<ILauncherService, LauncherService>();
                 services.AddTransient<OtherViewModel>();
                 services.AddTransient<OtherPage>();
                 services.AddSingleton<IAutoClickerService, AutoClickerService>();

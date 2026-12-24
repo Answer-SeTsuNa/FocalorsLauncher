@@ -1,7 +1,7 @@
 * -text
+*.zip binary
+*.exe binary
+*.lib binary
+*.dll binary
 *.png binary
-*.gif binary
 *.ttf binary
-*.ico binary
-*.sig binary
-*.cer binary

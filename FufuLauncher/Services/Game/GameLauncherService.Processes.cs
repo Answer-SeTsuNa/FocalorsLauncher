@@ -135,7 +135,7 @@ public partial class GameLauncherService
         try
         {
             log.AppendLine($"[LaunchFlow] Normal launch executable: '{exePath}'");
-            log.AppendLine($"[LaunchFlow] Normal launch arguments: {args}");
+            log.AppendLine("[LaunchFlow] Normal launch arguments omitted for privacy");
             log.AppendLine($"[LaunchFlow] Normal launch working directory: '{workingDir}'");
 
             Process.Start(new ProcessStartInfo

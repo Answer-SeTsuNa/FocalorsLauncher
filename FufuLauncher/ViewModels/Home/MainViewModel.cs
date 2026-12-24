@@ -48,6 +48,7 @@ namespace FufuLauncher.ViewModels
             IHoyoverseCheckinService checkinService,
             IUnifiedCheckinService unifiedCheckinService,
             IGameLauncherService gameLauncherService,
+            ILauncherService launcherService,
             INavigationService navigationService,
             INotificationService notificationService,
             DailyNoteCardService dailyNoteCardService,

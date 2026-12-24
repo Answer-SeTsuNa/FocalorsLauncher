@@ -28,6 +28,18 @@ public partial class App
             _mainDispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
 
 
+            Views.MigrationWindow? recovery = null;
+            if (_migrationAdvice != null)
+            {
+                recovery = new Views.MigrationWindow();
+                if (!await recovery.ResolveAsync(_migrationAdvice))
+                {
+                    Exit();
+                    return;
+                }
+                InitializeProfile();
+            }
+
             GetService<ILocalSettingsService>().StartBackgroundLoad();
 
             await TelemetryOptIn.SaveUserChoiceAsync(GetService<ILocalSettingsService>(), false);
@@ -73,6 +85,8 @@ public partial class App
 
             var activationService = GetService<IActivationService>();
             await activationService.ActivateAsync(args);
+            // Closing the only WinUI window would end the process. Hand off to the main window first.
+            recovery?.Finish();
 
             _ = GetService<PluginConfigGuardService>();
 

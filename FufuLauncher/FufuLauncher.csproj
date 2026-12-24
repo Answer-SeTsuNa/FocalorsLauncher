@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
@@ -34,8 +34,12 @@
         <PublishReadyToRun>false</PublishReadyToRun>
 
         <Version>1.7.3.0</Version>
+        <InformationalVersion>1.1</InformationalVersion>
         <AssemblyVersion>1.7.3.0</AssemblyVersion>
         <FileVersion>1.7.3.0</FileVersion>
+        <Product>芙卡洛斯启动器</Product>
+        <Title>芙卡洛斯启动器</Title>
+        <Description>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）</Description>
         <Copyright>Copyright © FufuLauncher Development Team</Copyright>
     </PropertyGroup>
 
@@ -84,6 +88,10 @@
         <PackageReference Include="System.Management" Version="8.0.0"/>
         <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0"/>
         <PackageReference Include="WinUIEx" Version="2.9.1"/>
+        <PackageReference Include="Yae.Lib" Version="5.4.5">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
         <PackageReference Include="YamlDotNet" Version="18.1.0"/>
         <PackageReference Include="ZstdSharp.Port" Version="0.8.8"/>
         <PackageReference Include="ZXing.Net" Version="0.16.11"/>
@@ -129,6 +137,7 @@
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
+        <Content Update="Plugins\**\*.ini" CopyToPublishDirectory="Never" />
         <Content Include="Assets\HelpGifs\**\*">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -205,10 +214,16 @@
         <Message Text="已清理runtimes文件夹" Importance="high"/>
     </Target>
 
+    <Target Name="CopyYaeAchievementLib" AfterTargets="Build;Publish" Condition="Exists('$(OutDir)runtimes\win-x64\native\YaeAchievementLib.dll')">
+        <Copy SourceFiles="$(OutDir)runtimes\win-x64\native\YaeAchievementLib.dll" DestinationFiles="$(OutDir)YaeAchievementLib.dll" SkipUnchangedFiles="true" />
+        <Message Text="已复制 YaeAchievementLib.dll 到输出根目录" Importance="high"/>
+    </Target>
     <ItemGroup>
         <Compile Remove="Services/UID/**/*.cs;Contracts/Services/IUidLookupService.cs;Services/Plugins/PluginAuditReporter.cs" />
         <None Remove="CaptureApp.exe" />
-        <Content Include="CaptureApp.exe" Condition="Exists('CaptureApp.exe')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-        <Content Include="LocalFiles/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <None Remove="Launcher.dll;Launcher_2.exe" />
+        <Content Include="Launcher.dll;Launcher_2.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="CaptureApp.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="LocalFiles/**/*" Exclude="LocalFiles/Unlock.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

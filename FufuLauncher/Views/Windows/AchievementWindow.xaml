@@ -243,6 +243,19 @@
                             <TextBlock Text="{helpers:Loc Key=AchievementWindow_DataTransfer}"
                                        FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"
                                        Foreground="{ThemeResource HighlightColor}" />
+                            <Button Click="OnYaeReadClick" Style="{StaticResource AchievementActionButtonStyle}"
+                                    ToolTipService.ToolTip="{helpers:Loc Key=AchievementWindow_YaeReadTooltip}">
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xEAFC;" FontFamily="Segoe Fluent Icons" FontSize="14"
+                                              VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{helpers:Loc Key=AchievementWindow_YaeRead}"
+                                               FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
                             <Button Click="OnImportClick" Style="{StaticResource AchievementActionButtonStyle}"
                                     ToolTipService.ToolTip="{helpers:Loc Key=AchievementWindow_ImportRecords}">
                                 <Grid ColumnSpacing="8">

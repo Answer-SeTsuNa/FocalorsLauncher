@@ -9,6 +9,7 @@
 
     <ItemGroup>
         <Compile Include="..\FufuLauncher\Helpers\LocalAgreementConsent.cs" Link="LocalAgreementConsent.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\MigrationSource.cs" Link="MigrationSource.cs" />
         <Compile Include="..\FufuLauncher\Constants\ApiEndpoints.cs" Link="ApiEndpoints.cs" />
         <Compile Include="..\FufuLauncher\Constants\MiHoYo\HeaderConstants.cs" Link="HeaderConstants.cs" />
         <Compile Include="..\FufuLauncher\Constants\MiHoYo\HeaderSalts.cs" Link="HeaderSalts.cs" />

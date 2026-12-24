@@ -17,7 +17,7 @@ namespace FufuLauncher.Services
 {
     public class LocalSettingsService : ILocalSettingsService
     {
-        private const string _defaultApplicationDataFolder = "FufuLauncher.Community/ApplicationData";
+        private const string _defaultApplicationDataFolder = "FufuLauncher.Local/ApplicationData";
         private const string _defaultLocalSettingsDb = "LocalSettings.db";
 
         private static readonly TimeSpan LoadRetryBackoff = TimeSpan.FromSeconds(30);
