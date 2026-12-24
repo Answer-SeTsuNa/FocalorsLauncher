@@ -298,12 +298,12 @@
                     <TextBlock Text="{helpers:Loc Key=EnableInjectionTitle}" FontWeight="SemiBold"
                                Foreground="{ThemeResource SafeTextBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
-                    <TextBlock Text="本地版仅保存配置，游戏内不加载插件" FontSize="11"
+                    <TextBlock Text="开启后启动游戏时加载本地插件；关闭后普通启动" FontSize="11"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
                 </StackPanel>
 
-                <ToggleSwitch IsEnabled="False" IsOn="{x:Bind MainViewModel.UseInjection, Mode=OneWay}"
+                <ToggleSwitch IsOn="{x:Bind MainViewModel.UseInjection, Mode=OneWay}"
                               Toggled="OnInjectionToggled"
                               OnContent="" OffContent=""
                               MinWidth="0"

@@ -10,7 +10,7 @@ namespace FufuLauncher.Helpers;
 
 public static class StartupManager
 {
-    public const string RegistryValueName = "FufuLauncher.Community";
+    public const string RegistryValueName = "FufuLauncher.Local";
 
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ApprovedKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";

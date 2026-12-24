@@ -1,0 +1,1 @@
+# For details, please see https://fufu.skin

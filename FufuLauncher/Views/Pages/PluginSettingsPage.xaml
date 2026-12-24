@@ -342,7 +342,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBlock Text="仅编辑本地配置。普通启动不会加载游戏插件，以下设置不会改变游戏内帧率。"
+            <TextBlock Text="启用注入后，启动游戏时加载本地插件并应用以下配置。目标帧率不代表游戏实测帧率。"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
             <Grid Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
@@ -583,10 +583,10 @@
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Text="{helpers:Loc Key=EnableInjectionParenLabel}" FontWeight="SemiBold"
                                            HorizontalAlignment="Right" />
-                                <TextBlock Text="本地版仅保存配置，游戏内不加载插件" FontSize="11" Opacity="0.6"
+                                <TextBlock Text="开启后加载本地插件；关闭后普通启动" FontSize="11" Opacity="0.6"
                                            HorizontalAlignment="Right" />
                             </StackPanel>
-                            <ToggleSwitch IsEnabled="False" IsOn="{x:Bind MainVM.UseInjection, Mode=OneWay}"
+                            <ToggleSwitch IsOn="{x:Bind MainVM.UseInjection, Mode=OneWay}"
                                           Toggled="OnInjectionToggled"
                                           OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
                         </StackPanel>

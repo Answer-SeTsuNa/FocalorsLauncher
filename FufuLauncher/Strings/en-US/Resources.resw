@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -52,7 +52,7 @@
     <value>Launch and inject via external program</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>FufuLauncher · Local</value>
+    <value>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Show</value>
@@ -1676,7 +1676,7 @@ Go to the Microsoft website to download and install it?</value>
     <value>Ignore Warning</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>FufuLauncher [Administrator] · Local</value>
+    <value>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>Inaccessible</value>

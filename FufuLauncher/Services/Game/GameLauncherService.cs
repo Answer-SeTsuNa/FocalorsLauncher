@@ -15,6 +15,7 @@ public partial class GameLauncherService : IGameLauncherService
 {
     private readonly ILocalSettingsService _localSettingsService;
     private readonly IGameConfigService _gameConfigService;
+    private readonly ILauncherService _launcherService;
     private readonly ControlPanelViewModel _controlPanelModel;
     private readonly GameServerConfigurationService _gameServerConfigurationService;
     private readonly LightweightPluginService _lightweightPluginService;
@@ -32,6 +33,7 @@ public partial class GameLauncherService : IGameLauncherService
     public GameLauncherService(
         ILocalSettingsService localSettingsService,
         IGameConfigService gameConfigService,
+        ILauncherService launcherService,
         ControlPanelViewModel controlPanelModel,
         IScreenshotService screenshotService,
         QuickFpsHotkeyService quickFpsHotkeyService,
@@ -45,6 +47,7 @@ public partial class GameLauncherService : IGameLauncherService
     {
         _localSettingsService = localSettingsService;
         _gameConfigService = gameConfigService;
+        _launcherService = launcherService;
         _controlPanelModel = controlPanelModel;
         _screenshotService = screenshotService;
         _quickFpsHotkeyService = quickFpsHotkeyService;

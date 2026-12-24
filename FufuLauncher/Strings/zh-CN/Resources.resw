@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -52,7 +52,7 @@
     <value>使用外部程序启动并注入</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙芙启动器 · 本地独立版</value>
+    <value>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>显示</value>
@@ -1798,7 +1798,7 @@
     <value>忽略警告</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙芙启动器 [管理员] · 本地独立版</value>
+    <value>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>无法访问</value>
@@ -2992,7 +2992,7 @@
     <value>检测到长期异常的资源占用</value>
   </data>
   <data name="HighCpuUsage_Description" xml:space="preserve">
-    <value>在未检测到 OBS 正在运行的情况下，芙芙启动器的 CPU 占用已持续高于 30% 达 5 分钟。这通常不是正常现象。</value>
+    <value>在未检测到 OBS 正在运行的情况下，芙卡洛斯启动器的 CPU 占用已持续高于 30% 达 5 分钟。这通常不是正常现象。</value>
   </data>
   <data name="HighCpuUsage_SuggestedAction" xml:space="preserve">
     <value>建议操作</value>
@@ -3440,7 +3440,7 @@
     <value>用户协议</value>
   </data>
   <data name="AgreementPage_Welcome" xml:space="preserve">
-    <value>欢迎使用芙芙启动器！请仔细阅读以下协议内容。</value>
+    <value>欢迎使用芙卡洛斯启动器！请仔细阅读以下协议内容。</value>
   </data>
   <data name="AgreementPage_AgreeCheck" xml:space="preserve">
     <value>我已阅读并同意用户协议 (I have read and agree)</value>
@@ -4904,7 +4904,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>窗口句柄无效，请以普通用户模式运行或重试</value>
   </data>
   <data name="Crash_Title" xml:space="preserve">
-    <value>芙芙启动器发生了异常</value>
+    <value>芙卡洛斯启动器发生了异常</value>
   </data>
   <data name="Crash_Message" xml:space="preserve">
     <value>程序遇到了一个错误
@@ -7210,7 +7210,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>开机自启动</value>
   </data>
   <data name="RunAtStartupCaption" xml:space="preserve">
-    <value>登录Windows后自动启动芙芙启动器</value>
+    <value>登录Windows后自动启动芙卡洛斯启动器</value>
   </data>
   <data name="RunAtStartupFailedTitle" xml:space="preserve">
     <value>无法开启开机自启</value>
@@ -7285,7 +7285,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>拒绝访问</value>
   </data>
   <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>此设备已被禁止使用芙芙启动器。{0}{0}UID：{1}{0}原因：{2}{0}{0}如果你认为这是误判，可以前往以下地址提交申诉（若UID显示为“-”，申诉时可不填）：{0}{3}{0}{0}是否立即打开申诉页面？选择“否”将直接关闭启动器。</value>
+    <value>此设备已被禁止使用芙卡洛斯启动器。{0}{0}UID：{1}{0}原因：{2}{0}{0}如果你认为这是误判，可以前往以下地址提交申诉（若UID显示为“-”，申诉时可不填）：{0}{3}{0}{0}是否立即打开申诉页面？选择“否”将直接关闭启动器。</value>
   </data>
   <data name="BanCheck_RevokedReason" xml:space="preserve">
     <value>访问已被服务端撤销</value>
@@ -12226,7 +12226,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>重启后即可使用</value>
   </data>
   <data name="Agreement_WelcomeTitle" xml:space="preserve">
-    <value>欢迎使用芙芙启动器</value>
+    <value>欢迎使用芙卡洛斯启动器</value>
   </data>
   <data name="App_UpdateNoticeTitle_Format" xml:space="preserve">
     <value>版本更新公告 - v{0}</value>

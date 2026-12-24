@@ -23,6 +23,15 @@ namespace FufuLauncher
         [STAThread]
         static void Main(string[] args)
         {
+            if (args.Length > 0 &&
+                string.Equals(args[0], "--elevated-inject", StringComparison.OrdinalIgnoreCase))
+            {
+                AppPaths.EnsureDirectories();
+                InitializeSubprocessLanguage(args);
+                RunElevatedInjection(args);
+                return;
+            }
+
             if (args.Any(x => x.StartsWith("--", StringComparison.Ordinal) &&
                 x.Contains("inject", StringComparison.OrdinalIgnoreCase))) return;
             if (TrustCertCli.IsTrustCertCommand(args))
@@ -41,7 +50,13 @@ namespace FufuLauncher
 
             HttpClient.DefaultProxy = new LocalNetworkPolicy(HttpClient.DefaultProxy);
 
-            var key = LocalProfile.Name;
+            if (args.Contains("--backup-local-data"))
+            {
+                Environment.ExitCode = MigrationRecovery.TryPrepare(backupOnly: true) == null ? 0 : 2;
+                return;
+            }
+
+            var key = LocalProfile.Preview ? "FufuLauncher.Local.Preview" : "FufuLauncher.Local";
 
             if (args.Length > 0 && string.Equals(args[0], "restart", StringComparison.OrdinalIgnoreCase))
             {
@@ -78,6 +93,198 @@ namespace FufuLauncher
                 SynchronizationContext.SetSynchronizationContext(context);
                 new App();
             });
+        }
+
+        private static void RunElevatedInjection(string[] args)
+        {
+            var exitCode = 1;
+            try
+            {
+                if (args.Length < 2)
+                {
+                    return;
+                }
+
+                var gameExePath = args[1];
+                var launcher = new LauncherService();
+
+                string dllPath;
+                string commandLineArgs;
+                var separatorIndex = Array.IndexOf(args, "--", 2);
+                if (separatorIndex == -1 &&
+                    TryParseLegacyElevatedInjection(args, out var legacyDllPath, out var legacyCommandLineArgs))
+                {
+                    dllPath = string.IsNullOrEmpty(legacyDllPath) ? ResolveInjectDllPath(launcher) : legacyDllPath;
+                    commandLineArgs = legacyCommandLineArgs;
+                }
+                else
+                {
+                    if (separatorIndex == -1)
+                    {
+                        return;
+                    }
+
+                    foreach (var quarantined in PluginInjectionGuard.QuarantineRootStrayFiles())
+                    {
+                        DebugLog.Info("Program", $"[Program] Renamed leftover files in plugin root: {quarantined}");
+                    }
+
+                    var conflicts = PluginInjectionGuard.FindDuplicateDllNames(PluginConflictSettings.Read());
+                    if (conflicts.Count > 0)
+                    {
+                        MessageBox(IntPtr.Zero,
+                            PluginInjectionGuard.BuildConflictReport(conflicts),
+                            "PluginDllConflict_Title".GetLocalized(), 0x30);
+                        exitCode = 4;
+                        return;
+                    }
+
+                    dllPath = ResolveInjectDllPath(launcher);
+
+
+                    for (var i = 2; i < separatorIndex; i++)
+                    {
+                        if (string.Equals(args[i], "--preset", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (i + 1 < separatorIndex)
+                            {
+                                ApplyPreset(args[++i], Path.GetDirectoryName(dllPath) ?? string.Empty);
+                            }
+                        }
+                    }
+
+                    commandLineArgs = string.Join(" ", args
+                        .Skip(separatorIndex + 1)
+                        .Select(argument => GameLauncherService.QuoteArgument(argument)));
+                }
+
+                try
+                {
+                    var trustGate = new ModTrustGate(new CodeSigningTrustService());
+                    var decision = trustGate.EvaluateForLoading(dllPath);
+                    if (!decision.Allowed)
+                    {
+                        MessageBox(IntPtr.Zero,
+                            string.Format("ModTrust_BlockedMsg".GetLocalized(), decision.Reason),
+                            "ModTrust_BlockedTitle".GetLocalized(), 0x30);
+                        exitCode = 3;
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    DebugLog.Info("Program",
+                        $"[Program] Pre-injection trust check failed: {ex.Message}");
+                    ElevatedInjectionResultFile.Write("插件信任检查失败：" + ex.Message);
+                    exitCode = 3;
+                    return;
+                }
+
+                var result = launcher.LaunchGameAndInject(gameExePath, dllPath, commandLineArgs, out var errorMessage,
+                    out var pid);
+                if (result != 0)
+                {
+                    var failureMessage =
+                        string.Format("Program_InjectionFailed".GetLocalized(), errorMessage, result);
+                    ElevatedInjectionResultFile.Write(failureMessage);
+                    MessageBox(IntPtr.Zero, failureMessage, "Program_ErrorTitle".GetLocalized(), 0x10);
+                }
+
+                exitCode = result == 0 ? 0 : 1;
+            }
+            catch (Exception ex)
+            {
+                var exceptionMessage = string.Format("Program_InjectionException".GetLocalized(), ex.Message);
+                ElevatedInjectionResultFile.Write(exceptionMessage);
+                MessageBox(IntPtr.Zero, exceptionMessage, "Program_ErrorTitle".GetLocalized(), 0x10);
+            }
+            finally
+            {
+                Environment.Exit(exitCode);
+            }
+        }
+
+        private static bool TryParseLegacyElevatedInjection(string[] args, out string dllPath,
+            out string commandLineArgs)
+        {
+            dllPath = string.Empty;
+            commandLineArgs = string.Empty;
+
+            if (args.Length != 5 ||
+                !int.TryParse(args[3], out _) ||
+                (!string.IsNullOrEmpty(args[2]) &&
+                 !string.Equals(Path.GetExtension(args[2]), ".dll", StringComparison.OrdinalIgnoreCase)))
+            {
+                return false;
+            }
+
+            dllPath = args[2];
+            commandLineArgs = args[4];
+            return true;
+        }
+
+        private static string ResolveInjectDllPath(LauncherService launcher)
+        {
+            var isLightweightMode = ReadIsLightweightMode();
+            return PluginInjectionResolver.ResolvePrimaryDllPath(
+                LightweightPluginService.PluginsDir,
+                isLightweightMode,
+                launcher.GetDefaultDllPath(),
+                PluginGameVersionGuard.IsPluginUsable);
+        }
+
+        private static bool ReadIsLightweightMode()
+        {
+            try
+            {
+                var dbPath = AppPaths.LocalSettingsDb;
+                if (!File.Exists(dbPath))
+                {
+                    return false;
+                }
+
+                using var connection = new Microsoft.Data.Sqlite.SqliteConnection(
+                    new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
+                    {
+                        DataSource = dbPath,
+                        Mode = Microsoft.Data.Sqlite.SqliteOpenMode.ReadOnly
+                    }.ToString());
+                connection.Open();
+                using var cmd = connection.CreateCommand();
+                cmd.CommandText = "SELECT \"Value\" FROM \"Settings\" WHERE \"Key\" = $key LIMIT 1;";
+                cmd.Parameters.AddWithValue("$key", LightweightPluginService.SettingKey);
+                if (cmd.ExecuteScalar() is string raw)
+                {
+                    return PluginInjectionResolver.ParseBoolSetting(raw);
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Info("Program", $"[Program] Failed to read lightweight mode setting: {ex.Message}");
+            }
+
+            return false;
+        }
+
+        private static void ApplyPreset(string presetId, string pluginDirectory)
+        {
+            var fallbackPresetsRoot = Path.Combine(AppPaths.RootDir, "Data", "PluginPresets");
+            var result = PluginInjectionResolver.TryApplyPreset(
+                presetId,
+                pluginDirectory,
+                LightweightPluginService.PluginsDir,
+                AppPaths.PluginPresetsDir,
+                fallbackPresetsRoot,
+                (iniPath, dict) =>
+                {
+                    var iniFile = new IniFile(iniPath);
+                    iniFile.UpdateMultiple(dict);
+                });
+
+            if (!result.Applied)
+            {
+                DebugLog.Info("Program", $"[Program] Preset '{presetId}' was not applied: {result.Reason}");
+            }
         }
 
         private static void InitializeSubprocessLanguage(string[] args)

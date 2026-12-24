@@ -18,10 +18,8 @@ public partial class App : Application
 {
     #region Core
 
-    public IHost Host
-    {
-        get;
-    }
+    public IHost Host { get; private set; } = null!;
+    private readonly MigrationAdvice? _migrationAdvice;
 
     public static T GetService<T>()
         where T : class
@@ -58,19 +56,24 @@ public partial class App : Application
 
     public App()
     {
-        Helpers.AppPaths.EnsureDirectories();
-        QuestPDF.Settings.License = LicenseType.Community;
-
-        string userDataFolder = Path.Combine(Helpers.AppPaths.CacheDir, "WebView2Data");
-        Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER", userDataFolder);
-
+        _migrationAdvice = MigrationRecovery.TryPrepare();
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         UnhandledException += App_UnhandledException;
 
         TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
 
         InitializeComponent();
+        if (_migrationAdvice == null) InitializeProfile();
+    }
 
+    // Do not create the destination folder or open databases until the user decides.
+    private void InitializeProfile()
+    {
+        Helpers.AppPaths.EnsureDirectories();
+        QuestPDF.Settings.License = LicenseType.Community;
+
+        string userDataFolder = Path.Combine(Helpers.AppPaths.CacheDir, "WebView2Data");
+        Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER", userDataFolder);
 
         try
         {

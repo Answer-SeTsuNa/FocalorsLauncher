@@ -55,8 +55,14 @@ public partial class GameLauncherService
         DebugLog.Info("GameLauncherService.Configuration", $"[LaunchService] Saved path: '{path}'");
     }
 
-    public Task<bool> GetUseInjectionAsync() => Task.FromResult(false);
-    public Task SetUseInjectionAsync(bool useInjection) => Task.CompletedTask;
+    public async Task<bool> GetUseInjectionAsync()
+    {
+        var stored = await _localSettingsService.ReadSettingAsync(UseInjectionKey);
+        return stored == null || PluginInjectionResolver.ParseBoolSetting(stored.ToString());
+    }
+
+    public Task SetUseInjectionAsync(bool useInjection) =>
+        _localSettingsService.SaveSettingAsync(UseInjectionKey, useInjection);
 
     public async Task<string> GetCustomLaunchParametersAsync()
     {

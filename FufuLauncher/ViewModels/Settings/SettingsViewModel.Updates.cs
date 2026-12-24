@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -53,7 +53,7 @@ public partial class SettingsViewModel
 
     private static string GetVersionDescription()
     {
-        return $"FufuLauncher - {AppVersionHelper.FullVersion}";
+        return $"芙卡洛斯启动器 V{AppVersionHelper.FullVersion}（芙芙启动器1.7.3.0 · 离线本地版）";
     }
 
     #endregion
