@@ -14,7 +14,8 @@ AppPublisher=芙卡洛斯启动器
 VersionInfoVersion=1.1.0.0
 VersionInfoDescription={#AppTitle} 安装程序
 DefaultDirName={localappdata}\Programs\FufuLauncher.LocalV4
-DisableProgramGroupPage=yes
+DisableProgramGroupPage=no
+DefaultGroupName={#AppTitle}
 DisableWelcomePage=no
 DisableDirPage=no
 UsePreviousAppDir=yes
@@ -48,7 +49,8 @@ Source: "{#PrereqDir}\vc_redist.x64.exe"; Flags: dontcopy noencryption
 Source: "{#PrereqDir}\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dontcopy noencryption
 
 [Icons]
-Name: "{%USERPROFILE}\DeskBox\自制工具\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
+Name: "{autodesktop}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
+Name: "{group}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
 
 [Run]
 Filename: "{app}\FufuLauncher.exe"; Description: "启动芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）"; Flags: nowait postinstall skipifsilent unchecked; Check: not IsValidationMode
@@ -126,13 +128,6 @@ end;
 function NeedRestart: Boolean;
 begin
   Result := PrerequisiteRestart;
-end;
-
-procedure CurStepChanged(CurStep: TSetupStep);
-begin
-  if (CurStep = ssPostInstall) and not IsValidationMode and
-      FileExists(ExpandConstant('{%USERPROFILE}\DeskBox\自制工具\芙卡洛斯启动器.lnk')) then
-    DeleteFile(ExpandConstant('{%USERPROFILE}\DeskBox\自制工具\芙芙启动器（本地版）.lnk'));
 end;
 
 procedure InitializeWizard;
