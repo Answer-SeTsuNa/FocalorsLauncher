@@ -17,9 +17,9 @@ internal sealed record MigrationAdvice(string Reason, string Action, bool AllowF
         Exception cause = error.InnerException ?? error;
         int code = cause.HResult & 0xFFFF;
         if (cause is MigrationBusyException)
-            return new("另一个启动器还在运行", "请从任务栏右下角的托盘退出其他芙芙或芙卡洛斯启动器，再点「重试」。", false);
+            return new("旧版数据库正在使用中", "请稍等片刻再点「重试」。如果旧版启动器仍在托盘运行，请先退出它。", false);
         if (cause is IOException && code is 32 or 33)
-            return new("其他程序正在使用旧版文件", "请在任务栏右下角右击旧版启动器图标，选择「退出」。\n关闭其他占用旧版文件的程序后，点「重试」。");
+            return new("其他程序正在使用旧版文件", "如果文件正在同步或复制，请等操作完成后再点「重试」。");
         if (cause is UnauthorizedAccessException or System.Security.SecurityException || cause is IOException && code == 5)
             return new("启动器没有权限读写部分文件", "请先退出旧版启动器，再点「重试」。\n若仍无法导入，请检查当前账户是否有权读取旧数据和保存新配置。");
         if (cause is IOException && code is 39 or 112)

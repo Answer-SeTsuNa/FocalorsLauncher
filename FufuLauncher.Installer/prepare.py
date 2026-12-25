@@ -52,10 +52,11 @@ for source in sorted(release.rglob('*')):
 default_config = out / 'FufuLauncher/Plugins/FuFuPlugin/config.ini'
 (payload / 'Plugins/FuFuPlugin').mkdir(parents=True, exist_ok=True)
 shutil.copy2(default_config, payload / 'Plugins/FuFuPlugin/config.ini')
-release_notes = out / 'ReleaseNotes-V1.1.md'
+local_version = json.loads((release / 'LocalFiles/Update.json').read_text(encoding='utf-8-sig'))['Version']
+release_notes = out / 'ReleaseNotes.md'
 if not release_notes.is_file():
-    raise RuntimeError('Missing ReleaseNotes-V1.1.md in the main repository')
-shutil.copy2(release_notes, payload / 'README-V1.1.md')
+    raise RuntimeError('Missing ReleaseNotes.md in the main repository')
+shutil.copy2(release_notes, payload / f'README-V{local_version}.md')
 if args.with_plugins:
     native = out.parent / 'FocalorsLauncher.UnlockerIsland'
     distribution = out.parent / 'FocalorsLauncher-Plugins'

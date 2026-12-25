@@ -4,6 +4,7 @@ param(
     [string]$Feed = ''
 )
 $ErrorActionPreference = 'Stop'
+$localVersion = & (Join-Path $PSScriptRoot 'ReleaseVersion.ps1')
 $Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 $project = Join-Path $PSScriptRoot 'FufuLauncher\FufuLauncher.csproj'
 $restoreArgs = @()
@@ -71,6 +72,18 @@ foreach($dir in @("Assets","Controls","Strings","Styles","Tray","Views")){
 foreach($file in @("MainWindow.xbf","App.xbf","FufuLauncher.pri")){
   Copy-Item -LiteralPath (Join-Path $bin $file) -Destination $Destination -Force
 }
+# Keep a compressed, version-matched copy outside the WinUI resource search path.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$pri = Join-Path $Destination 'FufuLauncher.pri'
+$priHash = (Get-FileHash -LiteralPath $pri -Algorithm SHA256).Hash
+$recovery = Join-Path $Destination 'LocalFiles\WinUI.zip'
+$stream = [IO.File]::Create($recovery)
+try {
+    $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $pri, "$localVersion/$priHash.pri")
+    } finally { $zip.Dispose() }
+} finally { $stream.Dispose() }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination (Join-Path $Destination 'LICENSE.txt') -Force
 $pluginConfig = Join-Path $Destination 'Plugins\FuFuPlugin\config.ini'
 if (!(Test-Path -LiteralPath $pluginConfig)) {
@@ -91,5 +104,9 @@ Assert-CaptureBundle $Destination
         [IO.File]::WriteAllBytes($configPath, $preservedConfigs[$configPath])
     }
 }
-Write-Output "Release ready at $Destination"
+$exeVersion = (Get-Item -LiteralPath (Join-Path $Destination 'FufuLauncher.exe')).VersionInfo
+if ($exeVersion.ProductVersion.Split('+')[0] -ne $localVersion -or $exeVersion.FileVersion -ne "$localVersion.0") {
+    throw "Published EXE version mismatch. Expected $localVersion."
+}
+Write-Output "Release V$localVersion ready at $Destination"
 

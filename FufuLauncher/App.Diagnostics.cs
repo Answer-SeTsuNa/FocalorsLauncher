@@ -26,7 +26,10 @@ public partial class App
 
         
 
-        var message = string.Format("Crash_Message".GetLocalized(), source, ex.Message, ex.StackTrace);
+        var message = ex.Message.Contains("Microsoft.UI.Xaml/Themes/themeresources.xaml", StringComparison.OrdinalIgnoreCase)
+            ? "启动器暂时无法加载界面。请在安装目录中打开 FufuLauncher.exe。\n" +
+              "如果仍无法打开，请将完整补丁解压到原安装目录，再重新启动。无需删除个人数据。"
+            : string.Format("Crash_Message".GetLocalized(), source, ex.Message, ex.StackTrace);
 
         if (!LocalProfile.Preview) MessageBox(IntPtr.Zero, message, "Crash_Title".GetLocalized(), MB_OK | MB_ICONERROR);
     }

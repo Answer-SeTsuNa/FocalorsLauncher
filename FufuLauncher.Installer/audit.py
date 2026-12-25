@@ -43,7 +43,13 @@ for item in manifest:
 assert not findings, f'Credential-like values require review in: {findings}'
 required = {'FufuLauncher.exe', 'FufuLauncher.dll', 'FufuLauncher.pri', 'App.xbf',
             'MainWindow.xbf', 'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
+required.add('LocalFiles/WinUI.zip')
 assert required <= actual_paths, required - actual_paths
+with zipfile.ZipFile(payload / 'LocalFiles/WinUI.zip') as archive:
+    version = json.loads((payload / 'LocalFiles/Update.json').read_text(encoding='utf-8-sig'))['Version']
+    pri = (payload / 'FufuLauncher.pri').read_bytes()
+    entry = f"{version}/{hashlib.sha256(pri).hexdigest().upper()}.pri"
+    assert archive.namelist() == [entry] and archive.read(entry) == pri, 'WinUI backup mismatch'
 if args.with_plugins:
     assert extras <= actual_paths, extras - actual_paths
     with zipfile.ZipFile(payload / 'NativePluginSource.zip') as source:

@@ -3,15 +3,18 @@
 #endif
 #define PayloadDir WorkDir + "\Payload"
 #define PrereqDir WorkDir + "\downloads"
-#define AppTitle "芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）"
+#ifndef LocalVersion
+  #error LocalVersion must be provided by BuildInstaller.ps1
+#endif
+#define AppTitle "芙卡洛斯启动器 V" + LocalVersion + "（芙芙启动器1.7.3.0 · 离线本地版）"
 
 [Setup]
 AppId={{B103D233-7C9C-40A5-AE33-D0CF95489B42}
 AppName={#AppTitle}
-AppVersion=1.1
+AppVersion={#LocalVersion}
 AppVerName={#AppTitle}
 AppPublisher=芙卡洛斯启动器
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion={#LocalVersion}.0
 VersionInfoDescription={#AppTitle} 安装程序
 DefaultDirName={localappdata}\Programs\FufuLauncher.LocalV4
 DisableProgramGroupPage=no
@@ -24,7 +27,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 OutputDir=..
-OutputBaseFilename=芙卡洛斯启动器-离线本地版V1.1-安装包
+OutputBaseFilename=芙卡洛斯启动器-离线本地版V{#LocalVersion}-安装包
 SetupIconFile={#PayloadDir}\Assets\WindowIcon.ico
 UninstallDisplayIcon={app}\FufuLauncher.exe
 UninstallDisplayName={#AppTitle}
@@ -53,7 +56,7 @@ Name: "{autodesktop}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe";
 Name: "{group}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
 
 [Run]
-Filename: "{app}\FufuLauncher.exe"; Description: "启动芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）"; Flags: nowait postinstall skipifsilent unchecked; Check: not IsValidationMode
+Filename: "{app}\FufuLauncher.exe"; Description: "启动{#AppTitle}"; Flags: nowait postinstall skipifsilent unchecked; Check: not IsValidationMode
 
 [Code]
 var

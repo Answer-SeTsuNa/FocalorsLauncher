@@ -1,5 +1,3 @@
-﻿using System.Diagnostics;
-using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
 using FufuLauncher.Helpers;
@@ -20,64 +18,110 @@ internal static class LocalProfile
         return MigrationSource.Resolve(Original);
     }
 
-    static void CopyTree(string from, string to)
+    // The custom data location may also be a download directory. Never walk it recursively.
+    private static readonly HashSet<string> RootFiles = new(StringComparer.OrdinalIgnoreCase)
     {
-        Directory.CreateDirectory(to);
+        "accounts.json", "game_accounts.json", "game_play_time.json", "gacha_data.json",
+        "gacha_config.json", "FufuConfig.cfg", "inventory_cache.json", "mihoyo_device.json",
+        "browser_config.json", "user.config.json", "config.json", "config.lab.json",
+        "player_roles.json", "current_profile.txt", "miyoushe_library.json"
+    };
+
+    private static readonly HashSet<string> Databases = new(StringComparer.OrdinalIgnoreCase)
+        { "LocalSettings.db", "metadata.db", "achievements.db", "cycle_challenge.db" };
+
+    private static readonly HashSet<string> Folders = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "PluginPresets", "PluginConfigBaseline", "cookies", "secrets", "archives",
+        "Backgrounds", "RandomBackgroundPinned", "PersistentBackups"
+    };
+
+    private static bool IsProfileFile(string folder, string file)
+    {
+        var name = file.ToLowerInvariant();
+        if (name.EndsWith(".bak", StringComparison.Ordinal)) name = name[..^4];
+        var db = name.EndsWith("-wal") || name.EndsWith("-shm") || name.EndsWith("-journal")
+            ? name[..name.LastIndexOf('-')] : name;
+        return folder.ToLowerInvariant() switch
+        {
+            "" => RootFiles.Contains(name) || Databases.Contains(db) ||
+                (name.EndsWith(".json") && (name.StartsWith("inventory_") ||
+                    name.StartsWith("config_") || name.StartsWith("display_"))),
+            "archives" => db.EndsWith(".db"),
+            "cookies" or "pluginpresets" => name.EndsWith(".json"),
+            "pluginconfigbaseline" => name.EndsWith(".config.bin"),
+            "secrets" => name == "cookie.key",
+            "randombackgroundpinned" => name == "pinned.img",
+            "backgrounds" => Path.GetExtension(name) is ".jpg" or ".jpeg" or ".png" or ".webp",
+            "persistentbackups" => name is ".snapshot-v1" or "base_revision" or "res_revision"
+                or "silence_revision" or "data_revision" or "data_versions_remote" or "data_versions_persist"
+                or "res_versions_remote" or "res_versions_persist" or "silence_data_versions_remote"
+                or "silence_data_versions_persist" || name.StartsWith("cache_versions_"),
+            _ => false
+        };
+    }
+
+    static void RejectLink(string path)
+    {
+        if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+            throw new InvalidDataException("数据中含有链接，已停止迁移以保护原始数据。");
+    }
+
+    static bool IsProfileFolder(string folder, string child, int depth) => folder.ToLowerInvariant() switch
+    {
+        "" => Folders.Contains(child),
+        "cookies" => true, // AccountManager also searches legacy nested cookies.
+        "pluginpresets" => depth == 1,
+        "backgrounds" => depth == 1 && child.ToLowerInvariant() is "home" or "cg",
+        "persistentbackups" => depth == 1 && child.Length == 15 &&
+            (child.StartsWith("cn_", StringComparison.OrdinalIgnoreCase) || child.StartsWith("os_", StringComparison.OrdinalIgnoreCase))
+            && child[3..].All(Uri.IsHexDigit),
+        _ => false
+    };
+
+    static void CopyTree(string from, string to, string folder = "", int depth = 0)
+    {
+        RejectLink(from);
         foreach (var file in Directory.EnumerateFiles(from))
         {
-            if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0)
-                throw new InvalidDataException("数据中含有链接，已停止迁移以保护原始数据。");
-            var dest = Path.Combine(to, Path.GetFileName(file));
-            File.Copy(file, dest);
-            // File.Copy preserves read-only. Only the private copy must be writable for rollback.
-            var attributes = File.GetAttributes(dest);
-            if ((attributes & FileAttributes.ReadOnly) != 0)
-                File.SetAttributes(dest, attributes & ~FileAttributes.ReadOnly);
-            using var a = File.OpenRead(file);
-            using var b = File.OpenRead(dest);
-            if (!SHA256.HashData(a).SequenceEqual(SHA256.HashData(b))) throw new InvalidDataException("复制校验失败。");
+            var name = Path.GetFileName(file);
+            if (!IsProfileFile(folder, name)) continue;
+            RejectLink(file);
+            Directory.CreateDirectory(to);
+            var dest = Path.Combine(to, name);
+            using var source = File.OpenRead(file);
+            using (var output = new FileStream(dest, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                source.CopyTo(output);
+            source.Position = 0;
+            using (var copy = File.OpenRead(dest))
+                if (!SHA256.HashData(source).SequenceEqual(SHA256.HashData(copy)))
+                    throw new InvalidDataException("复制校验失败。");
+            File.SetLastWriteTimeUtc(dest, File.GetLastWriteTimeUtc(file));
         }
         foreach (var sub in Directory.EnumerateDirectories(from))
         {
-            if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0)
-                throw new InvalidDataException("数据目录含有链接，无法自动迁移。");
-            CopyTree(sub, Path.Combine(to, Path.GetFileName(sub)));
+            var name = Path.GetFileName(sub);
+            if (!IsProfileFolder(folder, name, depth)) continue;
+            CopyTree(sub, Path.Combine(to, name), folder.Length == 0 ? name : folder, depth + 1);
         }
     }
 
-    static void EnsureIdle()
+    // Hold the actual database open against writes during the snapshot. Other installations
+    // and a second click on this launcher can legitimately have the same process name.
+    static FileStream GuardDatabase(string data)
     {
-        // Dedicated fixture homes never share the production profile.
-        if (Preview && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FUFU_TEST_PROFILE_HOME"))) return;
-        foreach (var proc in Process.GetProcessesByName("FufuLauncher"))
+        RejectLink(data);
+        var db = Path.Combine(data, "LocalSettings.db");
+        RejectLink(db);
+        try { return File.OpenRead(db); }
+        catch (IOException ex) when ((ex.HResult & 0xffff) is 32 or 33)
         {
-            using (proc)
-            {
-                if (proc.Id != Environment.ProcessId && !proc.HasExited)
-                    throw new MigrationBusyException();
-            }
+            throw new MigrationBusyException();
         }
-    }
-
-    // Windows user protection keeps the snapshots out of the application release.
-    static void Backup(string data)
-    {
-        Directory.CreateDirectory(Backups);
-        var path = Path.Combine(Backups, $"data-{DateTime.Now:yyyyMMdd-HHmmss-fff}.dpapi");
-        using var buffer = new MemoryStream();
-        ZipFile.CreateFromDirectory(data, buffer, CompressionLevel.Fastest, false);
-        var plain = buffer.ToArray();
-        var protectedBytes = ProtectedData.Protect(plain,null,DataProtectionScope.CurrentUser);
-        File.WriteAllBytes(path,protectedBytes);
-        var check = ProtectedData.Unprotect(File.ReadAllBytes(path), null, DataProtectionScope.CurrentUser);
-        if (!plain.AsSpan().SequenceEqual(check)) throw new InvalidDataException("无法验证本地备份。");
-        CryptographicOperations.ZeroMemory(plain);
-        CryptographicOperations.ZeroMemory(check);
     }
 
     internal static void CreateFreshProfile()
     {
-        EnsureIdle();
         // An empty independent root prevents retrying the broken legacy path on restart.
         // Normal onboarding creates data/settings; legacy files are never changed here.
         Directory.CreateDirectory(Root);
@@ -87,7 +131,6 @@ internal static class LocalProfile
     {
         if (Preview && !backupOnly && Environment.GetEnvironmentVariable("FUFU_PREVIEW_IMPORT") != "1") return;
         if (!backupOnly && Directory.Exists(Root)) return;
-        EnsureIdle();
         var data = selectedDirectory == null ? CurrentData() : MigrationSource.Resolve(Original, selectedDirectory);
         if (!Directory.Exists(data))
         {
@@ -103,16 +146,15 @@ internal static class LocalProfile
         Exception? failure = null;
         try
         {
-            CopyTree(data,staged);
-            EnsureIdle();
-            Backup(staged);
+            using (GuardDatabase(data)) CopyTree(data, staged);
+            if (!File.Exists(Path.Combine(staged, "LocalSettings.db"))) throw new FileNotFoundException();
+            ProfileBackup.Create(staged, Backups);
             if (backupOnly) return;
             var settings = Directory.CreateDirectory(Path.Combine(stage,"Settings"));
             File.WriteAllText(Path.Combine(settings.FullName,"paths.json"), JsonSerializer.Serialize(new {
                 DataDir=Path.Combine(Root,"Data"), CacheDir=Path.Combine(Root,"Cache")
             }));
             File.WriteAllText(Path.Combine(stage,"migration.txt"), DateTimeOffset.Now.ToString("O"));
-            EnsureIdle();
             Directory.Move(stage,Root);
         }
         catch (Exception ex)
