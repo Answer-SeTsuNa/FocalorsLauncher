@@ -8,7 +8,12 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="..\FufuLauncher\Helpers\UiResourceRecovery.cs" Link="UiResourceRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\LocalAgreementConsent.cs" Link="LocalAgreementConsent.cs" />
+        <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+        <Compile Include="..\FufuLauncher\LocalProfile.cs" Link="LocalProfile.cs" />
+        <Compile Include="..\FufuLauncher\MigrationRecovery.cs" Link="MigrationRecovery.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\ProfileBackup.cs" Link="ProfileBackup.cs" />
         <Compile Include="..\FufuLauncher\Helpers\MigrationSource.cs" Link="MigrationSource.cs" />
         <Compile Include="..\FufuLauncher\Constants\ApiEndpoints.cs" Link="ApiEndpoints.cs" />
         <Compile Include="..\FufuLauncher\Constants\MiHoYo\HeaderConstants.cs" Link="HeaderConstants.cs" />

@@ -86,6 +86,8 @@ namespace FufuLauncher
             }
 
             startApp:
+            // WinUI resolves the PRI by executable name before App.InitializeComponent.
+            UiResourceRecovery.EnsureForProcess();
             Application.Start((p) =>
             {
                 var context = new DispatcherQueueSynchronizationContext(

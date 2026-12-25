@@ -33,13 +33,14 @@
 
         <PublishReadyToRun>false</PublishReadyToRun>
 
-        <Version>1.7.3.0</Version>
-        <InformationalVersion>1.1</InformationalVersion>
-        <AssemblyVersion>1.7.3.0</AssemblyVersion>
-        <FileVersion>1.7.3.0</FileVersion>
+        <Version>1.2.0</Version>
+        <InformationalVersion>$(Version)</InformationalVersion>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+        <AssemblyVersion>$(Version).0</AssemblyVersion>
+        <FileVersion>$(Version).0</FileVersion>
         <Product>芙卡洛斯启动器</Product>
         <Title>芙卡洛斯启动器</Title>
-        <Description>芙卡洛斯启动器 V1.1（芙芙启动器1.7.3.0 · 离线本地版）</Description>
+        <Description>芙卡洛斯启动器 V$(Version)（芙芙启动器1.7.3.0 · 离线本地版）</Description>
         <Copyright>Copyright © FufuLauncher Development Team</Copyright>
     </PropertyGroup>
 

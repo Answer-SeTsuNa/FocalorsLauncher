@@ -4,7 +4,8 @@ $out = Split-Path $PSScriptRoot
 $work = [IO.Path]::GetFullPath((Join-Path $out 'artifacts\installer'))
 $target = Join-Path $work ('ValidationInstall-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $variant = if ($WithPlugins) { '完整' } else { '主程序' }
-$installer = Join-Path $out "芙卡洛斯启动器-离线本地版V1.1-$variant-安装包.exe"
+$localVersion = & (Join-Path $out 'ReleaseVersion.ps1')
+$installer = Join-Path $out "芙卡洛斯启动器-离线本地版V$localVersion-$variant-安装包.exe"
 $shortcut = Join-Path $env:USERPROFILE 'DeskBox\自制工具\芙卡洛斯启动器.lnk'
 $shortcutHash = if (Test-Path -LiteralPath $shortcut) { (Get-FileHash -LiteralPath $shortcut).Hash } else { '' }
 function Invoke-ValidationInstall([string]$LogName) {

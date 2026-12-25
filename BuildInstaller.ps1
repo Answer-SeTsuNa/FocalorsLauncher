@@ -6,6 +6,7 @@ param(
     [switch]$WithPlugins
 )
 $ErrorActionPreference = 'Stop'
+$localVersion = & (Join-Path $PSScriptRoot 'ReleaseVersion.ps1')
 $work = Join-Path $PSScriptRoot 'artifacts\installer'
 if (!$Compiler) {
     $Compiler = (Get-Command ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1).Source
@@ -22,6 +23,8 @@ if (!$Compiler -or !(Test-Path -LiteralPath $Compiler -PathType Leaf)) {
 if (!$SkipRebuild) {
     & (Join-Path $PSScriptRoot 'build.ps1') -Feed $Feed
 }
+$builtVersion = (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'artifacts\desktop\FufuLauncher.exe')).VersionInfo.ProductVersion.Split('+')[0]
+if ($builtVersion -ne $localVersion) { throw "Expected $localVersion but found $builtVersion. Rebuild first." }
 $modeArgs = @()
 $variant = '主程序'
 if ($WithPlugins) {
@@ -61,8 +64,8 @@ foreach ($name in $sources.Keys) {
     }
     if ($candidate -ne $file) { Copy-Item -LiteralPath $candidate -Destination $file -Force }
 }
-$stem = "芙卡洛斯启动器-离线本地版V1.1-$variant-安装包"
-& $Compiler "/DWorkDir=$work" "/F$stem" (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
+$stem = "芙卡洛斯启动器-离线本地版V$localVersion-$variant-安装包"
+& $Compiler "/DWorkDir=$work" "/DLocalVersion=$localVersion" "/F$stem" (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
 if ($LASTEXITCODE) { throw 'Inno Setup compilation failed.' }
 $installer = Join-Path $PSScriptRoot "$stem.exe"
 $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
