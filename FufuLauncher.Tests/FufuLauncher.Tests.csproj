@@ -27,6 +27,13 @@
         <Compile Include="..\FufuLauncher\Helpers\DebugLog.cs" Link="DebugLog.cs" />
         <Compile Include="..\FufuLauncher\Messages\NotificationMessage.cs" Link="NotificationMessage.cs" />
         <Compile Include="..\FufuLauncher\Models\Checkin\MiyousheCheckinGame.cs" Link="MiyousheCheckinGame.cs" />
+        <Compile Include="..\FufuLauncher\Models\Checkin\CheckinModels.cs" Link="CheckinModels.cs" />
+        <Compile Include="..\FufuLauncher\Models\Miyoushe\CommunityModels.cs" Link="CommunityModels.cs" />
+        <Compile Include="..\FufuLauncher\Constants\GenshinApiEndpoints.cs" Link="GenshinApiEndpoints.cs" />
+        <Compile Include="..\FufuLauncher\Contracts\Services\ICommunityCheckinService.cs" Link="ICommunityCheckinService.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\SignatureHelper.cs" Link="SignatureHelper.cs" />
+        <Compile Include="..\FufuLauncher\Services\Checkin\CommunityCheckinService.cs" Link="CommunityCheckinService.cs" />
+        <Compile Include="..\FufuLauncher\Services\Miyoushe\MiyousheAigisChallenge.cs" Link="MiyousheAigisChallenge.cs" />
         <Compile Include="..\FufuLauncher\Models\Game\ServerType.cs" Link="GameServerType.cs" />
         <Compile Include="..\FufuLauncher\Models\MiHoYo\Passport\ActionTicketInfo.cs" Link="ActionTicketInfo.cs" />
         <Compile Include="..\FufuLauncher\Models\MiHoYo\Passport\MobileCaptcha.cs" Link="MobileCaptcha.cs" />
