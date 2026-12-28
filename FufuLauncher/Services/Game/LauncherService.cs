@@ -73,6 +73,15 @@ namespace FufuLauncher.Services
                     return;
                 }
 
+                using var trust = new PluginTrustLease();
+                if (!PluginTrustService.Current.VerifyLoader(trust))
+                {
+                    DebugLog.Info("LauncherService", "Local loader signature verification failed.");
+                    IsLauncherDllLoaded = false;
+                    DllLoadError = LauncherDllLoadError.LoadFailed;
+                    return;
+                }
+
                 IntPtr handle = LoadLibrary(absoluteDllPath);
                 if (handle == IntPtr.Zero)
                 {

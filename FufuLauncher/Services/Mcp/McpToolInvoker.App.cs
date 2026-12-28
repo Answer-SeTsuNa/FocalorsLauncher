@@ -23,7 +23,6 @@ public sealed partial class McpToolInvoker
             ["account"] = "FufuLauncher.ViewModels.AccountViewModel",
             ["other"] = "FufuLauncher.ViewModels.OtherViewModel",
             ["plugins"] = "FufuLauncher.ViewModels.PluginViewModel",
-            ["plugin_store"] = "FufuLauncher.ViewModels.PluginStoreViewModel",
             ["plugin_settings"] = "FufuLauncher.ViewModels.PluginSettingsViewModel",
             ["help"] = "FufuLauncher.ViewModels.HelpViewModel",
             ["settings"] = "FufuLauncher.ViewModels.SettingsViewModel"

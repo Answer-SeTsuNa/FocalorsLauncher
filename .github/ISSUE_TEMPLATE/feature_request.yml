@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         ### 提交须知
-        在提交新的功能请求前，请先检索现有的 [Issues](https://github.com/FufuLauncher/FufuLauncher/issues) 以确认该建议是否已被提出
+        在提交新的功能请求前，请先检索现有的 [Issues](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues) 以确认该建议是否已被提出
 
   - type: checkboxes
     id: pre_checks

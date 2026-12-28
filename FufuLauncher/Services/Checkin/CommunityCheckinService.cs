@@ -57,6 +57,7 @@ public class CommunityCheckinService : ICommunityCheckinService
             var status = await GetSignInStatusAsync(identity.Cookies);
             if (status.IsSigned == true)
             {
+                result.Success = true;
                 result.SkippedCount = 1;
                 return result;
             }
@@ -83,31 +84,41 @@ public class CommunityCheckinService : ICommunityCheckinService
                 response = await VerifyAndRetryAsync(identity, stokenCookie, response.Aigis);
 
             var (code, message, _) = response;
-            if (code is int retcode && MiyousheCheckinGame.IsLoginExpired(retcode) &&
-                (await GetSignInStatusAsync(identity.Cookies)).IsSigned == true)
-                code = AlreadySignedCode;
+            // A missing reply or login error doesn't tell us whether the POST took effect.
+            // Only re-read this account's community status. Never resubmit to resolve ambiguity.
+            if (code is null || MiyousheCheckinGame.IsLoginExpired(code.Value))
+            {
+                var confirmed = await ReconcileSignedStatusAsync(identity.Cookies);
+                if (confirmed == true) code = AlreadySignedCode;
+                else if (confirmed == null || code == null)
+                {
+                    result.PendingCount = 1;
+                    result.Message = "Checkin_SignNotConfirmed".GetLocalized();
+                    return result;
+                }
+            }
 
-            result.Success = code == 0;
+            result.Success = code is 0 or AlreadySignedCode;
             result.Message = code switch
             {
                 0 or AlreadySignedCode => "",
-                null => "Status_RequestFailed".GetLocalized(),
                 1028 or 1034 => message ?? "CheckinCommunity_VerificationFailed".GetLocalized(),
                 int error when MiyousheCheckinGame.IsLoginExpired(error) =>
                     FormatSignFailure(error, "CheckinCommunity_LoginRequired".GetLocalized()),
-                int error => FormatSignFailure(error, message)
+                int error => FormatSignFailure(error, message),
+                _ => "Status_RequestFailed".GetLocalized()
             };
 
             if (code == AlreadySignedCode) result.SkippedCount = 1;
         }
         catch (Exception ex)
         {
-            result.Message = ex.Message;
-            DebugLog.Info(nameof(CommunityCheckinService), result.Message);
+            result.Message = "Status_RequestFailed".GetLocalized();
+            DebugLog.Info(nameof(CommunityCheckinService), $"Community check-in failed ({ex.GetType().Name})");
         }
 
-        if (result.Success) result.SuccessCount = 1;
-        else if (result.SkippedCount == 0) result.FailCount = 1;
+        if (!result.Success) result.FailCount = 1;
+        else if (result.SkippedCount == 0) result.SuccessCount = 1;
         if (result.Message.Length > 0) result.Details.Add(result.Message);
         return result;
     }
@@ -115,8 +126,26 @@ public class CommunityCheckinService : ICommunityCheckinService
     private static string FormatSignFailure(int code, string? message) =>
         $"[{code}] {message}".TrimEnd();
 
+    private async Task<bool?> ReconcileSignedStatusAsync(IReadOnlyDictionary<string, string> cookies)
+    {
+        // Bound the entire reconciliation, including network time, even in a batch.
+        using var budget = new CancellationTokenSource(TimeSpan.FromSeconds(4));
+        try
+        {
+            foreach (var delayMs in new[] { 0, 250, 750 })
+            {
+                await Task.Delay(delayMs, budget.Token);
+                var status = await GetSignInStatusAsync(cookies, budget.Token);
+                if (status.IsSigned != false) return status.IsSigned;
+            }
+        }
+        catch (OperationCanceledException) when (budget.IsCancellationRequested) { return null; }
+
+        return false;
+    }
+
     private async Task<(bool? IsSigned, string? Error)> GetSignInStatusAsync(
-        IReadOnlyDictionary<string, string> cookies)
+        IReadOnlyDictionary<string, string> cookies, CancellationToken cancellationToken = default)
     {
         var pairs = new List<string>();
         foreach (var name in new[] { "ltuid", "ltoken", "account_id", "cookie_token" })
@@ -136,10 +165,10 @@ public class CommunityCheckinService : ICommunityCheckinService
             request.Headers.UserAgent.ParseAdd(UserAgents.WindowsBbs295);
             request.Headers.Add(HeaderNames.RpcClientType, ClientTypes.Web);
             request.Headers.Add(HeaderNames.Cookie, string.Join("; ", pairs));
-            using var response = await _httpClient.SendAsync(request);
+            using var response = await _httpClient.SendAsync(request, cancellationToken);
             if (!response.IsSuccessStatusCode) return (null, null);
 
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
             var root = json.RootElement;
             if (root.ValueKind != JsonValueKind.Object ||
                 !root.TryGetProperty("retcode", out var retcode) || retcode.ValueKind != JsonValueKind.Number ||
@@ -162,7 +191,7 @@ public class CommunityCheckinService : ICommunityCheckinService
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
-            DebugLog.Info(nameof(CommunityCheckinService), $"Unable to read community check-in status: {ex.Message}");
+            DebugLog.Info(nameof(CommunityCheckinService), $"Unable to read community check-in status ({ex.GetType().Name})");
             return (null, null);
         }
     }
@@ -248,6 +277,19 @@ public class CommunityCheckinService : ICommunityCheckinService
         request.Headers.Add(HeaderNames.RpcCsmSource, "discussion");
         if (verificationHeader != null) request.Headers.Add(verificationHeader, proof);
 
+        try
+        {
+            return await SendSignRequestAsync(request);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
+        {
+            DebugLog.Info(nameof(CommunityCheckinService), $"Community submission unconfirmed ({ex.GetType().Name})");
+            return new(null, null);
+        }
+    }
+
+    private async Task<SignResponse> SendSignRequestAsync(HttpRequestMessage request)
+    {
         using var response = await _httpClient.SendAsync(request);
         if (response.Headers.TryGetValues(HeaderNames.RpcAigis, out var aigis))
             return new(1034, null, aigis.FirstOrDefault());

@@ -27,6 +27,7 @@ public class PluginViewModel : INotifyPropertyChanged
     private bool _isLoading;
     private bool _isEmpty;
     public event EventHandler<string>? DuplicateDetected;
+    internal Func<PluginItem, Task>? ConfirmImportAsync { get; set; }
 
     public ObservableCollection<PluginItem> Plugins
     {
@@ -78,11 +79,6 @@ public class PluginViewModel : INotifyPropertyChanged
         get;
     }
 
-    public ICommand TogglePluginCommand
-    {
-        get;
-    }
-
     public ICommand DeletePluginCommand
     {
         get;
@@ -105,7 +101,6 @@ public class PluginViewModel : INotifyPropertyChanged
 
         RefreshCommand = new RelayCommand(LoadPlugins);
         AddPluginCommand = new RelayCommand(AddPluginAsync);
-        TogglePluginCommand = new RelayCommand<PluginItem>(TogglePlugin);
         DeletePluginCommand = new RelayCommand<PluginItem>(DeletePlugin);
         SortCommand = new RelayCommand<string>(SortPlugins);
         OpenFolderCommand = new RelayCommand(OpenPluginFolder);
@@ -117,6 +112,9 @@ public class PluginViewModel : INotifyPropertyChanged
         {
             Directory.CreateDirectory(_pluginsPath);
         }
+
+        if (File.GetAttributes(_pluginsPath).HasFlag(FileAttributes.ReparsePoint))
+            throw new IOException("插件目录不能使用链接。");
     }
 
     private void UpdateIsEmpty()
@@ -170,13 +168,15 @@ public class PluginViewModel : INotifyPropertyChanged
         return (name, dev, desc);
     }
 
-    public void LoadPlugins()
+    public void LoadPlugins() => LoadPlugins(null);
+
+    private void LoadPlugins(string? importedPath)
     {
         try
         {
             IsLoading = true;
-            EnsureDirectoryExists();
             Plugins.Clear();
+            EnsureDirectoryExists();
 
             var rootDir = new DirectoryInfo(_pluginsPath);
             var subDirs = rootDir.GetDirectories();
@@ -185,8 +185,10 @@ public class PluginViewModel : INotifyPropertyChanged
 
             foreach (var dir in subDirs)
             {
+                if (dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
                 var iniFile = dir.GetFiles("config.ini").FirstOrDefault()
                               ?? dir.GetFiles("*.ini").FirstOrDefault();
+                if (iniFile?.Attributes.HasFlag(FileAttributes.ReparsePoint) == true) continue;
 
                 var versionStatus = versionGuard.Inspect(dir.FullName, iniFile?.FullName);
                 if (versionStatus.IsBlocked)
@@ -262,13 +264,48 @@ public class PluginViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format("Common_LoadFailed_Format".GetLocalized(), ex.Message);
+            StatusMessage = "无法读取部分插件。请检查插件目录和读取权限，移除链接后刷新列表。";
+            NotifyPluginOperationBlocked(StatusMessage);
             DebugLog.Info("PluginViewModel", $"[PluginVM] Load Error: {ex}");
         }
         finally
         {
             IsLoading = false;
             UpdateIsEmpty();
+            _ = RefreshTrustListAsync(Plugins.ToArray(), importedPath);
+        }
+    }
+
+    private async Task RefreshTrustListAsync(IEnumerable<PluginItem> items, string? importedPath)
+    {
+        foreach (var item in items)
+        {
+            if (!Plugins.Contains(item)) continue;
+            await RefreshTrustAsync(item);
+            if (ConfirmImportAsync != null && Plugins.Contains(item) &&
+                string.Equals(importedPath, item.FullPath, StringComparison.OrdinalIgnoreCase))
+            {
+                await ConfirmImportAsync(item);
+            }
+        }
+    }
+
+    internal async Task RefreshTrustAsync(PluginItem item)
+    {
+        var path = item.FullPath;
+        item.SetTrust(null, checking: true);
+        PluginTrustInfo? info = null;
+        try
+        {
+            info = await Task.Run(() => PluginTrustService.Current.Inspect(path));
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginViewModel", $"Plugin trust check failed: {ex.GetType().Name}");
+        }
+        finally
+        {
+            if (item.FullPath == path) item.SetTrust(info);
         }
     }
 
@@ -300,6 +337,10 @@ public class PluginViewModel : INotifyPropertyChanged
         }
     }
 
+    private static bool IsValidFolderName(string name) =>
+        !string.IsNullOrWhiteSpace(name) && !name.EndsWith('.') && !name.EndsWith(' ') &&
+        name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+
     private async void AddPluginAsync()
     {
         try
@@ -315,6 +356,13 @@ public class PluginViewModel : INotifyPropertyChanged
 
                 var fileName = Path.GetFileName(path);
                 var folderName = Path.GetFileNameWithoutExtension(fileName);
+                if (!IsValidFolderName(folderName) || !fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
+                    LightweightPluginService.IsMainPluginPackage(folderName, fileName) ||
+                    fileName.Equals(PluginTrustService.LoaderRole, StringComparison.OrdinalIgnoreCase))
+                {
+                    NotifyPluginOperationBlocked("请选择第三方插件的 DLL 文件。主插件及配套文件请通过完整安装包更新。");
+                    return;
+                }
                 var destFolderPath = Path.Combine(_pluginsPath, folderName);
 
                 var blockReason = App.GetService<LightweightPluginService>()
@@ -326,13 +374,18 @@ public class PluginViewModel : INotifyPropertyChanged
                     return;
                 }
 
-                if (!Directory.Exists(destFolderPath))
+                if (Directory.Exists(destFolderPath))
                 {
-                    Directory.CreateDirectory(destFolderPath);
+                    NotifyPluginOperationBlocked("已存在同名插件文件夹。请先打开插件目录核对文件，原文件已保留。");
+                    return;
                 }
 
-                var destPath = Path.Combine(destFolderPath, fileName);
-                File.Copy(path, destPath, true);
+                var folder = Directory.CreateDirectory(destFolderPath);
+                if (folder.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    throw new IOException("插件文件夹不能使用链接。");
+                // An interrupted import or a declined confirmation must never enable a DLL.
+                var destPath = Path.Combine(destFolderPath, fileName + ".disabled");
+                File.Copy(path, destPath, overwrite: false);
 
                 await App.GetService<PluginProvenanceStore>()
                     .RecordAsync(folderName, PluginProvenanceStore.SourceLauncherImport, destPath, null);
@@ -346,12 +399,14 @@ public class PluginViewModel : INotifyPropertyChanged
                 }
 
                 StatusMessage = string.Format("Plugin_AddPlugin_Format".GetLocalized(), folderName);
-                LoadPlugins();
+                LoadPlugins(destPath);
             }
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format("Plugin_AddFailed_Format".GetLocalized(), ex.Message);
+            DebugLog.Info("PluginViewModel", $"Plugin import failed: {ex.GetType().Name}");
+            StatusMessage = "未能完成导入。请检查文件是否被占用、插件目录是否可写，然后刷新列表。";
+            NotifyPluginOperationBlocked(StatusMessage);
         }
     }
 
@@ -373,14 +428,21 @@ public class PluginViewModel : INotifyPropertyChanged
                 : string.Format("PluginGameVersion_CardUnsupported_Format".GetLocalized(), status.GameVersion);
     }
 
-    private void TogglePlugin(PluginItem? item)
+    internal void TogglePlugin(PluginItem item, PluginTrustInfo? verified = null, bool forceDisable = false)
     {
-        if (item == null || !File.Exists(item.FullPath)) return;
+        if (!Plugins.Contains(item) || !File.Exists(item.FullPath)) return;
 
-        bool enabling = item.FullPath.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase);
+        bool enabling = !forceDisable && item.FullPath.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase);
 
         if (enabling)
         {
+            if (verified?.Allowed != true || verified.FilePath != item.FullPath)
+            {
+                NotifyPluginOperationBlocked(verified?.Message ?? "请先确认插件来源，再启用插件。");
+                item.RefreshState();
+                return;
+            }
+
             var versionStatus = App.GetService<PluginGameVersionGuard>()
                 .Inspect(item.DirectoryPath, item.ConfigFilePath);
             ApplyGameVersionDisplay(item, versionStatus);
@@ -419,39 +481,13 @@ public class PluginViewModel : INotifyPropertyChanged
 
         try
         {
-            bool targetState;
-
-            if (item.FullPath.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase))
-            {
-                newPath = item.FullPath.Substring(0, item.FullPath.Length - ".disabled".Length);
-                targetState = true;
-            }
-            else
-            {
-                if (!item.FullPath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
-                {
-                    StatusMessage = "Plugin_UnrecognizedFile".GetLocalized();
-                    return;
-                }
-
-                newPath = item.FullPath + ".disabled";
-                targetState = false;
-            }
-
-            if (File.Exists(newPath))
-            {
-                StatusMessage = "Plugin_AddFailedAlreadyExists".GetLocalized();
-                item.RefreshState();
-                return;
-            }
-
-            File.Move(item.FullPath, newPath);
+            newPath = PluginTrustService.Current.SetEnabled(item.FullPath, enabling);
             item.FullPath = newPath;
             item.FileName = Path.GetFileName(newPath);
-            item.IsEnabled = targetState;
+            item.IsEnabled = enabling;
 
             StatusMessage = string.Format("Plugin_StateChanged_Format".GetLocalized(),
-                targetState ? "Common_Enable".GetLocalized() : "Common_Disable".GetLocalized(), item.DisplayName);
+                enabling ? "Common_Enable".GetLocalized() : "Common_Disable".GetLocalized(), item.DisplayName);
         }
         catch (Exception ex)
         {
@@ -464,7 +500,9 @@ public class PluginViewModel : INotifyPropertyChanged
                 return;
             }
 
-            StatusMessage = string.Format("Plugin_SwitchStateFailed_Format".GetLocalized(), ex.Message);
+            DebugLog.Info("PluginViewModel", $"Plugin state change failed: {ex.GetType().Name}");
+            StatusMessage = "未能切换插件状态。请检查文件是否被占用、插件目录是否可写，然后刷新列表。";
+            NotifyPluginOperationBlocked(StatusMessage);
             item.RefreshState();
         }
     }
@@ -489,7 +527,7 @@ public class PluginViewModel : INotifyPropertyChanged
 
     private void DeletePlugin(PluginItem? item)
     {
-        if (item == null) return;
+        if (item == null || !item.CanManagePlugin || !Plugins.Contains(item)) return;
 
         if (Directory.Exists(item.DirectoryPath))
         {
@@ -528,6 +566,15 @@ public class PluginViewModel : INotifyPropertyChanged
 
     public void PerformRename(PluginItem item, string newName)
     {
+        if (!item.CanManagePlugin || !Plugins.Contains(item)) return;
+        if (!IsValidFolderName(newName) ||
+            LightweightPluginService.IsMainPluginPackage(newName, item.FileName) ||
+            LightweightPluginService.IsMainPluginPackage(Path.GetFileName(item.DirectoryPath), item.FileName))
+        {
+            NotifyPluginOperationBlocked("请使用有效的文件夹名称，主插件的目录和文件名需要保留。");
+            return;
+        }
+
         try
         {
             var oldDir = item.DirectoryPath;
@@ -557,6 +604,7 @@ public class PluginViewModel : INotifyPropertyChanged
             }
 
             StatusMessage = "Plugin_RenameSuccess".GetLocalized();
+            _ = RefreshTrustAsync(item);
         }
         catch (Exception ex)
         {

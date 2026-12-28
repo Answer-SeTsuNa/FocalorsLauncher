@@ -312,34 +312,30 @@ public sealed partial class AccountPage : Page
     {
         if (sender is Button btn) btn.IsEnabled = false;
         BtnCheckinText.Text = "Account_CheckingIn".GetLocalized();
+        var reporting = true;
         try
         {
             var progress = new Progress<string>(msg =>
             {
-                DispatcherQueue.TryEnqueue(() => BtnCheckinText.Text = msg);
+                DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (reporting) BtnCheckinText.Text = msg;
+                });
             });
             var result = await _unifiedCheckinService.ExecuteAllCheckinsAsync(progress);
-            BtnCheckinText.Text = result.OverallSuccess
-                ? "Account_CheckinComplete".GetLocalized()
-                : "Account_CheckinFailed".GetLocalized();
-
-            _notificationService.Show(
-                result.OverallSuccess
-                    ? "Account_CheckinComplete".GetLocalized()
-                    : "Account_CheckinFailed".GetLocalized(),
-                result.OverallSuccess ? result.SummaryMessage : result.GetDetailedSummary(),
-                result.OverallSuccess ? NotificationType.Success : NotificationType.Warning,
-                5000);
+            BtnCheckinText.Text = result.Title;
+            _notificationService.Show(result.Title, result.GetDetailedSummary(), result.NotificationType, 5000);
         }
         catch (Exception ex)
         {
             BtnCheckinText.Text = "Account_CheckinException".GetLocalized();
-            _notificationService.Show("Account_CheckinException".GetLocalized(), ex.Message, NotificationType.Error,
+            _notificationService.Show("Account_CheckinException".GetLocalized(), "Checkin_ExecuteFailed".GetLocalized(), NotificationType.Error,
                 3000);
             DebugLog.Info("AccountPage", $"Check-in failed: {ex.Message}");
         }
         finally
         {
+            reporting = false;
             if (sender is Button btn2) btn2.IsEnabled = true;
         }
     }

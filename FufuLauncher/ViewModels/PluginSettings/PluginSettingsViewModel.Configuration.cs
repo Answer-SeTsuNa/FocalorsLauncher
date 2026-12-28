@@ -74,20 +74,13 @@ public partial class PluginSettingsViewModel
             ManagePresets(configData);
 
             var restoredSettingNames = new List<string>();
-            bool isDevZone = false;
             foreach (var section in _iniFile.ReadAll())
             {
                 if (section.Key.Equals("General", StringComparison.OrdinalIgnoreCase)) continue;
 
                 if (section.Key.Equals("DEV", StringComparison.OrdinalIgnoreCase))
                 {
-                    isDevZone = true;
-                    continue;
-                }
-
-                if (isDevZone && !_isDevFeaturesEnabled)
-                {
-                    continue;
+                    break;
                 }
 
                 var dic = section.Value;

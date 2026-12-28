@@ -8,9 +8,16 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="..\FufuLauncher\Constants\ProjectRepositories.cs" Link="Constants\ProjectRepositories.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\PluginPresetFile.cs" Link="PluginPresetFile.cs" />
+        <None Include="..\FufuLauncher\LocalFiles\config.ini" Link="PluginDefaults.ini" CopyToOutputDirectory="PreserveNewest" />
+        <Compile Include="..\FufuLauncher\Helpers\PluginSettingLayout.cs" Link="PluginSettingLayout.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\PluginSettingFilter.cs" Link="PluginSettingFilter.cs" />
         <Compile Include="..\FufuLauncher\Helpers\UiResourceRecovery.cs" Link="UiResourceRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\LocalAgreementConsent.cs" Link="LocalAgreementConsent.cs" />
         <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+        <Compile Include="..\FufuLauncher\Services\PluginTrust\PluginTrustService.cs" Link="Services\PluginTrust\PluginTrustService.cs" />
+        <EmbeddedResource Include="..\FufuLauncher\Services\PluginTrust\OfficialPluginPublicKey.txt" LogicalName="FocalorsLauncher.OfficialPluginPublicKey" />
         <Compile Include="..\FufuLauncher\LocalProfile.cs" Link="LocalProfile.cs" />
         <Compile Include="..\FufuLauncher\MigrationRecovery.cs" Link="MigrationRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\ProfileBackup.cs" Link="ProfileBackup.cs" />
@@ -54,6 +61,8 @@
         <Compile Include="..\FufuLauncher\Services\App\MemoryOptimizationService.cs" Link="MemoryOptimizationService.cs" />
         <Compile Include="..\FufuLauncher\Services\GameServer\GameDirectoryLock.cs" Link="GameDirectoryLock.cs" />
         <Compile Include="..\FufuLauncher\Services\Mcp\McpAgentConfigService.cs" Link="McpAgentConfigService.cs" />
+        <Compile Include="..\FufuLauncher\Services\Mcp\McpModels.cs" Link="McpModels.cs" />
+        <Compile Include="..\FufuLauncher\Services\Mcp\McpToolCatalog.cs" Link="McpToolCatalog.cs" />
         <Compile Include="..\FufuLauncher\ViewModels\Home\HomePredownloadOffer.cs" Link="HomePredownloadOffer.cs" />
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

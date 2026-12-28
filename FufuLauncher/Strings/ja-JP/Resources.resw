@@ -91,10 +91,7 @@
     <value>選択済み</value>
   </data>
   <data name="PR_Description" xml:space="preserve">
-    <value>このプロジェクトは現在、個人開発者（CodeCubist）によって維持されています。
-プレイヤーの課題を中心とした開発方針を堅持し、オープンで透明性の高い効率的な更新を推進しています。
-Pull Requestを送信することは、コード開発能力を持つユーザーが開発の進捗を支援し、構造を最適化し、プロジェクトの保守負担を分担するための中心的な手段です。
-ご協力いただける場合は、下のボタンからコードリポジトリにアクセスして貢献を送信してください</value>
+    <value>FocalorsLauncher のメインリポジトリで、変更内容、理由、テスト結果をお知らせください。個人情報や非公開プラグインのソースコードは含めないでください。</value>
   </data>
   <data name="PR_GitHubButton" xml:space="preserve">
     <value>GitHubリポジトリにアクセスしてPull Requestを提出</value>
@@ -212,7 +209,7 @@ Pull Requestを送信することは、コード開発能力を持つユーザ�
     <value>外部プログラムで起動・注入</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>表示</value>
@@ -329,7 +326,7 @@ Pull Requestを送信することは、コード開発能力を持つユーザ�
     <value>このアプリについて</value>
   </data>
   <data name="SectionSecurityAuth" xml:space="preserve">
-    <value>開発者ライセンス認証</value>
+    <value>セキュリティチェック</value>
   </data>
   <data name="ThemeTitle" xml:space="preserve">
     <value>アプリテーマ</value>
@@ -913,12 +910,6 @@ Pull Requestを送信することは、コード開発能力を持つユーザ�
   <data name="AboutUsBtn" xml:space="preserve">
     <value>私たちについて</value>
   </data>
-  <data name="SecurityAuthCaption" xml:space="preserve">
-    <value>開発者ライセンス認証で一部機能の使用権限を取得</value>
-  </data>
-  <data name="SecurityAuthBtn" xml:space="preserve">
-    <value>開発者ライセンス認証を実行</value>
-  </data>
   <data name="PluginMgmtTitle" xml:space="preserve">
     <value>プラグイン管理</value>
   </data>
@@ -1041,9 +1032,6 @@ Pull Requestを送信することは、コード開発能力を持つユーザ�
   </data>
   <data name="AutoCreatePresetLabel" xml:space="preserve">
     <value>プリセット自動作成</value>
-  </data>
-  <data name="ShowDevFeaturesLabel" xml:space="preserve">
-    <value>開発者機能を表示</value>
   </data>
   <data name="FeedbackBtn" xml:space="preserve">
     <value>アイデアや問題はこちらまで</value>
@@ -1647,7 +1635,7 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
     <value>警告を無視</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>アクセス不可</value>
@@ -2241,7 +2229,7 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
     <value>応援する</value>
   </data>
   <data name="StarPrompt_Message" xml:space="preserve">
-    <value>FufuLauncherがお役に立ちましたか？GitHubで⭐をお願いします！</value>
+    <value>FocalorsLauncherがお役に立ちましたか？GitHubで⭐をお願いします！</value>
   </data>
   <data name="StarPrompt_GoToGitHub" xml:space="preserve">
     <value>GitHubでスター</value>
@@ -2310,7 +2298,7 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
     <value>ホームに固定するプリセットを選択（最大5つ）</value>
   </data>
   <data name="SecurityWeb_Title" xml:space="preserve">
-    <value>開発者ライセンス認証</value>
+    <value>アカウントセキュリティ</value>
   </data>
   <data name="VerifyGame_Title" xml:space="preserve">
     <value>ゲームファイル整合性チェック</value>
@@ -5883,16 +5871,16 @@ UIGF v4.x/3.0/2.x</value>
     <value>古いバージョンのプラグインを手動で削除することをおすすめします。</value>
   </data>
   <data name="Settings_PluginSignature_Title" xml:space="preserve">
-    <value>プラグイン署名を検証</value>
+    <value>プラグインの Windows 署名</value>
   </data>
   <data name="Settings_PluginSignature_Caption" xml:space="preserve">
-    <value>インストール済みプラグイン DLL のデジタル署名を確認し、署名の詳細を表示します。</value>
+    <value>DLL の Windows デジタル署名のみを確認します。ローカルの信頼状態は「プラグイン管理」で確認できます。</value>
   </data>
   <data name="Settings_PluginSignature_Btn" xml:space="preserve">
     <value>検証</value>
   </data>
   <data name="PluginSignature_DialogTitle" xml:space="preserve">
-    <value>プラグイン署名検証の結果</value>
+    <value>Windows 署名の確認結果</value>
   </data>
   <data name="PluginSignature_Checking" xml:space="preserve">
     <value>プラグイン署名を検証中...</value>
@@ -5937,7 +5925,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>公開鍵アルゴリズム</value>
   </data>
   <data name="PluginSignature_TrustStatus" xml:space="preserve">
-    <value>信頼状態</value>
+    <value>Windows の信頼状態</value>
   </data>
   <data name="PluginSignature_TrustValid" xml:space="preserve">
     <value>署名は有効かつ信頼されています。</value>
@@ -6038,77 +6026,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="CaptchaNoticeLine2" xml:space="preserve">
     <value>認証に成功するとリアルタイムノートを表示できます。この案内が不要な場合は「設定 → 詳細オプション」で非表示にできます。</value>
   </data>
-  <data name="DeviceInfo_Title" xml:space="preserve">
-    <value>Miyoushe デバイス情報</value>
-  </data>
-  <data name="DeviceInfo_Caption" xml:space="preserve">
-    <value>選択したアカウントのデバイスフィンガープリント、識別子、デバイスプロファイルを確認・編集します</value>
-  </data>
-  <data name="DeviceInfo_Account" xml:space="preserve">
-    <value>アカウント</value>
-  </data>
-  <data name="DeviceInfo_FingerprintSection" xml:space="preserve">
-    <value>デバイスフィンガープリント</value>
-  </data>
-  <data name="DeviceInfo_FingerprintCaption" xml:space="preserve">
-    <value>Miyoushe API の認証に使用されるデバイス識別子です。保存するとこのアカウントに即時反映されます。</value>
-  </data>
-  <data name="DeviceInfo_ExtSection" xml:space="preserve">
-    <value>デバイスプロファイル（ext_fields）</value>
-  </data>
-  <data name="DeviceInfo_ExtCaption" xml:space="preserve">
-    <value>フィンガープリントと一緒に送信されるデバイス情報です。項目ごとに編集できます。</value>
-  </data>
-  <data name="DeviceInfo_Randomize" xml:space="preserve">
-    <value>識別子をランダム生成</value>
-  </data>
   <data name="DeviceInfo_Reload" xml:space="preserve">
     <value>再読み込み</value>
   </data>
-  <data name="DeviceInfo_RestoreDefaults" xml:space="preserve">
-    <value>既定値に戻す</value>
-  </data>
-  <data name="DeviceInfo_Save" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="DeviceInfo_FilterPlaceholder" xml:space="preserve">
-    <value>項目を絞り込む</value>
-  </data>
-  <data name="DeviceInfo_NoAccount" xml:space="preserve">
-    <value>利用可能なアカウントがありません</value>
-  </data>
-  <data name="DeviceInfo_NoFingerprint" xml:space="preserve">
-    <value>このアカウントにはまだデバイスフィンガープリントがありません。ログインして一度データを読み込むと編集できます。</value>
-  </data>
   <data name="DeviceInfo_Saved" xml:space="preserve">
     <value>保存しました</value>
-  </data>
-  <data name="DeviceInfo_SaveFailed" xml:space="preserve">
-    <value>保存に失敗しました</value>
-  </data>
-  <data name="DeviceInfo_InvalidJson" xml:space="preserve">
-    <value>ext_fields が有効な JSON ではありません</value>
-  </data>
-  <data name="DeviceInfo_Randomized" xml:space="preserve">
-    <value>ランダムなデバイス識別子を生成しました。保存すると反映されます。</value>
-  </data>
-  <data name="DeviceInfo_DefaultsRestored" xml:space="preserve">
-    <value>デバイスプロファイルを既定値に戻しました。保存すると反映されます。</value>
-  </data>
-  <data name="DeviceInfo_DeviceIdRequired" xml:space="preserve">
-    <value>device_id は空にできません</value>
-  </data>
-  <data name="DeviceInfo_ResetToDefaults" xml:space="preserve">
-    <value>一括リセット</value>
-  </data>
-  <data name="DeviceInfo_Resetting" xml:space="preserve">
-    <value>既定の構成にリセットしています…</value>
-  </data>
-  <data name="DeviceInfo_ResetDone" xml:space="preserve">
-    <value>既定の構成にリセットしました</value>
-  </data>
-  <data name="DeviceInfo_ResetFailed" xml:space="preserve">
-    <value>リセットに失敗しました。ネットワークを確認して再試行してください。</value>
   </data>
   <data name="SectionStartup" xml:space="preserve">
     <value>スタートアップ</value>
@@ -6238,18 +6160,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="AchievementWindow_SaveManagement" xml:space="preserve">
     <value>プロファイルとデータベース</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
-    <value>起動時にプラグインの署名を検証</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
-    <value>既定ではオフです。有効にすると下のポリシーに従ってプラグインの署名を検証し、オフにすると検証をスキップします。</value>
-  </data>
-  <data name="ModTrust_ModeOff" xml:space="preserve">
-    <value>検証を無効化</value>
-  </data>
-  <data name="ModTrust_ModeCaption" xml:space="preserve">
-    <value>オフは署名検証を省略し、警告は検証して通知します。厳格は検証に失敗したプラグインをブロックします。</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
     <value>サービス状態</value>
@@ -6575,12 +6485,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
     <value>更新リソースをゲームに適用・マージ</value>
   </data>
-  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
-    <value>事前ダウンロードのマージ</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
-    <value>事前ダウンロード済みリソースを今すぐマージ（開発者向け）</value>
-  </data>
   <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
     <value>事前ダウンロード済み</value>
   </data>
@@ -6597,7 +6501,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>事前ダウンロードのマージ</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
-    <value>事前ダウンロード済みのリソースを今すぐゲームにマージし、ゲームバージョンを先行適用します。開発者専用機能です。</value>
+    <value>事前ダウンロード済みのリソースを今すぐゲームにマージし、ゲームバージョンを先行適用します。</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
     <value>マージを開始</value>
@@ -6656,9 +6560,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
     <value>ディスク容量が不足しています: 必要容量 {0}、空き容量 {1}。</value>
-  </data>
-  <data name="GameUpdate_DevOnly" xml:space="preserve">
-    <value>この機能は開発者認証を受けたユーザーのみ利用できます。</value>
   </data>
   <data name="Patch_ReadHeaderFailed" xml:space="preserve">
     <value>パッチヘッダーの読み取りに失敗しました: パッチファイルが破損しているか、途中で切れています。</value>
@@ -6776,6 +6677,12 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="Checkin_GameCaptcha" xml:space="preserve">
     <value>チェックインにセキュリティ認証が必要です。Miyoushe 公式ページで認証を完了してください</value>
+  </data>
+  <data name="Checkin_PendingTitle" xml:space="preserve">
+    <value>チェックイン未確認</value>
+  </data>
+  <data name="Checkin_Pending" xml:space="preserve">
+    <value>未確認</value>
   </data>
   <data name="Checkin_SignNotConfirmed" xml:space="preserve">
     <value>チェックイン状態を確認できませんでした。しばらく待ってから再試行してください</value>
@@ -7048,15 +6955,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
     <value>{0} 日後に終了</value>
   </data>
-  <data name="DeviceInfo_Device" xml:space="preserve">
-    <value>デバイス</value>
-  </data>
-  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
-    <value>seed_id は有効な GUID である必要があります</value>
-  </data>
-  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
-    <value>seed_time は有効な Unix ミリ秒タイムスタンプである必要があります</value>
-  </data>
   <data name="Miyoushe_Title" xml:space="preserve">
     <value>Miyoushe</value>
   </data>
@@ -7278,107 +7176,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
     <value>Miyoushe によりセキュリティ認証が要求されています。「認証して投稿」を選択し、公式認証を完了してコメントを送信してください。</value>
-  </data>
-  <data name="ModTrust_Title" xml:space="preserve">
-    <value>コード署名信頼（FufuLauncher CA）</value>
-  </data>
-  <data name="ModTrust_Loading" xml:space="preserve">
-    <value>信頼状態を読み込み中…</value>
-  </data>
-  <data name="ModTrust_RefreshBtn" xml:space="preserve">
-    <value>更新</value>
-  </data>
-  <data name="ModTrust_PackageMissing" xml:space="preserve">
-    <value>信頼パッケージが配置されていません: Assets\Trust に証明書とマニフェストファイルを配置するか、「今すぐ更新」をクリックして公式エンドポイントから同期してください。</value>
-  </data>
-  <data name="ModTrust_StatusFormat" xml:space="preserve">
-    <value>現在の状態：{0}　同期エンドポイント：{1}</value>
-  </data>
-  <data name="ModTrust_InstalledUser" xml:space="preserve">
-    <value>インストール済み（現在のユーザー）</value>
-  </data>
-  <data name="ModTrust_InstalledMachine" xml:space="preserve">
-    <value>インストール済み（このコンピューター）</value>
-  </data>
-  <data name="ModTrust_NotInstalled" xml:space="preserve">
-    <value>未インストール</value>
-  </data>
-  <data name="ModTrust_InstallTitle" xml:space="preserve">
-    <value>証明書のインストール / アンインストール</value>
-  </data>
-  <data name="ModTrust_InstallCaption" xml:space="preserve">
-    <value>インストールすると、当プロジェクトが発行したコード署名がシステムおよび当ランチャーに認識されるようになります。いつでもアンインストール可能で、他の証明書には影響しません。</value>
-  </data>
-  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
-    <value>インストール（現在のユーザー）</value>
-  </data>
-  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
-    <value>アンインストール（現在のユーザー）</value>
-  </data>
-  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
-    <value>インストール（このコンピューター、管理者権限が必要）</value>
-  </data>
-  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
-    <value>アンインストール（このコンピューター、管理者権限が必要）</value>
-  </data>
-  <data name="ModTrust_ScopeUser" xml:space="preserve">
-    <value>現在のユーザー</value>
-  </data>
-  <data name="ModTrust_ScopeMachine" xml:space="preserve">
-    <value>このコンピューター</value>
-  </data>
-  <data name="ModTrust_InstallConfirm" xml:space="preserve">
-    <value>「{0}」にプラットフォーム証明書をインストールします。インストール後、当プロジェクトが発行したコード署名が認識されるようになります。続行しますか？</value>
-  </data>
-  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
-    <value>「{0}」からプラットフォーム証明書をアンインストールします。アンインストール後、当プロジェクトが発行したコード署名は信頼されなくなります。続行しますか？</value>
-  </data>
-  <data name="ModTrust_SyncTitle" xml:space="preserve">
-    <value>信頼情報の更新</value>
-  </data>
-  <data name="ModTrust_SyncCaption" xml:space="preserve">
-    <value>公式エンドポイントからコード署名の信頼情報を更新します。</value>
-  </data>
-  <data name="ModTrust_SyncBtn" xml:space="preserve">
-    <value>今すぐ更新</value>
-  </data>
-  <data name="ModTrust_SyncConfirm" xml:space="preserve">
-    <value>公式エンドポイントから信頼情報をダウンロードして検証します。検証に合格しなかった場合は適用されません。続行しますか？</value>
-  </data>
-  <data name="ModTrust_StrictTitle" xml:space="preserve">
-    <value>ブロックを有効化</value>
-  </data>
-  <data name="ModTrust_StrictConfirm" xml:space="preserve">
-    <value>有効にすると、署名検証に合格しなかったファイルは読み込まれなくなります。使用中のサードパーティプラグインに影響する可能性があります。続行しますか？</value>
-  </data>
-  <data name="ModTrust_BlockedTitle" xml:space="preserve">
-    <value>コード署名の検証に失敗しました</value>
-  </data>
-  <data name="ModTrust_BlockedMsg" xml:space="preserve">
-    <value>このファイルは署名検証に合格しなかったため、読み込みがブロックされました：
-{0}
-詳細は「設定 → 開発者ライセンス認証 → コード署名信頼（FufuLauncher CA）」でご確認いただけます。</value>
-  </data>
-  <data name="ModTrust_WarnTitle" xml:space="preserve">
-    <value>コード署名に関するお知らせ</value>
-  </data>
-  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
-    <value>インストール済み（このコンピューター、全ユーザーに有効）</value>
-  </data>
-  <data name="ModTrust_InstalledBoth" xml:space="preserve">
-    <value>インストール済み（現在のユーザー + このコンピューター）</value>
-  </data>
-  <data name="ModTrust_MachineHint" xml:space="preserve">
-    <value>現在のユーザーの適用範囲はこのコンピューターへのインストールによって提供されています。インストールおよびアンインストールはこのコンピューターのスコープで行ってください。</value>
-  </data>
-  <data name="ModTrust_ModeTitle" xml:space="preserve">
-    <value>署名が無効な場合の動作</value>
-  </data>
-  <data name="ModTrust_ModeWarn" xml:space="preserve">
-    <value>警告のみ表示</value>
-  </data>
-  <data name="ModTrust_ModeEnforce" xml:space="preserve">
-    <value>ブロック</value>
   </data>
   <data name="BanCheck_KilledTitle" xml:space="preserve">
     <value>アクセスが拒否されました</value>
@@ -7718,9 +7515,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="FilePicker_COMFailure" xml:space="preserve">
     <value>ファイルピッカーの呼び出しに失敗しました。管理者権限で実行している場合は、標準ユーザーモードでお試しください</value>
   </data>
-  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
-    <value>この機能を使用するには開発者権限が必要です</value>
-  </data>
   <data name="Plugin_AddPlugin_Format" xml:space="preserve">
     <value>プラグインを追加: {0}</value>
   </data>
@@ -7903,9 +7697,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
     <value>リクエスト失敗（{0}）：{1}</value>
-  </data>
-  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
-    <value>権限の検証に失敗しました</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>現在ログイン中のアカウント</value>
@@ -8881,17 +8672,11 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
     <value>既存の項目のみ変更します。ファイルを直接編集することはできません。</value>
   </data>
-  <data name="McpTool_SearchPluginStore" xml:space="preserve">
-    <value>プラグインストアを検索</value>
-  </data>
-  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
-    <value>キーワードまたはカテゴリでストア内のプラグインを検索します。</value>
-  </data>
   <data name="McpTool_InstallPlugin" xml:space="preserve">
     <value>プラグインをインストール</value>
   </data>
   <data name="McpTool_InstallPluginCaption" xml:space="preserve">
-    <value>ストア、ローカルファイル、URL からインストール。進行状況の確認とキャンセルが可能です。</value>
+    <value>ローカルファイルまたは URL からインストールします。進行状況の確認とキャンセルが可能です。</value>
   </data>
   <data name="McpTool_GetGameStatus" xml:space="preserve">
     <value>ゲーム状態</value>
@@ -9083,7 +8868,7 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
     <value>インストールをキャンセル</value>
   </data>
   <data name="McpTool_CancelInstallCaption" xml:space="preserve">
-    <value>実行中または検証待ちのインストールを取り消し、検証ウィンドウを閉じます。</value>
+    <value>実行中のプラグインのインストールをキャンセルします。</value>
   </data>
   <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
     <value>ゲームバージョン {0} はプラグインの対応範囲外です（宣言: {1}）</value>
@@ -9165,27 +8950,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="TranslatePluginContentCaption" xml:space="preserve">
     <value>オンライン翻訳サービスを使用して、プラグインの説明と設定項目名をアプリの表示言語に翻訳します（インターネット接続が必要です）。</value>
-  </data>
-  <data name="PluginConfigGuard_Title" xml:space="preserve">
-    <value>プラグイン設定チェック</value>
-  </data>
-  <data name="PluginConfigGuard_Caption" xml:space="preserve">
-    <value>メインプラグインの設定を変更するたびに、公式 config.ini と照合して余分な項目や不足している項目を自動修正します</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
-    <value>一時停止中です。{0} 後に自動的に再開します</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
-    <value>開発版とプレビュー版では設定チェックは無効です</value>
-  </data>
-  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
-    <value>設定チェックを一時的に無効にできるのは開発者認証済みのユーザーだけです</value>
-  </data>
-  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
-    <value>このセッションでは 10 分間設定チェックを停止し、その後自動的に再開します</value>
-  </data>
-  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
-    <value>一時停止の期限が切れました。設定の変更時に再びチェックされます</value>
   </data>
   <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
     <value>プラグイン設定を自動修正しました</value>
@@ -9395,7 +9159,7 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
     <value>解除する</value>
   </data>
   <data name="CloudSync_ContactTip" xml:space="preserve">
-    <value>問題がある場合は、dev@fufu.skin までご連絡ください</value>
+    <value>問題がある場合は、https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues までご連絡ください</value>
   </data>
   <data name="CloudSync_CycleChallengeBtn" xml:space="preserve">
     <value>クラウド同期</value>
@@ -10921,68 +10685,8 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="HutaoSync_StatsUidRankLastPeriodHint" xml:space="preserve">
     <value>個人ランキングは今期データのみ対応しています。統計期間を「今期」に切り替えてご確認ください</value>
   </data>
-  <data name="DevAuth_CaptchaCancelled" xml:space="preserve">
-    <value>人間認証がキャンセルされました。申請はまだ送信されていません。</value>
-  </data>
-  <data name="DevAuth_DialogHint" xml:space="preserve">
-    <value>以下の情報を入力し、人間認証を完了して審査申請を送信してください。</value>
-  </data>
-  <data name="DevAuth_DialogTitle" xml:space="preserve">
-    <value>開発者認証申請</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyApproved" xml:space="preserve">
-    <value>このデバイスはすでに開発者認証済みです。</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyPending" xml:space="preserve">
-    <value>このデバイスの審査申請はすでに提出されています。</value>
-  </data>
-  <data name="DevAuth_ErrCaptchaNotConfigured" xml:space="preserve">
-    <value>認証サービスは一時的に利用できません。しばらくしてから再試行してください。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidGithub" xml:space="preserve">
-    <value>有効な GitHub リンクを入力してください。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidHwid" xml:space="preserve">
-    <value>デバイス情報を取得できませんでした。しばらくしてから再試行してください。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUid" xml:space="preserve">
-    <value>有効なゲーム UID を入力してください。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUsername" xml:space="preserve">
-    <value>有効なユーザー名を入力してください。</value>
-  </data>
-  <data name="DevAuth_ErrRejected" xml:space="preserve">
-    <value>このデバイスの開発者認証申請は承認されませんでした。</value>
-  </data>
-  <data name="DevAuth_ErrSecurityRejected" xml:space="preserve">
-    <value>送信に失敗しました。入力内容を確認して再試行してください。</value>
-  </data>
-  <data name="DevAuth_ErrUidDeviceLimit" xml:space="preserve">
-    <value>現在この申請を送信できません。しばらくしてから再試行してください。</value>
-  </data>
-  <data name="DevAuth_GithubPlaceholder" xml:space="preserve">
-    <value>GitHub リンク（任意）</value>
-  </data>
-  <data name="DevAuth_NoticeAlreadyApproved" xml:space="preserve">
-    <value>開発者認証はすでに承認済みです。再申請は不要です。</value>
-  </data>
   
   
-  <data name="DevAuth_UidPlaceholder" xml:space="preserve">
-    <value>ゲーム UID</value>
-  </data>
-  <data name="DevAuth_UidRequired" xml:space="preserve">
-    <value>UID とユーザー名は空にできません。</value>
-  </data>
-  <data name="DevAuth_UsernamePlaceholder" xml:space="preserve">
-    <value>ユーザー名</value>
-  </data>
-  <data name="DevAuth_NoticePending" xml:space="preserve">
-    <value>審査申請は提出済みです。結果が出るまでしばらくお待ちください。</value>
-  </data>
-  <data name="DevAuth_SubmitSuccess" xml:space="preserve">
-    <value>審査申請が提出されました。結果が出るまでお待ちください。</value>
-  </data>
   <data name="AccountStorage_UnavailableTitle" xml:space="preserve">
     <value>アカウントデータにアクセスできません</value>
   </data>
@@ -11058,12 +10762,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>背景画像に合わせてテーマカラーを自動抽出します。</value>
   </data>
-  <data name="Settings_TemporaryDevAuth_Title" xml:space="preserve">
-    <value>一時的な開発者ライセンス</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Caption" xml:space="preserve">
-    <value>現在の実行中のみ開発者認証済みとして扱い検証をスキップします。再起動すると自動でオフになります</value>
-  </data>
   <data name="Fps_Repair_Cancelled" xml:space="preserve">
     <value>FPS プラグインの修復をキャンセルしました。</value>
   </data>
@@ -11072,21 +10770,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
     <value>プラグインストアで FPS プラグインが見つかりませんでした。しばらくしてから再試行してください。</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
-    <value>事前ダウンロード対象サーバー</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
-    <value>事前ダウンロードとマージに使用するサーバーを指定します（開発者向け）</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
-    <value>自動</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
-    <value>グローバルサーバー</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
-    <value>中国サーバー</value>
   </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>キャッシュ済みチャンクを検証中...</value>
@@ -12161,12 +11844,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="Agreement_CompleteBadge" xml:space="preserve">
     <value>設定完了</value>
   </data>
-  <data name="Agreement_InstallCert" xml:space="preserve">
-    <value>証明書をインストール</value>
-  </data>
-  <data name="Agreement_InstallFailed_Format" xml:space="preserve">
-    <value>インストールに失敗しました：{0}</value>
-  </data>
   <data name="Agreement_RestartBtn" xml:space="preserve">
     <value>再起動してメイン画面へ</value>
   </data>
@@ -12178,15 +11855,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   </data>
   <data name="Agreement_SaveFailed" xml:space="preserve">
     <value>設定の保存に失敗しました。再試行してください。</value>
-  </data>
-  <data name="Agreement_SkipCert" xml:space="preserve">
-    <value>今はスキップ</value>
-  </data>
-  <data name="Agreement_TrustDesc" xml:space="preserve">
-    <value>インストールすると、当ランチャーと Windows が当プロジェクトの発行するコード署名を認識できるようになり、利便性が向上し、プラグインが Windows Defender に誤検知でブロックされるのを軽減します。</value>
-  </data>
-  <data name="Agreement_TrustTitle" xml:space="preserve">
-    <value>プラットフォーム証明書をインストール（任意）</value>
   </data>
   <data name="Agreement_WelcomeDesc" xml:space="preserve">
     <value>再起動後すぐにご利用いただけます</value>
@@ -12958,282 +12626,6 @@ UID {1} 用の新しいデータアーカイブを作成しますか？</value>
   <data name="Miyoushe_VoteInteractiveFallback" xml:space="preserve">
     <value>[投票: 元の投稿で参加してください]</value>
   </data>
-  <data name="ModTrust_AdminRequiredInstall" xml:space="preserve">
-    <value>証明書のインストールを完了するには管理者権限が必要です</value>
-  </data>
-  <data name="ModTrust_AdminRequiredInstallDetail_Format" xml:space="preserve">
-    <value>証明書のインストールを完了するには管理者権限が必要です（{0}）</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstall" xml:space="preserve">
-    <value>証明書のアンインストールを完了するには管理者権限が必要です</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstallDetail_Format" xml:space="preserve">
-    <value>証明書のアンインストールを完了するには管理者権限が必要です（{0}）</value>
-  </data>
-  <data name="ModTrust_CertAlreadyInstalled" xml:space="preserve">
-    <value>プラットフォーム証明書は既にインストールされているため、再インストールは不要です</value>
-  </data>
-  <data name="ModTrust_CertInstalledScope_Format" xml:space="preserve">
-    <value>プラットフォーム証明書をインストールしました（{0}）</value>
-  </data>
-  <data name="ModTrust_CertNotInstalled" xml:space="preserve">
-    <value>プラットフォーム証明書はインストールされていないため、アンインストールは不要です</value>
-  </data>
-  <data name="ModTrust_CertPurposeNote" xml:space="preserve">
-    <value>証明書の用途: 当方が発行したコード署名を検証します。インストール後は設定からいつでもアンインストールできます。</value>
-  </data>
-  <data name="ModTrust_CertUnavailable" xml:space="preserve">
-    <value>プラットフォーム証明書が利用できません。後ほど設定から信頼情報を更新してください。</value>
-  </data>
-  <data name="ModTrust_CertUninstalledScope_Format" xml:space="preserve">
-    <value>プラットフォーム証明書をアンインストールしました（{0}）</value>
-  </data>
-  <data name="ModTrust_ConfirmAndInstall" xml:space="preserve">
-    <value>確認完了、インストール</value>
-  </data>
-  <data name="ModTrust_ElevatedExitCode_Format" xml:space="preserve">
-    <value>管理者権限での操作終了コード: {0}</value>
-  </data>
-  <data name="ModTrust_ElevatedStartFailed" xml:space="preserve">
-    <value>管理者権限プロセスの起動に失敗しました</value>
-  </data>
-  <data name="ModTrust_ElevationCancelled" xml:space="preserve">
-    <value>管理者権限の確認がキャンセルされたため、操作は実行されませんでした</value>
-  </data>
-  <data name="ModTrust_ExePathUnavailable" xml:space="preserve">
-    <value>現在の実行ファイルパスを特定できません</value>
-  </data>
-  <data name="ModTrust_InstallFailedMsg_Format" xml:space="preserve">
-    <value>インストール失敗: {0}</value>
-  </data>
-  <data name="ModTrust_InstallFailedTitle" xml:space="preserve">
-    <value>インストール失敗</value>
-  </data>
-  <data name="ModTrust_InstallPkgUnavailable" xml:space="preserve">
-    <value>トラストパッケージが利用できないため、証明書のインストールを拒否しました</value>
-  </data>
-  <data name="ModTrust_InstallReviewLead_Format" xml:space="preserve">
-    <value>「{0}」用に以下のプラットフォーム証明書をインストールします。内容をご確認の上、続行してください:</value>
-  </data>
-  <data name="ModTrust_IssuerCertLabel" xml:space="preserve">
-    <value>プラットフォーム中間証明書</value>
-  </data>
-  <data name="ModTrust_IssuerLabel" xml:space="preserve">
-    <value>発行者</value>
-  </data>
-  <data name="ModTrust_MachineAlreadyCoversUser" xml:space="preserve">
-    <value>ローカルコンピューター範囲の信頼が既にインストールされており現在のユーザーも対象に含まれるため、ユーザー範囲への重複インストールは不要です</value>
-  </data>
-  <data name="ModTrust_Manifest_HashMismatch" xml:space="preserve">
-    <value>マニフェストの内容ハッシュが署名エンベロープと一致しません</value>
-  </data>
-  <data name="ModTrust_Manifest_InvalidEnvelope" xml:space="preserve">
-    <value>署名エンベロープの解析に失敗しました</value>
-  </data>
-  <data name="ModTrust_Manifest_NotRsa" xml:space="preserve">
-    <value>署名証明書が RSA 公開鍵を使用していません</value>
-  </data>
-  <data name="ModTrust_Manifest_SigVerifyFailed" xml:space="preserve">
-    <value>マニフェスト署名の検証に失敗しました</value>
-  </data>
-  <data name="ModTrust_Manifest_ThumbprintMismatch" xml:space="preserve">
-    <value>署名者フィンガープリントがマニフェストの宣言と一致しません</value>
-  </data>
-  <data name="ModTrust_Manifest_UnsupportedAlg_Format" xml:space="preserve">
-    <value>サポートされていない署名アルゴリズム: {0}</value>
-  </data>
-  <data name="ModTrust_Manifest_VerifyException_Format" xml:space="preserve">
-    <value>マニフェスト署名検証例外: {0}</value>
-  </data>
-  <data name="ModTrust_NoMachineCertToUninstall" xml:space="preserve">
-    <value>ローカルコンピューター範囲に本アプリがインストールした証明書が見つからないため、アンインストールは不要です</value>
-  </data>
-  <data name="ModTrust_NoPinnedRoot" xml:space="preserve">
-    <value>アプリに固定ルート証明書（Assets/Trust/ModsRootCA.cer）が組み込まれていないため、トラストパッケージを検証できません</value>
-  </data>
-  <data name="ModTrust_NoUserCertToUninstall" xml:space="preserve">
-    <value>現在のユーザー範囲に本アプリがインストールした証明書が見つからないため、アンインストールは不要です</value>
-  </data>
-  <data name="ModTrust_NoVerifiedPkg" xml:space="preserve">
-    <value>検証に合格したトラストパッケージがありません</value>
-  </data>
-  <data name="ModTrust_OpCompleted" xml:space="preserve">
-    <value>操作が完了しました</value>
-  </data>
-  <data name="ModTrust_Pkg_IssuingThumbprintMismatch" xml:space="preserve">
-    <value>発行証明書のフィンガープリントがマニフェストの宣言と一致しません</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestEmpty" xml:space="preserve">
-    <value>信頼マニフェストが空です</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestInvalidJson_Format" xml:space="preserve">
-    <value>信頼マニフェストが有効な JSON ではありません: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestSigInvalid_Format" xml:space="preserve">
-    <value>マニフェスト署名が無効です: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_NoSignerCert" xml:space="preserve">
-    <value>マニフェスト署名者証明書が提供されていません</value>
-  </data>
-  <data name="ModTrust_Pkg_RootHasPrivateKey" xml:space="preserve">
-    <value>トラストパッケージ内のルート証明書に秘密鍵が含まれているため拒否しました</value>
-  </data>
-  <data name="ModTrust_Pkg_RootNotSelfSigned" xml:space="preserve">
-    <value>ルート証明書が自己署名証明書ではありません</value>
-  </data>
-  <data name="ModTrust_Pkg_RootThumbprintMismatch" xml:space="preserve">
-    <value>ルート証明書のフィンガープリントがマニフェストの宣言と一致しません</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerNotChained" xml:space="preserve">
-    <value>マニフェスト署名者証明書がこのトラストパッケージのルート証明書にチェーンされていません</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerThumbprintMismatch" xml:space="preserve">
-    <value>マニフェスト署名者証明書のフィンガープリントがマニフェストの宣言と一致しません</value>
-  </data>
-  <data name="ModTrust_PkgRootMismatch_Format" xml:space="preserve">
-    <value>トラストパッケージのルート証明書が組み込みの固定ルート証明書と一致しないため拒否しました（{0}）</value>
-  </data>
-  <data name="ModTrust_PkgVerifyFailed_Format" xml:space="preserve">
-    <value>トラストパッケージの検証に失敗しました（{0}）: {1}</value>
-  </data>
-  <data name="ModTrust_Policy_AnyEku" xml:space="preserve">
-    <value>証明書に汎用目的 OID（anyExtendedKeyUsage）が含まれています</value>
-  </data>
-  <data name="ModTrust_Policy_CabForumOid_Format" xml:space="preserve">
-    <value>証明書に CA/Browser Forum ポリシー OID（{0}、EV ポリシーを含む）が含まれています</value>
-  </data>
-  <data name="ModTrust_Policy_IsCa" xml:space="preserve">
-    <value>署名証明書が CA 証明書です</value>
-  </data>
-  <data name="ModTrust_Policy_KeyCertSign" xml:space="preserve">
-    <value>証明書に keyCertSign キー使用法が含まれています</value>
-  </data>
-  <data name="ModTrust_Policy_NoDigitalSig" xml:space="preserve">
-    <value>証明書に digitalSignature キー使用法がありません</value>
-  </data>
-  <data name="ModTrust_Policy_NoEku" xml:space="preserve">
-    <value>証明書に拡張キー使用法 (EKU) 拡張がありません</value>
-  </data>
-  <data name="ModTrust_Policy_NonCodeEku_Format" xml:space="preserve">
-    <value>証明書にコード署名以外の EKU（{0}）が含まれています</value>
-  </data>
-  <data name="ModTrust_Policy_ValidityExceeded_Format" xml:space="preserve">
-    <value>証明書の有効期間 {0:F0} 日がポリシーの上限 {1} 日を超えています</value>
-  </data>
-  <data name="ModTrust_ReasonFailed_Format" xml:space="preserve">
-    <value>署名がプラットフォーム信頼検証を通過しませんでした: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableEnforce" xml:space="preserve">
-    <value>トラストパッケージが利用できないため、厳格モードにより未検証ファイルの読み込みを拒否しました</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableWarn" xml:space="preserve">
-    <value>トラストパッケージが利用できません（警告のみ表示しブロックしません）</value>
-  </data>
-  <data name="ModTrust_ReasonPolicyViolation_Format" xml:space="preserve">
-    <value>署名証明書がプラットフォームポリシーに違反しています（基本コード署名証明書のみ許可）: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonRevoked_Format" xml:space="preserve">
-    <value>署名証明書はプラットフォームにより失効されています: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonSkipped" xml:space="preserve">
-    <value>署名信頼チェックが無効です</value>
-  </data>
-  <data name="ModTrust_ReasonTampered" xml:space="preserve">
-    <value>署名がファイル内容と一致しないため、ファイルが改ざんされている可能性があります</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedAllowlisted_Format" xml:space="preserve">
-    <value>プラットフォーム信頼許可リストに登録済み: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedPlatform_Format" xml:space="preserve">
-    <value>FufuLauncher コード署名 CA により発行: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonUnsigned" xml:space="preserve">
-    <value>未署名: 発行元を確認できません</value>
-  </data>
-  <data name="ModTrust_ReviewTitle" xml:space="preserve">
-    <value>プラットフォーム証明書を確認</value>
-  </data>
-  <data name="ModTrust_RootCertLabel" xml:space="preserve">
-    <value>プラットフォームルート証明書</value>
-  </data>
-  <data name="ModTrust_SignerIdSuffix_Format" xml:space="preserve">
-    <value>（署名者 ID {0}）</value>
-  </data>
-  <data name="ModTrust_SubjectLabel" xml:space="preserve">
-    <value>発行先</value>
-  </data>
-  <data name="ModTrust_SyncFailed_Format" xml:space="preserve">
-    <value>同期失敗: {0}</value>
-  </data>
-  <data name="ModTrust_SyncHashMismatch_Format" xml:space="preserve">
-    <value>ファイル {0} のハッシュ検証に失敗しました（期待値 {1}、実際 {2}）。今回の同期は拒否されました</value>
-  </data>
-  <data name="ModTrust_SyncIllegalFilename" xml:space="preserve">
-    <value>同期エンドポイントから不正なファイル名が返されたため中止しました</value>
-  </data>
-  <data name="ModTrust_SyncInvalidIndex" xml:space="preserve">
-    <value>同期エンドポイントから有効なファイルマニフェストが返されませんでした</value>
-  </data>
-  <data name="ModTrust_SyncNoPinnedRoot" xml:space="preserve">
-    <value>アプリに固定ルート証明書（Assets/Trust/ModsRootCA.cer）が組み込まれていないため、ネットワークからのトラストパッケージ受け取りを拒否しました</value>
-  </data>
-  <data name="ModTrust_SyncRootMismatch" xml:space="preserve">
-    <value>同期されたトラストパッケージのルート証明書がアプリ内蔵の固定ルート証明書と一致しないため拒否しました（クライアントの更新が必要な可能性があります）</value>
-  </data>
-  <data name="ModTrust_SyncUpdated_Format" xml:space="preserve">
-    <value>トラストパッケージを更新しました（リリース {0}、失効 {1} 件）</value>
-  </data>
-  <data name="ModTrust_ThumbprintSha256" xml:space="preserve">
-    <value>SHA-256 フィンガープリント</value>
-  </data>
-  <data name="ModTrust_UninstallAction" xml:space="preserve">
-    <value>アンインストール</value>
-  </data>
-  <data name="ModTrust_UninstallCertTitle" xml:space="preserve">
-    <value>プラットフォーム証明書をアンインストール</value>
-  </data>
-  <data name="ModTrust_UninstallFailedMsg_Format" xml:space="preserve">
-    <value>アンインストール失敗: {0}</value>
-  </data>
-  <data name="ModTrust_UninstallFromMachine" xml:space="preserve">
-    <value>現在のユーザーの信頼はローカルコンピューター範囲のインストールによって提供されているため、ローカルコンピューター範囲からアンインストールしてください</value>
-  </data>
-  <data name="ModTrust_UninstallPkgUnavailable" xml:space="preserve">
-    <value>トラストパッケージが利用できないため、アンインストール対象の証明書を特定できません</value>
-  </data>
-  <data name="ModTrust_UnknownAction_Format" xml:space="preserve">
-    <value>不明な操作: {0}</value>
-  </data>
-  <data name="ModTrust_UnsignedMarker" xml:space="preserve">
-    <value>（未署名）</value>
-  </data>
-  <data name="ModTrust_ValidUntil" xml:space="preserve">
-    <value>有効期限</value>
-  </data>
-  <data name="ModTrust_Verify_Allowlisted" xml:space="preserve">
-    <value>証明書のフィンガープリントが信頼マニフェストの追加許可リストと一致しました</value>
-  </data>
-  <data name="ModTrust_Verify_BadDigest" xml:space="preserve">
-    <value>署名がファイル内容と一致しません（ファイルが改ざんされている可能性があります）</value>
-  </data>
-  <data name="ModTrust_Verify_ChainIncomplete_Format" xml:space="preserve">
-    <value>証明書チェーンがプラットフォームルート証明書に到達できません: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_Compliant" xml:space="preserve">
-    <value>プラットフォームコード署名 CA により発行され、ポリシーに準拠しています</value>
-  </data>
-  <data name="ModTrust_Verify_NoOsChain" xml:space="preserve">
-    <value>システムに信頼チェーンが確立されていません（ルート証明書が未インストール）。代わりにプラットフォーム内蔵ルート証明書で検証しました</value>
-  </data>
-  <data name="ModTrust_Verify_Revoked" xml:space="preserve">
-    <value>証明書はプラットフォームによって失効されています</value>
-  </data>
-  <data name="ModTrust_Verify_SignerId_Format" xml:space="preserve">
-    <value>署名者 ID: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_WinTrustFailed_Format" xml:space="preserve">
-    <value>署名検証に失敗しました (WinVerifyTrust=0x{0:X8})</value>
-  </data>
   <data name="Passport_ParseResponseFailed" xml:space="preserve">
     <value>レスポンスの解析に失敗しました</value>
   </data>
@@ -13260,12 +12652,6 @@ UID {1} 用の新しいデータアーカイブを作成しますか？</value>
   </data>
   <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
     <value>{0} のインストールが完了しました！</value>
-  </data>
-  <data name="PluginSettings_InstallSig" xml:space="preserve">
-    <value>証明書をインストール</value>
-  </data>
-  <data name="PluginSettings_InstallSigTooltip" xml:space="preserve">
-    <value>プラットフォームコード署名証明書をインストールします（設定からいつでもアンインストールできます）</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>固定できるプリセットは最大 5 個までです</value>
@@ -13309,7 +12695,7 @@ UID {1} 用の新しいデータアーカイブを作成しますか？</value>
     <value>status.fu1.fun 上のすべてのサービスの稼働状態を表示します</value>
   </data>
   <data name="StarPrompt_Title" xml:space="preserve">
-    <value>FufuLauncher を応援する</value>
+    <value>FocalorsLauncher を応援する</value>
   </data>
   <data name="Startup_ErrOpenRegistryKey" xml:space="preserve">
     <value>スタートアップ項目のレジストリキーを開けません</value>

@@ -88,7 +88,7 @@ public class HoyoverseCheckinService : IHoyoverseCheckinService
         return new HashSet<string>();
     }
 
-    public async Task<(string status, string summary)> GetCheckinStatusAsync(string targetUid,
+    public async Task<(string status, string summary, bool? signed)> GetCheckinStatusAsync(string targetUid,
         Dictionary<string, string> cookies, string serverType)
     {
         if (serverType == "os")
@@ -96,36 +96,36 @@ public class HoyoverseCheckinService : IHoyoverseCheckinService
             string cookieStr = string.Join("; ", cookies.Select(kv => $"{kv.Key}={kv.Value}"));
             var rolesResult = await _hoyolabRoleResolverService.ResolveRolesAsync(cookieStr);
             if (!rolesResult.HasRoles)
-                return ("Checkin_NotDetected".GetLocalized(), rolesResult.Message);
+                return ("Checkin_NotDetected".GetLocalized(), rolesResult.Message, null);
 
             var role = SelectRole(rolesResult.Roles, targetUid);
-            if (role == null) return ("Checkin_NotDetected".GetLocalized(), "Checkin_NoBoundAccount".GetLocalized());
+            if (role == null) return ("Checkin_NotDetected".GetLocalized(), "Checkin_NoBoundAccount".GetLocalized(), null);
             var os = new HoyolabCheckinService();
             await os.InitializeAsync(cookieStr, rolesResult.Roles.Select(ToOsAccountItem).ToList());
 
             var isData = await os.IsSignAsync(role.region, role.game_uid);
             if (isData?.IsSign == null)
-                return ("Checkin_GetStatusFailed".GetLocalized(), HoyolabCheckinService.LastApiError);
-            return (isData.IsSign == true ? "Checkin_SignedToday".GetLocalized() : "Checkin_UnsignedToday".GetLocalized(),
-                $"HoYoLAB: {role.nickname}");
+                return ("Checkin_GetStatusFailed".GetLocalized(), HoyolabCheckinService.LastApiError, null);
+            return (isData.IsSign == true ? "Checkin_Signed".GetLocalized() : "Checkin_Unsigned".GetLocalized(),
+                $"HoYoLAB: {role.nickname}", isData.IsSign);
         }
 
         var config = BuildConfigFromCookies(cookies, serverType);
         if (!config.Games.Cn.Enable || !config.Games.Cn.Genshin.Checkin)
-            return ("Checkin_NotEnabled".GetLocalized(), "Checkin_EnableInConfig".GetLocalized());
+            return ("Checkin_NotEnabled".GetLocalized(), "Checkin_EnableInConfig".GetLocalized(), null);
         var genshin = new Genshin();
         await genshin.InitializeAsync(config);
         if (genshin.AccountList.Count == 0)
-            return ("Checkin_NotDetectedAccount".GetLocalized(), GameCheckin.LastApiError);
+            return ("Checkin_NotDetectedAccount".GetLocalized(), GameCheckin.LastApiError, null);
         var cnAccount = SelectCnAccount(genshin.AccountList, targetUid);
         if (cnAccount == null)
-            return ("Checkin_NotDetectedAccount".GetLocalized(), "Checkin_NoBoundAccount".GetLocalized());
+            return ("Checkin_NotDetectedAccount".GetLocalized(), "Checkin_NoBoundAccount".GetLocalized(), null);
         var isSignData = await genshin.IsSignAsync(cnAccount.Region, cnAccount.GameUid, false);
         if (isSignData?.IsSign == null)
-            return ("Checkin_GetStatusFailed".GetLocalized(), GameCheckin.LastApiError);
+            return ("Checkin_GetStatusFailed".GetLocalized(), GameCheckin.LastApiError, null);
         return (
-            isSignData.IsSign == true ? "Checkin_SignedToday".GetLocalized() : "Checkin_UnsignedToday".GetLocalized(),
-            string.Format("Checkin_AccountLabel".GetLocalized(), cnAccount.Nickname));
+            isSignData.IsSign == true ? "Checkin_Signed".GetLocalized() : "Checkin_Unsigned".GetLocalized(),
+            string.Format("Checkin_AccountLabel".GetLocalized(), cnAccount.Nickname), isSignData.IsSign);
     }
 
     public async Task<(bool success, string message)> ExecuteCheckinAsync(string targetUid,

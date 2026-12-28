@@ -117,7 +117,7 @@ public partial class MainWindow
                     }
                     else
                     {
-                        MessageBox.Show(Strings.Format("DownloadError", e.Error.Message, ApiEndpoints.DownloadPageUrl, ApiEndpoints.DownloadPagePassword), Strings.Get("DownloadFailedTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show(Strings.Format("DownloadError", e.Error.Message, ApiEndpoints.DownloadPageUrl), Strings.Get("DownloadFailedTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
                         ResetToSelectionUI();
                     }
                 }

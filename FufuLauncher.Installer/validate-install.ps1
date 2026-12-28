@@ -25,8 +25,31 @@ foreach ($item in $manifest) {
 $config = Join-Path $target 'Plugins\FuFuPlugin\config.ini'
 [IO.File]::AppendAllText($config, "`r`n; Installer validation marker - no personal information`r`n")
 $configHash = (Get-FileHash -LiteralPath $config).Hash
+$retired = Join-Path $target 'Assets\Trust'
+[void][IO.Directory]::CreateDirectory($retired)
+$oldRoot = Join-Path $retired 'ModsRootCA.cer'
+$untouched = Join-Path $retired 'local-marker.txt'
+[IO.File]::WriteAllText($oldRoot, 'Synthetic old certificate resource')
+[IO.File]::WriteAllText($untouched, 'Preserve')
+if ($WithPlugins) {
+    $mainDll = Join-Path $target 'Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll'
+    $disabled = "$mainDll.disabled"
+    $moduleHash = (Get-FileHash -LiteralPath $mainDll).Hash
+    $signatureHash = (Get-FileHash -LiteralPath "$mainDll.sig").Hash
+    Rename-Item -LiteralPath $mainDll -NewName ([IO.Path]::GetFileName($disabled))
+    [IO.File]::WriteAllText($disabled, 'Synthetic previous version')
+    [IO.File]::WriteAllText("$mainDll.sig", 'Synthetic previous signature')
+}
 Invoke-ValidationInstall 'install-upgrade.log'
 if ((Get-FileHash -LiteralPath $config).Hash -ne $configHash) { throw 'Upgrade overwrote existing plugin settings.' }
+if ((Test-Path -LiteralPath $oldRoot) -or [IO.File]::ReadAllText($untouched) -ne 'Preserve') {
+    throw 'Upgrade did not selectively remove retired certificate resources.'
+}
+if ($WithPlugins -and ((Test-Path -LiteralPath $mainDll) -or
+        (Get-FileHash -LiteralPath $disabled).Hash -ne $moduleHash -or
+        (Get-FileHash -LiteralPath "$mainDll.sig").Hash -ne $signatureHash)) {
+    throw 'Upgrade did not update the disabled plugin and its detached signature in place.'
+}
 if ($shortcutHash -and (Get-FileHash -LiteralPath $shortcut).Hash -ne $shortcutHash) { throw 'Validation changed the production shortcut.' }
 $arp = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B103D233-7C9C-40A5-AE33-D0CF95489B42}_is1'
 if (Test-Path -LiteralPath $arp) { throw 'Validation unexpectedly registered a production installation.' }
@@ -34,6 +57,8 @@ $report = [ordered]@{
     fresh_install = 'passed'
     verified_payload_files = $manifest.Count
     upgrade_preserved_plugin_configuration = $true
+    obsolete_trust_assets_cleaned = $true
+    disabled_signed_plugin_upgrade_tested = [bool]$WithPlugins
     production_shortcut_unchanged = $true
     validation_did_not_register_production_installation = $true
     validation_directory = $target

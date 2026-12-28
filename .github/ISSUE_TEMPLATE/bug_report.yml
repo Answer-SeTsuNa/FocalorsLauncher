@@ -7,7 +7,8 @@ body:
     attributes:
       value: |
         ### 提交须知
-        在提交缺陷报告前，请务必检索现有的 [Issues](https://github.com/FufuLauncher/FufuLauncher/issues) 列表，以避免提交重复的问题
+        在提交缺陷报告前，请务必检索现有的 [Issues](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues) 列表，以避免提交重复的问题。
+        反馈是公开的。请遮挡账号、UID、个人路径和登录凭据，不要上传完整配置或数据库。
 
   - type: checkboxes
     id: pre_checks
@@ -17,7 +18,7 @@ body:
       options:
         - label: 已检索现有 Issues，确认此问题未被报告过
           required: true
-        - label: 当前使用的 FufuLauncher 为最新版本
+        - label: 当前使用的 芙卡洛斯启动器 为最新版本
           required: true
 
   - type: textarea
@@ -37,7 +38,7 @@ body:
         **重要提示：请提供详尽的步骤说明**
         **开发者必须能够根据提供的步骤稳定复现此问题，方可进行有效的排查与修复。若问题无法复现，该报告可能被标记为无法处理**
       placeholder: |
-        1. 启动 FufuLauncher。
+        1. 启动 芙卡洛斯启动器。
         2. 导航至 [...] 页面。
         3. 执行 [...] 操作。
         4. 观察到 [...] 异常现象。
@@ -66,7 +67,7 @@ body:
     id: software_version
     attributes:
       label: 软件版本 (Software Version)
-      description: 提供触发此问题时的FufuLauncher完整版本号
+      description: 提供触发此问题时的芙卡洛斯启动器完整版本号
       placeholder: 例如：v1.1.0.0
     validations:
       required: true

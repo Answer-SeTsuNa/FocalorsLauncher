@@ -91,10 +91,7 @@
     <value>Seleccionado</value>
   </data>
   <data name="PR_Description" xml:space="preserve">
-    <value>Este proyecto lo mantiene actualmente un desarrollador individual (CodeCubist).
-Seguimos una dirección de desarrollo centrada en los problemas de los jugadores, impulsando actualizaciones abiertas, transparentes y eficientes.
-Enviar Pull Requests es la vía principal para que los usuarios con habilidades de programación ayuden a avanzar el desarrollo, optimizar la estructura y compartir el mantenimiento del proyecto.
-Si puedes ayudar, usa el botón de abajo para visitar el repositorio y enviar tu contribución.</value>
+    <value>Describe los cambios, su motivo y las pruebas en el repositorio principal de FocalorsLauncher. No adjuntes datos personales ni código de complementos privados.</value>
   </data>
   <data name="PR_GitHubButton" xml:space="preserve">
     <value>Visitar el repositorio de GitHub para enviar un Pull Request</value>
@@ -212,7 +209,7 @@ Si continúas, se ignorará esta advertencia y el Hash de este ajuste se actuali
     <value>Iniciar e inyectar mediante programa externo</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Mostrar</value>
@@ -329,7 +326,7 @@ Si continúas, se ignorará esta advertencia y el Hash de este ajuste se actuali
     <value>Acerca de</value>
   </data>
   <data name="SectionSecurityAuth" xml:space="preserve">
-    <value>Autenticación de licencia de desarrollador</value>
+    <value>Comprobaciones de seguridad</value>
   </data>
   <data name="ThemeTitle" xml:space="preserve">
     <value>Tema de la aplicación</value>
@@ -913,12 +910,6 @@ Si continúas, se ignorará esta advertencia y el Hash de este ajuste se actuali
   <data name="AboutUsBtn" xml:space="preserve">
     <value>Sobre nosotros</value>
   </data>
-  <data name="SecurityAuthCaption" xml:space="preserve">
-    <value>Completa la autenticación de licencia de desarrollador para desbloquear ciertas funciones</value>
-  </data>
-  <data name="SecurityAuthBtn" xml:space="preserve">
-    <value>Iniciar autenticación de licencia de desarrollador</value>
-  </data>
   <data name="PluginMgmtTitle" xml:space="preserve">
     <value>Gestión de plugins</value>
   </data>
@@ -1041,9 +1032,6 @@ Si continúas, se ignorará esta advertencia y el Hash de este ajuste se actuali
   </data>
   <data name="AutoCreatePresetLabel" xml:space="preserve">
     <value>Crear ajuste automáticamente</value>
-  </data>
-  <data name="ShowDevFeaturesLabel" xml:space="preserve">
-    <value>Mostrar funciones de desarrollo</value>
   </data>
   <data name="FeedbackBtn" xml:space="preserve">
     <value>¿Tienes comentarios o has encontrado un problema? Haz clic aquí</value>
@@ -1647,7 +1635,7 @@ Por favor, confirma que seleccionaste el directorio de instalación que contiene
     <value>Ignorar aviso</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>Inaccesible</value>
@@ -2241,7 +2229,7 @@ Por favor, confirma que seleccionaste el directorio de instalación que contiene
     <value>Apóyanos</value>
   </data>
   <data name="StarPrompt_Message" xml:space="preserve">
-    <value>¿Te gusta FufuLauncher? ¡Danos una ⭐ en GitHub, significa mucho para nosotros!</value>
+    <value>¿Te gusta FocalorsLauncher? ¡Danos una ⭐ en GitHub, significa mucho para nosotros!</value>
   </data>
   <data name="StarPrompt_GoToGitHub" xml:space="preserve">
     <value>Dar estrella en GitHub</value>
@@ -2310,7 +2298,7 @@ Por favor, confirma que seleccionaste el directorio de instalación que contiene
     <value>Selecciona ajustes para fijar en la página de inicio (máx. 5)</value>
   </data>
   <data name="SecurityWeb_Title" xml:space="preserve">
-    <value>Verificación de licencia de desarrollador</value>
+    <value>Seguridad de cuenta</value>
   </data>
   <data name="VerifyGame_Title" xml:space="preserve">
     <value>Verificación de integridad de archivos del juego</value>
@@ -5883,16 +5871,16 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
     <value>Se recomienda eliminar manualmente la versión anterior del plugin.</value>
   </data>
   <data name="Settings_PluginSignature_Title" xml:space="preserve">
-    <value>Verificar firmas de plugins</value>
+    <value>Firmas de Windows de los plugins</value>
   </data>
   <data name="Settings_PluginSignature_Caption" xml:space="preserve">
-    <value>Comprueba la firma digital de las DLL de plugins instaladas y consulta los detalles de la firma.</value>
+    <value>Comprueba solo las firmas digitales de Windows de las DLL. Consulta la confianza local en «Gestión de plugins».</value>
   </data>
   <data name="Settings_PluginSignature_Btn" xml:space="preserve">
     <value>Verificar</value>
   </data>
   <data name="PluginSignature_DialogTitle" xml:space="preserve">
-    <value>Resultados de firmas de plugins</value>
+    <value>Resultados de las firmas de Windows</value>
   </data>
   <data name="PluginSignature_Checking" xml:space="preserve">
     <value>Verificando firmas de plugins...</value>
@@ -5937,7 +5925,7 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
     <value>Algoritmo de clave pública</value>
   </data>
   <data name="PluginSignature_TrustStatus" xml:space="preserve">
-    <value>Estado de confianza</value>
+    <value>Confianza de Windows</value>
   </data>
   <data name="PluginSignature_TrustValid" xml:space="preserve">
     <value>La firma es válida y de confianza.</value>
@@ -6038,77 +6026,11 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
   <data name="CaptchaNoticeLine2" xml:space="preserve">
     <value>Al completar la verificación podrás ver tus notas. Para ocultar este aviso, desactívalo en «Ajustes → Opciones avanzadas».</value>
   </data>
-  <data name="DeviceInfo_Title" xml:space="preserve">
-    <value>Información del dispositivo de Miyoushe</value>
-  </data>
-  <data name="DeviceInfo_Caption" xml:space="preserve">
-    <value>Consulta y edita la huella, los identificadores y el perfil del dispositivo de la cuenta seleccionada</value>
-  </data>
-  <data name="DeviceInfo_Account" xml:space="preserve">
-    <value>Cuenta</value>
-  </data>
-  <data name="DeviceInfo_FingerprintSection" xml:space="preserve">
-    <value>Huella del dispositivo</value>
-  </data>
-  <data name="DeviceInfo_FingerprintCaption" xml:space="preserve">
-    <value>Identificadores usados para la autenticación de la API de Miyoushe. Los cambios se aplican a esta cuenta al guardar.</value>
-  </data>
-  <data name="DeviceInfo_ExtSection" xml:space="preserve">
-    <value>Perfil del dispositivo (ext_fields)</value>
-  </data>
-  <data name="DeviceInfo_ExtCaption" xml:space="preserve">
-    <value>Características enviadas junto con la huella. Cada campo se puede editar por separado.</value>
-  </data>
-  <data name="DeviceInfo_Randomize" xml:space="preserve">
-    <value>Generar identificadores</value>
-  </data>
   <data name="DeviceInfo_Reload" xml:space="preserve">
     <value>Recargar</value>
   </data>
-  <data name="DeviceInfo_RestoreDefaults" xml:space="preserve">
-    <value>Restaurar valores predeterminados</value>
-  </data>
-  <data name="DeviceInfo_Save" xml:space="preserve">
-    <value>Guardar</value>
-  </data>
-  <data name="DeviceInfo_FilterPlaceholder" xml:space="preserve">
-    <value>Filtrar campos</value>
-  </data>
-  <data name="DeviceInfo_NoAccount" xml:space="preserve">
-    <value>No hay ninguna cuenta disponible</value>
-  </data>
-  <data name="DeviceInfo_NoFingerprint" xml:space="preserve">
-    <value>Esta cuenta aún no tiene huella de dispositivo. Inicia sesión y carga los datos una vez para poder editarla.</value>
-  </data>
   <data name="DeviceInfo_Saved" xml:space="preserve">
     <value>Guardado</value>
-  </data>
-  <data name="DeviceInfo_SaveFailed" xml:space="preserve">
-    <value>Error al guardar</value>
-  </data>
-  <data name="DeviceInfo_InvalidJson" xml:space="preserve">
-    <value>ext_fields no es un JSON válido</value>
-  </data>
-  <data name="DeviceInfo_Randomized" xml:space="preserve">
-    <value>Identificadores aleatorios generados. Guarda para aplicar.</value>
-  </data>
-  <data name="DeviceInfo_DefaultsRestored" xml:space="preserve">
-    <value>Perfil de dispositivo predeterminado restaurado. Guarda para aplicar.</value>
-  </data>
-  <data name="DeviceInfo_DeviceIdRequired" xml:space="preserve">
-    <value>device_id no puede estar vacío</value>
-  </data>
-  <data name="DeviceInfo_ResetToDefaults" xml:space="preserve">
-    <value>Restablecer</value>
-  </data>
-  <data name="DeviceInfo_Resetting" xml:space="preserve">
-    <value>Restableciendo la configuración predeterminada...</value>
-  </data>
-  <data name="DeviceInfo_ResetDone" xml:space="preserve">
-    <value>Configuración predeterminada restablecida</value>
-  </data>
-  <data name="DeviceInfo_ResetFailed" xml:space="preserve">
-    <value>Error al restablecer. Comprueba la red e inténtalo de nuevo.</value>
   </data>
   <data name="SectionStartup" xml:space="preserve">
     <value>Inicio</value>
@@ -6238,18 +6160,6 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
   </data>
   <data name="AchievementWindow_SaveManagement" xml:space="preserve">
     <value>Perfiles y base de datos</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
-    <value>Verificar firmas de complementos al iniciar</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
-    <value>Desactivado por defecto. Al activarlo se aplica la política de aviso o bloqueo de abajo.</value>
-  </data>
-  <data name="ModTrust_ModeOff" xml:space="preserve">
-    <value>Verificación desactivada</value>
-  </data>
-  <data name="ModTrust_ModeCaption" xml:space="preserve">
-    <value>Desactivado omite la verificación; avisar verifica sin bloquear; estricto bloquea los complementos que no superen la verificación.</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
     <value>Estado de los servicios</value>
@@ -6575,12 +6485,6 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
   <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
     <value>Combinar recursos de actualización en el juego</value>
   </data>
-  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
-    <value>Combinar predescarga</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
-    <value>Aplicar recursos predescargados ahora (Desarrollador)</value>
-  </data>
   <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
     <value>Predescargado</value>
   </data>
@@ -6597,7 +6501,7 @@ Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente
     <value>Combinar predescarga</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
-    <value>Aplica de inmediato los recursos predescargados al juego. La versión del juego avanzará a la versión predescargada antes del lanzamiento oficial. Función exclusiva para desarrolladores.</value>
+    <value>Aplica de inmediato los recursos predescargados al juego. La versión del juego avanzará a la versión predescargada antes del lanzamiento oficial.</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
     <value>Comenzar combinación</value>
@@ -6656,9 +6560,6 @@ Versión de destino: {2}
   </data>
   <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
     <value>Espacio insuficiente en disco: se requieren {0}, disponibles {1}.</value>
-  </data>
-  <data name="GameUpdate_DevOnly" xml:space="preserve">
-    <value>Esta función solo está disponible para usuarios autorizados como desarrollador.</value>
   </data>
   <data name="Patch_ReadHeaderFailed" xml:space="preserve">
     <value>Error al leer el encabezado del parche: el archivo de parche está dañado o truncado.</value>
@@ -6776,6 +6677,12 @@ Compatible con servidores oficiales de China continental, Bilibili y servidores 
   </data>
   <data name="Checkin_GameCaptcha" xml:space="preserve">
     <value>El check-in requiere verificación de seguridad. Completa la verificación en la página oficial de Miyoushe.</value>
+  </data>
+  <data name="Checkin_PendingTitle" xml:space="preserve">
+    <value>Registro sin confirmar</value>
+  </data>
+  <data name="Checkin_Pending" xml:space="preserve">
+    <value>Pendiente</value>
   </data>
   <data name="Checkin_SignNotConfirmed" xml:space="preserve">
     <value>El estado del check-in aún no se ha confirmado. Por favor, inténtalo de nuevo más tarde.</value>
@@ -7048,15 +6955,6 @@ Error: {0}</value>
   <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
     <value>Termina en {0} día(s)</value>
   </data>
-  <data name="DeviceInfo_Device" xml:space="preserve">
-    <value>Dispositivo</value>
-  </data>
-  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
-    <value>seed_id debe ser un GUID válido</value>
-  </data>
-  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
-    <value>seed_time debe ser una marca de tiempo Unix en milisegundos válida</value>
-  </data>
   <data name="Miyoushe_Title" xml:space="preserve">
     <value>Miyoushe</value>
   </data>
@@ -7278,105 +7176,6 @@ Error: {0}</value>
   </data>
   <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
     <value>Miyoushe requiere verificación. Selecciona «Verificar y publicar» para completar el captcha oficial y enviar este comentario.</value>
-  </data>
-  <data name="ModTrust_Title" xml:space="preserve">
-    <value>Confianza de firma de código (FufuLauncher CA)</value>
-  </data>
-  <data name="ModTrust_Loading" xml:space="preserve">
-    <value>Cargando estado de confianza...</value>
-  </data>
-  <data name="ModTrust_RefreshBtn" xml:space="preserve">
-    <value>Actualizar</value>
-  </data>
-  <data name="ModTrust_PackageMissing" xml:space="preserve">
-    <value>Paquete de confianza no implementado: coloca el certificado y los archivos de manifiesto en Assets\Trust, o haz clic en «Actualizar ahora» para sincronizar desde el extremo oficial.</value>
-  </data>
-  <data name="ModTrust_StatusFormat" xml:space="preserve">
-    <value>Estado: {0} · Extremo de sincronización: {1}</value>
-  </data>
-  <data name="ModTrust_InstalledUser" xml:space="preserve">
-    <value>instalado (usuario actual)</value>
-  </data>
-  <data name="ModTrust_InstalledMachine" xml:space="preserve">
-    <value>instalado (equipo)</value>
-  </data>
-  <data name="ModTrust_NotInstalled" xml:space="preserve">
-    <value>no instalado</value>
-  </data>
-  <data name="ModTrust_InstallTitle" xml:space="preserve">
-    <value>Instalación / desinstalación de certificado</value>
-  </data>
-  <data name="ModTrust_InstallCaption" xml:space="preserve">
-    <value>Tras la instalación, el sistema y este launcher reconocerán las firmas de código que emitimos. Puedes quitarlas en cualquier momento.</value>
-  </data>
-  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
-    <value>Instalar (usuario)</value>
-  </data>
-  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
-    <value>Desinstalar (usuario)</value>
-  </data>
-  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
-    <value>Instalar (equipo, admin)</value>
-  </data>
-  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
-    <value>Desinstalar (equipo, admin)</value>
-  </data>
-  <data name="ModTrust_ScopeUser" xml:space="preserve">
-    <value>usuario actual</value>
-  </data>
-  <data name="ModTrust_ScopeMachine" xml:space="preserve">
-    <value>equipo</value>
-  </data>
-  <data name="ModTrust_InstallConfirm" xml:space="preserve">
-    <value>¿Deseas instalar el certificado de plataforma para «{0}»? Una vez instalado, se reconocerán las firmas de código que emitimos. ¿Continuar?</value>
-  </data>
-  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
-    <value>¿Deseas desinstalar el certificado de plataforma para «{0}»? Una vez desinstalado, ya no se confiará en las firmas de código que emitimos. ¿Continuar?</value>
-  </data>
-  <data name="ModTrust_SyncTitle" xml:space="preserve">
-    <value>Actualización de información de confianza</value>
-  </data>
-  <data name="ModTrust_SyncCaption" xml:space="preserve">
-    <value>Actualiza la información de confianza de firma de código desde el extremo oficial.</value>
-  </data>
-  <data name="ModTrust_SyncBtn" xml:space="preserve">
-    <value>Actualizar ahora</value>
-  </data>
-  <data name="ModTrust_SyncConfirm" xml:space="preserve">
-    <value>La información de confianza se descargará desde el extremo oficial y se verificará; no se aplicará si la verificación falla. ¿Continuar?</value>
-  </data>
-  <data name="ModTrust_StrictTitle" xml:space="preserve">
-    <value>Habilitar bloqueo</value>
-  </data>
-  <data name="ModTrust_StrictConfirm" xml:space="preserve">
-    <value>Una vez habilitado, los archivos que no superen la verificación de firma dejarán de cargarse, lo que podría afectar los plugins de terceros que estés usando. ¿Continuar?</value>
-  </data>
-  <data name="ModTrust_BlockedTitle" xml:space="preserve">
-    <value>Error en la verificación de firma de código</value>
-  </data>
-  <data name="ModTrust_BlockedMsg" xml:space="preserve">
-    <value>Este archivo no superó la verificación de firma y se bloqueó: {0}. Consulta los detalles en «Ajustes → Seguridad → Confianza de firma de código».</value>
-  </data>
-  <data name="ModTrust_WarnTitle" xml:space="preserve">
-    <value>Aviso de firma de código</value>
-  </data>
-  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
-    <value>instalado (equipo, se aplica a todos los usuarios)</value>
-  </data>
-  <data name="ModTrust_InstalledBoth" xml:space="preserve">
-    <value>instalado (usuario actual + equipo)</value>
-  </data>
-  <data name="ModTrust_MachineHint" xml:space="preserve">
-    <value>El ámbito de usuario actual lo proporciona la instalación del equipo; instala y desinstala desde el ámbito del equipo.</value>
-  </data>
-  <data name="ModTrust_ModeTitle" xml:space="preserve">
-    <value>Acción ante firmas no válidas</value>
-  </data>
-  <data name="ModTrust_ModeWarn" xml:space="preserve">
-    <value>Solo notificar</value>
-  </data>
-  <data name="ModTrust_ModeEnforce" xml:space="preserve">
-    <value>Bloquear</value>
   </data>
   <data name="BanCheck_KilledTitle" xml:space="preserve">
     <value>Acceso denegado</value>
@@ -7716,9 +7515,6 @@ Detalles: {0}</value>
   <data name="FilePicker_COMFailure" xml:space="preserve">
     <value>Error en el selector de archivos. Si se ejecuta como administrador, intenta en modo de usuario estándar</value>
   </data>
-  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
-    <value>Se requieren permisos de desarrollador para usar esta función</value>
-  </data>
   <data name="Plugin_AddPlugin_Format" xml:space="preserve">
     <value>Agregar complemento: {0}</value>
   </data>
@@ -7901,9 +7697,6 @@ Detalles: {0}</value>
   </data>
   <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
     <value>Error de solicitud ({0}): {1}</value>
-  </data>
-  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
-    <value>Error de verificación de permisos</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>Cuenta con sesión iniciada actual</value>
@@ -8879,17 +8672,11 @@ Detalles: {0}</value>
   <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
     <value>Solo cambia opciones existentes; el archivo nunca se edita directamente.</value>
   </data>
-  <data name="McpTool_SearchPluginStore" xml:space="preserve">
-    <value>Buscar en la tienda de plugins</value>
-  </data>
-  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
-    <value>Busca plugins por palabra clave o categoría.</value>
-  </data>
   <data name="McpTool_InstallPlugin" xml:space="preserve">
     <value>Instalar plugin</value>
   </data>
   <data name="McpTool_InstallPluginCaption" xml:space="preserve">
-    <value>Instala desde la tienda, un archivo local o una URL; puedes consultar el progreso y cancelar.</value>
+    <value>Instala desde un archivo local o una URL. Puedes consultar el progreso y cancelar la instalación.</value>
   </data>
   <data name="McpTool_GetGameStatus" xml:space="preserve">
     <value>Estado del juego</value>
@@ -9081,7 +8868,7 @@ Detalles: {0}</value>
     <value>Cancelar instalación</value>
   </data>
   <data name="McpTool_CancelInstallCaption" xml:space="preserve">
-    <value>Cancelar una instalación en curso o en espera y cerrar la ventana de verificación.</value>
+    <value>Cancela la instalación del complemento en curso.</value>
   </data>
   <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
     <value>La versión del juego {0} no está cubierta por el requisito del plugin: {1}</value>
@@ -9163,27 +8950,6 @@ Detalles: {0}</value>
   </data>
   <data name="TranslatePluginContentCaption" xml:space="preserve">
     <value>Traduce las descripciones de los plugins y los nombres de las opciones de configuración al idioma de la aplicación mediante el servicio de traducción en línea (se requiere conexión a Internet).</value>
-  </data>
-  <data name="PluginConfigGuard_Title" xml:space="preserve">
-    <value>Comprobación de configuración del plugin</value>
-  </data>
-  <data name="PluginConfigGuard_Caption" xml:space="preserve">
-    <value>Al modificar la configuración del plugin principal, las opciones sobrantes o faltantes se corrigen automáticamente según el config.ini oficial</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
-    <value>Comprobación en pausa, se reanuda en {0}</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
-    <value>La comprobación está desactivada en las versiones de desarrollo y vista previa</value>
-  </data>
-  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
-    <value>Solo los usuarios verificados como desarrolladores pueden desactivar temporalmente la comprobación</value>
-  </data>
-  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
-    <value>La comprobación se pausa durante 10 minutos en esta sesión y se reanuda automáticamente</value>
-  </data>
-  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
-    <value>La pausa ha finalizado; los cambios de configuración se vuelven a comprobar</value>
   </data>
   <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
     <value>Configuración del plugin corregida</value>
@@ -9393,7 +9159,7 @@ Detalles: {0}</value>
     <value>Desbloquear</value>
   </data>
   <data name="CloudSync_ContactTip" xml:space="preserve">
-    <value>Si tienes algún problema, contacta a dev@fufu.skin</value>
+    <value>Si tienes algún problema, contacta a https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues</value>
   </data>
   <data name="CloudSync_CycleChallengeBtn" xml:space="preserve">
     <value>Sinc. nube</value>
@@ -10919,68 +10685,8 @@ Detalles: {0}</value>
   <data name="HutaoSync_StatsUidRankLastPeriodHint" xml:space="preserve">
     <value>La clasificación personal solo admite datos del período actual. Cambia el período a Período actual</value>
   </data>
-  <data name="DevAuth_CaptchaCancelled" xml:space="preserve">
-    <value>Se canceló la verificación humana. No se envió la solicitud.</value>
-  </data>
-  <data name="DevAuth_DialogHint" xml:space="preserve">
-    <value>Completa los datos y la verificación humana para enviar tu solicitud.</value>
-  </data>
-  <data name="DevAuth_DialogTitle" xml:space="preserve">
-    <value>Solicitud de verificación de desarrollador</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyApproved" xml:space="preserve">
-    <value>Este dispositivo ya está verificado como desarrollador.</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyPending" xml:space="preserve">
-    <value>Ya se envió una solicitud de revisión para este dispositivo.</value>
-  </data>
-  <data name="DevAuth_ErrCaptchaNotConfigured" xml:space="preserve">
-    <value>El servicio de verificación no está disponible temporalmente. Intenta más tarde.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidGithub" xml:space="preserve">
-    <value>Ingresa una URL de GitHub válida.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidHwid" xml:space="preserve">
-    <value>No se pudo obtener la información del dispositivo. Intenta de nuevo más tarde.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUid" xml:space="preserve">
-    <value>Ingresa un UID de juego válido.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUsername" xml:space="preserve">
-    <value>Ingresa un nombre de usuario válido.</value>
-  </data>
-  <data name="DevAuth_ErrRejected" xml:space="preserve">
-    <value>La solicitud de verificación para este dispositivo no fue aprobada.</value>
-  </data>
-  <data name="DevAuth_ErrSecurityRejected" xml:space="preserve">
-    <value>Error al enviar. Revisa tus datos e intenta de nuevo.</value>
-  </data>
-  <data name="DevAuth_ErrUidDeviceLimit" xml:space="preserve">
-    <value>No se puede enviar esta solicitud ahora. Intenta de nuevo más tarde.</value>
-  </data>
-  <data name="DevAuth_GithubPlaceholder" xml:space="preserve">
-    <value>Enlace de GitHub (opcional)</value>
-  </data>
-  <data name="DevAuth_NoticeAlreadyApproved" xml:space="preserve">
-    <value>Tu verificación de desarrollador ya está aprobada. No necesitas enviarla de nuevo.</value>
-  </data>
   
   
-  <data name="DevAuth_UidPlaceholder" xml:space="preserve">
-    <value>UID del juego</value>
-  </data>
-  <data name="DevAuth_UidRequired" xml:space="preserve">
-    <value>El UID y el nombre de usuario no pueden estar vacíos.</value>
-  </data>
-  <data name="DevAuth_UsernamePlaceholder" xml:space="preserve">
-    <value>Nombre de usuario</value>
-  </data>
-  <data name="DevAuth_NoticePending" xml:space="preserve">
-    <value>Tu solicitud ya fue enviada para revisión. Por favor espera.</value>
-  </data>
-  <data name="DevAuth_SubmitSuccess" xml:space="preserve">
-    <value>Solicitud enviada para revisión. Por favor espera.</value>
-  </data>
   <data name="AccountStorage_UnavailableTitle" xml:space="preserve">
     <value>Datos de cuenta no disponibles</value>
   </data>
@@ -11056,12 +10762,6 @@ Detalles: {0}</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>Obtiene el color automáticamente del fondo.</value>
   </data>
-  <data name="Settings_TemporaryDevAuth_Title" xml:space="preserve">
-    <value>Licencia temporal de desarrollador</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Caption" xml:space="preserve">
-    <value>Otorga autorización de desarrollador y omite las verificaciones durante esta ejecución. Se desactiva automáticamente al reiniciar.</value>
-  </data>
   <data name="Fps_Repair_Cancelled" xml:space="preserve">
     <value>Se canceló la reparación del plugin de FPS.</value>
   </data>
@@ -11070,21 +10770,6 @@ Detalles: {0}</value>
   </data>
   <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
     <value>No se encontró el plugin de FPS en la tienda de plugins. Inténtalo de nuevo más tarde.</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
-    <value>Servidor objetivo de predescarga</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
-    <value>Servidor usado para la predescarga y combinación de archivos (desarrollador)</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
-    <value>Automático</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
-    <value>Servidor global</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
-    <value>Servidor de China continental</value>
   </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>Verificando fragmentos descargados...</value>
@@ -12159,12 +11844,6 @@ Tu progreso actual (logros completados) se conservará intacto.
   <data name="Agreement_CompleteBadge" xml:space="preserve">
     <value>Configuración completada</value>
   </data>
-  <data name="Agreement_InstallCert" xml:space="preserve">
-    <value>Instalar certificado</value>
-  </data>
-  <data name="Agreement_InstallFailed_Format" xml:space="preserve">
-    <value>Error de instalación: {0}</value>
-  </data>
   <data name="Agreement_RestartBtn" xml:space="preserve">
     <value>Reiniciar y abrir el launcher</value>
   </data>
@@ -12176,15 +11855,6 @@ Tu progreso actual (logros completados) se conservará intacto.
   </data>
   <data name="Agreement_SaveFailed" xml:space="preserve">
     <value>No se pudo guardar la configuración. Inténtalo de nuevo.</value>
-  </data>
-  <data name="Agreement_SkipCert" xml:space="preserve">
-    <value>Omitir por ahora</value>
-  </data>
-  <data name="Agreement_TrustDesc" xml:space="preserve">
-    <value>Tras instalarlo, este launcher y Windows reconocerán las firmas de código que emitimos, mejorando la comodidad de uso y reduciendo bloqueos por falsos positivos de Windows Defender.</value>
-  </data>
-  <data name="Agreement_TrustTitle" xml:space="preserve">
-    <value>Instalar certificado de plataforma (Opcional)</value>
   </data>
   <data name="Agreement_WelcomeDesc" xml:space="preserve">
     <value>Listo para usar después de reiniciar</value>
@@ -12956,282 +12626,6 @@ Los usuarios del servidor global aún pueden importar su historial mediante «Ob
   <data name="Miyoushe_VoteInteractiveFallback" xml:space="preserve">
     <value>[Encuesta: participar en la publicación original]</value>
   </data>
-  <data name="ModTrust_AdminRequiredInstall" xml:space="preserve">
-    <value>Se requieren permisos de administrador para instalar el certificado</value>
-  </data>
-  <data name="ModTrust_AdminRequiredInstallDetail_Format" xml:space="preserve">
-    <value>Se requieren permisos de administrador para instalar el certificado ({0})</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstall" xml:space="preserve">
-    <value>Se requieren permisos de administrador para desinstalar el certificado</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstallDetail_Format" xml:space="preserve">
-    <value>Se requieren permisos de administrador para desinstalar el certificado ({0})</value>
-  </data>
-  <data name="ModTrust_CertAlreadyInstalled" xml:space="preserve">
-    <value>El certificado de plataforma ya está instalado</value>
-  </data>
-  <data name="ModTrust_CertInstalledScope_Format" xml:space="preserve">
-    <value>Certificado de plataforma instalado ({0})</value>
-  </data>
-  <data name="ModTrust_CertNotInstalled" xml:space="preserve">
-    <value>El certificado de plataforma no está instalado</value>
-  </data>
-  <data name="ModTrust_CertPurposeNote" xml:space="preserve">
-    <value>Propósito: verificar las firmas de código que emitimos. Puedes desinstalarlo en cualquier momento desde Ajustes.</value>
-  </data>
-  <data name="ModTrust_CertUnavailable" xml:space="preserve">
-    <value>El certificado de plataforma no está disponible. Actualiza la información de confianza en Ajustes más tarde.</value>
-  </data>
-  <data name="ModTrust_CertUninstalledScope_Format" xml:space="preserve">
-    <value>Certificado de plataforma desinstalado ({0})</value>
-  </data>
-  <data name="ModTrust_ConfirmAndInstall" xml:space="preserve">
-    <value>Verificado, instalar</value>
-  </data>
-  <data name="ModTrust_ElevatedExitCode_Format" xml:space="preserve">
-    <value>La operación con privilegios elevados finalizó con el código {0}</value>
-  </data>
-  <data name="ModTrust_ElevatedStartFailed" xml:space="preserve">
-    <value>No se pudo iniciar el proceso con privilegios elevados</value>
-  </data>
-  <data name="ModTrust_ElevationCancelled" xml:space="preserve">
-    <value>Se canceló la autorización de administrador; no se ejecutó la operación</value>
-  </data>
-  <data name="ModTrust_ExePathUnavailable" xml:space="preserve">
-    <value>No se pudo localizar la ruta del ejecutable actual</value>
-  </data>
-  <data name="ModTrust_InstallFailedMsg_Format" xml:space="preserve">
-    <value>Error de instalación: {0}</value>
-  </data>
-  <data name="ModTrust_InstallFailedTitle" xml:space="preserve">
-    <value>Error de instalación</value>
-  </data>
-  <data name="ModTrust_InstallPkgUnavailable" xml:space="preserve">
-    <value>Paquete de confianza no disponible; se rechazó la instalación del certificado</value>
-  </data>
-  <data name="ModTrust_InstallReviewLead_Format" xml:space="preserve">
-    <value>Se instalarán los siguientes certificados de plataforma para «{0}». Verifica los datos antes de continuar:</value>
-  </data>
-  <data name="ModTrust_IssuerCertLabel" xml:space="preserve">
-    <value>Certificado intermedio de plataforma</value>
-  </data>
-  <data name="ModTrust_IssuerLabel" xml:space="preserve">
-    <value>Emisor</value>
-  </data>
-  <data name="ModTrust_MachineAlreadyCoversUser" xml:space="preserve">
-    <value>La confianza a nivel de equipo ya está instalada y cubre al usuario actual; no es necesario instalarla por usuario</value>
-  </data>
-  <data name="ModTrust_Manifest_HashMismatch" xml:space="preserve">
-    <value>El hash del contenido del manifiesto no coincide con el sobre de firma</value>
-  </data>
-  <data name="ModTrust_Manifest_InvalidEnvelope" xml:space="preserve">
-    <value>No se pudo analizar el sobre de firma</value>
-  </data>
-  <data name="ModTrust_Manifest_NotRsa" xml:space="preserve">
-    <value>El certificado de firma no usa una clave pública RSA</value>
-  </data>
-  <data name="ModTrust_Manifest_SigVerifyFailed" xml:space="preserve">
-    <value>Falló la verificación de la firma del manifiesto</value>
-  </data>
-  <data name="ModTrust_Manifest_ThumbprintMismatch" xml:space="preserve">
-    <value>La huella digital del firmante no coincide con la declarada en el manifiesto</value>
-  </data>
-  <data name="ModTrust_Manifest_UnsupportedAlg_Format" xml:space="preserve">
-    <value>Algoritmo de firma no compatible: {0}</value>
-  </data>
-  <data name="ModTrust_Manifest_VerifyException_Format" xml:space="preserve">
-    <value>Error al verificar la firma del manifiesto: {0}</value>
-  </data>
-  <data name="ModTrust_NoMachineCertToUninstall" xml:space="preserve">
-    <value>No se encontró ningún certificado instalado por esta aplicación en el almacén del equipo</value>
-  </data>
-  <data name="ModTrust_NoPinnedRoot" xml:space="preserve">
-    <value>La aplicación no incluye un certificado raíz fijado (Assets/Trust/ModsRootCA.cer); no se puede verificar el paquete de confianza</value>
-  </data>
-  <data name="ModTrust_NoUserCertToUninstall" xml:space="preserve">
-    <value>No se encontró ningún certificado instalado por esta aplicación en el almacén del usuario actual</value>
-  </data>
-  <data name="ModTrust_NoVerifiedPkg" xml:space="preserve">
-    <value>Ningún paquete de confianza superó la verificación</value>
-  </data>
-  <data name="ModTrust_OpCompleted" xml:space="preserve">
-    <value>Operación completada</value>
-  </data>
-  <data name="ModTrust_Pkg_IssuingThumbprintMismatch" xml:space="preserve">
-    <value>La huella digital del certificado emisor no coincide con el manifiesto</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestEmpty" xml:space="preserve">
-    <value>El manifiesto de confianza está vacío</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestInvalidJson_Format" xml:space="preserve">
-    <value>El manifiesto de confianza no es un JSON válido: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestSigInvalid_Format" xml:space="preserve">
-    <value>Firma del manifiesto no válida: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_NoSignerCert" xml:space="preserve">
-    <value>No se proporcionó el certificado del firmante del manifiesto</value>
-  </data>
-  <data name="ModTrust_Pkg_RootHasPrivateKey" xml:space="preserve">
-    <value>El certificado raíz del paquete de confianza contiene una clave privada; rechazado</value>
-  </data>
-  <data name="ModTrust_Pkg_RootNotSelfSigned" xml:space="preserve">
-    <value>El certificado raíz no es autofirmado</value>
-  </data>
-  <data name="ModTrust_Pkg_RootThumbprintMismatch" xml:space="preserve">
-    <value>La huella digital del certificado raíz no coincide con el manifiesto</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerNotChained" xml:space="preserve">
-    <value>El certificado del firmante del manifiesto no se encadena con la raíz de este paquete de confianza</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerThumbprintMismatch" xml:space="preserve">
-    <value>La huella digital del certificado del firmante del manifiesto no coincide con el manifiesto</value>
-  </data>
-  <data name="ModTrust_PkgRootMismatch_Format" xml:space="preserve">
-    <value>El certificado raíz del paquete de confianza no coincide con la raíz fijada ({0}); rechazado</value>
-  </data>
-  <data name="ModTrust_PkgVerifyFailed_Format" xml:space="preserve">
-    <value>Falló la verificación del paquete de confianza ({0}): {1}</value>
-  </data>
-  <data name="ModTrust_Policy_AnyEku" xml:space="preserve">
-    <value>El certificado incluye anyExtendedKeyUsage</value>
-  </data>
-  <data name="ModTrust_Policy_CabForumOid_Format" xml:space="preserve">
-    <value>El certificado incluye un OID de directiva de CA/Browser Forum ({0}, incluye directivas EV)</value>
-  </data>
-  <data name="ModTrust_Policy_IsCa" xml:space="preserve">
-    <value>El certificado del firmante es un certificado de CA</value>
-  </data>
-  <data name="ModTrust_Policy_KeyCertSign" xml:space="preserve">
-    <value>El certificado incluye el uso de clave keyCertSign</value>
-  </data>
-  <data name="ModTrust_Policy_NoDigitalSig" xml:space="preserve">
-    <value>Al certificado le falta el uso de clave digitalSignature</value>
-  </data>
-  <data name="ModTrust_Policy_NoEku" xml:space="preserve">
-    <value>El certificado no tiene la extensión de uso mejorado de clave (EKU)</value>
-  </data>
-  <data name="ModTrust_Policy_NonCodeEku_Format" xml:space="preserve">
-    <value>El certificado incluye un EKU que no es de firma de código ({0})</value>
-  </data>
-  <data name="ModTrust_Policy_ValidityExceeded_Format" xml:space="preserve">
-    <value>La vigencia del certificado ({0:F0} días) supera el máximo de la directiva ({1} días)</value>
-  </data>
-  <data name="ModTrust_ReasonFailed_Format" xml:space="preserve">
-    <value>La firma no superó la verificación de confianza de la plataforma: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableEnforce" xml:space="preserve">
-    <value>Paquete de confianza no disponible; el modo estricto rechaza cargar archivos no verificados</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableWarn" xml:space="preserve">
-    <value>Paquete de confianza no disponible; informado sin bloquear</value>
-  </data>
-  <data name="ModTrust_ReasonPolicyViolation_Format" xml:space="preserve">
-    <value>El certificado de firma infringe la directiva de la plataforma (solo se permiten certificados básicos de firma de código): {0}</value>
-  </data>
-  <data name="ModTrust_ReasonRevoked_Format" xml:space="preserve">
-    <value>El certificado de firma fue revocado por la plataforma: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonSkipped" xml:space="preserve">
-    <value>Comprobación de confianza deshabilitada</value>
-  </data>
-  <data name="ModTrust_ReasonTampered" xml:space="preserve">
-    <value>La firma no coincide con el contenido del archivo; el archivo pudo haber sido alterado</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedAllowlisted_Format" xml:space="preserve">
-    <value>Incluido en la lista de permitidos de confianza de la plataforma: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedPlatform_Format" xml:space="preserve">
-    <value>Firmado por la CA de firma de código de FufuLauncher: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonUnsigned" xml:space="preserve">
-    <value>Sin firma: no se puede verificar al editor</value>
-  </data>
-  <data name="ModTrust_ReviewTitle" xml:space="preserve">
-    <value>Verificar certificados de plataforma</value>
-  </data>
-  <data name="ModTrust_RootCertLabel" xml:space="preserve">
-    <value>Certificado raíz de plataforma</value>
-  </data>
-  <data name="ModTrust_SignerIdSuffix_Format" xml:space="preserve">
-    <value> (ID de firmante {0})</value>
-  </data>
-  <data name="ModTrust_SubjectLabel" xml:space="preserve">
-    <value>Emitido para</value>
-  </data>
-  <data name="ModTrust_SyncFailed_Format" xml:space="preserve">
-    <value>Error de sincronización: {0}</value>
-  </data>
-  <data name="ModTrust_SyncHashMismatch_Format" xml:space="preserve">
-    <value>El hash del archivo {0} no coincide (esperado {1}, real {2}); sincronización rechazada</value>
-  </data>
-  <data name="ModTrust_SyncIllegalFilename" xml:space="preserve">
-    <value>El extremo de sincronización devolvió un nombre de archivo ilegal; operación cancelada</value>
-  </data>
-  <data name="ModTrust_SyncInvalidIndex" xml:space="preserve">
-    <value>El extremo de sincronización no devolvió un manifiesto de archivos válido</value>
-  </data>
-  <data name="ModTrust_SyncNoPinnedRoot" xml:space="preserve">
-    <value>La aplicación no incluye un certificado raíz fijado (Assets/Trust/ModsRootCA.cer); se rechazan paquetes de confianza de red</value>
-  </data>
-  <data name="ModTrust_SyncRootMismatch" xml:space="preserve">
-    <value>La raíz del paquete de confianza sincronizado no coincide con la raíz fijada de la aplicación; rechazado (puede requerirse actualizar el cliente)</value>
-  </data>
-  <data name="ModTrust_SyncUpdated_Format" xml:space="preserve">
-    <value>Paquete de confianza actualizado (versión {0}, {1} revocado(s))</value>
-  </data>
-  <data name="ModTrust_ThumbprintSha256" xml:space="preserve">
-    <value>Huella SHA-256</value>
-  </data>
-  <data name="ModTrust_UninstallAction" xml:space="preserve">
-    <value>Desinstalar</value>
-  </data>
-  <data name="ModTrust_UninstallCertTitle" xml:space="preserve">
-    <value>Desinstalar certificado de plataforma</value>
-  </data>
-  <data name="ModTrust_UninstallFailedMsg_Format" xml:space="preserve">
-    <value>Error al desinstalar: {0}</value>
-  </data>
-  <data name="ModTrust_UninstallFromMachine" xml:space="preserve">
-    <value>La confianza del usuario actual proviene de la instalación del equipo; desinstálala desde el ámbito de equipo</value>
-  </data>
-  <data name="ModTrust_UninstallPkgUnavailable" xml:space="preserve">
-    <value>Paquete de confianza no disponible; no se pueden localizar los certificados a desinstalar</value>
-  </data>
-  <data name="ModTrust_UnknownAction_Format" xml:space="preserve">
-    <value>Acción desconocida: {0}</value>
-  </data>
-  <data name="ModTrust_UnsignedMarker" xml:space="preserve">
-    <value>(sin firma)</value>
-  </data>
-  <data name="ModTrust_ValidUntil" xml:space="preserve">
-    <value>Válido hasta</value>
-  </data>
-  <data name="ModTrust_Verify_Allowlisted" xml:space="preserve">
-    <value>La huella digital coincide con la lista de permitidos adicional del manifiesto de confianza</value>
-  </data>
-  <data name="ModTrust_Verify_BadDigest" xml:space="preserve">
-    <value>La firma no coincide con el contenido del archivo (el archivo pudo haber sido alterado)</value>
-  </data>
-  <data name="ModTrust_Verify_ChainIncomplete_Format" xml:space="preserve">
-    <value>La cadena de certificados no llega al certificado raíz de la plataforma: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_Compliant" xml:space="preserve">
-    <value>Emitido por la CA de firma de código de la plataforma y conforme a la directiva</value>
-  </data>
-  <data name="ModTrust_Verify_NoOsChain" xml:space="preserve">
-    <value>No se estableció la cadena de confianza en el sistema operativo (certificado raíz no instalado); se verificó con el certificado raíz de la plataforma</value>
-  </data>
-  <data name="ModTrust_Verify_Revoked" xml:space="preserve">
-    <value>El certificado fue revocado por la plataforma</value>
-  </data>
-  <data name="ModTrust_Verify_SignerId_Format" xml:space="preserve">
-    <value>ID de firmante: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_WinTrustFailed_Format" xml:space="preserve">
-    <value>Error al verificar la firma (WinVerifyTrust=0x{0:X8})</value>
-  </data>
   <data name="Passport_ParseResponseFailed" xml:space="preserve">
     <value>Error al analizar la respuesta</value>
   </data>
@@ -13258,12 +12652,6 @@ Los usuarios del servidor global aún pueden importar su historial mediante «Ob
   </data>
   <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
     <value>¡{0} instalado correctamente!</value>
-  </data>
-  <data name="PluginSettings_InstallSig" xml:space="preserve">
-    <value>Instalar firma</value>
-  </data>
-  <data name="PluginSettings_InstallSigTooltip" xml:space="preserve">
-    <value>Instalar el certificado de firma de código de la plataforma (se puede desinstalar en cualquier momento en Ajustes)</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>Solo puedes fijar hasta 5 preajustes</value>
@@ -13307,7 +12695,7 @@ Los usuarios del servidor global aún pueden importar su historial mediante «Ob
     <value>Consulta el estado operativo de todos los servicios en status.fu1.fun</value>
   </data>
   <data name="StarPrompt_Title" xml:space="preserve">
-    <value>Apoya a FufuLauncher</value>
+    <value>Apoya a FocalorsLauncher</value>
   </data>
   <data name="Startup_ErrOpenRegistryKey" xml:space="preserve">
     <value>No se pudo abrir la clave del registro de inicio</value>

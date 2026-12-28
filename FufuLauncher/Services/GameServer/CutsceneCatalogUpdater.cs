@@ -19,9 +19,6 @@ namespace FufuLauncher.Services.GameServer;
 
 internal static partial class CutsceneCatalogUpdater
 {
-    // Keep the reviewed seed available independently of the launcher source tree.
-    private const string PublishedCatalogUrl =
-        "https://raw.githubusercontent.com/ChiyukiKazama/FufuLauncher/003d87954bfa98d0a3da3ce551ff8a4c43720f13/FufuLauncher/Assets/CutsceneNames.json";
     private const string AnimeGameDataRepoApiCommitUrl =
         "https://api.github.com/repos/DimbreathBot/AnimeGameData/commits/master";
     private const string AnimeGameDataRawBase =
@@ -59,10 +56,10 @@ internal static partial class CutsceneCatalogUpdater
         IProgress<string>? status,
         CancellationToken token)
     {
-        status?.Report("Cutscene_CatalogPullUpstream".GetLocalized());
-        var (publishedBytes, publishedCatalog) = await DownloadWithMirrorsAsync(
-            httpClient, PublishedCatalogUrl, CutsceneNameCatalogStore.MaxCatalogBytes, ReadPublishedCatalog, token)
+        // Keep the reviewed metadata with the launcher. The original fork need not exist.
+        var bytesFromDisk = await File.ReadAllBytesAsync(LocalFiles.Resolve("CutsceneNames.json"), token)
             .ConfigureAwait(false);
+        var (publishedBytes, publishedCatalog) = ReadPublishedCatalog(bytesFromDisk);
         if (currentCatalog is null && publishedCatalog.VoiceGroups.Count > 0)
             return (publishedBytes, publishedCatalog);
 

@@ -1,6 +1,6 @@
-# Contributing to FufuLauncher
+# Contributing to FocalorsLauncher
 
-Thank you for your interest in contributing to FufuLauncher! We welcome all kinds of contributions, including bug reports, feature requests, documentation improvements, translations, and code changes. Please take a moment to read these guidelines before you start.
+Thank you for your interest in contributing to FocalorsLauncher! We welcome all kinds of contributions, including bug reports, feature requests, documentation improvements, translations, and code changes. Please take a moment to read these guidelines before you start.
 
 ## Code of Conduct
 
@@ -19,7 +19,7 @@ This project and everyone participating in it is governed by the [Contributor Co
 
 We welcome contributions in many forms:
 
-- Bug reports and feature requests via [GitHub Issues](https://github.com/FufuLauncher/FufuLauncher/issues).
+- Bug reports and feature requests via [GitHub Issues](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues).
 - Documentation improvements.
 - Translations of the user interface and documentation.
 - Code fixes and new features.
@@ -36,7 +36,7 @@ We welcome contributions in many forms:
 ### Prerequisites
 
 - Windows 10 or Windows 11.
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and the .NET 8 Desktop Runtime.
 - The [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 - Visual Studio 2022 (or later) with the workloads for Windows application development, WinUI, and Windows App SDK.
 
@@ -44,11 +44,12 @@ We welcome contributions in many forms:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/FufuLauncher/FufuLauncher.git
+   git clone https://github.com/Answer-SeTsuNa/FocalorsLauncher.git
+   cd FocalorsLauncher
    ```
 2. Open `FufuLauncher.sln` in Visual Studio, or build from the command line:
    ```bash
-   dotnet build FufuLauncher\FufuLauncher.csproj -c Release
+   pwsh -File ./build.ps1
    ```
 
 ## How to Report a Bug
@@ -59,7 +60,7 @@ For all other bugs, open an issue using the **Bug Report** template. Please incl
 
 - A clear description of the problem.
 - Detailed steps to reproduce the issue.
-- The FufuLauncher version, game server, and operating system version.
+- The FocalorsLauncher version, game server, and operating system version.
 - Relevant logs and screenshots, if available.
 
 ## How to Suggest a Feature or Enhancement
@@ -84,7 +85,7 @@ Open an issue using the **Suggestions & Feature Requests** template. Please desc
 
 - Maintainers review pull requests as time permits.
 - A pull request may be closed if it does not receive a response to review feedback within two weeks.
-- The maintainers may request changes before merging. Please keep the branch up to date with the latest `master` branch.
+- The maintainers may request changes before merging. Please keep the branch up to date with the latest `main` branch.
 
 ## Style Guide
 
@@ -94,6 +95,6 @@ Open an issue using the **Suggestions & Feature Requests** template. Please desc
 
 ## Community
 
-- Discussions and issue tracking happen on [GitHub](https://github.com/FufuLauncher/FufuLauncher).
-- Project website: [fu1.fun](https://fu1.fun/)
-- Injection module repository: [FufuLauncher.UnlockerIsland](https://github.com/FufuLauncher/FufuLauncher.UnlockerIsland)
+- Discussions and issue tracking happen on [GitHub](https://github.com/Answer-SeTsuNa/FocalorsLauncher).
+- Submit launcher changes through [Pull requests](https://github.com/Answer-SeTsuNa/FocalorsLauncher/pulls).
+- The plugin repositories are private. Report launcher integration problems in the public launcher repository without attaching private code or personal data.

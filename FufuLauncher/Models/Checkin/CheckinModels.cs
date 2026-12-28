@@ -15,26 +15,56 @@ public class UnifiedCheckinResult
 
     public bool HasNewCheckinResults => ExecutedResults.Any(r => !r.Success || r.SuccessCount > 0 || r.FailCount > 0);
 
-    public bool OverallSuccess
-    {
-        get
-        {
-            var executedResults = ExecutedResults.ToList();
-            return executedResults.Count > 0 && executedResults.All(r => r.Success);
-        }
-    }
+    public bool OverallSuccess => NotificationType == NotificationType.Success;
+
+    private bool HasPending => ExecutedResults.Any(r => r.PendingCount > 0);
+    private bool HasFailure => ExecutedResults.Any(r => r.FailCount > 0 || (!r.Success && r.PendingCount == 0));
 
     public NotificationType NotificationType
     {
         get
         {
-            var executedResults = ExecutedResults.ToList();
-            if (executedResults.Count == 0) return NotificationType.Error;
-            if (executedResults.All(r => r.Success)) return NotificationType.Success;
-            if (executedResults.Any(r => r.Success) && executedResults.Any(r => !r.Success))
-                return NotificationType.Warning;
-            return NotificationType.Error;
+            // Merging by type alone loses partial successes across accounts.
+            // A null item was skipped (e.g. an unsupported region), not completed.
+            var completed = AccountResults.Any(a => a.Items.Any(i => i.Success == true));
+            if (HasPending) return NotificationType.Warning;
+            if (HasFailure) return completed ? NotificationType.Warning : NotificationType.Error;
+            return completed ? NotificationType.Success : NotificationType.Information;
         }
+    }
+
+    public string Title => NotificationType switch
+    {
+        NotificationType.Success => "Checkin_Complete".GetLocalized(),
+        NotificationType.Warning when !HasFailure => "Checkin_PendingTitle".GetLocalized(),
+        NotificationType.Warning => "Checkin_PartialFailed".GetLocalized(),
+        NotificationType.Information => "Account_DailyCheckin".GetLocalized(),
+        _ => "Account_CheckinFailed".GetLocalized()
+    };
+
+    public string CardSummary => AccountResults is [{ Items: { Count: 1 or 2 } items }]
+        ? string.Join(Environment.NewLine, items.Select(i => $"{i.TypeName} {i.Status}"))
+        : SummaryMessage;
+
+    internal string BuildSummary()
+    {
+        if (!ExecutedResults.Any()) return "Checkin_NotEnabled".GetLocalized();
+        if (HasPending) return "Checkin_SignNotConfirmed".GetLocalized();
+        var completed = AccountResults.Count(a => a.Items.Any(i => i.Success == true) &&
+                                                  a.Items.All(i => i.Success != false));
+        var failed = AccountResults.Count(a => a.Items.Any(i => i.Success == false));
+        return NotificationType switch
+        {
+            NotificationType.Information => "Status_Skipped".GetLocalized(),
+            NotificationType.Success => string.Format("Checkin_AllAccountsSuccess".GetLocalized(), completed),
+            NotificationType.Warning when completed > 0 && failed > 0 =>
+                string.Format("Checkin_PartialSuccess".GetLocalized(), completed, failed),
+            NotificationType.Warning => string.Format("Checkin_SuccessFailCount".GetLocalized(),
+                AccountResults.Sum(a => a.Items.Count(i => i.Success == true)),
+                AccountResults.Sum(a => a.Items.Count(i => i.Success == false))),
+            _ => failed > 0 ? string.Format("Checkin_AllFailed".GetLocalized(), failed)
+                : "Checkin_ExecuteFailed".GetLocalized()
+        };
     }
 
     public CheckinTypeResult GameResult
@@ -84,12 +114,12 @@ public class UnifiedCheckinResult
         var sb = new System.Text.StringBuilder();
         foreach (var account in AccountResults)
         {
-            sb.AppendLine($"[{account.Nickname}]");
+            if (AccountResults.Count > 1) sb.AppendLine($"[{account.Nickname}]");
             foreach (var item in account.Items)
             {
-                string status = item.Success == true ? "Status_Completed".GetLocalized() :
-                    item.Success == false ? "Status_Failure".GetLocalized() : "Status_Skipped".GetLocalized();
-                string extra = string.IsNullOrEmpty(item.Message) ? "" : $" - {item.Message}";
+                string status = item.Status;
+                string extra = string.IsNullOrEmpty(item.Message) || item.Message == status || item.Message == SummaryMessage
+                    ? "" : $" - {item.Message}";
                 sb.AppendLine($"  {item.TypeName}: {status}{extra}");
             }
         }
@@ -143,6 +173,8 @@ public class CheckinTypeResult
         set;
     }
 
+    public int PendingCount { get; set; }
+
     public List<string> Details
     {
         get;
@@ -160,6 +192,17 @@ public class CheckinTypeResult
     }
 }
 
+public sealed record CheckinItem(string TypeName, bool? Success, string Message, bool Pending = false)
+{
+    public string Status => Success switch
+    {
+        true => "Status_Completed".GetLocalized(),
+        false => "Status_Failure".GetLocalized(),
+        null when Pending => "Checkin_Pending".GetLocalized(),
+        null => "Status_Skipped".GetLocalized()
+    };
+}
+
 public class AccountCheckinDetail
 {
     public string Nickname
@@ -168,7 +211,7 @@ public class AccountCheckinDetail
         set;
     } = "";
 
-    public List<(string TypeName, bool? Success, string Message)> Items
+    public List<CheckinItem> Items
     {
         get;
         set;

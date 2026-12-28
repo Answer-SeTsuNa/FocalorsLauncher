@@ -5,7 +5,6 @@ Licensed under the MIT License.
 
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Text.Json;
 using CommunityToolkit.Mvvm.Messaging;
 using FufuLauncher.Messages;
 using FufuLauncher.Helpers;
@@ -36,7 +35,7 @@ public partial class PluginSettingsViewModel
     private void ManagePresets(Dictionary<string, Dictionary<string, string>> currentIniData)
     {
         var request = new ConfigurationLoadRequest(_iniFile, _iniPath, _dllPath, _presetsDir,
-            SelectedPluginIndex, IsLightweightMode, _isDevFeaturesEnabled, IsAutoCreatePresetEnabled);
+            SelectedPluginIndex, IsLightweightMode, IsAutoCreatePresetEnabled);
         PresetLoadResult result;
         ConfigurationPreparationGate.Wait();
         try
@@ -62,14 +61,90 @@ public partial class PluginSettingsViewModel
         }
     }
 
+    public bool CanManagePresets => !IsLoadingConfiguration && IsSettingsInteractable && CurrentPreset != null;
+
+    internal string SuggestPresetName(string stem) =>
+        PluginPresetFile.UniqueName(stem, AvailablePresets.Select(item => item.Name));
+
+    internal bool NameInUse(string name, PresetModel? except = null) => AvailablePresets.Any(p =>
+        p != except && string.Equals(p.Name, name.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private static Dictionary<string, Dictionary<string, string>> ReadDefaultTemplate()
+    {
+        var template = new IniFile(LocalFiles.Resolve("config.ini")).ReadAll();
+        if (!template.ContainsKey("General") || !template.ContainsKey("TargetFps") || !template.ContainsKey("DEV"))
+            throw new InvalidDataException("缺少本地默认设置。");
+        return template;
+    }
+
     public void RestoreLocalDefaults()
     {
-        if (!HasLocalMainConfiguration || !IsSettingsInteractable) return;
-        var data = new IniFile(LocalFiles.Resolve("config.ini")).ReadAll();
-        if (!data.ContainsKey("General") || !data.ContainsKey("TargetFps"))
-            throw new InvalidDataException("请从离线发布包恢复 LocalFiles/config.ini。");
-        var preset = CreateNewPreset($"本地默认 {DateTime.Now:yyyyMMdd-HHmmss}", data, GetTargetDllHash());
-        if (File.Exists(preset.FilePath)) SwitchPreset(preset);
+        if (!HasLocalMainConfiguration || !CanManagePresets) return;
+        var data = PluginPresetFile.Defaults(ReadDefaultTemplate());
+        BackupCurrentPreset();
+        CreateAndSwitch(SuggestPresetName("本地默认"), data);
+    }
+
+    internal void CopyCurrentPreset(string name)
+    {
+        if (CanManagePresets) CreateAndSwitch(name, CurrentPreset.ConfigData);
+    }
+
+    internal void ImportPreset(string name, PluginPresetFile.Import import)
+    {
+        if (HasLocalMainConfiguration && CanManagePresets) CreateAndSwitch(name, import.Settings);
+    }
+
+    internal PluginPresetFile.Import ReadImport(string path) => PluginPresetFile.Read(path, ReadDefaultTemplate());
+
+    internal void ExportCurrentPreset(string path)
+    {
+        var absolute = Path.GetFullPath(path);
+        if (!Path.GetExtension(absolute).Equals(".json", StringComparison.OrdinalIgnoreCase) ||
+            absolute.StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(_presetsDir)) +
+                                Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("请选择预设工作目录以外的 JSON 文件。");
+
+        PluginPresetFile.WriteAtomic(absolute, CurrentPresetBytes());
+    }
+
+    private byte[] CurrentPresetBytes()
+    {
+        if (!HasLocalMainConfiguration || !CanManagePresets) throw new InvalidOperationException();
+        return PluginPresetFile.Export(CurrentPreset.Name, CurrentPreset.ConfigData, ReadDefaultTemplate());
+    }
+
+    private string BackupsDirectory => Path.Combine(_presetsDir, "Backups");
+
+    internal void BackupCurrentPreset()
+    {
+        var bytes = CurrentPresetBytes();
+        Directory.CreateDirectory(BackupsDirectory);
+        var path = Path.Combine(BackupsDirectory, $"{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.json");
+        PluginPresetFile.WriteAtomic(path, bytes);
+    }
+
+    internal sealed record BackupEntry(string Path, string Label);
+
+    internal IReadOnlyList<BackupEntry> ListBackups()
+    {
+        var result = new List<BackupEntry>();
+        if (!Directory.Exists(BackupsDirectory)) return result;
+        var template = ReadDefaultTemplate();
+        foreach (var path in Directory.EnumerateFiles(BackupsDirectory, "*.json").OrderDescending())
+        {
+            try
+            {
+                var data = PluginPresetFile.Read(path, template);
+                result.Add(new BackupEntry(path, $"{File.GetLastWriteTime(path):yyyy-MM-dd HH:mm:ss}   {data.Name}"));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException
+                       or System.Text.Json.JsonException or InvalidOperationException or FormatException)
+            {
+                DebugLog.Info("PluginSettings", $"Backup ignored: {ex.GetType().Name}");
+            }
+        }
+        return result;
     }
 
     public void ClearAllPresets()
@@ -112,8 +187,9 @@ public partial class PluginSettingsViewModel
         }
     }
 
-    public PresetModel CreateNewPreset(string name, Dictionary<string, Dictionary<string, string>> data, string hash)
+    private void CreateAndSwitch(string name, Dictionary<string, Dictionary<string, string>> data)
     {
+        if (!CanManagePresets || !PluginPresetFile.IsValidName(name) || NameInUse(name)) return;
         var cleanData = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         foreach (var kvp in data)
         {
@@ -126,20 +202,21 @@ public partial class PluginSettingsViewModel
         var preset = new PresetModel
         {
             Id = Guid.NewGuid().ToString(),
-            Name = name,
-            DllHash = hash,
+            Name = name.Trim(),
+            DllHash = GetTargetDllHash(),
             ConfigData = cleanData
         };
 
         preset.FilePath = Path.Combine(_presetsDir, $"{preset.Id}.json");
-        SavePresetToFile(preset);
+        if (!SavePresetToFile(preset)) return;
         AvailablePresets.Add(preset);
-        return preset;
+        SwitchPreset(preset);
     }
 
     public bool RenamePreset(PresetModel preset, string name)
     {
-        if (preset == null || string.IsNullOrWhiteSpace(name)) return false;
+        if (!CanManagePresets || !AvailablePresets.Contains(preset) ||
+            !PluginPresetFile.IsValidName(name) || NameInUse(name, preset)) return false;
 
         var newName = name.Trim();
         if (preset.Name == newName) return true;
@@ -157,58 +234,21 @@ public partial class PluginSettingsViewModel
         if (string.IsNullOrEmpty(preset.FilePath)) return false;
         try
         {
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            File.WriteAllText(preset.FilePath, JsonSerializer.Serialize(preset, options));
+            PluginPresetFile.WriteJson(preset.FilePath, preset);
             return true;
         }
         catch (Exception ex)
         {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "PluginSettings_PresetSaveFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_PresetSaveFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error,
-                6000
-            ));
+            ReportPresetWriteFailure(ex, "预设未保存");
             return false;
         }
     }
 
-    private void SaveActiveState()
+    private static void ReportPresetWriteFailure(Exception error, string title)
     {
-        if (CurrentPreset == null) return;
-        try
-        {
-            var stateFile = Path.Combine(_presetsDir, "active_state.json");
-            var stateDict = new Dictionary<string, string> { { "ActiveId", CurrentPreset.Id } };
-            File.WriteAllText(stateFile, JsonSerializer.Serialize(stateDict));
-        }
-        catch (Exception ex)
-        {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "PluginSettings_StateSaveFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_StateSaveFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error,
-                6000
-            ));
-        }
-    }
-
-    private void ApplyPresetConfigToIni(PresetModel preset)
-    {
-        if (preset == null) return;
-
-        var configData =
-            new Dictionary<string, Dictionary<string, string>>(preset.ConfigData, StringComparer.OrdinalIgnoreCase);
-        configData.Remove("General");
-        ConfigurationPreparationGate.Wait();
-        try
-        {
-            _iniFile.UpdateMultiple(configData);
-        }
-        finally
-        {
-            ConfigurationPreparationGate.Release();
-        }
+        DebugLog.Info("PluginSettings", $"{title}: {error.GetType().Name}");
+        WeakReferenceMessenger.Default.Send(new NotificationMessage(title,
+            "请检查配置和预设文件是否可写，关闭占用文件的程序后再试。", NotificationType.Error, 6000));
     }
 
     public void ApplyQuickFpsTargetFps(int fps)
@@ -239,13 +279,23 @@ public partial class PluginSettingsViewModel
 
         if (section.Equals("General", StringComparison.OrdinalIgnoreCase)) return;
 
-        if (!CurrentPreset.ConfigData.ContainsKey(section))
+        var data = CurrentPreset.ConfigData;
+        var previous = data.GetValueOrDefault(section);
+        var updated = previous == null
+            ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            : new Dictionary<string, string>(previous, StringComparer.OrdinalIgnoreCase);
+        updated[key] = value;
+        data[section] = updated;
+        try
         {
-            CurrentPreset.ConfigData[section] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            PluginPresetFile.WriteJson(CurrentPreset.FilePath, CurrentPreset);
         }
-
-        CurrentPreset.ConfigData[section][key] = value;
-        SavePresetToFile(CurrentPreset);
+        catch
+        {
+            if (previous == null) data.Remove(section);
+            else data[section] = previous;
+            throw; // Restore the INI and the visible value in the caller.
+        }
     }
 
     public string GetPresetLockReason(PresetModel preset)
@@ -271,74 +321,79 @@ public partial class PluginSettingsViewModel
         return "PluginSettings_PresetLockedHint".GetLocalized();
     }
 
-    public void ForceUnlockAndSwitchPreset(PresetModel targetPreset)
+    public bool ForceUnlockAndSwitchPreset(PresetModel targetPreset)
     {
-        if (targetPreset == null) return;
-
+        if (targetPreset == null || !CanManagePresets || !AvailablePresets.Contains(targetPreset)) return false;
+        var previous = targetPreset.DllHash;
         targetPreset.DllHash = GetTargetDllHash();
+        if (!SavePresetToFile(targetPreset))
+        {
+            targetPreset.DllHash = previous;
+            return false;
+        }
         targetPreset.IsLocked = false;
-        SavePresetToFile(targetPreset);
-        SwitchPreset(targetPreset);
+        return SwitchPreset(targetPreset);
     }
 
-    public void SwitchPreset(PresetModel targetPreset)
+    private bool ActivatePreset(PresetModel target)
     {
-        if (targetPreset == null || targetPreset.IsLocked) return;
-
-        CurrentPreset = targetPreset;
-        SaveActiveState();
-
+        if (target == null || target.IsLocked || !AvailablePresets.Contains(target) ||
+            !CanManagePresets) return false;
+        if (!File.Exists(target.FilePath))
+        {
+            WeakReferenceMessenger.Default.Send(new NotificationMessage("找不到这份预设",
+                "文件可能已被移动或删除。请重新打开设置页，或从备份恢复。", NotificationType.Warning, 5000));
+            return false;
+        }
+        ConfigurationPreparationGate.Wait();
         try
         {
-            ApplyPresetConfigToIni(CurrentPreset);
+            var updates = PluginPresetFile.ValuesForIni(target.ConfigData, _iniFile.ReadAll());
+            PluginPresetFile.ApplyAndRecord(_iniPath, _presetsDir, target.Id, () =>
+            {
+                if (updates.Count > 0) _iniFile.UpdateMultiple(updates);
+            });
+            CurrentPreset = target;
+            return true;
         }
         catch (Exception ex)
         {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "PluginSettings_ConfigUpdateFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_SwitchPresetWriteFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error,
-                6000
-            ));
+            ReportPresetWriteFailure(ex, "预设切换失败");
+            return false;
         }
+        finally { ConfigurationPreparationGate.Release(); }
+    }
 
+    public bool SwitchPreset(PresetModel targetPreset)
+    {
+        if (targetPreset == null) return false;
+        if (targetPreset == CurrentPreset) return true;
+        if (!ActivatePreset(targetPreset)) return false;
         LoadConfiguration();
-
         WeakReferenceMessenger.Default.Send(new NotificationMessage(
             "PluginSettings_PresetSwitchedTitle".GetLocalized(),
             string.Format("PluginSettings_CurrentPresetDetail_Format".GetLocalized(), targetPreset.Name),
-            NotificationType.Success,
-            3000
-        ));
+            NotificationType.Success, 3000));
+        return true;
     }
 
-    public void DeletePreset(PresetModel targetPreset)
+    internal void DeleteCurrentPreset(PresetModel replacement)
     {
-        if (targetPreset == null || string.IsNullOrEmpty(targetPreset.FilePath)) return;
-
+        var previous = CurrentPreset;
+        if (previous == null || previous == replacement || !CanManagePresets) return;
+        BackupCurrentPreset();
+        if (!ActivatePreset(replacement)) return;
         try
         {
-            if (File.Exists(targetPreset.FilePath))
-            {
-                File.Delete(targetPreset.FilePath);
-            }
-
-            AvailablePresets.Remove(targetPreset);
-
-            if (CurrentPreset?.Id == targetPreset.Id)
-            {
-                LoadConfiguration();
-            }
+            File.Delete(previous.FilePath);
+            WeakReferenceMessenger.Default.Send(new NotificationMessage("已删除预设",
+                "需要时可在「预设管理」中从备份恢复。", NotificationType.Success, 3000));
         }
         catch (Exception ex)
         {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "PluginSettings_PresetDeleteFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_PresetDeleteFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error,
-                6000
-            ));
+            ReportPresetWriteFailure(ex, "已切换预设，原预设未删除");
         }
+        finally { LoadConfiguration(); }
     }
 
     #endregion

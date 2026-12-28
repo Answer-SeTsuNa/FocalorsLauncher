@@ -1,8 +1,10 @@
 # 芙卡洛斯启动器
 
-本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.2。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
+本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.9。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
 
 每次发布修复版时递增第三段版本号。例如，执行 `./ReleaseVersion.ps1 -SetVersion 1.1.6`，同步应用标题和本地更新信息，再更新 `ReleaseNotes.md` 正文。构建和安装脚本会检查版本一致性。芙芙原版基线与插件版本独立维护。中英文用户协议不随软件版本更新，修订条款时再更新协议正文和修订号。
+
+[项目主页](https://github.com/Answer-SeTsuNa/FocalorsLauncher) · [问题反馈](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues) · [提交修改](https://github.com/Answer-SeTsuNa/FocalorsLauncher/pulls)
 
 ## 目录
 
@@ -22,4 +24,16 @@
 
 安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland` 和 `FocalorsLauncher-Plugins` 两个私有仓库，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
 
+完整包仅携带已编译的主插件、配套运行文件、默认配置和许可证。不要把插件源码或源码压缩包放进安装程序。安装审计只允许经过校验的 WinUI 资源备份 ZIP。网络分发时，依据主插件 AGPL-3.0 第 6(d) 条，在下载处另行提供免费获取对应源码的明确入口。请勿直接分发开发目录。
+
 上游自动发布工作流作为资料保存在 `upstream-ci`，不会随推送自动发布。项目沿用原有许可，详见 LICENSE 和 NOTICE.md。
+
+## 本地预设
+
+主插件设置可按分类、名称、配置项和开关状态筛选。在「预设管理」中备份、恢复或导入导出 JSON，操作方法见[本地版帮助](FufuLauncher/LocalFiles/Help/desktop.md)。导入和恢复会创建新预设。导出的文件不含插件程序和账号数据，分享前请自行检查预设名称和窗口标题。
+
+## 插件信任
+
+启动器内嵌主插件验签公钥。主插件与两个配套程序各自使用独立的离线签名，缺失或不匹配时停止加载，不提供手动信任选项。第三方插件按文件夹核对代码文件，首次使用和代码变更后需由用户确认，可在「插件管理」撤销。普通配置和日志不参与核对。信任记录仅用于当前 Windows 用户和当前安装位置。信任代表用户同意执行该版本的代码，无法保证第三方插件的行为安全。
+
+维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 生成三个签名。构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。`./build.ps1 -WithPlugins` 用于更新带主插件的本地预览。换机器时需带上与相应发行文件匹配的 `artifacts/plugin-signing` 签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。

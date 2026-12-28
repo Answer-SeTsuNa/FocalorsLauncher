@@ -43,7 +43,6 @@ namespace FufuLauncher.ViewModels
         [NotifyPropertyChangedFor(nameof(AgreementVisibility))]
         [NotifyPropertyChangedFor(nameof(IconCheckVisibility))]
         [NotifyPropertyChangedFor(nameof(DataDirVisibility))]
-        [NotifyPropertyChangedFor(nameof(TrustVisibility))]
         [NotifyPropertyChangedFor(nameof(CompleteVisibility))]
         private bool _isDataDirMode;
 
@@ -51,15 +50,6 @@ namespace FufuLauncher.ViewModels
         [NotifyPropertyChangedFor(nameof(AgreementVisibility))]
         [NotifyPropertyChangedFor(nameof(IconCheckVisibility))]
         [NotifyPropertyChangedFor(nameof(DataDirVisibility))]
-        [NotifyPropertyChangedFor(nameof(TrustVisibility))]
-        [NotifyPropertyChangedFor(nameof(CompleteVisibility))]
-        private bool _isTrustMode;
-
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(AgreementVisibility))]
-        [NotifyPropertyChangedFor(nameof(IconCheckVisibility))]
-        [NotifyPropertyChangedFor(nameof(DataDirVisibility))]
-        [NotifyPropertyChangedFor(nameof(TrustVisibility))]
         [NotifyPropertyChangedFor(nameof(CompleteVisibility))]
         private bool _isCompleteMode;
 
@@ -70,20 +60,17 @@ namespace FufuLauncher.ViewModels
         [ObservableProperty] private bool _isTelemetryEnabled;
 
         public Visibility AgreementVisibility =>
-            (!IsIconCheckMode && !IsDataDirMode && !IsTrustMode && !IsCompleteMode)
+            (!IsIconCheckMode && !IsDataDirMode && !IsCompleteMode)
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
         public Visibility IconCheckVisibility =>
-            (IsIconCheckMode && !IsDataDirMode && !IsTrustMode && !IsCompleteMode)
+            (IsIconCheckMode && !IsDataDirMode && !IsCompleteMode)
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
         public Visibility DataDirVisibility =>
-            (IsDataDirMode && !IsTrustMode && !IsCompleteMode) ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility TrustVisibility =>
-            (IsTrustMode && !IsCompleteMode) ? Visibility.Visible : Visibility.Collapsed;
+            (IsDataDirMode && !IsCompleteMode) ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility CompleteVisibility => IsCompleteMode ? Visibility.Visible : Visibility.Collapsed;
 
@@ -256,11 +243,6 @@ namespace FufuLauncher.ViewModels
                 DebugLog.Info("AgreementViewModel", $"[Agreement] TryPrepareDataDirStep failed: {ex}");
                 return false;
             }
-        }
-
-        public void EnterTrustStep()
-        {
-            IsTrustMode = true;
         }
 
         public void EnterCompleteStep()

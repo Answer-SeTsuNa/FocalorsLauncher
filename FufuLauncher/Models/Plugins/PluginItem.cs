@@ -5,6 +5,7 @@ Licensed under the MIT License.
 
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using FufuLauncher.Services;
 using Microsoft.UI.Xaml;
 
 namespace FufuLauncher.Models;
@@ -19,6 +20,50 @@ public class PluginItem : INotifyPropertyChanged
     private string _directoryPath;
     private string? _configFilePath;
     private bool _isEnabled;
+    private bool _isCheckingTrust = true;
+    internal PluginTrustInfo? TrustInfo { get; private set; }
+
+    public bool CanManagePlugin => !_isCheckingTrust;
+
+    public string TrustLabel => _isCheckingTrust ? "正在核验…" : TrustInfo?.State switch
+    {
+        PluginTrustState.Official => "主插件 · 签名已验证",
+        PluginTrustState.InvalidOfficial => "主插件 · 签名无效",
+        PluginTrustState.Trusted => "第三方 · 已信任",
+        PluginTrustState.Untrusted => "第三方 · 待确认",
+        PluginTrustState.Changed => "文件有变动 · 待确认",
+        _ => "无法核验 · 已拦截"
+    };
+
+    public string TrustGlyph => _isCheckingTrust ? "\uE895" : TrustInfo?.State switch
+    {
+        PluginTrustState.Official => "\uE73E",
+        PluginTrustState.Trusted => "\uE73A",
+        _ => "\uE7BA"
+    };
+
+    public string TrustAction => TrustInfo?.State switch
+    {
+        PluginTrustState.Trusted => "撤销信任",
+        PluginTrustState.Untrusted => "确认信任",
+        PluginTrustState.Changed => "重新确认",
+        _ => "查看原因"
+    };
+
+    public Visibility TrustActionVisibility => _isCheckingTrust || TrustInfo?.State == PluginTrustState.Official
+        ? Visibility.Collapsed
+        : Visibility.Visible;
+
+    internal void SetTrust(PluginTrustInfo? info, bool checking = false)
+    {
+        TrustInfo = info;
+        _isCheckingTrust = checking;
+        OnPropertyChanged(nameof(CanManagePlugin));
+        OnPropertyChanged(nameof(TrustLabel));
+        OnPropertyChanged(nameof(TrustGlyph));
+        OnPropertyChanged(nameof(TrustAction));
+        OnPropertyChanged(nameof(TrustActionVisibility));
+    }
     private bool _isVersionBlocked;
     private string _versionBlockMessage = string.Empty;
     private string _gameVersionText = string.Empty;

@@ -288,17 +288,19 @@ public class PluginSettingItem : PinnablePluginSetting
     {
         try
         {
-            _iniFile.WriteValue(SectionKey, "Value", newValue);
-            _onValueChanged?.Invoke(SectionKey, "Value", newValue);
+            _iniFile.WritePresetValue(SectionKey, newValue,
+                () => _onValueChanged?.Invoke(SectionKey, "Value", newValue));
         }
         catch (Exception ex)
         {
+            DebugLog.Info("PluginSettings", $"Setting write failed: {ex.GetType().Name}");
             _rawValue = previousValue;
             OnPropertyChanged(propertyName);
+            if (propertyName == nameof(KeyValue)) OnPropertyChanged(nameof(KeyNumberValue));
 
             WeakReferenceMessenger.Default.Send(new NotificationMessage(
                 "PluginSettings_SaveFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_ApplyFailedDetail_Format".GetLocalized(), ex.Message),
+                "请确认配置和预设文件可以写入，关闭占用文件的程序后再试。",
                 NotificationType.Error,
                 6000
             ));

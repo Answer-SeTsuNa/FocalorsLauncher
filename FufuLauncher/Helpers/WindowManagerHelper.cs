@@ -34,6 +34,23 @@ namespace FufuLauncher.Helpers
             appWindow.Resize(new SizeInt32(physicalWidth, physicalHeight));
         }
 
+        public static void PlaceOnOwnerDisplay(AppWindow window, Microsoft.UI.Xaml.Window owner, int width, int height)
+        {
+            var area = DisplayArea.GetFromWindowId(owner.AppWindow.Id, DisplayAreaFallback.Primary);
+            if (area == null) return;
+
+            var work = area.WorkArea;
+            var scale = GetScaleFactor(owner);
+            var w = Math.Min((int)Math.Round(width * scale), work.Width);
+            var h = Math.Min((int)Math.Round(height * scale), work.Height);
+            var target = new RectInt32(work.X + (work.Width - w) / 2, work.Y + (work.Height - h) / 2, w, h);
+            window.MoveAndResize(target);
+            // Moving to a display with a different DPI can resize the window again during WM_DPICHANGED.
+            if (window.Size.Width != w || window.Size.Height != h ||
+                window.Position.X != target.X || window.Position.Y != target.Y)
+                window.MoveAndResize(target);
+        }
+
         public static void CenterWindowOnScreen(AppWindow appWindow, double currentWidth, double currentHeight)
         {
             try

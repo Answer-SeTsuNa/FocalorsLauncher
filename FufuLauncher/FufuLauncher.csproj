@@ -33,7 +33,7 @@
 
         <PublishReadyToRun>false</PublishReadyToRun>
 
-        <Version>1.2.2</Version>
+        <Version>1.2.9</Version>
         <InformationalVersion>$(Version)</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
         <AssemblyVersion>$(Version).0</AssemblyVersion>
@@ -171,10 +171,7 @@
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
-        <Content Include="Assets\Trust\**\*">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
+        <EmbeddedResource Include="Services\PluginTrust\OfficialPluginPublicKey.txt" LogicalName="FocalorsLauncher.OfficialPluginPublicKey" />
     </ItemGroup>
 
     <ItemGroup>
@@ -193,6 +190,10 @@
 
     <ItemGroup>
         <Page Remove="Plugins\Avatar\**"/>
+        <!-- Keep the upstream store sources for reference, outside local builds. -->
+        <Page Remove="Views\Pages\PluginStorePage.xaml;Views\Windows\PluginInstallWindow.xaml" />
+        <Compile Remove="Views\Pages\PluginStorePage.xaml.cs;Views\Windows\PluginInstallWindow.xaml.cs;ViewModels\Plugins\PluginStoreViewModel*.cs" />
+        <Compile Remove="Views\Pages\PluginPage.Download.cs" />
     </ItemGroup>
 
     <ItemGroup>

@@ -38,31 +38,28 @@ public sealed partial class PluginSettingsPage
         {
             _lastSettingInsertionAt = Environment.TickCount64;
         }
+
+        // One filter or preset change can add dozens of items in the same dispatcher turn.
+        if (!_arrangeQueued)
+            _arrangeQueued = DispatcherQueue.TryEnqueue(ArrangeSettings);
     }
 
-    private void OnSettingContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    private void OnSettingCellClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
     {
-        if (args.Phase != 0)
-        {
-            return;
-        }
+        ReleaseSettingAnimation(args.Element);
+    }
 
-        var container = args.ItemContainer;
-        if (!args.InRecycleQueue && _settingTransitionVisuals.TryGetValue(container, out var current) &&
-            ReferenceEquals(current.Item, args.Item))
-        {
-            return;
-        }
-
+    private void ReleaseSettingAnimation(UIElement container)
+    {
         if (_settingTransitionVisuals.Remove(container, out var previous))
-        {
             RestoreSettingTransitionVisual(container, previous.Visual);
-        }
+    }
 
-        if (args.InRecycleQueue || args.Item is not PluginSettingItem item)
-        {
-            return;
-        }
+    private void OnSettingCellPrepared(ItemsRepeater sender, ItemsRepeaterElementPreparedEventArgs args)
+    {
+        if (args.Element is not ContentControl container ||
+            sender.ItemsSourceView.GetAt(args.Index) is not PluginSettingItem item) return;
+        ReleaseSettingAnimation(container);
 
         if (_settingPinAnimationCancellation != null)
         {

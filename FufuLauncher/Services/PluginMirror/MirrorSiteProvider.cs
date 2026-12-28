@@ -14,20 +14,6 @@ namespace FufuLauncher.Services.PluginMirror;
 
 public class MirrorSiteConfig
 {
-    [JsonPropertyName("ProbeUrl")]
-    public string ProbeUrl
-    {
-        get;
-        set;
-    } = string.Empty;
-
-    [JsonPropertyName("ProbeMd5")]
-    public string ProbeMd5
-    {
-        get;
-        set;
-    } = string.Empty;
-
     [JsonPropertyName("Mirrors")]
     public List<string> Mirrors
     {
@@ -83,8 +69,7 @@ public class MirrorSiteProvider
     {
         var handler = new HttpClientHandler
         {
-            AllowAutoRedirect = autoRedirect,
-            ServerCertificateCustomValidationCallback = (sender, cert, chain, sslPolicyErrors) => true
+            AllowAutoRedirect = autoRedirect
         };
         var client = new HttpClient(handler)
         {
@@ -110,7 +95,7 @@ public class MirrorSiteProvider
             var config = JsonSerializer.Deserialize<MirrorSiteConfig>(File.ReadAllText(ConfigPath), JsonOptions);
             config ??= new MirrorSiteConfig();
             DebugLog.Info("MirrorSiteProvider",
-                $"[MirrorSiteProvider] Loaded {config.Mirrors.Count} mirror(s), probe: {config.ProbeUrl}");
+                $"[MirrorSiteProvider] Loaded {config.Mirrors.Count} mirror(s), probe: {ProjectRepositories.ProbeUrl}");
             return config;
         }
         catch (Exception ex)
@@ -188,7 +173,7 @@ public class MirrorSiteProvider
             cancellationToken.ThrowIfCancellationRequested();
             try
             {
-                var result = await TestSingleMirrorAsync(domain, config);
+                var result = await TestSingleMirrorAsync(domain);
                 int current = Interlocked.Increment(ref completed);
                 progress?.Report(new MirrorTestProgress(current, config.Mirrors.Count));
                 return result;
@@ -211,21 +196,21 @@ public class MirrorSiteProvider
             .ToList();
     }
 
-    private static async Task<MirrorTestResult> TestSingleMirrorAsync(string domain, MirrorSiteConfig config)
+    private static async Task<MirrorTestResult> TestSingleMirrorAsync(string domain)
     {
         var result = new MirrorTestResult { Domain = domain, IsSuccess = false, ResponseTimeMs = long.MaxValue };
         var stopwatch = Stopwatch.StartNew();
         try
         {
-            var testUrl = BuildMirrorUrl(domain, config.ProbeUrl);
+            var testUrl = BuildMirrorUrl(domain, ProjectRepositories.ProbeUrl);
             using var response = await SpeedTestClient.GetAsync(testUrl, HttpCompletionOption.ResponseContentRead);
             response.EnsureSuccessStatusCode();
 
             var fileData = await response.Content.ReadAsByteArrayAsync();
             stopwatch.Stop();
 
-            var hash = CalculateMd5(fileData);
-            if (hash.Equals(config.ProbeMd5, StringComparison.OrdinalIgnoreCase))
+            var hash = Convert.ToHexString(SHA256.HashData(fileData));
+            if (hash.Equals(ProjectRepositories.ProbeSha256, StringComparison.OrdinalIgnoreCase))
             {
                 result.IsSuccess = true;
                 result.ResponseTimeMs = stopwatch.ElapsedMilliseconds;
@@ -244,14 +229,5 @@ public class MirrorSiteProvider
         }
 
         return result;
-    }
-
-    private static string CalculateMd5(byte[] data)
-    {
-        var hashBytes = MD5.HashData(data);
-        var sb = new System.Text.StringBuilder(hashBytes.Length * 2);
-        foreach (var b in hashBytes)
-            sb.Append(b.ToString("x2"));
-        return sb.ToString();
     }
 }

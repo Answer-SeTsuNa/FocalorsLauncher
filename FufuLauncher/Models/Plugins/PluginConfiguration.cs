@@ -321,7 +321,7 @@ public sealed class PluginConfiguration
     private long _version;
     private long _savedVersion;
 
-    private PluginConfiguration(string text, Encoding encoding)
+    private PluginConfiguration(string text, Encoding encoding, bool isMainPlugin)
     {
         _encoding = encoding;
         _lineEnding = text.Contains("\r\n", StringComparison.Ordinal)
@@ -348,7 +348,16 @@ public sealed class PluginConfiguration
             if (line.StartsWith('[') && line.EndsWith(']'))
             {
                 AddSection(section, general, sources);
-                section = new Section(line[1..^1].Trim(), index);
+                var name = line[1..^1].Trim();
+                if (isMainPlugin && name.Equals("DEV", StringComparison.OrdinalIgnoreCase))
+                {
+                    // The local UI and MCP must not expose legacy maintenance options.
+                    // Keep the original lines so normal saves preserve the file.
+                    section = null;
+                    break;
+                }
+
+                section = new Section(name, index);
                 continue;
             }
 
@@ -402,7 +411,8 @@ public sealed class PluginConfiguration
             _ => ((Encoding)new UTF8Encoding(false, true), 0)
         };
         cancellationToken.ThrowIfCancellationRequested();
-        return new PluginConfiguration(encoding.GetString(bytes, offset, bytes.Length - offset), encoding);
+        return new PluginConfiguration(encoding.GetString(bytes, offset, bytes.Length - offset), encoding,
+            PluginConfigGuard.IsMainPluginConfigPath(path));
     }
 
     public async Task SaveAsync(string path)

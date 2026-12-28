@@ -4,7 +4,6 @@ Licensed under the MIT License.
 */
 
 using CommunityToolkit.Mvvm.Messaging;
-using System.Diagnostics;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using FufuLauncher.Messages;
@@ -38,9 +37,9 @@ public sealed partial class PluginSettingsPage : Page
         MainVM = App.GetService<MainViewModel>();
         ControlPanelVM = App.GetService<ControlPanelViewModel>();
         InitializeComponent();
-        ViewModel.Settings.CollectionChanged += OnSettingItemsChanged;
-        ViewModel.PinnedSettings.CollectionChanged += OnSettingItemsChanged;
-        SettingsViewSource.Source = ViewModel.SettingGroups;
+        foreach (var group in ViewModel.SettingGroups)
+            group.Items.CollectionChanged += OnSettingItemsChanged;
+        InitializeFilterBar();
         Loaded += PluginSettingsPage_Loaded;
         Unloaded += PluginSettingsPage_Unloaded;
 
@@ -51,7 +50,10 @@ public sealed partial class PluginSettingsPage : Page
             DispatcherQueue.TryEnqueue(() =>
             {
                 if (!IsLoaded) return;
-                ApplyModeChange();
+                ViewModel.RefreshModeState();
+                RestartMainPluginWatcher();
+                _hasShownMainPluginMissingWarning = false;
+                ShowMainPluginMissingWarningIfNeeded();
             });
         });
 
@@ -85,9 +87,6 @@ public sealed partial class PluginSettingsPage : Page
             if (!IsLoaded) return;
         }
 
-        await CheckAndShowFpsWarningAsync();
-        if (!IsLoaded) return;
-
         if (ViewModel.SettingsOverlayVisibility == Visibility.Visible)
         {
             SettingsOverlay.Visibility = Visibility.Visible;
@@ -108,25 +107,6 @@ public sealed partial class PluginSettingsPage : Page
         _mainPluginWatcher = null;
     }
 
-    protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-
-        if (e.Parameter is Models.PluginItem item)
-        {
-            var folderName = new DirectoryInfo(item.DirectoryPath).Name;
-
-            if (folderName.Contains("FPS", StringComparison.OrdinalIgnoreCase))
-            {
-                ViewModel.SelectedPluginIndex = 1;
-            }
-            else
-            {
-                ViewModel.SelectedPluginIndex = 0;
-            }
-        }
-    }
-
     protected override void OnNavigatedFrom(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
     {
         StopConfigurationChrome();
@@ -135,7 +115,7 @@ public sealed partial class PluginSettingsPage : Page
         base.OnNavigatedFrom(e);
     }
 
-    private async void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(ViewModel.IsLoadingConfiguration))
         {
@@ -143,6 +123,11 @@ public sealed partial class PluginSettingsPage : Page
             if (ViewModel.IsLoadingConfiguration)
             {
                 ResetSettingsSelection();
+            }
+            else if (ViewModel.IsConfigurationReady)
+            {
+                SyncFilterCategories();
+                PresetCombo.SelectedItem = ViewModel.CurrentPreset;
             }
         }
 
@@ -166,18 +151,6 @@ public sealed partial class PluginSettingsPage : Page
         else if (e.PropertyName == nameof(ViewModel.SelectionBarVisibility))
         {
             UpdateBatchBarVisibility();
-        }
-        else if (e.PropertyName == nameof(ViewModel.SelectedPluginIndex))
-        {
-            await CheckAndShowFpsWarningAsync();
-            if (!IsLoaded) return;
-        }
-        else if (e.PropertyName == nameof(ViewModel.IsFpsPluginEnabled))
-        {
-            if (!ViewModel.IsFpsPluginEnabled && !_isEnforcingFpsDisable)
-            {
-                await EnforceFpsPluginDisableAsync();
-            }
         }
     }
 
@@ -204,22 +177,6 @@ public sealed partial class PluginSettingsPage : Page
         if (sender is Button button && button.Tag is PluginSettingItem item)
         {
             await AnimateSettingPinAsync(new[] { item }, !item.IsPinned);
-        }
-    }
-
-    private async void OnInstallSignatureClick(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (App.MainWindow is MainWindow mainWindow)
-            {
-                await mainWindow.NavigateToSettingsTrustSectionAsync();
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("PluginSettingsPage",
-                $"[PluginSettings] Failed to navigate to signature install: {ex.Message}");
         }
     }
 

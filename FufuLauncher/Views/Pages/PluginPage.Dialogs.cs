@@ -19,9 +19,13 @@ public sealed partial class PluginPage
 
         DispatcherQueue.TryEnqueue(async () =>
         {
-            if (XamlRoot == null || !IsLoaded) return;
+            if (XamlRoot == null || !IsLoaded || _reviewingTrust) return;
 
-            await ShowDuplicateDialog(message);
+            try { await ShowDuplicateDialog(message); }
+            catch (Exception ex)
+            {
+                DebugLog.Info("PluginPage", $"Duplicate notice unavailable: {ex.GetType().Name}");
+            }
         });
     }
 

@@ -91,10 +91,7 @@
     <value>Terpilih</value>
   </data>
   <data name="PR_Description" xml:space="preserve">
-    <value>Proyek ini saat ini dikelola oleh pengembang individu (CodeCubist).
-Kami berpegang pada arah pengembangan yang berfokus pada masalah pemain, mendorong pembaruan yang terbuka, transparan, dan efisien.
-Mengirimkan Pull Request adalah cara utama bagi pengguna dengan kemampuan coding untuk membantu memajukan pengembangan, mengoptimalkan struktur, dan berbagi beban pemeliharaan proyek.
-Jika Anda dapat membantu, silakan gunakan tombol di bawah untuk mengunjungi repositori kode dan kirimkan kontribusi Anda.</value>
+    <value>Jelaskan perubahan, alasan, dan hasil pengujian di repositori utama FocalorsLauncher. Jangan sertakan data pribadi atau kode sumber plugin privat.</value>
   </data>
   <data name="PR_GitHubButton" xml:space="preserve">
     <value>Kunjungi Repositori GitHub untuk Mengirim Pull Request</value>
@@ -212,7 +209,7 @@ Jika tetap melanjutkan, peringatan ini akan diabaikan dan Hash preset akan diper
     <value>Luncurkan dan injeksi melalui program eksternal</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Tampilkan</value>
@@ -329,7 +326,7 @@ Jika tetap melanjutkan, peringatan ini akan diabaikan dan Hash preset akan diper
     <value>Tentang</value>
   </data>
   <data name="SectionSecurityAuth" xml:space="preserve">
-    <value>Autentikasi Lisensi Developer</value>
+    <value>Pemeriksaan keamanan</value>
   </data>
   <data name="ThemeTitle" xml:space="preserve">
     <value>Tema Aplikasi</value>
@@ -913,12 +910,6 @@ Jika tetap melanjutkan, peringatan ini akan diabaikan dan Hash preset akan diper
   <data name="AboutUsBtn" xml:space="preserve">
     <value>Tentang Kami</value>
   </data>
-  <data name="SecurityAuthCaption" xml:space="preserve">
-    <value>Selesaikan autentikasi lisensi developer untuk membuka fitur tertentu</value>
-  </data>
-  <data name="SecurityAuthBtn" xml:space="preserve">
-    <value>Mulai Autentikasi Lisensi Developer</value>
-  </data>
   <data name="PluginMgmtTitle" xml:space="preserve">
     <value>Manajemen Plugin</value>
   </data>
@@ -1041,9 +1032,6 @@ Jika tetap melanjutkan, peringatan ini akan diabaikan dan Hash preset akan diper
   </data>
   <data name="AutoCreatePresetLabel" xml:space="preserve">
     <value>Buat Preset Otomatis</value>
-  </data>
-  <data name="ShowDevFeaturesLabel" xml:space="preserve">
-    <value>Tampilkan Fitur Developer</value>
   </data>
   <data name="FeedbackBtn" xml:space="preserve">
     <value>Punya masukan atau mengalami masalah? Klik di sini</value>
@@ -1647,7 +1635,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Abaikan Peringatan</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>Tidak Dapat Diakses</value>
@@ -2241,7 +2229,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Dukung Kami</value>
   </data>
   <data name="StarPrompt_Message" xml:space="preserve">
-    <value>Menikmati FufuLauncher? Beri kami ⭐ di GitHub — sangat berarti bagi kami!</value>
+    <value>Menikmati FocalorsLauncher? Beri kami ⭐ di GitHub — sangat berarti bagi kami!</value>
   </data>
   <data name="StarPrompt_GoToGitHub" xml:space="preserve">
     <value>Star di GitHub</value>
@@ -2310,7 +2298,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Pilih preset untuk disematkan di halaman beranda (maks 5)</value>
   </data>
   <data name="SecurityWeb_Title" xml:space="preserve">
-    <value>Verifikasi Lisensi Developer</value>
+    <value>Keamanan Akun</value>
   </data>
   <data name="VerifyGame_Title" xml:space="preserve">
     <value>Pemeriksaan Integritas File Game</value>
@@ -5883,16 +5871,16 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
     <value>Disarankan untuk menghapus versi plugin yang lebih lama secara manual.</value>
   </data>
   <data name="Settings_PluginSignature_Title" xml:space="preserve">
-    <value>Verifikasi Tanda Tangan Plugin</value>
+    <value>Tanda tangan Windows pada plugin</value>
   </data>
   <data name="Settings_PluginSignature_Caption" xml:space="preserve">
-    <value>Periksa tanda tangan digital DLL plugin yang terpasang dan lihat rincian tanda tangannya.</value>
+    <value>Hanya memeriksa tanda tangan digital Windows pada DLL. Lihat status kepercayaan lokal di “Manajemen Plugin”.</value>
   </data>
   <data name="Settings_PluginSignature_Btn" xml:space="preserve">
     <value>Verifikasi</value>
   </data>
   <data name="PluginSignature_DialogTitle" xml:space="preserve">
-    <value>Hasil Tanda Tangan Plugin</value>
+    <value>Hasil pemeriksaan tanda tangan Windows</value>
   </data>
   <data name="PluginSignature_Checking" xml:space="preserve">
     <value>Memverifikasi tanda tangan plugin...</value>
@@ -5937,7 +5925,7 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
     <value>Algoritma kunci publik</value>
   </data>
   <data name="PluginSignature_TrustStatus" xml:space="preserve">
-    <value>Status kepercayaan</value>
+    <value>Status kepercayaan Windows</value>
   </data>
   <data name="PluginSignature_TrustValid" xml:space="preserve">
     <value>Tanda tangan valid dan tepercaya.</value>
@@ -6038,77 +6026,11 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
   <data name="CaptchaNoticeLine2" xml:space="preserve">
     <value>Setelah verifikasi selesai, Catatan dapat dilihat. Untuk menyembunyikan keterangan ini, matikan di «Pengaturan → Opsi Lanjutan».</value>
   </data>
-  <data name="DeviceInfo_Title" xml:space="preserve">
-    <value>Info Perangkat Miyoushe</value>
-  </data>
-  <data name="DeviceInfo_Caption" xml:space="preserve">
-    <value>Lihat dan ubah sidik jari, pengenal, dan profil perangkat akun yang dipilih</value>
-  </data>
-  <data name="DeviceInfo_Account" xml:space="preserve">
-    <value>Akun</value>
-  </data>
-  <data name="DeviceInfo_FingerprintSection" xml:space="preserve">
-    <value>Sidik Jari Perangkat</value>
-  </data>
-  <data name="DeviceInfo_FingerprintCaption" xml:space="preserve">
-    <value>Pengenal perangkat untuk autentikasi API Miyoushe. Perubahan berlaku pada akun ini setelah disimpan.</value>
-  </data>
-  <data name="DeviceInfo_ExtSection" xml:space="preserve">
-    <value>Profil Perangkat (ext_fields)</value>
-  </data>
-  <data name="DeviceInfo_ExtCaption" xml:space="preserve">
-    <value>Karakteristik perangkat yang dikirim bersama sidik jari. Setiap kolom dapat diubah.</value>
-  </data>
-  <data name="DeviceInfo_Randomize" xml:space="preserve">
-    <value>Acak Pengenal</value>
-  </data>
   <data name="DeviceInfo_Reload" xml:space="preserve">
     <value>Muat Ulang</value>
   </data>
-  <data name="DeviceInfo_RestoreDefaults" xml:space="preserve">
-    <value>Kembalikan Default</value>
-  </data>
-  <data name="DeviceInfo_Save" xml:space="preserve">
-    <value>Simpan</value>
-  </data>
-  <data name="DeviceInfo_FilterPlaceholder" xml:space="preserve">
-    <value>Filter kolom</value>
-  </data>
-  <data name="DeviceInfo_NoAccount" xml:space="preserve">
-    <value>Tidak ada akun tersedia</value>
-  </data>
-  <data name="DeviceInfo_NoFingerprint" xml:space="preserve">
-    <value>Akun ini belum memiliki sidik jari perangkat. Masuk dan muat data sekali untuk dapat mengeditnya.</value>
-  </data>
   <data name="DeviceInfo_Saved" xml:space="preserve">
     <value>Tersimpan</value>
-  </data>
-  <data name="DeviceInfo_SaveFailed" xml:space="preserve">
-    <value>Gagal menyimpan</value>
-  </data>
-  <data name="DeviceInfo_InvalidJson" xml:space="preserve">
-    <value>ext_fields bukan JSON yang valid</value>
-  </data>
-  <data name="DeviceInfo_Randomized" xml:space="preserve">
-    <value>Pengenal perangkat acak dibuat. Simpan untuk menerapkan.</value>
-  </data>
-  <data name="DeviceInfo_DefaultsRestored" xml:space="preserve">
-    <value>Profil perangkat default dikembalikan. Simpan untuk menerapkan.</value>
-  </data>
-  <data name="DeviceInfo_DeviceIdRequired" xml:space="preserve">
-    <value>device_id tidak boleh kosong</value>
-  </data>
-  <data name="DeviceInfo_ResetToDefaults" xml:space="preserve">
-    <value>Reset</value>
-  </data>
-  <data name="DeviceInfo_Resetting" xml:space="preserve">
-    <value>Mengembalikan ke konfigurasi default...</value>
-  </data>
-  <data name="DeviceInfo_ResetDone" xml:space="preserve">
-    <value>Konfigurasi default dikembalikan</value>
-  </data>
-  <data name="DeviceInfo_ResetFailed" xml:space="preserve">
-    <value>Reset gagal. Periksa jaringan lalu coba lagi.</value>
   </data>
   <data name="SectionStartup" xml:space="preserve">
     <value>Pengaturan Startup</value>
@@ -6238,18 +6160,6 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
   </data>
   <data name="AchievementWindow_SaveManagement" xml:space="preserve">
     <value>Profil dan basis data</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
-    <value>Verifikasi tanda tangan plugin saat mulai</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
-    <value>Nonaktif secara bawaan. Jika aktif, tanda tangan plugin diverifikasi sesuai kebijakan di bawah; jika mati, verifikasi dilewati.</value>
-  </data>
-  <data name="ModTrust_ModeOff" xml:space="preserve">
-    <value>Verifikasi nonaktif</value>
-  </data>
-  <data name="ModTrust_ModeCaption" xml:space="preserve">
-    <value>Nonaktif melewati verifikasi; peringatan memverifikasi tanpa memblokir; ketat memblokir plugin yang gagal verifikasi.</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
     <value>Status Layanan</value>
@@ -6575,12 +6485,6 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
   <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
     <value>Gabungkan sumber daya pembaruan ke dalam game</value>
   </data>
-  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
-    <value>Gabungkan Pra-Unduh</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
-    <value>Terapkan sumber daya pra-unduh sekarang (Pengembang)</value>
-  </data>
   <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
     <value>Sudah Diunduh</value>
   </data>
@@ -6597,7 +6501,7 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
     <value>Gabungkan Pra-Unduh</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
-    <value>Segera terapkan sumber daya pra-unduh ke dalam game. Versi game akan dimajukan ke versi pra-unduh lebih awal dari rilis resmi. Fitur khusus pengembang.</value>
+    <value>Segera terapkan sumber daya pra-unduh ke dalam game. Versi game akan dimajukan ke versi pra-unduh lebih awal dari rilis resmi.</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
     <value>Mulai Menggabungkan</value>
@@ -6652,9 +6556,6 @@ Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
   </data>
   <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
     <value>Ruang penyimpanan tidak cukup: {0} diperlukan, {1} tersedia.</value>
-  </data>
-  <data name="GameUpdate_DevOnly" xml:space="preserve">
-    <value>Fitur ini hanya tersedia untuk pengguna terverifikasi pengembang.</value>
   </data>
   <data name="Patch_ReadHeaderFailed" xml:space="preserve">
     <value>Gagal membaca header patch: file patch rusak atau terpotong.</value>
@@ -6772,6 +6673,12 @@ Server Resmi CN, Bilibili, dan Global didukung tanpa perlu masuk ke Miyoushe. Pa
   </data>
   <data name="Checkin_GameCaptcha" xml:space="preserve">
     <value>Verifikasi keamanan diperlukan. Harap selesaikan di halaman resmi Miyoushe.</value>
+  </data>
+  <data name="Checkin_PendingTitle" xml:space="preserve">
+    <value>Check-in belum dikonfirmasi</value>
+  </data>
+  <data name="Checkin_Pending" xml:space="preserve">
+    <value>Menunggu</value>
   </data>
   <data name="Checkin_SignNotConfirmed" xml:space="preserve">
     <value>Status check-in belum dapat dikonfirmasi. Silakan coba lagi nanti.</value>
@@ -7044,15 +6951,6 @@ Kesalahan: {0}</value>
   <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
     <value>Berakhir dalam {0} hari</value>
   </data>
-  <data name="DeviceInfo_Device" xml:space="preserve">
-    <value>Perangkat</value>
-  </data>
-  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
-    <value>seed_id harus berupa GUID yang valid</value>
-  </data>
-  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
-    <value>seed_time harus berupa timestamp milidetik Unix yang valid</value>
-  </data>
   <data name="Miyoushe_Title" xml:space="preserve">
     <value>Miyoushe</value>
   </data>
@@ -7274,107 +7172,6 @@ Kesalahan: {0}</value>
   </data>
   <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
     <value>Miyoushe memerlukan verifikasi. Pilih Verifikasi dan publikasikan untuk menyelesaikan captcha resmi lalu kirim komentar ini.</value>
-  </data>
-  <data name="ModTrust_Title" xml:space="preserve">
-    <value>Kepercayaan tanda tangan kode (FufuLauncher CA)</value>
-  </data>
-  <data name="ModTrust_Loading" xml:space="preserve">
-    <value>Memuat status kepercayaan...</value>
-  </data>
-  <data name="ModTrust_RefreshBtn" xml:space="preserve">
-    <value>Segarkan</value>
-  </data>
-  <data name="ModTrust_PackageMissing" xml:space="preserve">
-    <value>Paket kepercayaan belum dipasang: tempatkan file sertifikat dan manifes di bawah Assets\Trust, atau klik "Perbarui sekarang" untuk menyinkronkan dari endpoint resmi.</value>
-  </data>
-  <data name="ModTrust_StatusFormat" xml:space="preserve">
-    <value>Status: {0} Endpoint sinkronisasi: {1}</value>
-  </data>
-  <data name="ModTrust_InstalledUser" xml:space="preserve">
-    <value>terpasang (pengguna saat ini)</value>
-  </data>
-  <data name="ModTrust_InstalledMachine" xml:space="preserve">
-    <value>terpasang (komputer)</value>
-  </data>
-  <data name="ModTrust_NotInstalled" xml:space="preserve">
-    <value>belum terpasang</value>
-  </data>
-  <data name="ModTrust_InstallTitle" xml:space="preserve">
-    <value>Pasang / copot sertifikat</value>
-  </data>
-  <data name="ModTrust_InstallCaption" xml:space="preserve">
-    <value>Setelah dipasang, tanda tangan kode yang kami terbitkan akan dikenali oleh Windows dan launcher ini. Anda dapat mencopotnya kapan saja.</value>
-  </data>
-  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
-    <value>Pasang (pengguna)</value>
-  </data>
-  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
-    <value>Copot (pengguna)</value>
-  </data>
-  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
-    <value>Pasang (komputer, admin)</value>
-  </data>
-  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
-    <value>Copot (komputer, admin)</value>
-  </data>
-  <data name="ModTrust_ScopeUser" xml:space="preserve">
-    <value>pengguna saat ini</value>
-  </data>
-  <data name="ModTrust_ScopeMachine" xml:space="preserve">
-    <value>komputer</value>
-  </data>
-  <data name="ModTrust_InstallConfirm" xml:space="preserve">
-    <value>Pasang sertifikat platform untuk {0}? Tanda tangan kode yang kami terbitkan akan dikenali setelahnya. Lanjutkan?</value>
-  </data>
-  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
-    <value>Copot sertifikat platform untuk {0}? Tanda tangan kode yang kami terbitkan tidak akan dipercaya lagi setelahnya. Lanjutkan?</value>
-  </data>
-  <data name="ModTrust_SyncTitle" xml:space="preserve">
-    <value>Pembaruan info kepercayaan</value>
-  </data>
-  <data name="ModTrust_SyncCaption" xml:space="preserve">
-    <value>Memperbarui info kepercayaan tanda tangan kode dari endpoint resmi.</value>
-  </data>
-  <data name="ModTrust_SyncBtn" xml:space="preserve">
-    <value>Perbarui sekarang</value>
-  </data>
-  <data name="ModTrust_SyncConfirm" xml:space="preserve">
-    <value>Informasi kepercayaan akan diunduh dari endpoint resmi dan diverifikasi; tidak akan diterapkan jika verifikasi gagal. Lanjutkan?</value>
-  </data>
-  <data name="ModTrust_StrictTitle" xml:space="preserve">
-    <value>Aktifkan pemblokiran</value>
-  </data>
-  <data name="ModTrust_StrictConfirm" xml:space="preserve">
-    <value>Setelah diaktifkan, file yang gagal dalam verifikasi tanda tangan tidak akan dimuat lagi, yang mungkin dapat memengaruhi plugin pihak ketiga yang Anda gunakan. Lanjutkan?</value>
-  </data>
-  <data name="ModTrust_BlockedTitle" xml:space="preserve">
-    <value>Verifikasi tanda tangan kode gagal</value>
-  </data>
-  <data name="ModTrust_BlockedMsg" xml:space="preserve">
-    <value>File ini gagal dalam verifikasi tanda tangan dan diblokir:
-{0}
-Lihat detailnya di Pengaturan -&gt; Autentikasi Lisensi Developer -&gt; Kepercayaan tanda tangan kode.</value>
-  </data>
-  <data name="ModTrust_WarnTitle" xml:space="preserve">
-    <value>Pemberitahuan tanda tangan kode</value>
-  </data>
-  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
-    <value>terpasang (komputer, berlaku untuk semua pengguna)</value>
-  </data>
-  <data name="ModTrust_InstalledBoth" xml:space="preserve">
-    <value>terpasang (pengguna saat ini + komputer)</value>
-  </data>
-  <data name="ModTrust_MachineHint" xml:space="preserve">
-    <value>Cakupan pengguna saat ini disediakan oleh instalasi komputer; pasang dan copot dari cakupan komputer.</value>
-  </data>
-  <data name="ModTrust_ModeTitle" xml:space="preserve">
-    <value>Tindakan untuk tanda tangan tidak valid</value>
-  </data>
-  <data name="ModTrust_ModeWarn" xml:space="preserve">
-    <value>Hanya beritahu</value>
-  </data>
-  <data name="ModTrust_ModeEnforce" xml:space="preserve">
-    <value>Blokir</value>
   </data>
   <data name="BanCheck_KilledTitle" xml:space="preserve">
     <value>Akses Ditolak</value>
@@ -7714,9 +7511,6 @@ Detail: {0}</value>
   <data name="FilePicker_COMFailure" xml:space="preserve">
     <value>Pemilih file gagal. Jika berjalan sebagai administrator, coba alihkan ke mode pengguna biasa</value>
   </data>
-  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
-    <value>Izin pengembang diperlukan untuk menggunakan fitur ini</value>
-  </data>
   <data name="Plugin_AddPlugin_Format" xml:space="preserve">
     <value>Tambah plugin: {0}</value>
   </data>
@@ -7899,9 +7693,6 @@ Detail: {0}</value>
   </data>
   <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
     <value>Permintaan gagal ({0}): {1}</value>
-  </data>
-  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
-    <value>Verifikasi izin gagal</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>Akun yang sedang masuk</value>
@@ -8877,17 +8668,11 @@ Detail: {0}</value>
   <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
     <value>Hanya mengubah opsi yang sudah ada; berkas tidak pernah diedit langsung.</value>
   </data>
-  <data name="McpTool_SearchPluginStore" xml:space="preserve">
-    <value>Cari di toko plugin</value>
-  </data>
-  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
-    <value>Mencari plugin berdasarkan kata kunci atau kategori.</value>
-  </data>
   <data name="McpTool_InstallPlugin" xml:space="preserve">
     <value>Pasang plugin</value>
   </data>
   <data name="McpTool_InstallPluginCaption" xml:space="preserve">
-    <value>Pasang dari toko, berkas lokal, atau URL; progres dapat diperiksa dan dibatalkan.</value>
+    <value>Pasang dari berkas lokal atau URL. Anda dapat memeriksa progres dan membatalkan pemasangan.</value>
   </data>
   <data name="McpTool_GetGameStatus" xml:space="preserve">
     <value>Status game</value>
@@ -9079,7 +8864,7 @@ Detail: {0}</value>
     <value>Batalkan pemasangan</value>
   </data>
   <data name="McpTool_CancelInstallCaption" xml:space="preserve">
-    <value>Batalkan pemasangan yang berjalan atau menunggu dan tutup jendela verifikasi.</value>
+    <value>Batalkan pemasangan plugin yang sedang berjalan.</value>
   </data>
   <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
     <value>Versi game {0} tidak termasuk dalam persyaratan plugin: {1}</value>
@@ -9161,27 +8946,6 @@ Detail: {0}</value>
   </data>
   <data name="TranslatePluginContentCaption" xml:space="preserve">
     <value>Terjemahkan deskripsi plugin dan nama opsi konfigurasi ke bahasa aplikasi menggunakan layanan terjemahan online (memerlukan koneksi internet).</value>
-  </data>
-  <data name="PluginConfigGuard_Title" xml:space="preserve">
-    <value>Pemeriksaan konfigurasi plugin</value>
-  </data>
-  <data name="PluginConfigGuard_Caption" xml:space="preserve">
-    <value>Opsi berlebih atau yang hilang diperbaiki otomatis berdasarkan config.ini resmi setiap kali konfigurasi plugin utama diubah</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
-    <value>Pemeriksaan dijeda, dilanjutkan dalam {0}</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
-    <value>Pemeriksaan dinonaktifkan pada versi pengembangan dan pratinjau</value>
-  </data>
-  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
-    <value>Hanya pengguna terverifikasi developer yang dapat menonaktifkan pemeriksaan sementara</value>
-  </data>
-  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
-    <value>Pemeriksaan dijeda selama 10 menit dalam sesi ini dan dilanjutkan otomatis</value>
-  </data>
-  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
-    <value>Jeda telah berakhir; perubahan konfigurasi akan diperiksa kembali</value>
   </data>
   <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
     <value>Konfigurasi plugin telah diperbaiki</value>
@@ -9391,7 +9155,7 @@ Detail: {0}</value>
     <value>Buka Kunci</value>
   </data>
   <data name="CloudSync_ContactTip" xml:space="preserve">
-    <value>Jika ada pertanyaan, silakan hubungi dev@fufu.skin</value>
+    <value>Jika ada pertanyaan, silakan hubungi https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues</value>
   </data>
   <data name="CloudSync_CycleChallengeBtn" xml:space="preserve">
     <value>Sinkron Cloud</value>
@@ -10917,68 +10681,8 @@ Detail: {0}</value>
   <data name="HutaoSync_StatsUidRankLastPeriodHint" xml:space="preserve">
     <value>Peringkat pribadi hanya mendukung data periode saat ini. Ubah periode ke Periode Saat Ini untuk melihat</value>
   </data>
-  <data name="DevAuth_CaptchaCancelled" xml:space="preserve">
-    <value>Verifikasi manusia dibatalkan. Pengajuan belum dikirim.</value>
-  </data>
-  <data name="DevAuth_DialogHint" xml:space="preserve">
-    <value>Isi data di bawah ini dan selesaikan verifikasi manusia untuk mengirim pengajuan.</value>
-  </data>
-  <data name="DevAuth_DialogTitle" xml:space="preserve">
-    <value>Pengajuan Verifikasi Pengembang</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyApproved" xml:space="preserve">
-    <value>Perangkat ini sudah terverifikasi sebagai pengembang.</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyPending" xml:space="preserve">
-    <value>Pengajuan untuk perangkat ini sudah dikirim dan sedang ditinjau.</value>
-  </data>
-  <data name="DevAuth_ErrCaptchaNotConfigured" xml:space="preserve">
-    <value>Layanan verifikasi sedang tidak tersedia. Silakan coba lagi nanti.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidGithub" xml:space="preserve">
-    <value>Masukkan tautan GitHub yang valid.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidHwid" xml:space="preserve">
-    <value>Tidak dapat memperoleh informasi perangkat. Silakan coba lagi nanti.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUid" xml:space="preserve">
-    <value>Masukkan UID game yang valid.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUsername" xml:space="preserve">
-    <value>Masukkan nama pengguna yang valid.</value>
-  </data>
-  <data name="DevAuth_ErrRejected" xml:space="preserve">
-    <value>Pengajuan verifikasi pengembang untuk perangkat ini tidak disetujui.</value>
-  </data>
-  <data name="DevAuth_ErrSecurityRejected" xml:space="preserve">
-    <value>Pengiriman gagal. Periksa kembali data Anda dan coba lagi.</value>
-  </data>
-  <data name="DevAuth_ErrUidDeviceLimit" xml:space="preserve">
-    <value>Tidak dapat mengirim pengajuan saat ini. Silakan coba lagi nanti.</value>
-  </data>
-  <data name="DevAuth_GithubPlaceholder" xml:space="preserve">
-    <value>Tautan GitHub (opsional)</value>
-  </data>
-  <data name="DevAuth_NoticeAlreadyApproved" xml:space="preserve">
-    <value>Verifikasi pengembang Anda sudah disetujui. Tidak perlu mengajukan ulang.</value>
-  </data>
   
   
-  <data name="DevAuth_UidPlaceholder" xml:space="preserve">
-    <value>UID Game</value>
-  </data>
-  <data name="DevAuth_UidRequired" xml:space="preserve">
-    <value>UID dan nama pengguna tidak boleh kosong.</value>
-  </data>
-  <data name="DevAuth_UsernamePlaceholder" xml:space="preserve">
-    <value>Nama pengguna</value>
-  </data>
-  <data name="DevAuth_NoticePending" xml:space="preserve">
-    <value>Pengajuan Anda telah dikirim untuk ditinjau. Harap tunggu.</value>
-  </data>
-  <data name="DevAuth_SubmitSuccess" xml:space="preserve">
-    <value>Pengajuan telah dikirim untuk ditinjau. Harap tunggu.</value>
-  </data>
   <data name="AccountStorage_UnavailableTitle" xml:space="preserve">
     <value>Data akun tidak dapat diakses</value>
   </data>
@@ -11054,12 +10758,6 @@ Detail: {0}</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>Ambil warna tema otomatis dari latar belakang.</value>
   </data>
-  <data name="Settings_TemporaryDevAuth_Title" xml:space="preserve">
-    <value>Lisensi Pengembang Sementara</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Caption" xml:space="preserve">
-    <value>Aktifkan otorisasi pengembang bawaan dan lewati pemeriksaan selama sesi berjalan. Nonaktif otomatis saat dimulai ulang.</value>
-  </data>
   <data name="Fps_Repair_Cancelled" xml:space="preserve">
     <value>Perbaikan plugin FPS dibatalkan.</value>
   </data>
@@ -11068,21 +10766,6 @@ Detail: {0}</value>
   </data>
   <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
     <value>Plugin FPS tidak ditemukan di toko plugin. Silakan coba lagi nanti.</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
-    <value>Server target praunduh</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
-    <value>Tentukan server untuk praunduh dan penggabungan (pengembang)</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
-    <value>Otomatis</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
-    <value>Server Global</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
-    <value>Server Tiongkok</value>
   </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>Memverifikasi potongan terunduh...</value>
@@ -12157,12 +11840,6 @@ Lanjutkan?</value>
   <data name="Agreement_CompleteBadge" xml:space="preserve">
     <value>Konfigurasi Selesai</value>
   </data>
-  <data name="Agreement_InstallCert" xml:space="preserve">
-    <value>Pasang Sertifikat</value>
-  </data>
-  <data name="Agreement_InstallFailed_Format" xml:space="preserve">
-    <value>Pemasangan gagal: {0}</value>
-  </data>
   <data name="Agreement_RestartBtn" xml:space="preserve">
     <value>Mulai Ulang &amp; Buka Launcher</value>
   </data>
@@ -12174,15 +11851,6 @@ Lanjutkan?</value>
   </data>
   <data name="Agreement_SaveFailed" xml:space="preserve">
     <value>Gagal menyimpan konfigurasi. Silakan coba lagi.</value>
-  </data>
-  <data name="Agreement_SkipCert" xml:space="preserve">
-    <value>Lewati Dulu</value>
-  </data>
-  <data name="Agreement_TrustDesc" xml:space="preserve">
-    <value>Setelah dipasang, launcher ini dan Windows akan mengenali tanda tangan kode yang kami terbitkan, meningkatkan kenyamanan serta mengurangi pemblokiran positif palsu oleh Windows Defender.</value>
-  </data>
-  <data name="Agreement_TrustTitle" xml:space="preserve">
-    <value>Pasang Sertifikat Platform (Opsional)</value>
   </data>
   <data name="Agreement_WelcomeDesc" xml:space="preserve">
     <value>Siap digunakan setelah dimulai ulang</value>
@@ -12954,282 +12622,6 @@ Pengguna Global tetap dapat mengimpor riwayat permohonan melalui "Ambil via URL"
   <data name="Miyoushe_VoteInteractiveFallback" xml:space="preserve">
     <value>[Jajak pendapat: ikuti di postingan asli]</value>
   </data>
-  <data name="ModTrust_AdminRequiredInstall" xml:space="preserve">
-    <value>Hak administrator diperlukan untuk memasang sertifikat</value>
-  </data>
-  <data name="ModTrust_AdminRequiredInstallDetail_Format" xml:space="preserve">
-    <value>Hak administrator diperlukan untuk memasang sertifikat ({0})</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstall" xml:space="preserve">
-    <value>Hak administrator diperlukan untuk mencopot sertifikat</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstallDetail_Format" xml:space="preserve">
-    <value>Hak administrator diperlukan untuk mencopot sertifikat ({0})</value>
-  </data>
-  <data name="ModTrust_CertAlreadyInstalled" xml:space="preserve">
-    <value>Sertifikat platform sudah terpasang</value>
-  </data>
-  <data name="ModTrust_CertInstalledScope_Format" xml:space="preserve">
-    <value>Sertifikat platform terpasang ({0})</value>
-  </data>
-  <data name="ModTrust_CertNotInstalled" xml:space="preserve">
-    <value>Sertifikat platform belum terpasang</value>
-  </data>
-  <data name="ModTrust_CertPurposeNote" xml:space="preserve">
-    <value>Tujuan: Memverifikasi tanda tangan kode yang kami terbitkan. Anda dapat mencopotnya kapan saja di Pengaturan.</value>
-  </data>
-  <data name="ModTrust_CertUnavailable" xml:space="preserve">
-    <value>Sertifikat platform tidak tersedia. Perbarui informasi kepercayaan di Pengaturan nanti.</value>
-  </data>
-  <data name="ModTrust_CertUninstalledScope_Format" xml:space="preserve">
-    <value>Sertifikat platform dicopot ({0})</value>
-  </data>
-  <data name="ModTrust_ConfirmAndInstall" xml:space="preserve">
-    <value>Terverifikasi, Pasang</value>
-  </data>
-  <data name="ModTrust_ElevatedExitCode_Format" xml:space="preserve">
-    <value>Operasi hak tinggi keluar dengan kode {0}</value>
-  </data>
-  <data name="ModTrust_ElevatedStartFailed" xml:space="preserve">
-    <value>Gagal meluncurkan proses hak tinggi</value>
-  </data>
-  <data name="ModTrust_ElevationCancelled" xml:space="preserve">
-    <value>Elevasi administrator dibatalkan; operasi tidak dijalankan</value>
-  </data>
-  <data name="ModTrust_ExePathUnavailable" xml:space="preserve">
-    <value>Tidak dapat menemukan jalur file eksekusi saat ini</value>
-  </data>
-  <data name="ModTrust_InstallFailedMsg_Format" xml:space="preserve">
-    <value>Pemasangan gagal: {0}</value>
-  </data>
-  <data name="ModTrust_InstallFailedTitle" xml:space="preserve">
-    <value>Pemasangan Gagal</value>
-  </data>
-  <data name="ModTrust_InstallPkgUnavailable" xml:space="preserve">
-    <value>Paket kepercayaan tidak tersedia; pemasangan sertifikat ditolak</value>
-  </data>
-  <data name="ModTrust_InstallReviewLead_Format" xml:space="preserve">
-    <value>Memasang sertifikat platform berikut untuk "{0}". Harap periksa sebelum melanjutkan:</value>
-  </data>
-  <data name="ModTrust_IssuerCertLabel" xml:space="preserve">
-    <value>Sertifikat Perantara Platform</value>
-  </data>
-  <data name="ModTrust_IssuerLabel" xml:space="preserve">
-    <value>Penerbit</value>
-  </data>
-  <data name="ModTrust_MachineAlreadyCoversUser" xml:space="preserve">
-    <value>Kepercayaan tingkat komputer sudah terpasang dan mencakup pengguna saat ini; tidak perlu dipasang per pengguna</value>
-  </data>
-  <data name="ModTrust_Manifest_HashMismatch" xml:space="preserve">
-    <value>Hash konten manifes tidak cocok dengan amplop tanda tangan</value>
-  </data>
-  <data name="ModTrust_Manifest_InvalidEnvelope" xml:space="preserve">
-    <value>Gagal mengurai amplop tanda tangan</value>
-  </data>
-  <data name="ModTrust_Manifest_NotRsa" xml:space="preserve">
-    <value>Sertifikat penanda tangan tidak menggunakan kunci publik RSA</value>
-  </data>
-  <data name="ModTrust_Manifest_SigVerifyFailed" xml:space="preserve">
-    <value>Verifikasi tanda tangan manifes gagal</value>
-  </data>
-  <data name="ModTrust_Manifest_ThumbprintMismatch" xml:space="preserve">
-    <value>Sidik jari penanda tangan tidak cocok dengan deklarasi manifes</value>
-  </data>
-  <data name="ModTrust_Manifest_UnsupportedAlg_Format" xml:space="preserve">
-    <value>Algoritma tanda tangan tidak didukung: {0}</value>
-  </data>
-  <data name="ModTrust_Manifest_VerifyException_Format" xml:space="preserve">
-    <value>Kesalahan verifikasi tanda tangan manifes: {0}</value>
-  </data>
-  <data name="ModTrust_NoMachineCertToUninstall" xml:space="preserve">
-    <value>Tidak ada sertifikat yang dipasang oleh aplikasi ini di penyimpanan komputer</value>
-  </data>
-  <data name="ModTrust_NoPinnedRoot" xml:space="preserve">
-    <value>Aplikasi tidak menyertakan sertifikat akar tersemat (Assets/Trust/ModsRootCA.cer); paket kepercayaan tidak dapat diverifikasi</value>
-  </data>
-  <data name="ModTrust_NoUserCertToUninstall" xml:space="preserve">
-    <value>Tidak ada sertifikat yang dipasang oleh aplikasi ini di penyimpanan pengguna saat ini</value>
-  </data>
-  <data name="ModTrust_NoVerifiedPkg" xml:space="preserve">
-    <value>Tidak ada paket kepercayaan yang lolos verifikasi</value>
-  </data>
-  <data name="ModTrust_OpCompleted" xml:space="preserve">
-    <value>Operasi selesai</value>
-  </data>
-  <data name="ModTrust_Pkg_IssuingThumbprintMismatch" xml:space="preserve">
-    <value>Sidik jari sertifikat penerbit tidak cocok dengan manifes</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestEmpty" xml:space="preserve">
-    <value>Manifes kepercayaan kosong</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestInvalidJson_Format" xml:space="preserve">
-    <value>Manifes bukan JSON yang valid: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestSigInvalid_Format" xml:space="preserve">
-    <value>Tanda tangan manifes tidak valid: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_NoSignerCert" xml:space="preserve">
-    <value>Sertifikat penanda tangan manifes tidak disediakan</value>
-  </data>
-  <data name="ModTrust_Pkg_RootHasPrivateKey" xml:space="preserve">
-    <value>Sertifikat akar dalam paket kepercayaan berisi kunci privat; ditolak</value>
-  </data>
-  <data name="ModTrust_Pkg_RootNotSelfSigned" xml:space="preserve">
-    <value>Sertifikat akar bukan sertifikat yang ditandatangani sendiri</value>
-  </data>
-  <data name="ModTrust_Pkg_RootThumbprintMismatch" xml:space="preserve">
-    <value>Sidik jari sertifikat akar tidak cocok dengan manifes</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerNotChained" xml:space="preserve">
-    <value>Sertifikat penanda tangan manifes tidak berantai ke akar paket kepercayaan ini</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerThumbprintMismatch" xml:space="preserve">
-    <value>Sidik jari sertifikat penanda tangan manifes tidak cocok dengan manifes</value>
-  </data>
-  <data name="ModTrust_PkgRootMismatch_Format" xml:space="preserve">
-    <value>Sertifikat akar paket kepercayaan tidak cocok dengan akar tersemat ({0}); ditolak</value>
-  </data>
-  <data name="ModTrust_PkgVerifyFailed_Format" xml:space="preserve">
-    <value>Verifikasi paket kepercayaan gagal ({0}): {1}</value>
-  </data>
-  <data name="ModTrust_Policy_AnyEku" xml:space="preserve">
-    <value>Sertifikat mengandung OID anyExtendedKeyUsage</value>
-  </data>
-  <data name="ModTrust_Policy_CabForumOid_Format" xml:space="preserve">
-    <value>Sertifikat mengandung OID kebijakan CA/Browser Forum ({0}, mencakup kebijakan EV)</value>
-  </data>
-  <data name="ModTrust_Policy_IsCa" xml:space="preserve">
-    <value>Sertifikat penanda tangan adalah sertifikat CA</value>
-  </data>
-  <data name="ModTrust_Policy_KeyCertSign" xml:space="preserve">
-    <value>Sertifikat mengandung penggunaan kunci keyCertSign</value>
-  </data>
-  <data name="ModTrust_Policy_NoDigitalSig" xml:space="preserve">
-    <value>Sertifikat tidak memiliki penggunaan kunci digitalSignature</value>
-  </data>
-  <data name="ModTrust_Policy_NoEku" xml:space="preserve">
-    <value>Sertifikat tidak memiliki ekstensi Extended Key Usage (EKU)</value>
-  </data>
-  <data name="ModTrust_Policy_NonCodeEku_Format" xml:space="preserve">
-    <value>Sertifikat mengandung EKU non-penandatanganan kode ({0})</value>
-  </data>
-  <data name="ModTrust_Policy_ValidityExceeded_Format" xml:space="preserve">
-    <value>Masa berlaku sertifikat {0:F0} hari melebihi batas kebijakan {1} hari</value>
-  </data>
-  <data name="ModTrust_ReasonFailed_Format" xml:space="preserve">
-    <value>Tanda tangan gagal verifikasi kepercayaan platform: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableEnforce" xml:space="preserve">
-    <value>Paket kepercayaan tidak tersedia; mode ketat menolak memuat file yang tidak terverifikasi</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableWarn" xml:space="preserve">
-    <value>Paket kepercayaan tidak tersedia; dilaporkan tanpa memblokir</value>
-  </data>
-  <data name="ModTrust_ReasonPolicyViolation_Format" xml:space="preserve">
-    <value>Sertifikat penanda tangan melanggar kebijakan platform (hanya sertifikat penandatanganan kode dasar): {0}</value>
-  </data>
-  <data name="ModTrust_ReasonRevoked_Format" xml:space="preserve">
-    <value>Sertifikat penanda tangan dicabut oleh platform: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonSkipped" xml:space="preserve">
-    <value>Pemeriksaan kepercayaan dinonaktifkan</value>
-  </data>
-  <data name="ModTrust_ReasonTampered" xml:space="preserve">
-    <value>Tanda tangan tidak cocok dengan konten file; file mungkin telah diubah</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedAllowlisted_Format" xml:space="preserve">
-    <value>Tercantum dalam daftar izin kepercayaan platform: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedPlatform_Format" xml:space="preserve">
-    <value>Ditandatangani oleh CA penandatanganan kode FufuLauncher: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonUnsigned" xml:space="preserve">
-    <value>Tidak bertanda tangan: penerbit tidak dapat diverifikasi</value>
-  </data>
-  <data name="ModTrust_ReviewTitle" xml:space="preserve">
-    <value>Verifikasi Sertifikat Platform</value>
-  </data>
-  <data name="ModTrust_RootCertLabel" xml:space="preserve">
-    <value>Sertifikat Akar Platform</value>
-  </data>
-  <data name="ModTrust_SignerIdSuffix_Format" xml:space="preserve">
-    <value> (ID penanda tangan {0})</value>
-  </data>
-  <data name="ModTrust_SubjectLabel" xml:space="preserve">
-    <value>Subjek</value>
-  </data>
-  <data name="ModTrust_SyncFailed_Format" xml:space="preserve">
-    <value>Sinkronisasi gagal: {0}</value>
-  </data>
-  <data name="ModTrust_SyncHashMismatch_Format" xml:space="preserve">
-    <value>Hash tidak cocok untuk file {0} (diharapkan {1}, diterima {2}); sinkronisasi ditolak</value>
-  </data>
-  <data name="ModTrust_SyncIllegalFilename" xml:space="preserve">
-    <value>Endpoint sinkronisasi mengembalikan nama file ilegal; dibatalkan</value>
-  </data>
-  <data name="ModTrust_SyncInvalidIndex" xml:space="preserve">
-    <value>Endpoint sinkronisasi tidak mengembalikan manifes file yang valid</value>
-  </data>
-  <data name="ModTrust_SyncNoPinnedRoot" xml:space="preserve">
-    <value>Aplikasi tidak menyertakan sertifikat akar tersemat (Assets/Trust/ModsRootCA.cer); menolak paket kepercayaan jaringan</value>
-  </data>
-  <data name="ModTrust_SyncRootMismatch" xml:space="preserve">
-    <value>Akar paket kepercayaan yang disinkronkan tidak cocok dengan akar tersemat aplikasi; ditolak (pembaruan klien mungkin diperlukan)</value>
-  </data>
-  <data name="ModTrust_SyncUpdated_Format" xml:space="preserve">
-    <value>Paket kepercayaan diperbarui (rilis {0}, {1} dicabut)</value>
-  </data>
-  <data name="ModTrust_ThumbprintSha256" xml:space="preserve">
-    <value>Sidik Jari SHA-256</value>
-  </data>
-  <data name="ModTrust_UninstallAction" xml:space="preserve">
-    <value>Copot</value>
-  </data>
-  <data name="ModTrust_UninstallCertTitle" xml:space="preserve">
-    <value>Copot Sertifikat Platform</value>
-  </data>
-  <data name="ModTrust_UninstallFailedMsg_Format" xml:space="preserve">
-    <value>Pencopotan gagal: {0}</value>
-  </data>
-  <data name="ModTrust_UninstallFromMachine" xml:space="preserve">
-    <value>Kepercayaan pengguna saat ini disediakan oleh pemasangan tingkat komputer; copot dari cakupan komputer</value>
-  </data>
-  <data name="ModTrust_UninstallPkgUnavailable" xml:space="preserve">
-    <value>Paket kepercayaan tidak tersedia; tidak dapat menemukan sertifikat untuk dicopot</value>
-  </data>
-  <data name="ModTrust_UnknownAction_Format" xml:space="preserve">
-    <value>Tindakan tidak diketahui: {0}</value>
-  </data>
-  <data name="ModTrust_UnsignedMarker" xml:space="preserve">
-    <value>(tidak bertanda tangan)</value>
-  </data>
-  <data name="ModTrust_ValidUntil" xml:space="preserve">
-    <value>Berlaku Hingga</value>
-  </data>
-  <data name="ModTrust_Verify_Allowlisted" xml:space="preserve">
-    <value>Sidik jari cocok dengan daftar izin tambahan dalam manifes kepercayaan</value>
-  </data>
-  <data name="ModTrust_Verify_BadDigest" xml:space="preserve">
-    <value>Tanda tangan tidak cocok dengan konten file (file mungkin telah diubah)</value>
-  </data>
-  <data name="ModTrust_Verify_ChainIncomplete_Format" xml:space="preserve">
-    <value>Rantai sertifikat tidak mencapai sertifikat akar platform: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_Compliant" xml:space="preserve">
-    <value>Diterbitkan oleh CA penandatanganan kode platform dan mematuhi kebijakan</value>
-  </data>
-  <data name="ModTrust_Verify_NoOsChain" xml:space="preserve">
-    <value>Rantai kepercayaan OS tidak terbentuk (sertifikat akar belum terpasang); diverifikasi terhadap sertifikat akar platform sebagai gantinya</value>
-  </data>
-  <data name="ModTrust_Verify_Revoked" xml:space="preserve">
-    <value>Sertifikat dicabut oleh platform</value>
-  </data>
-  <data name="ModTrust_Verify_SignerId_Format" xml:space="preserve">
-    <value>ID Penanda Tangan: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_WinTrustFailed_Format" xml:space="preserve">
-    <value>Verifikasi tanda tangan gagal (WinVerifyTrust=0x{0:X8})</value>
-  </data>
   <data name="Passport_ParseResponseFailed" xml:space="preserve">
     <value>Gagal mengurai respons</value>
   </data>
@@ -13256,12 +12648,6 @@ Pengguna Global tetap dapat mengimpor riwayat permohonan melalui "Ambil via URL"
   </data>
   <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
     <value>{0} berhasil dipasang!</value>
-  </data>
-  <data name="PluginSettings_InstallSig" xml:space="preserve">
-    <value>Pasang Sertifikat</value>
-  </data>
-  <data name="PluginSettings_InstallSigTooltip" xml:space="preserve">
-    <value>Pasang sertifikat penandatanganan kode platform (dapat dicopot kapan saja di Pengaturan)</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>Anda hanya dapat menyematkan hingga 5 preset</value>
@@ -13305,7 +12691,7 @@ Lanjutkan ke halaman proyek?</value>
     <value>Lihat status operasional seluruh layanan di status.fu1.fun</value>
   </data>
   <data name="StarPrompt_Title" xml:space="preserve">
-    <value>Dukung FufuLauncher</value>
+    <value>Dukung FocalorsLauncher</value>
   </data>
   <data name="Startup_ErrOpenRegistryKey" xml:space="preserve">
     <value>Tidak dapat membuka kunci registri startup</value>

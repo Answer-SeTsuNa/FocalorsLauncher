@@ -6,6 +6,7 @@ Licensed under the MIT License.
 using Microsoft.UI.Xaml;
 using Windows.System;
 using FufuLauncher.Constants;
+using FufuLauncher.Helpers;
 
 namespace FufuLauncher.Views;
 
@@ -18,7 +19,9 @@ public sealed partial class FeedbackWindow : Window
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
 
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(600, 450));
+        Title = "FeedbackWindow_Title".GetLocalized();
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets/WindowIcon.ico"));
+        WindowManagerHelper.PlaceOnOwnerDisplay(AppWindow, App.MainWindow, 540, 360);
     }
 
     private async void OnFeatureRequestClick(object sender, RoutedEventArgs e)

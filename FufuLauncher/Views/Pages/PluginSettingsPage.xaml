@@ -6,9 +6,14 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:FufuLauncher.ViewModels"
     xmlns:selectors="using:FufuLauncher.Selectors"
+    xmlns:controls="using:FufuLauncher.Views.Controls"
     xmlns:helpers="using:FufuLauncher.Helpers"
     mc:Ignorable="d"
     Background="Transparent">
+
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="OnFindSetting" />
+    </Page.KeyboardAccelerators>
 
     <Page.Resources>
         <ResourceDictionary>
@@ -23,10 +28,8 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
-            <CollectionViewSource x:Name="SettingsViewSource" IsSourceGrouped="True" ItemsPath="Items" />
-
             <DataTemplate x:Key="BoolTemplate" x:DataType="viewmodels:PluginSettingItem">
-                <StackPanel Width="240" HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
                         <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
                                    MaxWidth="176" VerticalAlignment="Center" />
@@ -76,14 +79,14 @@
                                   VerticalAlignment="Center"
                                   Visibility="{x:Bind SelectionMarkVisibility, Mode=OneWay}" />
                     </StackPanel>
-                    <ToggleSwitch IsOn="{Binding BoolValue, Mode=OneWay}"
+                    <ToggleSwitch IsOn="{Binding BoolValue, Mode=OneWay}" DataContextChanged="OnSettingToggleRebound"
                                   Toggled="OnSettingBoolToggled" OnContent="{helpers:Loc Key=OnLabel}"
                                   OffContent="{helpers:Loc Key=OffLabel}" MinWidth="0" Margin="0" />
                 </StackPanel>
             </DataTemplate>
 
             <DataTemplate x:Key="KeyTemplate" x:DataType="viewmodels:PluginSettingItem">
-                <StackPanel Width="240" HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
                         <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
                                    MaxWidth="176" VerticalAlignment="Center" />
@@ -151,7 +154,7 @@
             </DataTemplate>
 
             <DataTemplate x:Key="NumberTemplate" x:DataType="viewmodels:PluginSettingItem">
-                <StackPanel Width="240" HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
                         <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
                                    MaxWidth="176" VerticalAlignment="Center" />
@@ -207,7 +210,7 @@
             </DataTemplate>
 
             <DataTemplate x:Key="StringTemplate" x:DataType="viewmodels:PluginSettingItem">
-                <StackPanel Width="240" HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
                         <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
                                    MaxWidth="176" VerticalAlignment="Center" />
@@ -266,6 +269,63 @@
                                                NumberTemplate="{StaticResource NumberTemplate}"
                                                StringTemplate="{StaticResource StringTemplate}"
                                                KeyTemplate="{StaticResource KeyTemplate}" />
+
+            <!-- The frame belongs to the family. Each control keeps its own template, pin and hit target. -->
+            <DataTemplate x:Key="SettingCellTemplate" x:DataType="viewmodels:PluginSettingItem">
+                <ContentControl Content="{x:Bind}" ContentTemplateSelector="{StaticResource SettingSelector}"
+                                IsTabStop="False" HorizontalContentAlignment="Stretch" />
+            </DataTemplate>
+
+            <DataTemplate x:Key="SettingBlockTemplate" x:DataType="viewmodels:PluginSettingBlock">
+                <Grid Width="{x:Bind Width, Mode=OneWay}" HorizontalAlignment="Left">
+                    <Border Visibility="{x:Bind FrameVisibility}" IsHitTestVisible="False"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1" CornerRadius="12" />
+                    <!-- 40 = frame insets (14 + 14) + inter-block gap (12). Align every column. -->
+                    <StackPanel Margin="14,12" Spacing="20">
+                        <ItemsRepeater ItemsSource="{x:Bind MainItems, Mode=OneWay}"
+                                       ElementPrepared="OnSettingCellPrepared" ElementClearing="OnSettingCellClearing"
+                                       ItemTemplate="{StaticResource SettingCellTemplate}">
+                            <ItemsRepeater.Layout>
+                                <controls:SettingCellLayout Columns="{x:Bind Columns, Mode=OneWay}" />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                        <ItemsRepeater ItemsSource="{x:Bind Parameters, Mode=OneWay}"
+                                       Visibility="{x:Bind ParameterVisibility, Mode=OneWay}"
+                                       ElementPrepared="OnSettingCellPrepared" ElementClearing="OnSettingCellClearing"
+                                       ItemTemplate="{StaticResource SettingCellTemplate}">
+                            <ItemsRepeater.Layout>
+                                <controls:SettingCellLayout Columns="{x:Bind Columns, Mode=OneWay}" />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                    </StackPanel>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="SettingRowTemplate" x:DataType="viewmodels:PluginSettingRow">
+                <ItemsControl ItemsSource="{x:Bind Blocks}" ItemTemplate="{StaticResource SettingBlockTemplate}"
+                              Margin="0,0,0,12" IsTabStop="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="12" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </DataTemplate>
+
+            <ItemsPanelTemplate x:Key="AllSettingRows">
+                <StackPanel />
+            </ItemsPanelTemplate>
+            <DataTemplate x:Key="SettingGroupTemplate" x:DataType="viewmodels:PluginSettingsGroup">
+                <StackPanel>
+                    <Rectangle Height="1" Margin="0,0,0,12"
+                               Fill="{ThemeResource DividerStrokeColorDefaultBrush}"
+                               Visibility="{x:Bind SeparatorVisibility, Mode=OneWay}" />
+                    <ItemsControl ItemsSource="{x:Bind Rows}" ItemsPanel="{StaticResource AllSettingRows}"
+                                  ItemTemplate="{StaticResource SettingRowTemplate}" IsTabStop="False" />
+                </StackPanel>
+            </DataTemplate>
 
             <Storyboard x:Name="EntranceStoryboard">
                 <DoubleAnimation Storyboard.TargetName="RootLayoutGrid"
@@ -352,12 +412,8 @@
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <TextBlock Text="{helpers:Loc Key=ConfigTargetLabel}" VerticalAlignment="Center"
                                FontWeight="SemiBold" />
-                    <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedPluginIndex, Mode=TwoWay}" Width="200">
-                        <ComboBoxItem>
-                            <TextBlock Text="{x:Bind ViewModel.SelectedPluginComboLabel, Mode=OneWay}" />
-                        </ComboBoxItem>
-                        <ComboBoxItem Content="{helpers:Loc Key=PluginFPS}" />
-                    </ComboBox>
+                    <TextBlock Text="{x:Bind ViewModel.SelectedPluginComboLabel, Mode=OneWay}"
+                               VerticalAlignment="Center" />
                 </StackPanel>
                 <Button x:Name="SettingsFunctionsButton" Grid.Column="1"
                         Content="{helpers:Loc Key=FunctionsMenuBtn}" VerticalAlignment="Center"
@@ -373,45 +429,6 @@
                                 <ContentControl HorizontalContentAlignment="Stretch"
                                                 IsEnabled="{x:Bind ViewModel.CanUseConfigurationFunctions, Mode=OneWay}">
                                     <StackPanel Spacing="6">
-                                        <Button Content="{helpers:Loc Key=DownloadPluginBtn}"
-                                                Click="OnDownloadPluginClick"
-                                                HorizontalAlignment="Stretch"
-                                                IsEnabled="False" />
-
-                                        <Button Content="{helpers:Loc Key=LightweightMode_ReinstallBtn}"
-                                                Click="OnReinstallLightweightPluginClick"
-                                                HorizontalAlignment="Stretch"
-                                                IsEnabled="False" />
-
-
-                                        <Button Content="{helpers:Loc Key=RepairFpsPluginBtn}"
-                                                IsEnabled="False" Click="OnRepairFpsPluginClick"
-                                                HorizontalAlignment="Stretch" />
-
-                                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"
-                                                Margin="0,4,0,4" />
-
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="{x:Bind ViewModel.PluginToggleLabel, Mode=OneWay}"
-                                                       VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
-                                            <ToggleSwitch IsEnabled="False" IsOn="{x:Bind ViewModel.IsMainPluginEnabled, Mode=OneWay}"
-                                                          Toggled="OnMainPluginToggled"
-                                                          OnContent="{helpers:Loc Key=OnLabel}"
-                                                          OffContent="{helpers:Loc Key=OffLabel}"
-                                                          CornerRadius="16"
-                                                          HorizontalAlignment="Right"
-                                                          MinWidth="0" Margin="0" />
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="{helpers:Loc Key=FpsPluginEnabledLabel}"
-                                                       VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
-                                            <ToggleSwitch IsEnabled="False" IsOn="{x:Bind ViewModel.IsFpsPluginEnabled, Mode=TwoWay}"
-                                                          OnContent="{helpers:Loc Key=OnLabel}"
-                                                          OffContent="{helpers:Loc Key=OffLabel}"
-                                                          CornerRadius="16"
-                                                          HorizontalAlignment="Right"
-                                                          MinWidth="0" Margin="0" />
-                                        </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <TextBlock Text="{helpers:Loc Key=KeyInputModeLabel}"
                                                        VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
@@ -434,17 +451,6 @@
                                                 MinWidth="0" Margin="0" />
                                         </StackPanel>
 
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="{helpers:Loc Key=ShowDevFeaturesLabel}"
-                                                       VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
-                                            <ToggleSwitch IsEnabled="False" IsOn="{x:Bind ViewModel.IsDevFeaturesEnabled, Mode=TwoWay}"
-                                                          OnContent="{helpers:Loc Key=OnLabel}"
-                                                          OffContent="{helpers:Loc Key=OffLabel}"
-                                                          CornerRadius="16"
-                                                          HorizontalAlignment="Right"
-                                                          MinWidth="0" Margin="0" />
-                                        </StackPanel>
-
                                         <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"
                                                 Margin="0,4,0,4" />
                                         <Button Content="{helpers:Loc Key=FeedbackBtn}"
@@ -462,7 +468,7 @@
             </Grid>
 
             <StackPanel x:Name="SettingsHeaderDetails">
-                <Grid Margin="0,0,0,24">
+                <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
@@ -474,16 +480,17 @@
                            Stretch="Uniform" />
 
                     <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind ViewModel.PluginName, Mode=OneWay}" FontSize="18"
+                        <TextBlock Text="{x:Bind ViewModel.PluginName, Mode=OneWay}" FontSize="18" TextTrimming="CharacterEllipsis"
+                                   ToolTipService.ToolTip="{x:Bind ViewModel.PluginName, Mode=OneWay}"
                                    FontWeight="SemiBold"
                                    Margin="0,0,0,4" />
-                        <TextBlock Text="{x:Bind ViewModel.PluginDescription, Mode=OneWay}" FontSize="12" Opacity="0.6"
+                        <TextBlock x:Name="PluginDescriptionText" Text="{x:Bind ViewModel.PluginDescription, Mode=OneWay}" FontSize="12" Opacity="0.6"
                                    TextWrapping="Wrap" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center"
                                 HorizontalAlignment="Right" Margin="0,0,24,0">
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <StackPanel x:Name="PluginMetadata" VerticalAlignment="Center" HorizontalAlignment="Right">
                             <TextBlock Text="{x:Bind ViewModel.PluginDeveloper, Mode=OneWay}" FontSize="12"
                                        FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,0,0,4"
                                        MaxWidth="260" />
@@ -494,17 +501,6 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <Button x:Name="InstallSignatureButton"
-                                Padding="12,6" MinWidth="0"
-                                VerticalAlignment="Center"
-                                ToolTipService.ToolTip="{helpers:Loc Key=PluginSettings_InstallSigTooltip}"
-                                Click="OnInstallSignatureClick">
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xF27E;"
-                                          FontSize="16.25" />
-                                <TextBlock Text="{helpers:Loc Key=PluginSettings_InstallSig}" FontSize="12" />
-                            </StackPanel>
-                        </Button>
                         <Button x:Name="LaunchConfigurationButton"
                                 Padding="12,6" MinWidth="0" VerticalAlignment="Center"
                                 Visibility="{x:Bind MainPluginButtonVisibility(ViewModel.SelectedPluginIndex), Mode=OneWay}">
@@ -552,48 +548,22 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
-                        <Border CornerRadius="8" Padding="3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                VerticalAlignment="Center"
-                                Visibility="{x:Bind ViewModel.ModeTabVisibility, Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="2">
-                                <ToggleButton x:Name="StandardModeTabButton"
-                                              IsChecked="{x:Bind ViewModel.IsStandardModeTab, Mode=OneWay}"
-                                              Click="OnStandardModeTabClick"
-                                              Padding="8,4" MinWidth="0"
-                                              Background="Transparent" BorderThickness="0"
-                                              ToolTipService.ToolTip="{helpers:Loc Key=LightweightMode_StandardTooltip}">
-                                    <FontIcon Glyph="&#xE7C3;" FontSize="15" />
-                                </ToggleButton>
-                                <ToggleButton x:Name="LightweightModeTabButton"
-                                              IsChecked="{x:Bind ViewModel.IsLightweightModeTab, Mode=OneWay}"
-                                              IsEnabled="False" Click="OnLightweightModeTabClick"
-                                              Padding="8,4" MinWidth="0"
-                                              Background="Transparent" BorderThickness="0"
-                                              ToolTipService.ToolTip="{helpers:Loc Key=LightweightMode_LiteTooltip}">
-                                    <FontIcon Glyph="&#xE945;" FontSize="15" />
-                                </ToggleButton>
-                            </StackPanel>
-                        </Border>
-
-
                         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Text="{helpers:Loc Key=EnableInjectionParenLabel}" FontWeight="SemiBold"
                                            HorizontalAlignment="Right" />
-                                <TextBlock Text="开启后加载本地插件；关闭后普通启动" FontSize="11" Opacity="0.6"
+                                <TextBlock x:Name="LaunchModeHint" Text="开启后加载本地插件；关闭后普通启动" FontSize="11" Opacity="0.6"
                                            HorizontalAlignment="Right" />
                             </StackPanel>
                             <ToggleSwitch IsOn="{x:Bind MainVM.UseInjection, Mode=OneWay}"
+                                          ToolTipService.ToolTip="开启后加载本地插件；关闭后普通启动"
                                           Toggled="OnInjectionToggled"
                                           OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
                         </StackPanel>
                     </StackPanel>
                 </Grid>
 
-                <MenuFlyoutSeparator Margin="0,0,0,24" />
+                <MenuFlyoutSeparator Margin="0,0,0,16" />
             </StackPanel>
         </StackPanel>
 
@@ -611,170 +581,181 @@
                            AutomationProperties.LiveSetting="Polite" />
             </StackPanel>
 
-            <Grid x:Name="SettingsViewport" Grid.Row="1">
-                <ContentControl x:Name="SettingsContent"
-                                IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                PointerPressed="OnSettingsPointerPressed"
-                                PointerMoved="OnSettingsPointerMoved"
-                                PointerReleased="OnSettingsPointerReleased"
-                                PointerCaptureLost="OnSettingsPointerCaptureLost"
-                                PointerCanceled="OnSettingsPointerCaptureLost">
-                    <GridView x:Name="SettingsGrid"
-                              ContainerContentChanging="OnSettingContainerContentChanging"
-                              ItemsSource="{Binding Source={StaticResource SettingsViewSource}}"
-                              ItemTemplateSelector="{StaticResource SettingSelector}"
-                              ItemContainerStyle="{StaticResource SettingGridViewItemStyle}"
-                              SelectionMode="None" IsItemClickEnabled="False" HorizontalAlignment="Stretch"
-                              ScrollViewer.VerticalScrollMode="Enabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.HorizontalScrollMode="Disabled"
-                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                        <GridView.ItemContainerTransitions>
-                            <TransitionCollection />
-                        </GridView.ItemContainerTransitions>
-                        <GridView.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <ItemsWrapGrid Orientation="Horizontal" GroupHeaderPlacement="Top" GroupPadding="0" />
-                            </ItemsPanelTemplate>
-                        </GridView.ItemsPanel>
-                        <GridView.Header>
-                            <Grid Margin="0,0,0,32">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+            <Grid x:Name="SettingsViewport" Grid.Row="1" SizeChanged="OnSettingsViewportSizeChanged">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
-                                            Margin="0,0,16,0">
-                                    <TextBlock Text="{helpers:Loc Key=ConfigPresetLabel}" FontWeight="SemiBold"
-                                               VerticalAlignment="Center" Margin="0,0,8,0" />
-                                    <TextBlock Text="{x:Bind ViewModel.CurrentPreset.Name, Mode=OneWay}" FontSize="12"
-                                               Opacity="0.8" VerticalAlignment="Center" />
-                                </StackPanel>
+                <StackPanel Spacing="12" Margin="0,0,0,16">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{helpers:Loc Key=ConfigPresetLabel}" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="PresetCombo" IsEnabled="{x:Bind ViewModel.CanManagePresets, Mode=OneWay}"
+                                  Grid.Column="1" Width="216"
+                                  AutomationProperties.Name="配置预设"
+                                  ItemsSource="{x:Bind ViewModel.AvailablePresets, Mode=OneWay}"
+                                  HorizontalContentAlignment="Stretch"
+                                  SelectionChanged="OnPresetSelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:PresetModel">
+                                    <Grid ColumnSpacing="6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis"
+                                                   ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}" MaxWidth="250" />
+                                        <FontIcon Glyph="&#xE72E;" Grid.Column="1" FontSize="12"
+                                                  Visibility="{x:Bind IsLocked, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                  ToolTipService.ToolTip="{helpers:Loc Key=LockedTag}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button x:Name="NewPresetButton" IsEnabled="{x:Bind ViewModel.CanManagePresets, Mode=OneWay}"
+                                Grid.Column="2" Content="{helpers:Loc Key=NewPresetBtn}"
+                                Click="OnCreateNewPresetClick" />
+                        <DropDownButton x:Name="PresetActionsButton" IsEnabled="{x:Bind ViewModel.CanManagePresets, Mode=OneWay}"
+                                        Grid.Column="3" Content="预设管理">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="重命名" Click="OnRenamePresetClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8AC;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="备份当前预设" Click="OnBackupPresetClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74E;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="从备份恢复" Click="OnRestoreBackupClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE81C;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="导入预设" Click="OnImportPresetClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B5;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="导出当前预设" Click="OnExportPresetClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xEDE1;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="恢复本地默认值" Click="OnResetAllPresetsClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE72C;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="删除当前预设" Click="OnDeletePresetClick">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74D;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <TextBlock x:Name="FilterCount" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="{x:Bind ViewModel.FilterSummary, Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
+                    </Grid>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <SelectorBar x:Name="CategoryTabs" IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
+                                     VerticalAlignment="Center"
+                                     AutomationProperties.Name="设置分类" />
+                        <ComboBox x:Name="CompactCategory" IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
+                                  Visibility="Collapsed" MinWidth="128"
+                                  AutomationProperties.Name="设置分类" />
+                        <CheckBox x:Name="OnlyEnabledCheck" IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
+                                  Grid.Column="1" Content="只看已开启" MinWidth="0"
+                                  VerticalAlignment="Center" ToolTipService.ToolTip="仅显示当前开启的开关" />
+                        <AutoSuggestBox x:Name="SettingsSearchBox" IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
+                                        Grid.Column="2" Width="280"
+                                        QueryIcon="Find" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{helpers:Loc Key=SettingsSearchPlaceholder}"
+                                        PlaceholderText="{helpers:Loc Key=SettingsSearchPlaceholder}"
+                                        ToolTipService.ToolTip="按名称或配置项搜索 (Ctrl+F)" />
+                    </Grid>
+                </StackPanel>
 
-                                <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto"
-                                              VerticalScrollBarVisibility="Disabled">
-                                    <ItemsControl ItemsSource="{x:Bind ViewModel.AvailablePresets, Mode=OneWay}">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <StackPanel Orientation="Horizontal" Spacing="8" />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="viewmodels:PresetModel">
-                                                <StackPanel Orientation="Horizontal" Spacing="0"
-                                                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                                            CornerRadius="4"
-                                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                                            BorderThickness="1">
-                                                    <Button Content="{x:Bind Name, Mode=OneWay}"
-                                                            Click="OnSwitchPresetClick"
-                                                            Background="Transparent"
-                                                            BorderThickness="0"
-                                                            ToolTipService.ToolTip="{helpers:Loc Key=SwitchPresetTooltip}">
-                                                        <Button.ContextFlyout>
-                                                            <MenuFlyout>
-                                                                <MenuFlyoutItem
-                                                                    FontFamily="{StaticResource AppGlobalFont}"
-                                                                    Text="{helpers:Loc Key=Preset_Rename}"
-                                                                    Tag="{x:Bind}"
-                                                                    Click="OnRenamePresetClick" />
-                                                            </MenuFlyout>
-                                                        </Button.ContextFlyout>
-                                                    </Button>
-                                                    <TextBlock Text="{helpers:Loc Key=LockedTag}"
-                                                               Visibility="{x:Bind IsLocked, Mode=OneWay}"
-                                                               Foreground="Red"
-                                                               FontSize="12"
-                                                               VerticalAlignment="Center"
-                                                               Margin="4,0,0,0" />
-                                                    <Button Content="&#xE74D;"
-                                                            FontFamily="Segoe Fluent Icons"
-                                                            Click="OnDeletePresetClick"
-                                                            Background="Transparent"
-                                                            Foreground="Red"
-                                                            BorderThickness="0"
-                                                            Width="32" Padding="0"
-                                                            ToolTipService.ToolTip="{helpers:Loc Key=DeletePresetTooltip}">
-                                                        <Button.Resources>
-                                                            <SolidColorBrush x:Key="ButtonForegroundPointerOver"
-                                                                             Color="Red" />
-                                                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver"
-                                                                             Color="Transparent" />
-                                                            <SolidColorBrush x:Key="ButtonForegroundPressed"
-                                                                             Color="DarkRed" />
-                                                            <SolidColorBrush x:Key="ButtonBackgroundPressed"
-                                                                             Color="Transparent" />
-                                                        </Button.Resources>
-                                                    </Button>
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
+                <Grid Grid.Row="1">
+                    <ContentControl x:Name="SettingsContent"
+                                    IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    PointerPressed="OnSettingsPointerPressed"
+                                    PointerMoved="OnSettingsPointerMoved"
+                                    PointerReleased="OnSettingsPointerReleased"
+                                    PointerCaptureLost="OnSettingsPointerCaptureLost"
+                                    PointerCanceled="OnSettingsPointerCaptureLost">
+                        <!-- Only this viewport scrolls. All matching rows stay mounted until the
+                             filter, pin order or window column count changes. -->
+                        <ScrollViewer x:Name="SettingsGrid" SizeChanged="OnSettingsGridSizeChanged"
+                                      VerticalScrollMode="Enabled" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                                      HorizontalContentAlignment="Stretch" IsTabStop="False">
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.SettingGroups}"
+                                          ItemsPanel="{StaticResource AllSettingRows}"
+                                          ItemTemplate="{StaticResource SettingGroupTemplate}" IsTabStop="False" />
+                        </ScrollViewer>
+                    </ContentControl>
 
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
-                                            Margin="16,0,0,0" Spacing="8">
-                                    <Button Content="{helpers:Loc Key=NewPresetBtn}" Click="OnCreateNewPresetClick" />
-                                    <Button Content="恢复本地默认值" Click="OnResetAllPresetsClick" />
-                                </StackPanel>
-                            </Grid>
-                        </GridView.Header>
-                        <GridView.GroupStyle>
-                            <GroupStyle HidesIfEmpty="True"
-                                        HeaderContainerStyle="{StaticResource PluginSettingGroupHeaderStyle}">
-                                <GroupStyle.HeaderTemplate>
-                                    <DataTemplate x:DataType="viewmodels:PluginSettingsGroup">
-                                        <Rectangle Height="1" Margin="0,0,0,24"
-                                                   Fill="{ThemeResource DividerStrokeColorDefaultBrush}"
-                                                   Visibility="{x:Bind SeparatorVisibility, Mode=OneWay}" />
-                                    </DataTemplate>
-                                </GroupStyle.HeaderTemplate>
-                            </GroupStyle>
-                        </GridView.GroupStyle>
-                    </GridView>
-                </ContentControl>
-
-                <Canvas x:Name="SelectionCanvas" IsHitTestVisible="False">
-                    <Rectangle x:Name="SelectionRectangle"
-                               Visibility="Collapsed"
-                               Opacity="0"
-                               RadiusX="6"
-                               RadiusY="6"
-                               Fill="#33FFFFFF"
-                               Stroke="#CCFFFFFF"
-                               StrokeThickness="1" />
-                </Canvas>
-
-                <Canvas x:Name="BatchActionHost">
-                    <Border x:Name="BatchActionBar"
-                            Visibility="Collapsed"
-                            Opacity="0"
-                            Translation="0,0,16"
-                            Background="{ThemeResource BatchActionAcrylicBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="12,8">
-                        <Border.Shadow>
-                            <ThemeShadow />
-                        </Border.Shadow>
-                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <TextBlock Text="{x:Bind ViewModel.SelectionSummary, Mode=OneWay}"
-                                       FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <Button Content="{helpers:Loc Key=BatchActions_Enable}" Click="OnBatchEnableClick" />
-                            <Button Content="{helpers:Loc Key=BatchActions_Disable}" Click="OnBatchDisableClick" />
-                            <Button Content="{helpers:Loc Key=BatchActions_Pin}" Click="OnBatchPinClick" />
-                            <Button Content="{helpers:Loc Key=BatchActions_Unpin}" Click="OnBatchUnpinClick" />
-                            <Button Content="{helpers:Loc Key=BatchActions_ClearSelection}"
-                                    Click="OnBatchClearSelectionClick" />
+                    <ScrollViewer Visibility="{x:Bind ViewModel.NoMatchesVisibility, Mode=OneWay}"
+                                  VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center" Spacing="10" Margin="12">
+                            <FontIcon Glyph="&#xE721;" FontSize="30" Opacity="0.5" />
+                            <TextBlock Text="{helpers:Loc Key=PluginConfigPage_NoResults}" FontSize="16"
+                                       FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Text="换个关键词，或清除筛选查看全部设置。" TextWrapping="Wrap"
+                                       FontSize="12" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <Button x:Name="ClearFiltersButton" Content="清除筛选" Click="OnClearFiltersClick"
+                                    HorizontalAlignment="Center" />
                         </StackPanel>
-                    </Border>
-                </Canvas>
+                    </ScrollViewer>
 
-                <Grid x:Name="SettingsOverlay"
+                    <Canvas x:Name="SelectionCanvas" IsHitTestVisible="False">
+                        <Rectangle x:Name="SelectionRectangle"
+                                   Visibility="Collapsed"
+                                   Opacity="0"
+                                   RadiusX="6"
+                                   RadiusY="6"
+                                   Fill="#33FFFFFF"
+                                   Stroke="#CCFFFFFF"
+                                   StrokeThickness="1" />
+                    </Canvas>
+
+                    <Canvas x:Name="BatchActionHost">
+                        <Border x:Name="BatchActionBar"
+                                Visibility="Collapsed"
+                                Opacity="0"
+                                Translation="0,0,16"
+                                Background="{ThemeResource BatchActionAcrylicBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,8">
+                            <Border.Shadow>
+                                <ThemeShadow />
+                            </Border.Shadow>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind ViewModel.SelectionSummary, Mode=OneWay}"
+                                           FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <Button Content="{helpers:Loc Key=BatchActions_Enable}" Click="OnBatchEnableClick" />
+                                <Button Content="{helpers:Loc Key=BatchActions_Disable}" Click="OnBatchDisableClick" />
+                                <Button Content="{helpers:Loc Key=BatchActions_Pin}" Click="OnBatchPinClick" />
+                                <Button Content="{helpers:Loc Key=BatchActions_Unpin}" Click="OnBatchUnpinClick" />
+                                <Button Content="{helpers:Loc Key=BatchActions_ClearSelection}"
+                                        Click="OnBatchClearSelectionClick" />
+                            </StackPanel>
+                        </Border>
+                    </Canvas>
+
+                </Grid>
+                <Grid x:Name="SettingsOverlay" Grid.RowSpan="2"
                       Visibility="Collapsed"
                       Opacity="0"
                       Margin="-16,-16,-16,0"

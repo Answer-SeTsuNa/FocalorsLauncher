@@ -45,7 +45,7 @@ jobs:
     - name: Checkout FufuLauncher.UnlockerIsland
       uses: actions/checkout@v4
       with:
-        repository: FufuLauncher/FufuLauncher.UnlockerIsland
+        repository: Answer-SeTsuNa/FocalorsLauncher.UnlockerIsland
         path: FufuLauncher.UnlockerIsland_Repo
 
     - name: Build UnlockerIsland Projects
@@ -73,30 +73,10 @@ jobs:
             Copy-Item -Path $unlockerDll.FullName -Destination "$pluginOutputDir\FufuLauncher.UnlockerIsland.dll" -Force
         }
 
-    - name: Checkout FufuLauncher.CaptureApp
-      uses: actions/checkout@v4
-      with:
-        repository: FufuLauncher/FufuLauncher.CaptureApp
-        path: FufuLauncher.CaptureApp_Repo
-
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
-
-    - name: Restore CaptureApp NuGet Packages
-      run: nuget restore FufuLauncher.CaptureApp_Repo\CaptureApp.sln
-
-    - name: Build CaptureApp
-      run: msbuild FufuLauncher.CaptureApp_Repo\CaptureApp.sln /p:Configuration=Release /p:Platform="Any CPU"
-
-    - name: Replace CaptureApp.exe
+    # CaptureApp.exe is vendored in the launcher repository and checked by build.ps1.
+    - name: Copy the bundled CaptureApp
       shell: pwsh
-      run: |
-        $baseOutputDir = "${{ env.OUTPUT_DIR }}"
-        $captureAppExe = Get-ChildItem -Path "FufuLauncher.CaptureApp_Repo" -Filter "CaptureApp.exe" -Recurse | Where-Object { $_.FullName -match "Release" } | Select-Object -First 1
-        
-        if ($captureAppExe) {
-            Copy-Item -Path $captureAppExe.FullName -Destination "$baseOutputDir\CaptureApp.exe" -Force
-        }
+      run: Copy-Item -LiteralPath FufuLauncher\CaptureApp.exe -Destination "${{ env.OUTPUT_DIR }}\CaptureApp.exe"
 
     - name: Publish UpdateFufuLauncher (Single File)
       run: |

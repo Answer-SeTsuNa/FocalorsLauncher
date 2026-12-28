@@ -24,7 +24,10 @@ public sealed class CommunityCheckinServiceTests
         using var flow = new Flow(Unsigned, Success);
         var result = await flow.RunAsync();
 
+        Assert.True(result.Success);
         Assert.Equal(1, result.SuccessCount);
+        Assert.Equal(0, result.SkippedCount);
+        Assert.Equal(0, result.FailCount);
         flow.AssertRequests("GET", "POST");
         Assert.Equal("ltuid=123456; ltoken=v2_old_web; account_id=123456; cookie_token=v2_cookie",
             flow.Requests[0].Cookie);
@@ -37,9 +40,18 @@ public sealed class CommunityCheckinServiceTests
         using var flow = new Flow(Signed);
         var result = await flow.RunAsync();
 
-        Assert.Equal(1, result.SkippedCount);
-        Assert.Equal(0, result.FailCount);
+        AssertAlreadySigned(result);
         flow.AssertRequests("GET");
+    }
+
+    [Fact]
+    public async Task AlreadySignedSubmissionCountsAsCompletedWithoutNewSignIn()
+    {
+        using var flow = new Flow(Unsigned, """{"retcode":1008}""");
+        var result = await flow.RunAsync();
+
+        AssertAlreadySigned(result);
+        flow.AssertRequests("GET", "POST");
     }
 
     [Theory]
@@ -57,17 +69,69 @@ public sealed class CommunityCheckinServiceTests
 
     [Theory]
     [InlineData(Signed, 1, 0)]
-    [InlineData(Unsigned, 0, 1)]
     [InlineData("{}", 0, 1)]
-    public async Task RejectedSubmissionRechecksOnceAndDoesNotSubmitAgain(
-        string status, int expectedSkipped, int expectedFailures)
+    public async Task RejectedSubmissionRechecksStatusAndDoesNotSubmitAgain(
+        string status, int expectedSkipped, int expectedPending)
     {
         using var flow = new Flow(Unsigned, Expired, status);
         var result = await flow.RunAsync();
 
+        Assert.Equal(expectedPending == 0, result.Success);
+        Assert.Equal(0, result.SuccessCount);
         Assert.Equal(expectedSkipped, result.SkippedCount);
-        Assert.Equal(expectedFailures, result.FailCount);
-        Assert.Equal(expectedFailures == 0 ? "" : "[-100] CheckinCommunity_LoginRequired", result.Message);
+        Assert.Equal(0, result.FailCount);
+        Assert.Equal(expectedPending, result.PendingCount);
+        Assert.Equal(expectedPending == 0 ? "" : "Checkin_SignNotConfirmed", result.Message);
+        flow.AssertRequests("GET", "POST", "GET");
+    }
+
+    [Fact]
+    public async Task RejectedSubmissionWaitsForEventualCommunityStatus()
+    {
+        using var flow = new Flow(Unsigned, Expired, Unsigned, Signed);
+        var result = await flow.RunAsync();
+
+        AssertAlreadySigned(result);
+        flow.AssertRequests("GET", "POST", "GET", "GET");
+    }
+
+    [Theory]
+    [InlineData(-100, Signed)]
+    [InlineData(10001, Signed)]
+    [InlineData(-100, Unsigned)]
+    [InlineData(10001, Unsigned)]
+    public async Task LoginErrorStopsAfterThirdStatusRead(int code, string finalStatus)
+    {
+        using var flow = new Flow(Unsigned, JsonSerializer.Serialize(new { retcode = code }),
+            Unsigned, Unsigned, finalStatus);
+        var result = await flow.RunAsync();
+
+        if (finalStatus == Signed)
+            AssertAlreadySigned(result);
+        else
+            AssertFailed(result, $"[{code}] CheckinCommunity_LoginRequired");
+        flow.AssertRequests("GET", "POST", "GET", "GET", "GET");
+    }
+
+    [Theory]
+    [InlineData(null, Signed)]
+    [InlineData("not-json", Signed)]
+    [InlineData(null, "{}")]
+    [InlineData("not-json", "{}")]
+    public async Task AmbiguousSubmissionUsesCommunityStatusWithoutResubmission(string? response, string status)
+    {
+        using var flow = new Flow(Unsigned, response, status);
+        var result = await flow.RunAsync();
+
+        if (status == Signed)
+            AssertAlreadySigned(result);
+        else
+        {
+            Assert.False(result.Success);
+            Assert.Equal(1, result.PendingCount);
+            Assert.Equal(0, result.FailCount + result.SkippedCount + result.SuccessCount);
+            Assert.Equal("Checkin_SignNotConfirmed", result.Message);
+        }
         flow.AssertRequests("GET", "POST", "GET");
     }
 
@@ -93,6 +157,7 @@ public sealed class CommunityCheckinServiceTests
         using var flow = new Flow(Unsigned, JsonSerializer.Serialize(new { retcode = code }));
         var result = await flow.RunAsync();
 
+        Assert.False(result.Success);
         Assert.Equal(1, result.FailCount);
         Assert.Contains("CheckinCommunity_VerificationDisabled", result.Message);
         flow.AssertRequests("GET", "POST");
@@ -107,6 +172,25 @@ public sealed class CommunityCheckinServiceTests
         Assert.Equal(1, result.FailCount);
         Assert.Equal("CheckinCommunity_LoginRequired", result.Message);
         flow.AssertRequests("GET");
+    }
+
+    private static void AssertAlreadySigned(CheckinTypeResult result)
+    {
+        Assert.True(result.Success);
+        Assert.Equal(1, result.SkippedCount);
+        Assert.Equal(0, result.SuccessCount);
+        Assert.Equal(0, result.FailCount);
+        Assert.Empty(result.Message);
+        Assert.Empty(result.Details);
+    }
+
+    private static void AssertFailed(CheckinTypeResult result, string message)
+    {
+        Assert.False(result.Success);
+        Assert.Equal(1, result.FailCount);
+        Assert.Equal(0, result.SuccessCount);
+        Assert.Equal(0, result.SkippedCount);
+        Assert.Equal(message, result.Message);
     }
 
     private static AccountContext Identity(string uid = "123456", string app = "v2_old_app", string web = "v2_old_web")

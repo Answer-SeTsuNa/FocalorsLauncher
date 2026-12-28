@@ -51,6 +51,19 @@ Source: "{#PrereqDir}\windowsdesktop-runtime-win-x64.exe"; Flags: dontcopy noenc
 Source: "{#PrereqDir}\vc_redist.x64.exe"; Flags: dontcopy noencryption
 Source: "{#PrereqDir}\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dontcopy noencryption
 
+[InstallDelete]
+; Remove only retired application resources. Do not modify Windows certificate stores.
+Type: files; Name: "{app}\Views\Pages\PluginStorePage.xbf"
+Type: files; Name: "{app}\Views\Windows\PluginInstallWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\DeviceInfoWindow.xbf"
+Type: files; Name: "{app}\Assets\Trust\ModsIntermediateCA.cer"
+Type: files; Name: "{app}\Assets\Trust\ModsManifestSigner.cer"
+Type: files; Name: "{app}\Assets\Trust\ModsRootCA.cer"
+Type: files; Name: "{app}\Assets\Trust\POLICY.txt"
+Type: files; Name: "{app}\Assets\Trust\trust-manifest.json"
+Type: files; Name: "{app}\Assets\Trust\trust-manifest.json.sig"
+Type: dirifempty; Name: "{app}\Assets\Trust"
+
 [Icons]
 Name: "{autodesktop}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
 Name: "{group}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FufuLauncher.exe"; Check: not IsValidationMode
@@ -59,8 +72,31 @@ Name: "{group}\芙卡洛斯启动器"; Filename: "{app}\FufuLauncher.exe"; Worki
 Filename: "{app}\FufuLauncher.exe"; Description: "启动{#AppTitle}"; Flags: nowait postinstall skipifsilent unchecked; Check: not IsValidationMode
 
 [Code]
+#ifdef WithPlugins
+const
+  MainPluginBase = '{app}\Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland';
+#endif
 var
   PrerequisiteRestart: Boolean;
+  MainPluginWasDisabled: Boolean;
+
+function KeepMainPluginDisabled: Boolean;
+begin
+  Result := MainPluginWasDisabled;
+end;
+
+#ifdef WithPlugins
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+  begin
+    { Only retire older copies after installing the signed replacement successfully. }
+    DeleteFile(ExpandConstant(MainPluginBase + '.disabled'));
+    if not MainPluginWasDisabled then
+      DeleteFile(ExpandConstant(MainPluginBase + '.dll.disabled'));
+  end;
+end;
+#endif
 
 function IsValidationMode: Boolean;
 begin
@@ -117,6 +153,10 @@ end;
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
+#ifdef WithPlugins
+  MainPluginWasDisabled := not FileExists(ExpandConstant(MainPluginBase + '.dll')) and
+    (FileExists(ExpandConstant(MainPluginBase + '.dll.disabled')) or FileExists(ExpandConstant(MainPluginBase + '.disabled')));
+#endif
   Log('Prerequisites: DotNet8=' + IntToStr(Ord(HasDotNet8)) + '; VC=' + IntToStr(Ord(HasVC)) + '; WebView2=' + IntToStr(Ord(HasWebView2)));
   if not HasDotNet8 then
     Result := InstallPrerequisite('windowsdesktop-runtime-win-x64.exe', '/install /quiet /norestart', '.NET 8 桌面运行时', True);

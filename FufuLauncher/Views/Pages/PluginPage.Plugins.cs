@@ -6,6 +6,7 @@ Licensed under the MIT License.
 using FufuLauncher.Helpers;
 using FufuLauncher.Models;
 using FufuLauncher.Services;
+using FufuLauncher.Views.Dialogs;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -17,27 +18,86 @@ public sealed partial class PluginPage
 
     private async void OnPluginToggled(object sender, RoutedEventArgs e)
     {
-        if (sender is not ToggleSwitch toggleSwitch || toggleSwitch.Tag is not PluginItem item) return;
+        if (sender is not ToggleSwitch { Tag: PluginItem item } toggleSwitch ||
+            !toggleSwitch.IsLoaded || toggleSwitch.IsOn == item.IsEnabled) return;
 
-        if (toggleSwitch.IsOn != item.IsEnabled)
+        // Keep the switch on the real file state until a requested change succeeds.
+        var enable = toggleSwitch.IsOn;
+        toggleSwitch.IsOn = item.IsEnabled;
+        if (!item.CanManagePlugin || !ViewModel.Plugins.Contains(item)) return;
+        if (!enable)
         {
-            if (toggleSwitch.IsOn &&
+            ViewModel.TogglePlugin(item);
+            await ViewModel.RefreshTrustAsync(item);
+            return;
+        }
+        await ReviewTrustAsync(item, enable: true);
+    }
+
+    private async void OnPluginTrustClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: PluginItem item }) await ReviewTrustAsync(item, enable: false);
+    }
+
+    private bool _reviewingTrust;
+
+    private async Task ReviewTrustAsync(PluginItem item, bool enable)
+    {
+        var path = item.FullPath;
+        bool Current() => IsLoaded && XamlRoot != null && item.FullPath == path && ViewModel.Plugins.Contains(item);
+        if (_reviewingTrust || !Current() || !item.CanManagePlugin) return;
+
+        var revoke = !enable && item.TrustInfo?.State == PluginTrustState.Trusted;
+        _reviewingTrust = true;
+        item.SetTrust(null, checking: true);
+        try
+        {
+            if (enable &&
                 LightweightPluginService.IsMainPluginPackage(Path.GetFileName(item.DirectoryPath), item.FileName) &&
                 App.GetService<ConstraintService>().IsRestricted)
             {
-                toggleSwitch.IsOn = item.IsEnabled;
                 await ShowConstraintBlockedDialogAsync();
                 return;
             }
 
-            if (ViewModel.TogglePluginCommand.CanExecute(item))
+            var info = await Task.Run(() => PluginTrustService.Current.Inspect(path));
+            if (!Current()) return;
+            if (revoke)
             {
-                ViewModel.TogglePluginCommand.Execute(item);
+                if (info.State == PluginTrustState.Trusted &&
+                    await PluginTrustDialog.RevokeAsync(XamlRoot, info, item.DisplayName) &&
+                    Current())
+                {
+                    ViewModel.TogglePlugin(item, forceDisable: true);
+                }
+                return;
             }
-            else
+
+            if (info.State is PluginTrustState.Untrusted or PluginTrustState.Changed)
             {
-                toggleSwitch.IsOn = item.IsEnabled;
+                if (!await PluginTrustDialog.ConfirmAsync(XamlRoot, info, item.DisplayName, item.Developer, enable))
+                    return;
+                if (enable) info = await Task.Run(() => PluginTrustService.Current.Inspect(path));
             }
+            if (!Current()) return;
+            if (enable && !item.IsEnabled)
+            {
+                ViewModel.TogglePlugin(item, info);
+            }
+            else if (info.State is PluginTrustState.Invalid or PluginTrustState.InvalidOfficial)
+            {
+                await PluginTrustDialog.ShowProblemAsync(XamlRoot, "无法启用此插件", info.Message);
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginPage", $"Plugin review interrupted: {ex.GetType().Name}");
+            ViewModel.StatusMessage = "未能完成插件核验。请刷新插件列表后重试。";
+        }
+        finally
+        {
+            _reviewingTrust = false;
+            await ViewModel.RefreshTrustAsync(item);
         }
     }
 
@@ -58,7 +118,7 @@ public sealed partial class PluginPage
 
     private async void OnRenameClick(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuFlyoutItem item && item.Tag is PluginItem pluginItem)
+        if (sender is MenuFlyoutItem item && item.Tag is PluginItem { CanManagePlugin: true } pluginItem)
         {
             var currentFolderName = new DirectoryInfo(pluginItem.DirectoryPath).Name;
 

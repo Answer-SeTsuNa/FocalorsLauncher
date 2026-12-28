@@ -1,7 +1,8 @@
 param(
     [string]$Destination = (Join-Path $PSScriptRoot 'artifacts\desktop'),
     [string]$Cache = '',
-    [string]$Feed = ''
+    [string]$Feed = '',
+    [switch]$WithPlugins
 )
 $ErrorActionPreference = 'Stop'
 $localVersion = & (Join-Path $PSScriptRoot 'ReleaseVersion.ps1')
@@ -23,25 +24,7 @@ function Assert-CaptureBundle([string]$Directory) {
     }
     Write-Output "Verified CaptureApp.exe and original SHA-512 manifest."
 }
-function Assert-LocalTrustAssets([string]$Directory) {
-    $hashes = @{
-        'ModsIntermediateCA.cer' = '2637AC83DD50A333E9A9B594BE0F9C2DF422A4C1D03C26D1970E32B1035213A1'
-        'ModsManifestSigner.cer' = '16FDE43A8F140C8E58B9A1AC3CF37FD5368622B795355AE6B7ED0D07BE542B6E'
-        'ModsRootCA.cer' = 'E11F0D745FDFFC102D791BCF876740835DEA5CBEB68C2218029A27984125F54D'
-        'POLICY.txt' = 'A34667D3D08E34917761DEFCD22F37620AE6A3595AC8CAE6BDB9AA6EAD96BE30'
-        'trust-manifest.json' = 'C0785E15312C08845BED1CB7B94BC9B2B574051A6A08A4F1F85EA2827E61C454'
-        'trust-manifest.json.sig' = '05A4DA6D9E16F9D439117F6668D0AFDB8F3E45E86E2B3D0A963B09C828DDFF88'
-    }
-    foreach ($name in $hashes.Keys) {
-        $file = Join-Path $Directory ("Assets\Trust\" + $name)
-        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $hashes[$name]) {
-            throw "Trust assets changed, check the original bytes and line endings of $name."
-        }
-    }
-    Write-Output 'Verified all six trust package files.'
-}
 $sourceDir = Split-Path $project
-Assert-LocalTrustAssets $sourceDir
 Assert-CaptureBundle $sourceDir
 $common=@("-p:Platform=x64","-p:SelfContained=false","-p:NuGetAudit=false","-r","win-x64","-p:Configuration=Release","-p:DebugType=None","-p:DebugSymbols=false","-p:PathMap=$PSScriptRoot=/_/src")
 $preservedConfigs = @{}
@@ -58,11 +41,6 @@ dotnet build $project --no-restore -c Release @common
 if ($LASTEXITCODE) { throw "Build failed." }
 dotnet publish $project --no-restore --no-build -c Release @common -o $Destination
 if ($LASTEXITCODE) { throw "Publish failed." }
-# A main-only build must not inherit plugin binaries from an earlier full package.
-foreach($stale in @('Launcher.dll','Launcher_2.exe','Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll')) {
-    $stalePath = Join-Path $Destination $stale
-    if (Test-Path -LiteralPath $stalePath -PathType Leaf) { Remove-Item -LiteralPath $stalePath -Force }
-}
 # WinUI publish omits some generated XBF and PRI-related content. Mirror the
 # compiled resources from the same Release build used by the upstream workflow.
 $bin=Join-Path (Split-Path $project) 'bin\x64\Release\net8.0-windows10.0.26100.0\win-x64'
@@ -90,14 +68,31 @@ if (!(Test-Path -LiteralPath $pluginConfig)) {
     New-Item -ItemType Directory -Path (Split-Path $pluginConfig) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $sourceDir 'Plugins\FuFuPlugin\config.ini') -Destination $pluginConfig
 }
-foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\config.ini','Microsoft.UI.Xaml.dll')){
+foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\Help\desktop.md','LocalFiles\CutsceneNames.json','LocalFiles\config.ini','Microsoft.UI.Xaml.dll')){
  if(!(Test-Path -LiteralPath (Join-Path $Destination $n) -PathType Leaf)){ throw "Missing $n" }
 }
 Copy-Item -LiteralPath (Join-Path $sourceDir 'CaptureApp.exe') -Destination $Destination -Force
 Copy-Item -LiteralPath (Join-Path $sourceDir 'Assets\Launcher\hash.txt') -Destination (Join-Path $Destination 'Assets\Launcher\hash.txt') -Force
-Copy-Item -Path (Join-Path $sourceDir 'Assets\Trust\*') -Destination (Join-Path $Destination 'Assets\Trust') -Force
-Assert-LocalTrustAssets $Destination
+# Incremental WinUI builds may still carry retired XBF and certificate resources.
+foreach ($stale in @(
+    'Views\Pages\PluginStorePage.xbf', 'Views\Windows\PluginInstallWindow.xbf', 'Views\Windows\DeviceInfoWindow.xbf',
+    'Assets\Trust\ModsIntermediateCA.cer', 'Assets\Trust\ModsManifestSigner.cer', 'Assets\Trust\ModsRootCA.cer',
+    'Assets\Trust\POLICY.txt', 'Assets\Trust\trust-manifest.json', 'Assets\Trust\trust-manifest.json.sig'
+)) {
+    $stalePath = Join-Path $Destination $stale
+    if (Test-Path -LiteralPath $stalePath -PathType Leaf) { Remove-Item -LiteralPath $stalePath -Force }
+}
+$oldTrustDirectory = Join-Path $Destination 'Assets\Trust'
+if ((Test-Path -LiteralPath $oldTrustDirectory -PathType Container) -and
+    !(Get-ChildItem -LiteralPath $oldTrustDirectory -Force)) {
+    [IO.Directory]::Delete($oldTrustDirectory, $false)
+}
 Assert-CaptureBundle $Destination
+# A clean main-only build has no bundled binaries. Never erase an existing user's plugins.
+if ($WithPlugins) {
+    & pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'SignOfficialPlugins.ps1') -DeployTo $Destination
+    if ($LASTEXITCODE) { throw 'Verified plugin deployment failed.' }
+}
 } finally {
     foreach ($configPath in $preservedConfigs.Keys) {
         [IO.Directory]::CreateDirectory((Split-Path $configPath)) | Out-Null

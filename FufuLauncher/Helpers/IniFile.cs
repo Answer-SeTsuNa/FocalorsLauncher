@@ -12,9 +12,12 @@ public class IniFile
 {
     private readonly string _path;
 
-    public IniFile(string path)
+    private readonly bool _atomicWrites;
+
+    public IniFile(string path, bool atomicWrites = false)
     {
         _path = path;
+        _atomicWrites = atomicWrites;
     }
 
     public Dictionary<string, Dictionary<string, string>> ReadAll(CancellationToken cancellationToken = default)
@@ -65,6 +68,15 @@ public class IniFile
         var lines = new List<string>(File.ReadAllLines(_path, Encoding.UTF8));
         UpdateLinesForKeyValue(lines, section, key, value);
         SaveToFile(lines);
+    }
+
+    internal void WritePresetValue(string section, string value, Action record)
+    {
+        PluginPresetFile.WithIniRollback(_path, () =>
+        {
+            WriteValue(section, "Value", value);
+            record();
+        });
     }
 
     public void UpdateMultiple(Dictionary<string, Dictionary<string, string>> updates,
@@ -179,7 +191,16 @@ public class IniFile
                 lines = repairedLines;
             }
 
-            File.WriteAllLines(_path, lines, Encoding.UTF8);
+            if (!_atomicWrites)
+            {
+                File.WriteAllLines(_path, lines, Encoding.UTF8);
+                return;
+            }
+
+            using var buffer = new MemoryStream();
+            using (var writer = new StreamWriter(buffer, Encoding.UTF8, leaveOpen: true))
+                foreach (var line in lines) writer.WriteLine(line);
+            PluginPresetFile.WriteAtomic(_path, buffer.ToArray());
         }
         catch (UnauthorizedAccessException)
         {

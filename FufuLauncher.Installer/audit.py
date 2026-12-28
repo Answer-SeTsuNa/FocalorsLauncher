@@ -4,12 +4,11 @@ import json
 import re
 import zipfile
 import argparse
+from official_plugins import PLUGIN_FILES, RETIRED_VIEWS, SIGNATURES, installer_entries, verify_official_signatures
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--with-plugins', action='store_true')
 args = parser.parse_args()
-modules = ('Launcher.dll', 'Launcher_2.exe', 'Plugins/FuFuPlugin/FufuLauncher.UnlockerIsland.dll')
-extras = {*modules, 'NativePluginSource.zip', 'LICENSE-NativePlugin.txt'}
 if not __debug__:
     raise RuntimeError('Run the audit without Python optimization.')
 
@@ -20,7 +19,15 @@ manifest = json.loads((out / 'FufuLauncher.Installer/payload-manifest.json').rea
 expected_paths = {item['path'] for item in manifest}
 actual_paths = {file.relative_to(payload).as_posix() for file in payload.rglob('*') if file.is_file()}
 assert actual_paths == expected_paths, 'Unlisted/missing payload files'
+assert not any(path.lower().startswith(('assets/trust/', 'trust/')) for path in actual_paths), 'Obsolete trust data'
+assert {path for path in actual_paths if path.lower().endswith('.sig')} == (SIGNATURES if args.with_plugins else set())
+installer_list = (payload.parent / 'payload-files.iss').read_text(encoding='utf-8-sig').splitlines()
+assert installer_list == [line for record in manifest for line in installer_entries(record['path'])], 'Installer file list mismatch'
 forbidden_suffixes = {'.db', '.sqlite', '.sqlite3', '.log', '.pdb', '.pfx', '.key', '.dpapi', '.user'}
+forbidden_suffixes.update({'.cer', '.pem', '.p12', '.der', '.crt'})
+forbidden_suffixes.update({'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inl', '.asm',
+                           '.rc', '.sln', '.slnx', '.vcxproj', '.filters', '.cs', '.csproj', '.lib',
+                           '.7z', '.rar', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.zst', '.nupkg'})
 forbidden_names = {'cookies', 'cookies.json', 'uids.json', 'game_accounts.json', 'gacha_data.json',
                    'paths.json', 'trust-policy.json', 'localsettings.db', 'migration.txt', 'preview.ready'}
 forbidden_parts = {'data', 'cache', 'logs', 'settings', 'webview2', '.git', '.vs', 'obj', 'bin'}
@@ -35,6 +42,13 @@ for item in manifest:
     assert rel.name.lower() not in forbidden_names, rel
     assert not any(part.lower() in forbidden_parts or '.exe.webview2' in part.lower() for part in rel.parts[:-1]), rel
     data = (payload / rel).read_bytes()
+    # Only the single-entry UI recovery archive verified below may ship.
+    if item['path'] != 'LocalFiles/WinUI.zip':
+        assert rel.suffix.lower() != '.zip', f'Unexpected archive: {rel}'
+        # Compression libraries can contain an empty ZIP footer as a literal.
+        if zipfile.is_zipfile(payload / rel):
+            with zipfile.ZipFile(payload / rel) as archive:
+                assert not archive.infolist(), f'Unexpected archive: {rel}'
     assert hashlib.sha256(data).hexdigest() == item['sha256'], rel
     assert str(Path.home()).encode('utf-8') not in data and str(Path.home()).encode('utf-16le') not in data, rel
     if rel.suffix.lower() in {'.json', '.ini', '.cfg', '.txt', '.md', '.html', '.js'}:
@@ -42,34 +56,34 @@ for item in manifest:
             findings.append(item['path'])
 assert not findings, f'Credential-like values require review in: {findings}'
 required = {'FufuLauncher.exe', 'FufuLauncher.dll', 'FufuLauncher.pri', 'App.xbf',
-            'MainWindow.xbf', 'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
+            'MainWindow.xbf', 'Views/Pages/PluginPage.xbf', 'Views/Pages/PluginSettingsPage.xbf',
+            'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
 required.add('LocalFiles/WinUI.zip')
 assert required <= actual_paths, required - actual_paths
+assert not RETIRED_VIEWS.intersection(
+    path.lower() for path in actual_paths), 'Retired plugin store UI in payload'
 with zipfile.ZipFile(payload / 'LocalFiles/WinUI.zip') as archive:
     version = json.loads((payload / 'LocalFiles/Update.json').read_text(encoding='utf-8-sig'))['Version']
     pri = (payload / 'FufuLauncher.pri').read_bytes()
     entry = f"{version}/{hashlib.sha256(pri).hexdigest().upper()}.pri"
     assert archive.namelist() == [entry] and archive.read(entry) == pri, 'WinUI backup mismatch'
+allowed_plugin_files = {'Plugins/FuFuPlugin/config.ini'}
 if args.with_plugins:
-    assert extras <= actual_paths, extras - actual_paths
-    with zipfile.ZipFile(payload / 'NativePluginSource.zip') as source:
-        assert source.testzip() is None
-        for name in source.namelist():
-            rel = Path(name)
-            assert not any(part.lower() in forbidden_parts | {'x64', 'win32', 'debug', 'release'} for part in rel.parts[:-1]), name
-            assert rel.suffix.lower() not in forbidden_suffixes, name
-            data = source.read(name)
-            assert str(Path.home()).encode('utf-8') not in data, name
+    assert PLUGIN_FILES <= actual_paths, PLUGIN_FILES - actual_paths
+    allowed_plugin_files.update(p for p in PLUGIN_FILES if p.startswith('Plugins/'))
+    verify_official_signatures(payload=True)
 else:
-    assert not extras.intersection(actual_paths)
-    assert not any(p.lower().startswith('plugins/') and p != 'Plugins/FuFuPlugin/config.ini'
-                   for p in actual_paths)
+    assert not PLUGIN_FILES.intersection(actual_paths)
+actual_plugin_files = {p for p in actual_paths if p.lower().startswith('plugins/')}
+assert actual_plugin_files == allowed_plugin_files, actual_plugin_files ^ allowed_plugin_files
 
 report = {
     'payload_files': len(manifest),
     'payload_bytes': sum(item['size'] for item in manifest),
     'source': 'desktop publish and source-controlled defaults',
     'include_plugins': args.with_plugins,
+    'plugin_source_included': False,
+    'verified_plugin_signatures': len(SIGNATURES) if args.with_plugins else 0,
     'private_data_files': 0,
     'credential_pattern_findings': findings,
     'embedded_private_build_paths': 0,

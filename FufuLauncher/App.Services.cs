@@ -169,8 +169,6 @@ public partial class App
                 services.AddSingleton<Services.Mcp.McpAgentConfigService>();
                 services.AddSingleton<Services.PluginMirror.MirrorSiteProvider>();
                 services.AddSingleton<Services.PluginMirror.PluginMirrorDownloadService>();
-                services.AddSingleton<PluginStoreViewModel>();
-                services.AddTransient<PluginStorePage>();
 
                 services.AddSingleton<Services.GameServer.GameServerHttpClientProvider>();
                 services.AddSingleton<Services.GameServer.ChunkDownloader>();
@@ -181,9 +179,6 @@ public partial class App
 
                 services.AddSingleton<Services.GameServer.GameUpdateService>();
 
-                services.AddSingleton<DeveloperAuthorizationService>();
-                services.AddSingleton<Services.CodeSigning.CodeSigningTrustService>();
-                services.AddSingleton<Services.CodeSigning.ModTrustGate>();
                 services.AddSingleton<ICloudSyncService, CloudSyncService>();
                 services.AddSingleton<IHutaoCloudService, HutaoCloudService>();
 

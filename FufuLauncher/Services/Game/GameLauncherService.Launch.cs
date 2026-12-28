@@ -11,7 +11,8 @@ public partial class GameLauncherService
 {
     private const string LaunchLogModule = "GameLauncherService.Launch";
 
-    public async Task<LaunchResult> LaunchGameAsync(CancellationToken cancellationToken = default)
+    public async Task<LaunchResult> LaunchGameAsync(CancellationToken cancellationToken = default,
+        Func<PluginTrustInfo, Task<bool>>? requestTrust = null)
     {
         var result = new LaunchResult
             { Success = false, ErrorMessage = "LaunchErr_UnknownError".GetLocalized(), DetailLog = "" };
@@ -76,6 +77,69 @@ public partial class GameLauncherService
             if (cancellationToken.IsCancellationRequested)
             {
                 return BuildCancelledResult(logBuilder);
+            }
+
+            // 本地版：检测到离线插件 DLL 与注入模块时走注入启动，否则回退为普通启动。
+            var gameStarted = false;
+            var injectionModule = "DLL";
+            string? targetDllPath = null;
+            var useInjection = false;
+
+            if (!await GetUseInjectionAsync())
+            {
+                logBuilder.AppendLine("[LaunchFlow] Plugin injection disabled by user, using normal launch");
+            }
+            else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "Launcher.dll")))
+            {
+                targetDllPath = PluginInjectionResolver.ResolvePrimaryDllPath(
+                    LightweightPluginService.PluginsDir,
+                    _lightweightPluginService.IsLightweightMode,
+                    isPluginUsable: PluginGameVersionGuard.IsPluginUsable);
+
+                if (!string.IsNullOrEmpty(targetDllPath) && File.Exists(targetDllPath))
+                {
+                    useInjection = true;
+                    logBuilder.AppendLine($"[LaunchFlow] Plugin injection enabled, primary DLL: '{targetDllPath}'");
+
+                    var conflictResult = BlockInjectionForPluginDllConflicts(logBuilder);
+                    if (conflictResult != null)
+                    {
+                        return conflictResult;
+                    }
+
+                    var injectionModuleObj = await _localSettingsService.ReadSettingAsync("InjectionModule");
+                    injectionModule = injectionModuleObj?.ToString() ?? "DLL";
+                    logBuilder.AppendLine($"[LaunchFlow] Injection module: {injectionModule}");
+                }
+                else
+                {
+                    logBuilder.AppendLine("[LaunchFlow] No usable plugin DLL found, falling back to normal launch");
+                }
+            }
+            else
+            {
+                logBuilder.AppendLine("[LaunchFlow] Launcher.dll not found, falling back to normal launch");
+            }
+
+            // Resolve the complete set before account preparation. Only the interactive
+            // launcher may request consent, and no file handles are held across the dialog.
+            if (useInjection)
+            {
+                var pending = await Task.Run(() =>
+                {
+                    using var review = PluginTrustService.Current.CheckActive(targetDllPath, injectionModule == "EXE");
+                    return review.Reviews.ToArray();
+                }, cancellationToken);
+                var failed = pending.FirstOrDefault(item =>
+                    item.State is PluginTrustState.Invalid or PluginTrustState.InvalidOfficial);
+                if (failed != null) return BlockUnverifiedPlugin(failed, logBuilder);
+                foreach (var item in pending.Where(item => !item.Allowed))
+                {
+                    if (requestTrust == null) return BlockUnverifiedPlugin(item, logBuilder);
+                    if (cancellationToken.IsCancellationRequested || !await requestTrust(item))
+                        return BuildCancelledResult(logBuilder);
+                }
+                cancellationToken.ThrowIfCancellationRequested();
             }
 
             await ApplyGenshinHDRConfigAsync(logBuilder);
@@ -168,48 +232,6 @@ public partial class GameLauncherService
 
             if (cancellationToken.IsCancellationRequested) return BuildCancelledResult(logBuilder);
 
-            // 本地版：检测到离线插件 DLL 与注入模块时走注入启动，否则回退为普通启动。
-            var gameStarted = false;
-            var injectionModule = "DLL";
-            string? targetDllPath = null;
-            var useInjection = false;
-
-            if (!await GetUseInjectionAsync())
-            {
-                logBuilder.AppendLine("[LaunchFlow] Plugin injection disabled by user, using normal launch");
-            }
-            else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "Launcher.dll")))
-            {
-                targetDllPath = PluginInjectionResolver.ResolvePrimaryDllPath(
-                    LightweightPluginService.PluginsDir,
-                    _lightweightPluginService.IsLightweightMode,
-                    isPluginUsable: PluginGameVersionGuard.IsPluginUsable);
-
-                if (!string.IsNullOrEmpty(targetDllPath) && File.Exists(targetDllPath))
-                {
-                    useInjection = true;
-                    logBuilder.AppendLine($"[LaunchFlow] Plugin injection enabled, primary DLL: '{targetDllPath}'");
-
-                    var conflictResult = BlockInjectionForPluginDllConflicts(logBuilder);
-                    if (conflictResult != null)
-                    {
-                        return conflictResult;
-                    }
-
-                    var injectionModuleObj = await _localSettingsService.ReadSettingAsync("InjectionModule");
-                    injectionModule = injectionModuleObj?.ToString() ?? "DLL";
-                    logBuilder.AppendLine($"[LaunchFlow] Injection module: {injectionModule}");
-                }
-                else
-                {
-                    logBuilder.AppendLine("[LaunchFlow] No usable plugin DLL found, falling back to normal launch");
-                }
-            }
-            else
-            {
-                logBuilder.AppendLine("[LaunchFlow] Launcher.dll not found, falling back to normal launch");
-            }
-
             if (useInjection)
             {
                 var targetDll = targetDllPath!;
@@ -234,32 +256,11 @@ public partial class GameLauncherService
                     logBuilder.AppendLine($"[LaunchFlow] Plugin DLL size check failed: {ex.Message}");
                 }
 
-                try
-                {
-                    var trustDecision = _modTrustGate.EvaluateForLoading(targetDll);
-                    logBuilder.AppendLine(trustDecision.Mode == CodeSigning.ModTrustEnforcement.Off
-                        ? "[LaunchFlow] Plugin signature verification disabled, skipping trust check"
-                        : $"[LaunchFlow] Signature trust decision: {trustDecision.Result.Status} - {trustDecision.Reason}");
-
-                    if (!trustDecision.Allowed)
-                    {
-                        logBuilder.AppendLine("[LaunchFlow] Strict trust mode blocked the DLL, injection cancelled");
-                        var blockedMessage = string.Format("ModTrust_BlockedMsg".GetLocalized(), trustDecision.Reason);
-                        return new LaunchResult
-                        {
-                            Success = false,
-                            ErrorMessage = blockedMessage,
-                            DetailLog = logBuilder.ToString()
-                        };
-                    }
-                }
-                catch (Exception ex)
-                {
-                    logBuilder.AppendLine($"[LaunchFlow] Signature trust check failed: {ex.Message}");
-                    result.ErrorMessage = "插件信任检查失败：" + ex.Message;
-                    result.DetailLog = logBuilder.ToString();
-                    return result;
-                }
+                // Check again after any user interaction and keep verified code read-only until handoff.
+                using var trust = await Task.Run(() =>
+                    PluginTrustService.Current.CheckActive(targetDll, injectionModule == "EXE"), cancellationToken);
+                if (trust.Blocked is { } blocked) return BlockUnverifiedPlugin(blocked, logBuilder);
+                if (cancellationToken.IsCancellationRequested) return BuildCancelledResult(logBuilder);
 
                 if (injectionModule == "EXE")
                 {
@@ -360,10 +361,15 @@ public partial class GameLauncherService
         }
     }
 
-    private LaunchResult BuildCancelledResult(LaunchFlowLog logBuilder)
+    private LaunchResult BlockUnverifiedPlugin(PluginTrustInfo item, LaunchFlowLog logBuilder)
     {
-        logBuilder.AppendLine("[LaunchFlow] Launch cancelled by user, launch flow terminated");
+        logBuilder.AppendLine($"[LaunchFlow] Local plugin trust check blocked launch ({item.State})");
+        RestoreLaunchSnapshot(logBuilder);
+        return new LaunchResult { Success = false, ErrorMessage = item.Message, DetailLog = logBuilder.ToString() };
+    }
 
+    private void RestoreLaunchSnapshot(LaunchFlowLog logBuilder)
+    {
         if (_registrySnapshot.HasSnapshot)
         {
             try
@@ -376,7 +382,13 @@ public partial class GameLauncherService
                 logBuilder.AppendLine($"[LaunchFlow] Registry snapshot restore failed: {ex.Message}");
             }
         }
+    }
 
+    private LaunchResult BuildCancelledResult(LaunchFlowLog logBuilder)
+    {
+        logBuilder.AppendLine("[LaunchFlow] Launch cancelled by user, launch flow terminated");
+
+        RestoreLaunchSnapshot(logBuilder);
         var result = new LaunchResult
         {
             Success = false,

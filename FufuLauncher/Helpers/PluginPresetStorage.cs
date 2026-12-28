@@ -55,7 +55,21 @@ public static class PluginPresetStorage
             }
         }
 
+        DisambiguateNames(result);
         return result;
+    }
+
+    // Older releases allowed several "default" presets. Never merge or delete those files.
+    internal static void DisambiguateNames(IEnumerable<PresetModel> presets)
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var preset in presets.OrderBy(p => p.FilePath, StringComparer.OrdinalIgnoreCase))
+        {
+            var name = string.IsNullOrWhiteSpace(preset.Name) ? "默认预设" : preset.Name.Trim();
+            if (names.Contains(name)) name = PluginPresetFile.UniqueName(name, names);
+            names.Add(name);
+            preset.Name = name;
+        }
     }
 
     public static string ReadActivePresetId(string directory, bool includeLegacyMain = true)
