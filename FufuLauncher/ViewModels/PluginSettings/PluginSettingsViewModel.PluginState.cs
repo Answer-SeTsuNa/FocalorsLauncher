@@ -84,7 +84,7 @@ public partial class PluginSettingsViewModel
                 if (_mainPluginVersionBlocked) return _mainPluginVersionBlockMessage;
 
                 return IsLightweightMode
-                    ? "LightweightMode_LiteDisabledOverlay".GetLocalized()
+                    ? "LightweightMode_LiteMissing_Content".GetLocalized()
                     : "PluginSettings_MainPluginDisabledOverlay".GetLocalized();
             }
 

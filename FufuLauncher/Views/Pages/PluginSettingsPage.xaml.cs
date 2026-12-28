@@ -98,6 +98,7 @@ public sealed partial class PluginSettingsPage : Page
 
     private void PluginSettingsPage_Unloaded(object sender, RoutedEventArgs e)
     {
+        PluginModeFlyout.Hide();
         _settingDisableWarningDialog?.Hide();
         StopConfigurationChrome();
         ViewModel.SuspendConfigurationLoading();

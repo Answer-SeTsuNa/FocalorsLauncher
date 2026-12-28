@@ -4,7 +4,7 @@ import json
 import shutil
 import subprocess
 import argparse
-from official_plugins import MODULES, PLUGIN_FILES, RETIRED_VIEWS, SIGNATURES, installer_entries, verify_official_signatures
+from official_plugins import MODULES, PLUGIN_FILES, RETIRED_FILES, SIGNATURES, installer_entries, replacement_targets, verify_official_signatures
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--with-plugins', action='store_true')
@@ -34,7 +34,7 @@ for source in sorted(release.rglob('*')):
         continue
     rel = source.relative_to(release)
     # An incremental publish may still contain the retired store views.
-    if rel.as_posix().lower() in RETIRED_VIEWS or rel.as_posix().lower().startswith(('assets/trust/', 'trust/')):
+    if rel.as_posix().lower() in RETIRED_FILES or rel.as_posix().lower().startswith(('assets/trust/', 'trust/')):
         continue
     # Never pick up optional files from a previous build or local plugins.
     if rel.parts[0].lower() == 'plugins' or rel.as_posix().lower() in extras:
@@ -91,6 +91,8 @@ for file in sorted(payload.rglob('*')):
     entries.extend(installer_entries(rel))
     manifest.append({'path': rel.as_posix(), 'sha256': hashlib.sha256(file.read_bytes()).hexdigest(), 'size': file.stat().st_size})
 
+# Only probe files actually replaced by this installer. Never walk the user's directory.
+(work / 'replace-targets.txt').write_text('\n'.join(replacement_targets(manifest)) + '\n', encoding='utf-8-sig')
 (work / 'payload-files.iss').write_text('\n'.join(entries) + '\n', encoding='utf-8-sig')
 (work / 'source-snapshot.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')
 (out / 'FufuLauncher.Installer/payload-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')

@@ -3,6 +3,7 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
+using System.Security.Cryptography;
 using System.Text.Json;
 using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
@@ -18,8 +19,6 @@ public sealed record PluginProvenanceRecord(
 public sealed class PluginProvenanceStore
 {
     public const string SettingKey = "PluginProvenanceRecords";
-
-    public const string SourcePluginStore = "plugin_store";
 
     public const string SourceLauncherImport = "launcher_import";
 
@@ -108,7 +107,7 @@ public sealed class PluginProvenanceStore
         try
         {
             using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-            return PluginVerifier.ComputeSha256(stream);
+            return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
         }
         catch (Exception ex)
         {

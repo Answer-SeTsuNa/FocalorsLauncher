@@ -24,7 +24,6 @@ internal sealed class LocalNetworkPolicy(IWebProxy original) : IWebProxy
 
 internal static class LocalFiles
 {
-    public static bool HasOnlineStore => false;
     public static string Resolve(string name) => Path.Combine(AppContext.BaseDirectory, "LocalFiles", name);
     public static Task<string> ReadAsync(string name) => File.ReadAllTextAsync(Resolve(name));
 }

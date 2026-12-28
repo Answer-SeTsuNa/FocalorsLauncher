@@ -65,8 +65,8 @@ public partial class PluginSettingsViewModel
         IsLoadingConfiguration ? Visibility.Visible : Visibility.Collapsed;
 
     public string ConfigurationLoadingText => TotalSettingCount == 0
-        ? "PluginStoreLoading".GetLocalized()
-        : $"{"PluginStoreLoading".GetLocalized()} {LoadedSettingCount} / {TotalSettingCount}";
+        ? "PluginConfigLoading".GetLocalized()
+        : $"{"PluginConfigLoading".GetLocalized()} {LoadedSettingCount} / {TotalSettingCount}";
 
     public void ActivateConfigurationLoading()
     {

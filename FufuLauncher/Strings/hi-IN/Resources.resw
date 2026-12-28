@@ -52,7 +52,7 @@
     <value>बाहरी प्रोग्राम के माध्यम से लॉन्च और इंजेक्ट करें</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>दिखाएँ</value>
@@ -163,7 +163,7 @@
     <value>स्क्रीनशॉट सेटिंग्स</value>
   </data>
   <data name="SectionUpdate" xml:space="preserve">
-    <value>अपडेट की जाँच करें</value>
+    <value>रिलीज़ नोट्स</value>
   </data>
   <data name="SectionAbout" xml:space="preserve">
     <value>जानकारी</value>
@@ -807,27 +807,6 @@
   <data name="OpenScreenshotFolder" xml:space="preserve">
     <value>स्क्रीनशॉट फ़ोल्डर खोलें</value>
   </data>
-  <data name="VersionUpdateTitle" xml:space="preserve">
-    <value>संस्करण अपडेट</value>
-  </data>
-  <data name="VersionUpdateCaption" xml:space="preserve">
-    <value>अपडेटर के माध्यम से नवीनतम संस्करण की जाँच करें और डाउनलोड करें</value>
-  </data>
-  <data name="UpdateAnnouncementTitle" xml:space="preserve">
-    <value>अपडेट घोषणा</value>
-  </data>
-  <data name="UpdateAnnouncementCaption" xml:space="preserve">
-    <value>वर्तमान अपडेट घोषणा को फिर से देखें</value>
-  </data>
-  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
-    <value>देखें</value>
-  </data>
-  <data name="UseThirdPartyCDNTitle" xml:space="preserve">
-    <value>अपडेट के लिए तृतीय-पक्ष CDN का उपयोग करें</value>
-  </data>
-  <data name="UseThirdPartyCDNCaption" xml:space="preserve">
-    <value>तृतीय-पक्ष CDN नोड्स के माध्यम से डाउनलोड तेज़ करें। सीधे GitHub से डाउनलोड करने के लिए अक्षम करें</value>
-  </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>हमारे बारे में</value>
   </data>
@@ -839,9 +818,6 @@
   </data>
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>गेम लॉन्च करते समय प्लगइन लोड करें</value>
-  </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>प्लगइन प्राप्त करें</value>
   </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>फ्री कैमरा कैसे उपयोग करें</value>
@@ -927,17 +903,8 @@
   <data name="FunctionsMenuBtn" xml:space="preserve">
     <value>फ़ंक्शन</value>
   </data>
-  <data name="DownloadPluginBtn" xml:space="preserve">
-    <value>प्लगइन डाउनलोड करें</value>
-  </data>
-  <data name="RepairFpsPluginBtn" xml:space="preserve">
-    <value>FPS प्रदर्शन प्लगइन मरम्मत करें</value>
-  </data>
   <data name="MainPluginEnabledLabel" xml:space="preserve">
     <value>मुख्य प्लगइन सक्षम</value>
-  </data>
-  <data name="FpsPluginEnabledLabel" xml:space="preserve">
-    <value>FPS प्लगइन सक्षम</value>
   </data>
   <data name="AvatarPluginEnabledLabel" xml:space="preserve">
     <value>अवतार प्लगइन सक्षम</value>
@@ -1556,7 +1523,7 @@
     <value>चेतावनी अनदेखा करें</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>पहुँच योग्य नहीं</value>
@@ -2155,15 +2122,6 @@
   <data name="Panel_Resources" xml:space="preserve">
     <value>संसाधन प्रबंधन</value>
   </data>
-  <data name="Panel_CommunityDesc" xml:space="preserve">
-    <value>खिलाड़ी फ़ोरम, विचार-विमर्श और प्रतिक्रिया</value>
-  </data>
-  <data name="Panel_CommunityTooltip" xml:space="preserve">
-    <value>सुझाव साझा करने और सहायता पाने के लिए खिलाड़ी फ़ोरम में शामिल हों</value>
-  </data>
-  <data name="CommunityWindow_Title" xml:space="preserve">
-    <value>VanillaBBS</value>
-  </data>
   <data name="Panel_ResourcesDesc" xml:space="preserve">
     <value>मीडिया और संसाधन लाइब्रेरी</value>
   </data>
@@ -2221,38 +2179,14 @@
   <data name="Announcement_OpenInEdge" xml:space="preserve">
     <value>Edge में खोलें</value>
   </data>
-  <data name="CommunityPage_Back" xml:space="preserve">
-    <value>पीछे</value>
-  </data>
-  <data name="CommunityPage_Forward" xml:space="preserve">
-    <value>आगे</value>
-  </data>
-  <data name="CommunityPage_Refresh" xml:space="preserve">
-    <value>रीफ़्रेश करें</value>
-  </data>
   <data name="HelpPage_SearchPlaceholder" xml:space="preserve">
     <value>शीर्षक, फ़ाइल नाम या सामग्री खोजें...</value>
-  </data>
-  <data name="AboutPage_GetBuildFromActions" xml:space="preserve">
-    <value>GitHub Actions से बिल्ड प्राप्त करें</value>
   </data>
   <data name="AboutPage_Contributors" xml:space="preserve">
     <value>योगदानकर्ता</value>
   </data>
-  <data name="AboutPage_LoadFailed" xml:space="preserve">
-    <value>लोड विफल</value>
-  </data>
   <data name="AboutPage_ReportIssue" xml:space="preserve">
     <value>समस्या रिपोर्ट करें</value>
-  </data>
-  <data name="AboutPage_OfficialWebsite" xml:space="preserve">
-    <value>आधिकारिक वेबसाइट</value>
-  </data>
-  <data name="AboutPage_ContactAuthor" xml:space="preserve">
-    <value>लेखक से संपर्क करें</value>
-  </data>
-  <data name="AboutPage_ContactEmailOption" xml:space="preserve">
-    <value>ईमेल ({0})</value>
   </data>
   <data name="SponsorWindow_Title" xml:space="preserve">
     <value>लेखक को प्रायोजित करें</value>
@@ -2574,12 +2508,6 @@
   </data>
   <data name="PluginConfigPage_PluginInfo" xml:space="preserve">
     <value>प्लगइन जानकारी</value>
-  </data>
-  <data name="UpdateNotification_Title" xml:space="preserve">
-    <value>संस्करण अपडेट सूचना</value>
-  </data>
-  <data name="UpdateNotification_UpdateNow" xml:space="preserve">
-    <value>अभी अपडेट करें</value>
   </data>
   <data name="VideoResources_Title" xml:space="preserve">
     <value>वीडियो संसाधन लाइब्रेरी</value>
@@ -3054,13 +2982,13 @@
     <value>सहमत होने से पहले कृपया पूरा अनुबंध पढ़ने के लिए स्क्रॉल करें</value>
   </data>
   <data name="AgreementPage_LoadFailed" xml:space="preserve">
-    <value>समझौता लोड नहीं हो सका। कृपया नेटवर्क कनेक्शन जाँचें और पुनः प्रयास करें।</value>
+    <value>स्थानीय अनुबंध पढ़ा नहीं जा सका। फिर से प्रयास करें। ज़रूरत हो तो पूरे इंस्टॉलर से फ़ाइलें ठीक करें।</value>
   </data>
   <data name="AgreementPage_Retry" xml:space="preserve">
     <value>पुनः लोड करें</value>
   </data>
-  <data name="AgreementPage_SkipHint" xml:space="preserve">
-    <value>यदि समझौता लोड नहीं हो सकता, तो आप पढ़ना छोड़कर चेकबॉक्स पर टिक करके आगे बढ़ सकते हैं।</value>
+  <data name="AgreementPage_IconHelp" xml:space="preserve">
+    <value>अगर आइकन खाली या चौकोर दिखें तो Windows सेटिंग्स → वैयक्तिकरण → फ़ॉन्ट में Segoe Fluent Icons या Segoe MDL2 Assets जाँचें। फ़ॉन्ट ठीक करने के बाद लॉन्चर फिर खोलें।</value>
   </data>
   <data name="AgreementPage_IconCheckHint" xml:space="preserve">
     <value>प्रदर्शन गुणवत्ता सुनिश्चित करने के लिए, कृपया पुष्टि करें कि नीचे के आइकन सही दिख रहे हैं</value>
@@ -3528,78 +3456,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DownloadWindow_InitTask" xml:space="preserve">
     <value>कार्य प्रारंभ हो रहा है...</value>
   </data>
-  <data name="CommunityPage_WelcomeTitle" xml:space="preserve">
-    <value>VanillaBBS में आपका स्वागत है, कृपया निम्न पढ़ें</value>
-  </data>
-  <data name="CommunityPage_AuthTitle" xml:space="preserve">
-    <value>प्राधिकरण अनुरोध</value>
-  </data>
-  <data name="CommunityPage_Agree" xml:space="preserve">
-    <value>सहमत</value>
-  </data>
-  <data name="CommunityPage_Deny" xml:space="preserve">
-    <value>अस्वीकार</value>
-  </data>
-  <data name="CommunityPage_Unknown" xml:space="preserve">
-    <value>अज्ञात</value>
-  </data>
-  <data name="CommunityPage_DataRequest" xml:space="preserve">
-    <value>वर्तमान पेज आपके निम्न डेटा तक पहुँच का अनुरोध करता है:</value>
-  </data>
-  <data name="CommunityPage_ConsentPrompt" xml:space="preserve">
-    <value>क्या आप प्रदान करने के लिए सहमत हैं?</value>
-  </data>
-  <data name="AboutPage_FetchFailed" xml:space="preserve">
-    <value>प्राप्त करने में विफल</value>
-  </data>
-  <data name="AboutPage_LoadingBio" xml:space="preserve">
-    <value>बायो लोड हो रहा है...</value>
-  </data>
-  <data name="AboutPage_OpenInBrowser" xml:space="preserve">
-    <value>बाहरी ब्राउज़र में होमपेज खोलें</value>
-  </data>
-  <data name="AboutPage_NoBio" xml:space="preserve">
-    <value>इस उपयोगकर्ता का कोई बायो नहीं है।</value>
-  </data>
-  <data name="AboutPage_ConfirmNav" xml:space="preserve">
-    <value>नेविगेशन / कॉपी की पुष्टि करें</value>
-  </data>
-  <data name="AboutPage_GitHubToken" xml:space="preserve">
-    <value>GitHub टोकन</value>
-  </data>
-  <data name="AboutPage_FetchSuccess" xml:space="preserve">
-    <value>प्राप्ति सफल! डाउनलोड स्क्रिप्ट उत्पन्न हुई।</value>
-  </data>
-  <data name="AboutPage_EnterToken" xml:space="preserve">
-    <value>कृपया अपना टोकन दर्ज करें!</value>
-  </data>
-  <data name="AboutPage_FetchFailedArtifact" xml:space="preserve">
-    <value>प्राप्ति विफल (आर्टिफैक्ट नहीं मिला)</value>
-  </data>
-  <data name="AboutPage_FetchFailedRun" xml:space="preserve">
-    <value>प्राप्ति विफल (सफल रन नहीं मिला)</value>
-  </data>
-  <data name="AboutPage_FetchFailedWorkflow" xml:space="preserve">
-    <value>प्राप्ति विफल (वर्कफ़्लो नहीं मिला)</value>
-  </data>
-  <data name="AboutPage_Exception" xml:space="preserve">
-    <value>अपवाद हुआ</value>
-  </data>
-  <data name="AboutPage_GitHubTokenPlaceholder" xml:space="preserve">
-    <value>कृपया अपना GitHub टोकन दर्ज करें</value>
-  </data>
-  <data name="AboutPage_SelectContact" xml:space="preserve">
-    <value>संपर्क विधि चुनें</value>
-  </data>
-  <data name="AboutPage_DiscordCopied" xml:space="preserve">
-    <value>Discord ID कॉपी हो गया!</value>
-  </data>
-  <data name="AboutPage_EmailCopied" xml:space="preserve">
-    <value>ईमेल कॉपी हो गया!</value>
-  </data>
-  <data name="AboutPage_Loading" xml:space="preserve">
-    <value>लोड हो रहा है...</value>
-  </data>
   <data name="AchievementWindow_DefaultProfile" xml:space="preserve">
     <value>डिफ़ॉल्ट प्रोफ़ाइल</value>
   </data>
@@ -3760,9 +3616,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="LaunchErr_PluginDamagedTitle" xml:space="preserve">
     <value>प्लगइन क्षतिग्रस्त हो सकता है</value>
-  </data>
-  <data name="LaunchErr_PluginDamagedMsg" xml:space="preserve">
-    <value>प्लगइन फ़ाइलें क्षतिग्रस्त हो गईं या एंटीवायरस सॉफ़्टवेयर द्वारा ब्लॉक कर दी गईं। सुविधाएँ ठीक से काम नहीं कर सकतीं। कृपया प्लगइन पुनः इंस्टॉल करें।</value>
   </data>
   <data name="Status_Success" xml:space="preserve">
     <value>सफल</value>
@@ -4513,292 +4366,11 @@ UIGF v4.x/3.0/2.x</value>
     <value>कॉन्फ़िगरेशन लिखते समय एक त्रुटि हुई।
 विवरण: {0}</value>
   </data>
-  <data name="PluginStoreTitle" xml:space="preserve">
-    <value>प्लगइन स्टोर</value>
-  </data>
-  <data name="PluginStoreSearch" xml:space="preserve">
-    <value>प्लगइन खोजें...</value>
-  </data>
-  <data name="PluginStoreInstall" xml:space="preserve">
-    <value>इंस्टॉल करें</value>
-  </data>
-  <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>अनइंस्टॉल करें</value>
-  </data>
-  <data name="PluginStoreUpdate" xml:space="preserve">
-    <value>अपडेट करें</value>
-  </data>
-  <data name="PluginStoreUninstall" xml:space="preserve">
-    <value>अनइंस्टॉल करें</value>
-  </data>
-  <data name="PluginStoreInstalling" xml:space="preserve">
-    <value>इंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="PluginStoreRating" xml:space="preserve">
-    <value>रेटिंग</value>
-  </data>
-  <data name="PluginStoreDownloads" xml:space="preserve">
-    <value>डाउनलोड</value>
-  </data>
-  <data name="PluginStoreSize" xml:space="preserve">
-    <value>आकार</value>
-  </data>
-  <data name="PluginStoreVersion" xml:space="preserve">
-    <value>संस्करण</value>
-  </data>
-  <data name="PluginStoreNoResults" xml:space="preserve">
-    <value>कोई प्लगइन नहीं मिला</value>
-  </data>
-  <data name="PluginStoreError" xml:space="preserve">
-    <value>प्लगइन लोड करने में विफल</value>
-  </data>
-  <data name="PluginStoreLoading" xml:space="preserve">
+  <data name="PluginConfigLoading" xml:space="preserve">
     <value>लोड हो रहा है...</value>
   </data>
-  <data name="PluginStoreRetry" xml:space="preserve">
+  <data name="Common_Retry" xml:space="preserve">
     <value>पुनः प्रयास करें</value>
-  </data>
-  <data name="PluginStorePrevious" xml:space="preserve">
-    <value>पिछला</value>
-  </data>
-  <data name="PluginStoreNext" xml:space="preserve">
-    <value>अगला</value>
-  </data>
-  <data name="PluginStoreAll" xml:space="preserve">
-    <value>सभी</value>
-  </data>
-  <data name="PluginStoreSortPopular" xml:space="preserve">
-    <value>लोकप्रिय</value>
-  </data>
-  <data name="PluginStoreSortNewest" xml:space="preserve">
-    <value>नवीनतम</value>
-  </data>
-  <data name="PluginStoreSortRating" xml:space="preserve">
-    <value>शीर्ष रेटेड</value>
-  </data>
-  <data name="PluginStoreInstallSuccess" xml:space="preserve">
-    <value>इंस्टॉल किया गया: {0}</value>
-  </data>
-  <data name="PluginStoreInstallFailed" xml:space="preserve">
-    <value>इंस्टॉल विफल: {0}</value>
-  </data>
-  <data name="PluginStoreUninstallSuccess" xml:space="preserve">
-    <value>अनइंस्टॉल किया गया: {0}</value>
-  </data>
-  <data name="PluginStoreVerifying" xml:space="preserve">
-    <value>सत्यापित हो रहा है...</value>
-  </data>
-  <data name="PluginStoreHashMismatch" xml:space="preserve">
-    <value>फ़ाइल अखंडता जाँच विफल। डाउनलोड क्षतिग्रस्त या छेड़छाड़ किया गया हो सकता है।</value>
-  </data>
-  <data name="PluginStoreLuaHashMismatch" xml:space="preserve">
-    <value>इंस्टॉल स्क्रिप्ट अखंडता जाँच विफल।</value>
-  </data>
-  <data name="PluginStoreSecurityBlocked" xml:space="preserve">
-    <value>इंस्टॉल ब्लॉक किया गया: {0}</value>
-  </data>
-  <data name="PluginStoreSecurityBlockedShort" xml:space="preserve">
-    <value>सुरक्षा ब्लॉक</value>
-  </data>
-  <data name="PluginStorePathTraversal" xml:space="preserve">
-    <value>सुरक्षा: पथ ट्रैवर्सल प्रयास ब्लॉक किया गया</value>
-  </data>
-  <data name="PluginStoreHashVerified" xml:space="preserve">
-    <value>अखंडता सत्यापित</value>
-  </data>
-  <data name="PluginStoreDiscover" xml:space="preserve">
-    <value>खोजें और जानें</value>
-  </data>
-  <data name="PluginStoreSearchPlaceholder" xml:space="preserve">
-    <value>प्लगइन नाम या कीवर्ड खोजें...</value>
-  </data>
-  <data name="PluginStoreRefresh" xml:space="preserve">
-    <value>रीफ़्रेश करें</value>
-  </data>
-  <data name="PluginStoreSyncing" xml:space="preserve">
-    <value>प्लगइन सूची सिंक हो रही है...</value>
-  </data>
-  <data name="PluginStoreDeveloper" xml:space="preserve">
-    <value>डेवलपर</value>
-  </data>
-  <data name="PluginStoreDetails" xml:space="preserve">
-    <value>विवरण</value>
-  </data>
-  <data name="PluginStoreUpdateNow" xml:space="preserve">
-    <value>अभी अपडेट करें</value>
-  </data>
-  <data name="PluginStoreInstallPlugin" xml:space="preserve">
-    <value>प्लगइन इंस्टॉल करें</value>
-  </data>
-  <data name="PluginStoreCancel" xml:space="preserve">
-    <value>रद्द करें</value>
-  </data>
-  <data name="PluginStoreNoMatch" xml:space="preserve">
-    <value>कोई मिलान प्लगइन नहीं मिला</value>
-  </data>
-  <data name="PluginStoreNoAvailable" xml:space="preserve">
-    <value>कोई प्लगइन उपलब्ध नहीं</value>
-  </data>
-  <data name="PluginStoreTotalPlugins" xml:space="preserve">
-    <value>कुल {0} प्लगइन</value>
-  </data>
-  <data name="PluginStoreConnectionFailed" xml:space="preserve">
-    <value>कनेक्शन विफल</value>
-  </data>
-  <data name="PluginStoreLoadFailed" xml:space="preserve">
-    <value>प्लगइन सूची लोड करने में विफल। कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
-  <data name="PluginStoreInstallComplete" xml:space="preserve">
-    <value>इंस्टॉल पूर्ण</value>
-  </data>
-  <data name="PluginStoreHashFailed" xml:space="preserve">
-    <value>हैश सत्यापन विफल</value>
-  </data>
-  <data name="PluginStoreCancelled" xml:space="preserve">
-    <value>रद्द किया गया</value>
-  </data>
-  <data name="PluginStoreInstallFailedShort" xml:space="preserve">
-    <value>इंस्टॉल विफल</value>
-  </data>
-  <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
-    <value>इंस्टॉलेशन के बाद प्लगइन फ़ाइलें नहीं मिलीं; प्लगइन इंस्टॉल नहीं हुआ हो सकता है</value>
-  </data>
-  <data name="PluginStoreUninstalling" xml:space="preserve">
-    <value>अनइंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="PluginStoreUninstallComplete" xml:space="preserve">
-    <value>अनइंस्टॉल किया गया</value>
-  </data>
-  <data name="PluginStoreUninstallFailed" xml:space="preserve">
-    <value>अनइंस्टॉल विफल</value>
-  </data>
-  <data name="PluginStoreServerUnreachable" xml:space="preserve">
-    <value>प्लगइन स्टोर सर्वर से कनेक्ट नहीं कर सकते। अपना नेटवर्क या सर्वर स्थिति जाँचें।</value>
-  </data>
-  <data name="PluginStoreServerTimeout" xml:space="preserve">
-    <value>प्लगइन स्टोर कनेक्शन समय समाप्त। कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
-  <data name="PluginStoreLoadListFailed" xml:space="preserve">
-    <value>प्लगइन सूची लोड करने में विफल: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadLuaFailed" xml:space="preserve">
-    <value>इंस्टॉल स्क्रिप्ट डाउनलोड नहीं कर सकते। सर्वर अनुपलब्ध है।</value>
-  </data>
-  <data name="PluginStoreDownloadLuaError" xml:space="preserve">
-    <value>डाउनलोड स्क्रिप्ट विफल: {0}</value>
-  </data>
-  <data name="PluginStoreDownloading" xml:space="preserve">
-    <value>डाउनलोड हो रहा है {0}%</value>
-  </data>
-  <data name="PluginStoreDownloadFileFailed" xml:space="preserve">
-    <value>प्लगइन फ़ाइल डाउनलोड नहीं कर सकते। सर्वर अनुपलब्ध है।</value>
-  </data>
-  <data name="PluginStoreDownloadFileError" xml:space="preserve">
-    <value>डाउनलोड फ़ाइल विफल: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadCountWan" xml:space="preserve">
-    <value>{0:F1}M</value>
-  </data>
-  <data name="PluginStoreDownloadCountK" xml:space="preserve">
-    <value>{0:F1}K</value>
-  </data>
-  <data name="PluginStoreScriptDownloading" xml:space="preserve">
-    <value>इंस्टॉल स्क्रिप्ट डाउनलोड हो रही है...</value>
-  </data>
-  <data name="PluginStoreScriptScanning" xml:space="preserve">
-    <value>स्कैन हो रहा है...</value>
-  </data>
-  <data name="PluginStoreScriptExecuting" xml:space="preserve">
-    <value>इंस्टॉल स्क्रिप्ट निष्पादित हो रही है...</value>
-  </data>
-  <data name="PluginStoreLuaSecurityFailed" xml:space="preserve">
-    <value>Lua स्क्रिप्ट सुरक्षा जाँच में विफल रही।</value>
-  </data>
-  <data name="PluginStoreLuaScriptError" xml:space="preserve">
-    <value>Lua स्क्रिप्ट त्रुटि: {0}</value>
-  </data>
-  <data name="PluginStoreLuaScriptFailed" xml:space="preserve">
-    <value>Lua स्क्रिप्ट निष्पादन विफल: {0}</value>
-  </data>
-  <data name="PluginStoreDialogClose" xml:space="preserve">
-    <value>बंद करें</value>
-  </data>
-  <data name="PluginStoreSecurityEmptyPath" xml:space="preserve">
-    <value>सुरक्षा: {0} ऑपरेशन को खाली पथ मिला।</value>
-  </data>
-  <data name="PluginStoreSecurityInvalidPath" xml:space="preserve">
-    <value>सुरक्षा: अमान्य पथ ({0}): {1}</value>
-  </data>
-  <data name="PluginStoreSecurityOutsideDir" xml:space="preserve">
-    <value>सुरक्षा: पथ प्लगइन निर्देशिका ({0}) के भीतर होना चाहिए।</value>
-  </data>
-  <data name="PluginStoreSecurityBannedOp" xml:space="preserve">
-    <value>स्क्रिप्ट में निषिद्ध ऑपरेशन ({0}) है।</value>
-  </data>
-  <data name="PluginStoreSecurityPathTraversalShort" xml:space="preserve">
-    <value>पथ ट्रैवर्सल प्रयास</value>
-  </data>
-  <data name="PluginStoreSecurityScriptTooLarge" xml:space="preserve">
-    <value>स्क्रिप्ट बहुत बड़ी है</value>
-  </data>
-  <data name="PluginStoreUpload" xml:space="preserve">
-    <value>प्लगइन अपलोड करें</value>
-  </data>
-  <data name="PluginStoreUploadTooltip" xml:space="preserve">
-    <value>अपना प्लगइन GitHub पर सबमिट करें</value>
-  </data>
-  <data name="PluginStoreLuaTestButton" xml:space="preserve">
-    <value>Lua परीक्षण</value>
-  </data>
-  <data name="PluginStoreLuaTestTitle" xml:space="preserve">
-    <value>Lua प्लगइन इंस्टॉल स्क्रिप्ट परीक्षण</value>
-  </data>
-  <data name="PluginStoreLuaTestDescription" xml:space="preserve">
-    <value>नीचे अपनी Lua प्लगइन इंस्टॉल स्क्रिप्ट दर्ज करें और सत्यापित करने के लिए निष्पादन परीक्षण क्लिक करें। स्क्रिप्ट सैंडबॉक्स वातावरण में चलती है — सभी फ़ाइल ऑपरेशन Plugins निर्देशिका तक सीमित हैं।</value>
-  </data>
-  <data name="PluginStoreLuaTestInputHint" xml:space="preserve">
-    <value>-- Lua प्लगइन इंस्टॉल स्क्रिप्ट यहाँ दर्ज करें
--- उपलब्ध API: install.download(), install.extract(), install.download_plugin(id), आदि।
--- विवरण के लिए Lua प्लगइन डेव गाइड देखें</value>
-  </data>
-  <data name="PluginStoreLuaTestRun" xml:space="preserve">
-    <value>परीक्षण निष्पादित करें</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityWarning" xml:space="preserve">
-    <value>सुरक्षा चेतावनी</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityBlocked" xml:space="preserve">
-    <value>स्क्रिप्ट सुरक्षा सत्यापन में पास नहीं हुई: {0}
-
-क्या आप फिर भी इसे निष्पादित करना चाहते हैं? (अनुशंसित नहीं)</value>
-  </data>
-  <data name="PluginStoreLuaTestExecuting" xml:space="preserve">
-    <value>Lua स्क्रिप्ट निष्पादित हो रही है...</value>
-  </data>
-  <data name="PluginStoreLuaTestSuccess" xml:space="preserve">
-    <value>Lua स्क्रिप्ट सफलतापूर्वक निष्पादित हुई</value>
-  </data>
-  <data name="PluginStoreLuaTestFailed" xml:space="preserve">
-    <value>Lua स्क्रिप्ट निष्पादन विफल</value>
-  </data>
-  <data name="PluginStoreLuaTestLogSaved" xml:space="preserve">
-    <value>लॉग सहेजा गया:
-{0}</value>
-  </data>
-  <data name="PluginStoreLuaTestOpenLog" xml:space="preserve">
-    <value>लॉग फ़ाइल खोलें</value>
-  </data>
-  <data name="PluginStoreLuaTestClose" xml:space="preserve">
-    <value>बंद करें</value>
-  </data>
-  <data name="PluginStoreCategoryUtility" xml:space="preserve">
-    <value>उपयोगिता</value>
-  </data>
-  <data name="PluginStoreCategoryGameplay" xml:space="preserve">
-    <value>गेमप्ले</value>
-  </data>
-  <data name="PluginStoreCategoryVisuals" xml:space="preserve">
-    <value>दृश्य</value>
   </data>
   <data name="DisableCaptchaPopup" xml:space="preserve">
     <value>रिस्क कंट्रोल कैप्चा पॉपअप अक्षम करें</value>
@@ -4823,63 +4395,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="SettingsSearchPlaceholder" xml:space="preserve">
     <value>सेटिंग्स खोजें…</value>
-  </data>
-  <data name="PluginStoreSubtitle" xml:space="preserve">
-    <value>लॉन्चर बढ़ाने के लिए कम्युनिटी प्लगइन खोजें और इंस्टॉल करें</value>
-  </data>
-  <data name="PluginStorePluginsSection" xml:space="preserve">
-    <value>प्लगइन</value>
-  </data>
-  <data name="PluginStoreMoreActions" xml:space="preserve">
-    <value>अधिक क्रियाएँ</value>
-  </data>
-  <data name="PluginStorePrivatePlugin" xml:space="preserve">
-    <value>निजी प्लगइन</value>
-  </data>
-  <data name="PluginStorePrivatePluginTooltip" xml:space="preserve">
-    <value>निजी प्लगइन जोड़ें (प्लगइन ID और एक्सेस कुंजी आवश्यक)</value>
-  </data>
-  <data name="PluginStorePrivateBadge" xml:space="preserve">
-    <value>निजी</value>
-  </data>
-  <data name="PluginStoreLuaTestTooltip" xml:space="preserve">
-    <value>Lua इंस्टॉल स्क्रिप्ट को परीक्षण मोड में चलाएँ और लॉग देखें</value>
-  </data>
-  <data name="PluginStoreCancelInstall" xml:space="preserve">
-    <value>इंस्टॉल रद्द करें</value>
-  </data>
-  <data name="PluginStoreEmptyHint" xml:space="preserve">
-    <value>कोई अन्य श्रेणी आज़माएँ, या अपने खोज कीवर्ड समायोजित करें</value>
-  </data>
-  <data name="PluginStoreResetFilters" xml:space="preserve">
-    <value>फ़िल्टर रीसेट करें</value>
-  </data>
-  <data name="PluginStoreErrorTitle" xml:space="preserve">
-    <value>प्लगइन स्टोर तक नहीं पहुँच सकते</value>
-  </data>
-  <data name="PluginStoreCategoryLabel" xml:space="preserve">
-    <value>श्रेणी</value>
-  </data>
-  <data name="PluginStoreUpdateType" xml:space="preserve">
-    <value>अपडेट प्रकार</value>
-  </data>
-  <data name="PluginStoreMinAppVersion" xml:space="preserve">
-    <value>न्यूनतम लॉन्चर संस्करण</value>
-  </data>
-  <data name="PluginStoreVersionTooLow" xml:space="preserve">
-    <value>v{0} (वर्तमान {1} बहुत पुराना है)</value>
-  </data>
-  <data name="PluginStoreVisibility" xml:space="preserve">
-    <value>दृश्यता</value>
-  </data>
-  <data name="PluginStoreDependencies" xml:space="preserve">
-    <value>निर्भरताएँ</value>
-  </data>
-  <data name="PluginStoreLongDescription" xml:space="preserve">
-    <value>इस प्लगइन के बारे में</value>
-  </data>
-  <data name="PluginStoreDownloadingLua" xml:space="preserve">
-    <value>इंस्टॉल स्क्रिप्ट डाउनलोड हो रही है...</value>
   </data>
   <data name="DataPage_Title" xml:space="preserve">
     <value>डेटा केंद्र</value>
@@ -5454,32 +4969,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="RemoveCloudCredentialConfirmContent" xml:space="preserve">
     <value>क्या आप वाकई इस खाते के लिए क्लाउड गेमिंग क्रेडेंशियल हटाना चाहते हैं?</value>
   </data>
-  <data name="Fps_CompatWarning_Content" xml:space="preserve">
-    <value>यदि NVIDIA RTX 40 श्रृंखला या नए GPU पर AI फ़्रेम इंटरपोलेशन सक्षम है, या RTSS या MSI Afterburner जैसा फ़्रेम दर मॉनिटरिंग सॉफ़्टवेयर उपयोग में है, तो गेम स्क्रीन पर जम सकता है या सामान्य रूप से लॉन्च होने में विफल हो सकता है।</value>
-  </data>
-  <data name="Fps_CompatWarning_DontShow" xml:space="preserve">
-    <value>यह चेतावनी फिर से न दिखाएँ</value>
-  </data>
-  <data name="Fps_CompatWarning_Title" xml:space="preserve">
-    <value>संगतता चेतावनी</value>
-  </data>
-  <data name="Fps_HashMismatch_Content" xml:space="preserve">
-    <value>FPS प्रदर्शन प्लगइन हैश मेल नहीं खाता। यह छेड़छाड़ या क्षतिग्रस्त हो सकता है। कृपया लॉन्चर पुनः इंस्टॉल करें।</value>
-  </data>
   <data name="Fps_Missing_Content" xml:space="preserve">
-    <value>FPS प्रदर्शन प्लगइन की DLL फ़ाइल नहीं मिली। यह शायद इंस्टॉल नहीं है, गलती से हट गई है या एंटीवायरस द्वारा ब्लॉक कर दी गई है। कृपया फ़ंक्शन मेनू में "FPS प्रदर्शन प्लगइन मरम्मत करें" चुनें और फिर से प्रयास करें।</value>
+    <value>अलग FPS प्लगइन नहीं मिला। प्लगइन प्रबंधक में उसकी फ़ाइलें जाँचें।</value>
   </data>
   <data name="Fps_Missing_Title" xml:space="preserve">
     <value>FPS प्लगइन नहीं मिला</value>
-  </data>
-  <data name="Fps_Repair_Fail_Title" xml:space="preserve">
-    <value>मरम्मत विफल</value>
-  </data>
-  <data name="Fps_Repair_Success" xml:space="preserve">
-    <value>FPS प्रदर्शन प्लगइन सफलतापूर्वक मरम्मत और इंस्टॉल हो गया।</value>
-  </data>
-  <data name="Fps_Repair_Title" xml:space="preserve">
-    <value>FPS प्लगइन मरम्मत हो रही है</value>
   </data>
   <data name="Avatar_Batch_Fail_Title" xml:space="preserve">
     <value>बैच सहेजना विफल</value>
@@ -5521,51 +5015,16 @@ UIGF v4.x/3.0/2.x</value>
     <value>आर्किटेक्चर संगतता चेतावनी</value>
   </data>
   <data name="Plugin_Corrupted_Content" xml:space="preserve">
-    <value>प्लगइन फ़ाइल असामान्य है।
-यह सामान्यतः इसलिए होता है क्योंकि प्लगइन को एंटीवायरस सॉफ़्टवेयर (जैसे Windows Defender) ने ब्लॉक किया था या यह क्षतिग्रस्त हो गया है।
-
-हम अनुशंसा करते हैं कि आप:
-1. इस सॉफ़्टवेयर की निर्देशिका को अपनी एंटीवायरस व्हाइटलिस्ट में जोड़ें।
-2. इस पृष्ठ से प्लगइन पुनः डाउनलोड और इंस्टॉल करें।</value>
+    <value>प्लगइन की फ़ाइलें गायब या खराब हो सकती हैं। प्लगइन प्रबंधक में जाँचें और प्रभावित प्लगइन किसी विश्वसनीय स्रोत से फिर इंस्टॉल करें।</value>
   </data>
   <data name="Plugin_Corrupted_Title" xml:space="preserve">
     <value>प्लगइन क्षतिग्रस्त हो सकता है</value>
-  </data>
-  <data name="Plugin_Download_Connecting" xml:space="preserve">
-    <value>कनेक्ट हो रहा है...</value>
-  </data>
-  <data name="Plugin_Download_Extracting" xml:space="preserve">
-    <value>निकाला और इंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="Plugin_Download_Fail_Content_Format" xml:space="preserve">
-    <value>इंस्टॉलेशन विफल: {0}</value>
-  </data>
-  <data name="Plugin_Download_Fallback" xml:space="preserve">
-    <value>कनेक्शन विफल। बैकअप मार्ग आज़माया जा रहा है...</value>
-  </data>
-  <data name="Plugin_Download_MainLine" xml:space="preserve">
-    <value>मुख्य</value>
-  </data>
-  <data name="Plugin_Download_BackupLine" xml:space="preserve">
-    <value>बैकअप</value>
-  </data>
-  <data name="Plugin_Download_Manual" xml:space="preserve">
-    <value>मैन्युअल डाउनलोड</value>
-  </data>
-  <data name="Plugin_Download_Progress_Format" xml:space="preserve">
-    <value>{0} मार्ग से डाउनलोड हो रहा है... {1}%</value>
-  </data>
-  <data name="Plugin_Download_Success" xml:space="preserve">
-    <value>प्लगइन इंस्टॉल और रीफ़्रेश हो गया।</value>
-  </data>
-  <data name="Plugin_Download_Title" xml:space="preserve">
-    <value>प्लगइन प्राप्त हो रहा है</value>
   </data>
   <data name="Plugin_FileNotFound" xml:space="preserve">
     <value>फ़ाइल नहीं मिली। कृपया सुनिश्चित करें कि लॉन्चर फ़ाइलें पूर्ण हैं।</value>
   </data>
   <data name="Plugin_MainMissing_Content" xml:space="preserve">
-    <value>मुख्य प्लगइन DLL फ़ाइल नहीं मिली। प्लगइन इंस्टॉल नहीं हो सकता है, गलती से हट गया हो सकता है, या एंटीवायरस सॉफ़्टवेयर द्वारा ब्लॉक किया गया हो सकता है। कृपया प्लगइन पुनः डाउनलोड करें, या लॉन्चर निर्देशिका को अपनी एंटीवायरस व्हाइटलिस्ट में जोड़ें और पुनः प्रयास करें।</value>
+    <value>मुख्य प्लगइन नहीं मिला। प्लगइन प्रबंधक में फ़ाइलें जाँचें और पूरे इंस्टॉलर से गायब फ़ाइलें बहाल करें।</value>
   </data>
   <data name="Plugin_MainMissing_Title" xml:space="preserve">
     <value>मुख्य प्लगइन गायब</value>
@@ -5591,15 +5050,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Preset_Locked_Title" xml:space="preserve">
     <value>कॉन्फ़िगरेशन प्रीसेट लॉक किया गया</value>
   </data>
-  <data name="Preset_ResetAll_ConfirmBtn" xml:space="preserve">
-    <value>रीसेट की पुष्टि करें</value>
-  </data>
-  <data name="Preset_ResetAll_Content" xml:space="preserve">
-    <value>क्या आप वाकई वर्तमान प्लगइन के सभी प्रीसेट हटाकर डिफ़ॉल्ट पुनर्स्थापित करने के लिए पुनः डाउनलोड करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती!</value>
-  </data>
-  <data name="Preset_ResetAll_Title" xml:space="preserve">
-    <value>सभी प्रीसेट रीसेट करें</value>
-  </data>
   <data name="PR_Description" xml:space="preserve">
     <value>FocalorsLauncher के मुख्य रिपॉज़िटरी में बदलाव, कारण और परीक्षण के परिणाम लिखें। निजी डेटा या निजी प्लगइन का सोर्स कोड शामिल न करें।</value>
   </data>
@@ -5609,139 +5059,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PR_Window_Title" xml:space="preserve">
     <value>पुल रिक्वेस्ट</value>
   </data>
-  <data name="PluginMirrorAccelerationTitle" xml:space="preserve">
-    <value>प्लगइन स्टोर के लिए मिरर एक्सेलेरेशन</value>
-  </data>
-  <data name="PluginMirrorAccelerationCaption" xml:space="preserve">
-    <value>स्टोर प्लगइन के GitHub डाउनलोड लिंक मिरर साइटों के माध्यम से तेज़ किए जाएँगे</value>
-  </data>
-  <data name="PluginMirrorAccelerationShort" xml:space="preserve">
-    <value>मिरर बूस्ट</value>
-  </data>
-  <data name="PluginMirrorWindowTitle" xml:space="preserve">
-    <value>प्लगइन डाउनलोड एक्सेलेरेटर</value>
-  </data>
-  <data name="PluginMirrorWindowDesc" xml:space="preserve">
-    <value>त्वरित डाउनलोड शुरू करने के लिए डाउनलोड मार्ग चुनें</value>
-  </data>
-  <data name="PluginMirrorTesting" xml:space="preserve">
-    <value>मिरर परीक्षण हो रहे हैं...</value>
-  </data>
-  <data name="PluginMirrorTestingCount" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
-  <data name="PluginMirrorSelectSourceHint" xml:space="preserve">
-    <value>कृपया डाउनलोड मार्ग चुनें</value>
-  </data>
-  <data name="PluginMirrorSelectSourceFirst" xml:space="preserve">
-    <value>कृपया पहले सूची से डाउनलोड नोड चुनें</value>
-  </data>
-  <data name="PluginMirrorStartDownload" xml:space="preserve">
-    <value>डाउनलोड प्रारंभ करें</value>
-  </data>
-  <data name="PluginMirrorDirectOfficial" xml:space="preserve">
-    <value>सीधा आधिकारिक स्रोत</value>
-  </data>
-  <data name="PluginMirrorRetest" xml:space="preserve">
-    <value>पुनः परीक्षण</value>
-  </data>
-  <data name="PluginMirrorStopDownload" xml:space="preserve">
-    <value>रोकें</value>
-  </data>
-  <data name="PluginMirrorSwitchSource" xml:space="preserve">
-    <value>स्रोत स्विच करें</value>
-  </data>
-  <data name="PluginMirrorRetrySwitch" xml:space="preserve">
-    <value>किसी अन्य स्रोत से पुनः प्रयास करें</value>
-  </data>
-  <data name="PluginMirrorCancelInstall" xml:space="preserve">
-    <value>इंस्टॉल रद्द करें</value>
-  </data>
-  <data name="PluginMirrorDownloading" xml:space="preserve">
-    <value>डाउनलोड हो रहा है...</value>
-  </data>
-  <data name="PluginMirrorDownloadComplete" xml:space="preserve">
-    <value>डाउनलोड पूर्ण</value>
-  </data>
-  <data name="PluginMirrorAllFailedTitle" xml:space="preserve">
-    <value>मिरर अनुपलब्ध</value>
-  </data>
-  <data name="PluginMirrorAllFailedMessage" xml:space="preserve">
-    <value>सभी मिरर नोड अखंडता जाँच में विफल रहे या समय समाप्त हो गया।
-
-आप आधिकारिक स्रोत से सीधे डाउनलोड करने का प्रयास कर सकते हैं, या यह इंस्टॉलेशन रद्द कर सकते हैं।</value>
-  </data>
-  <data name="PluginMirrorHashFailedTitle" xml:space="preserve">
-    <value>फ़ाइल सत्यापन विफल</value>
-  </data>
-  <data name="PluginMirrorHashFailedMessage" xml:space="preserve">
-    <value>डाउनलोड की गई फ़ाइल SHA-256 जाँच में विफल रही; स्थानांतरण के दौरान यह क्षतिग्रस्त या छेड़छाड़ की गई हो सकती है और इसे हटा दिया गया है।
-
-कृपया किसी अन्य नोड या आधिकारिक स्रोत से पुनः प्रयास करें।</value>
-  </data>
-  <data name="PluginMirrorStuckTitle" xml:space="preserve">
-    <value>डाउनलोड धीमा</value>
-  </data>
-  <data name="PluginMirrorStuckMessage" xml:space="preserve">
-    <value>डाउनलोड प्रगति लंबे समय से नहीं बदली है, संभवतः खराब नेटवर्क के कारण।
-
-यह डाउनलोड रोककर किसी अन्य स्रोत पर स्विच करें?</value>
-  </data>
-  <data name="PluginMirrorStuckSwitch" xml:space="preserve">
-    <value>रोकें और स्विच करें</value>
-  </data>
-  <data name="PluginMirrorStuckContinue" xml:space="preserve">
-    <value>प्रतीक्षा जारी रखें</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedTitle" xml:space="preserve">
-    <value>डाउनलोड विफल</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedMessage" xml:space="preserve">
-    <value>डाउनलोड विफल: {0}
-
-आप किसी अन्य नोड से पुनः प्रयास कर सकते हैं या आधिकारिक स्रोत से सीधे डाउनलोड कर सकते हैं।</value>
-  </data>
-  <data name="PluginMirrorAbortedMessage" xml:space="preserve">
-    <value>प्लगइन इंस्टॉलेशन निरस्त किया गया</value>
-  </data>
-  <data name="PluginMirrorStatusExcellent" xml:space="preserve">
-    <value>उत्कृष्ट</value>
-  </data>
-  <data name="PluginMirrorStatusNormal" xml:space="preserve">
-    <value>सामान्य</value>
-  </data>
-  <data name="PreviewUpdateTitle" xml:space="preserve">
-    <value>प्रीव्यू अपडेट</value>
-  </data>
-  <data name="PreviewUpdateCaption" xml:space="preserve">
-    <value>प्री-रिलीज़ (बीटा) बिल्ड डाउनलोड करें</value>
-  </data>
-  <data name="UpdateNotification_PreviewTitle" xml:space="preserve">
-    <value>प्री-रिलीज़ अपडेट घोषणा</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementTitle" xml:space="preserve">
-    <value>प्री-रिलीज़ अपडेट घोषणाएँ</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementCaption" xml:space="preserve">
-    <value>सक्षम होने पर, नया प्री-रिलीज़ बिल्ड पाए जाने पर अपडेट घोषणा विंडो स्वतः पॉप अप होती है।</value>
-  </data>
-  <data name="SuppressAnnouncementInGameTitle" xml:space="preserve">
-    <value>गेम के दौरान लॉन्चर सूचनाएँ रोकें</value>
-  </data>
-  <data name="SuppressAnnouncementInGameCaption" xml:space="preserve">
-    <value>सक्षम होने पर, गेम चलने के दौरान लॉन्चर सूचनाएँ अपने आप नहीं दिखेंगी। गेम बंद करने या लॉन्चर को पुनः आरंभ करने पर वे सामान्य रूप से दिखाई देंगी।</value>
-  </data>
-  <data name="UpdateNotification_PreviewBanner" xml:space="preserve">
-    <value>यह एक प्री-रिलीज़ अपडेट है और अस्थिर हो सकता है। कृपया सावधानी से अपडेट करें।</value>
-  </data>
   <data name="PreviewVersionBadgeFormat" xml:space="preserve">
     <value>v{0} प्री-रिलीज़</value>
-  </data>
-  <data name="RollbackToStableTitle" xml:space="preserve">
-    <value>स्थिर पर वापस जाएँ</value>
-  </data>
-  <data name="RollbackToStableCaption" xml:space="preserve">
-    <value>केवल प्री-रिलीज़ बिल्ड पर उपलब्ध। नवीनतम स्थिर रिलीज़ डाउनलोड और इंस्टॉल करता है, वर्तमान प्री-रिलीज़ को बदल देता है।</value>
   </data>
   <data name="DevVersionBadgeFormat" xml:space="preserve">
     <value>v{0} डेव</value>
@@ -6095,83 +5414,17 @@ UIGF v4.x/3.0/2.x</value>
   <data name="BrowseOfficialBgCaption" xml:space="preserve">
     <value>गेम द्वारा जारी सभी पृष्ठभूमियाँ देखें, पूर्वावलोकन करें और लोकल में सहेजें; स्थिर छवियों को सीधे लॉन्चर पृष्ठभूमि के रूप में सेट किया जा सकता है।</value>
   </data>
-  <data name="LightweightMode_StandardTooltip" xml:space="preserve">
-    <value>मानक मोड (मुख्य प्लगइन)</value>
-  </data>
-  <data name="LightweightMode_LiteTooltip" xml:space="preserve">
-    <value>हल्का मोड (YuanShen-UnlockerLite)</value>
-  </data>
   <data name="LightweightMode_PluginComboLabel" xml:space="preserve">
     <value>YuanShen-UnlockerLite (लाइट प्लगइन)</value>
   </data>
   <data name="LightweightMode_LiteEnabledLabel" xml:space="preserve">
     <value>लाइट प्लगइन सक्षम</value>
   </data>
-  <data name="LightweightMode_ReinstallBtn" xml:space="preserve">
-    <value>लाइट प्लगइन पुनः इंस्टॉल करें</value>
-  </data>
-  <data name="LightweightMode_EnterTitle" xml:space="preserve">
-    <value>हल्के मोड में स्विच करें</value>
-  </data>
-  <data name="LightweightMode_EnterContent" xml:space="preserve">
-    <value>स्विच करने पर मुख्य प्लगइन अक्षम हो जाएगा, नवीनतम YuanShen-UnlockerLite डाउनलोड और इंस्टॉल होगा, तथा यह पृष्ठ लाइट प्लगइन की कॉन्फ़िगरेशन दिखाएगा।</value>
-  </data>
-  <data name="LightweightMode_EnterConfirm" xml:space="preserve">
-    <value>स्विच करें</value>
-  </data>
-  <data name="LightweightMode_ExitTitle" xml:space="preserve">
-    <value>मानक मोड पर वापस स्विच करें</value>
-  </data>
-  <data name="LightweightMode_ExitContent" xml:space="preserve">
-    <value>लाइट प्लगइन हटा दिया जाएगा और मुख्य प्लगइन पुनः सक्षम हो जाएगा।</value>
-  </data>
-  <data name="LightweightMode_ExitConfirm" xml:space="preserve">
-    <value>स्विच करें</value>
-  </data>
-  <data name="LightweightMode_EnterSuccess" xml:space="preserve">
-    <value>हल्के मोड में स्विच किया गया</value>
-  </data>
-  <data name="LightweightMode_ExitSuccess" xml:space="preserve">
-    <value>मानक मोड पर वापस स्विच किया गया</value>
-  </data>
-  <data name="LightweightMode_ExitSuccessNoMain" xml:space="preserve">
-    <value>मानक मोड पर वापस स्विच किया गया, लेकिन मुख्य प्लगइन नहीं मिला। कृपया पहले इसे डाउनलोड करें।</value>
-  </data>
-  <data name="LightweightMode_InstallTitle" xml:space="preserve">
-    <value>लाइट प्लगइन इंस्टॉल हो रहा है</value>
-  </data>
-  <data name="LightweightMode_ReinstallTitle" xml:space="preserve">
-    <value>लाइट प्लगइन पुनः इंस्टॉल हो रहा है</value>
-  </data>
-  <data name="LightweightMode_StatusResolving" xml:space="preserve">
-    <value>नवीनतम रिलीज़ प्राप्त की जा रही है...</value>
-  </data>
-  <data name="LightweightMode_StatusDownloading" xml:space="preserve">
-    <value>डाउनलोड हो रहा है...</value>
-  </data>
-  <data name="LightweightMode_StatusInstalling" xml:space="preserve">
-    <value>इंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="LightweightMode_DownloadFailed" xml:space="preserve">
-    <value>लाइट प्लगइन डाउनलोड करने में विफल: {0}</value>
-  </data>
-  <data name="LightweightMode_InvalidPackage" xml:space="preserve">
-    <value>अमान्य पैकेज सामग्री: YuanShen-UnlockerLite.dll नहीं मिला।</value>
-  </data>
-  <data name="LightweightMode_InstallFailed" xml:space="preserve">
-    <value>लाइट प्लगइन इंस्टॉल करने में विफल: {0} कृपया अपना नेटवर्क जाँचें और पुनः प्रयास करें।</value>
-  </data>
-  <data name="LightweightMode_ReinstallSuccess" xml:space="preserve">
-    <value>लाइट प्लगइन पुनः इंस्टॉल हो गया।</value>
-  </data>
   <data name="LightweightMode_BlockMainInstall" xml:space="preserve">
     <value>हल्के मोड में मुख्य प्लगइन इंस्टॉल या सक्षम करना प्रतिबंधित है। इसे बहाल करने के लिए मानक मोड पर वापस स्विच करें।</value>
   </data>
   <data name="LightweightMode_BlockLiteInstall" xml:space="preserve">
     <value>लाइट प्लगइन केवल हल्के मोड में ही इंस्टॉल या सक्षम किया जा सकता है।</value>
-  </data>
-  <data name="LightweightMode_LiteDisabledOverlay" xml:space="preserve">
-    <value>लाइट प्लगइन अक्षम है या इंस्टॉल नहीं है। इसे फ़ंक्शन मेनू से पुनः इंस्टॉल करें।</value>
   </data>
   <data name="LightweightMode_LiteNotInstalled" xml:space="preserve">
     <value>YuanShen-UnlockerLite इंस्टॉल नहीं है</value>
@@ -6180,7 +5433,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>लाइट प्लगइन गायब है</value>
   </data>
   <data name="LightweightMode_LiteMissing_Content" xml:space="preserve">
-    <value>लाइट प्लगइन की DLL फ़ाइल नहीं मिली। संभवतः यह इंस्टॉल नहीं है, गलती से हट गई है या एंटीवायरस सॉफ़्टवेयर ने ब्लॉक कर दी है। कृपया फ़ंक्शन मेनू से इसे पुनः इंस्टॉल करें।</value>
+    <value>हल्का प्लगइन बंद है या उसकी फ़ाइलें अधूरी हैं। प्लगइन प्रबंधक में जाँचें या मानक मोड में लौटें।</value>
   </data>
   <data name="Constraint_BlockedTitle" xml:space="preserve">
     <value>कार्रवाई प्रतिबंधित</value>
@@ -6189,7 +5442,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>वर्तमान स्थिति में मुख्य प्लगइन सक्षम नहीं किया जा सकता। कृपया हल्का मोड उपयोग करें।</value>
   </data>
   <data name="Constraint_AutoApplied" xml:space="preserve">
-    <value>सर्वर नीति के अनुसार मुख्य प्लगइन स्वतः अक्षम कर दिया गया और हल्का मोड सक्षम हो गया।</value>
+    <value>स्थानीय सेटिंग्स के अनुसार हल्का मोड चालू किया गया।</value>
   </data>
   <data name="Settings_IgnoreConstraint_Title" xml:space="preserve">
     <value>उपयोग प्रतिबंध अनदेखा करें</value>
@@ -6198,7 +5451,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>इस प्रतिबंध को बंद करने से सॉफ़्टवेयर अपडेट के दौरान लागू उपयोग-प्रतिबंध नीति प्रभावित होती है। सावधानी से आगे बढ़ें।</value>
   </data>
   <data name="Constraint_ModeSwitchExplanation" xml:space="preserve">
-    <value>हम ऐसा क्यों करते हैं: गेम अपडेट होने पर पुराना मुख्य प्लगइन कई अनपेक्षित समस्याओं या सुरक्षा जोखिमों का कारण बन सकता है। लाइट प्लगइन सभी गेम संस्करणों पर काम करता है, इसलिए गेम अपडेट के दौरान बुनियादी सुविधाएँ चालू रखने के लिए हम आपको अस्थायी रूप से हल्के मोड में स्विच कर देते हैं और मुख्य प्लगइन के अनुकूलित होते ही स्वतः वापस स्विच कर देंगे।</value>
+    <value>गेम अपडेट के बाद मुख्य प्लगइन को अपडेट करना पड़ सकता है। हल्के प्लगइन की संगतता जाँचें। मुख्य प्लगइन के संगत होने पर मानक मोड में लौटें।</value>
   </data>
   <data name="PinSettingTooltip" xml:space="preserve">
     <value>इस आइटम को शीर्ष पर पिन करें</value>
@@ -6248,82 +5501,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>अनदेखा करें</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>प्लगइन प्राप्त करें</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>सूची दृश्य</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>ग्रिड दृश्य</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>प्लगइन डाउनलोड / अपडेट करें</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>कस्टम प्लगइन लिंक</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>सीधा डाउनलोड लिंक (URL) दर्ज करें</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>नोट: गेम में पहले से ही गेमपैड हॉट-स्विचिंग अंतर्निहित है।</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>डाउनलोड और इंस्टॉल करने के लिए प्लगइन पैकेज चुनें:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>डिफ़ॉल्ट रूप से प्रॉक्सी उपयोग की जाती है; विफल होने पर लॉन्चर सीधे GitHub कनेक्शन पर स्विच हो जाता है।</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>डाउनलोड और इंस्टॉल करें</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>अमान्य इनपुट</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>कृपया एक मान्य प्लगइन डाउनलोड लिंक दर्ज करें।</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>{0} प्राप्त किया जा रहा है</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>कनेक्ट हो रहा है...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>कनेक्शन विफल रहा, बैकअप मार्ग आज़माया जा रहा है...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>डाउनलोड विफल (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>बैकअप मार्ग</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>मुख्य मार्ग</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>{0} से डाउनलोड हो रहा है... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>निकाला जा रहा है...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>इंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>डाउनलोड / इंस्टॉल त्रुटि</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>स्वचालित डाउनलोड विफल रहा: {0}
-
-ब्राउज़र खोलकर मैन्युअल रूप से डाउनलोड करने के लिए नीचे दिए बटन पर क्लिक करें।</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>मैन्युअल डाउनलोड</value>
-  </data>
-  <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
-    <value>सुरक्षा सॉफ़्टवेयर इस प्रोग्राम के इंजेक्शन को ब्लॉक कर सकता है। यदि यह काम करना बंद कर दे या प्लगइन गायब हो जाएँ, तो कृपया अपना सुरक्षा केंद्र बंद करें।</value>
   </data>
   <data name="PluginPage_RenameFolderTitle" xml:space="preserve">
     <value>प्लगइन फ़ोल्डर का नाम बदलें</value>
@@ -6441,45 +5623,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="DailyNote_NoIdentityService" xml:space="preserve">
     <value>खाता पहचान सेवा उपलब्ध नहीं है, इसलिए दैनिक नोट्स डेटा पढ़ा नहीं जा सकता।</value>
-  </data>
-  <data name="PluginStoreAccessDenied" xml:space="preserve">
-    <value>पहुँच अस्वीकृत।</value>
-  </data>
-  <data name="PluginStoreCancelling" xml:space="preserve">
-    <value>रद्द हो रहा है...</value>
-  </data>
-  <data name="PluginStoreCaptchaCancelled" xml:space="preserve">
-    <value>कैप्चा सत्यापन रद्द किया गया।</value>
-  </data>
-  <data name="PluginStoreCaptchaFailed" xml:space="preserve">
-    <value>कैप्चा सत्यापन विफल रहा।</value>
-  </data>
-  <data name="PluginStoreCaptchaRequired" xml:space="preserve">
-    <value>कैप्चा सत्यापन आवश्यक है।</value>
-  </data>
-  <data name="PluginStoreCaptchaRetryExhausted" xml:space="preserve">
-    <value>कैप्चा पुनः प्रयास सीमा समाप्त हो गई। कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
-  <data name="PluginStoreExtracting" xml:space="preserve">
-    <value>निकाला जा रहा है...</value>
-  </data>
-  <data name="PluginStoreHttpError" xml:space="preserve">
-    <value>अनुरोध विफल (HTTP {0}): {1}</value>
-  </data>
-  <data name="PluginStorePrivateAccessCancelled" xml:space="preserve">
-    <value>निजी प्लगइन पहुँच सत्यापन रद्द किया गया।</value>
-  </data>
-  <data name="PluginStorePrivateAccessDenied" xml:space="preserve">
-    <value>निजी प्लगइन पहुँच अस्वीकृत कर दी गई।</value>
-  </data>
-  <data name="PluginStorePrivateAccessRequired" xml:space="preserve">
-    <value>निजी प्लगइन पहुँच प्राधिकरण आवश्यक है।</value>
-  </data>
-  <data name="PluginStoreRetrying" xml:space="preserve">
-    <value>पुनः प्रयास हो रहा है...</value>
-  </data>
-  <data name="PluginStoreWritingConfig" xml:space="preserve">
-    <value>कॉन्फ़िगरेशन लिखी जा रही है...</value>
   </data>
   <data name="EnableCaptchaNotice" xml:space="preserve">
     <value>CAPTCHA पॉपअप विवरण दिखाएं</value>
@@ -6635,169 +5778,10 @@ UIGF v4.x/3.0/2.x</value>
     <value>प्रोफ़ाइल और डेटाबेस</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
-    <value>सेवा स्थिति</value>
+    <value>स्थानीय स्थिति</value>
   </data>
-  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
-    <value>सेवा स्थिति</value>
-  </data>
-  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
-    <value>उपलब्धता</value>
-  </data>
-  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
-    <value>सभी सेवाओं की उपलब्धता देखें</value>
-  </data>
-  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+  <data name="LocalStatus_OpenButton" xml:space="preserve">
     <value>देखें</value>
-  </data>
-  <data name="ServiceStatus_AllOperational" xml:space="preserve">
-    <value>सभी सिस्टम सामान्य हैं</value>
-  </data>
-  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
-    <value>कुछ सेवाओं में समस्या है</value>
-  </data>
-  <data name="ServiceStatus_Operational" xml:space="preserve">
-    <value>सामान्य</value>
-  </data>
-  <data name="ServiceStatus_Degraded" xml:space="preserve">
-    <value>प्रभावित</value>
-  </data>
-  <data name="ServiceStatus_Outage" xml:space="preserve">
-    <value>रुकावट</value>
-  </data>
-  <data name="ServiceStatus_Paused" xml:space="preserve">
-    <value>रोका गया</value>
-  </data>
-  <data name="ServiceStatus_Unknown" xml:space="preserve">
-    <value>अज्ञात</value>
-  </data>
-  <data name="ServiceStatus_Uptime90" xml:space="preserve">
-    <value>90-दिन उपलब्धता</value>
-  </data>
-  <data name="ServiceStatus_Updated" xml:space="preserve">
-    <value>{0} पर अपडेट किया गया</value>
-  </data>
-  <data name="ServiceStatus_Refresh" xml:space="preserve">
-    <value>रीफ़्रेश करें</value>
-  </data>
-  <data name="ServiceStatus_LoadMore" xml:space="preserve">
-    <value>और लोड करें</value>
-  </data>
-  <data name="ServiceStatus_Loading" xml:space="preserve">
-    <value>सेवा स्थिति लोड हो रही है</value>
-  </data>
-  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
-    <value>सेवा स्थिति लोड नहीं हो सकी</value>
-  </data>
-  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
-    <value>कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
-  <data name="ServiceStatus_Retry" xml:space="preserve">
-    <value>पुनः प्रयास करें</value>
-  </data>
-  <data name="ServiceStatus_Services" xml:space="preserve">
-    <value>सेवाएँ</value>
-  </data>
-  <data name="ServiceStatus_Last90Days" xml:space="preserve">
-    <value>पिछले 90 दिन</value>
-  </data>
-  <data name="ServiceStatus_Days90Short" xml:space="preserve">
-    <value>90 दिन</value>
-  </data>
-  <data name="ServiceStatus_LastIncident" xml:space="preserve">
-    <value>पिछली रुकावट {0}</value>
-  </data>
-  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
-    <value>90 दिनों में कोई रुकावट नहीं</value>
-  </data>
-  <data name="ServiceStatus_CountFormat" xml:space="preserve">
-    <value>{0} सेवाएँ</value>
-  </data>
-  <data name="ServiceStatus_CountOperational" xml:space="preserve">
-    <value>सामान्य {0}</value>
-  </data>
-  <data name="ServiceStatus_CountOutage" xml:space="preserve">
-    <value>रुकावटें {0}</value>
-  </data>
-  <data name="ServiceStatus_CountPaused" xml:space="preserve">
-    <value>रोके गए {0}</value>
-  </data>
-  <data name="ServiceStatus_NoData" xml:space="preserve">
-    <value>कोई डेटा नहीं</value>
-  </data>
-  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
-    <value>विवरण देखें</value>
-  </data>
-  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
-    <value>सेवा स्थिति पर वापस जाएँ</value>
-  </data>
-  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
-    <value>मॉनिटर विवरण लोड नहीं हो सका</value>
-  </data>
-  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
-    <value>कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
-  <data name="ServiceDetail_Loading" xml:space="preserve">
-    <value>मॉनिटर विवरण लोड हो रहा है</value>
-  </data>
-  <data name="ServiceDetail_Uptime" xml:space="preserve">
-    <value>उपलब्धता</value>
-  </data>
-  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
-    <value>कुल उपलब्धता</value>
-  </data>
-  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
-    <value>पिछले 24 घंटे</value>
-  </data>
-  <data name="ServiceDetail_Last7Days" xml:space="preserve">
-    <value>पिछले 7 दिन</value>
-  </data>
-  <data name="ServiceDetail_Last30Days" xml:space="preserve">
-    <value>पिछले 30 दिन</value>
-  </data>
-  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
-    <value>प्रतिक्रिया समय</value>
-  </data>
-  <data name="ServiceDetail_Last2Days" xml:space="preserve">
-    <value>पिछले 2 दिन</value>
-  </data>
-  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
-    <value>औसत प्रतिक्रिया समय</value>
-  </data>
-  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
-    <value>अधिकतम प्रतिक्रिया समय</value>
-  </data>
-  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
-    <value>न्यूनतम प्रतिक्रिया समय</value>
-  </data>
-  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
-    <value>जाँच</value>
-  </data>
-  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
-    <value>हाल की घटनाएँ</value>
-  </data>
-  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
-    <value>और दिखाएँ</value>
-  </data>
-  <data name="ServiceDetail_NoEvents" xml:space="preserve">
-    <value>कोई हाल की घटना नहीं</value>
-  </data>
-  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
-    <value>प्रतिक्रिया समय डेटा नहीं</value>
-  </data>
-  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
-    <value>अवधि: {0} सेकंड</value>
-  </data>
-  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
-    <value>अवधि: {0} मिनट</value>
-  </data>
-  <data name="ServiceDetail_DurationHours" xml:space="preserve">
-    <value>अवधि: {0} घंटे</value>
-  </data>
-  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
-    <value>अवधि: {0} घंटे {1} मिनट</value>
-  </data>
-  <data name="ServiceDetail_DurationDays" xml:space="preserve">
-    <value>अवधि: {0} दिन {1} घंटे</value>
   </data>
   <data name="Restart_FailedTitle" xml:space="preserve">
     <value>स्वचालित रूप से पुनः आरंभ करने में असमर्थ</value>
@@ -7421,9 +6405,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Common_Disabled" xml:space="preserve">
     <value>अक्षम</value>
   </data>
-  <data name="PluginStore_AccessKey" xml:space="preserve">
-    <value>एक्सेस कुंजी</value>
-  </data>
   <data name="Account_LoggedInNoRole" xml:space="preserve">
     <value>खाता लॉग इन है (कोई पात्र लिंक नहीं है)</value>
   </data>
@@ -7456,9 +6437,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Help_InitFailed" xml:space="preserve">
     <value>आरंभीकरण विफल</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
-    <value>निजी प्लगइन स्थापित करना विफल: {0}</value>
   </data>
   <data name="Account_LoggedIn" xml:space="preserve">
     <value>खाता लॉग इन है</value>
@@ -7530,9 +6508,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Common_UnknownSize" xml:space="preserve">
     <value>अज्ञात आकार</value>
   </data>
-  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
-    <value>कृपया निजी प्लगइन आईडी और एक्सेस कुंजी दर्ज करें:</value>
-  </data>
   <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
     <value>CaptureApp.exe नहीं मिला</value>
   </data>
@@ -7571,17 +6546,11 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
     <value>प्रति विश 160 प्रिमोजेम के आधार पर</value>
   </data>
-  <data name="Help_DocDownloadException_Format" xml:space="preserve">
-    <value>दस्तावेज़ डाउनलोड अपवाद: {0}</value>
-  </data>
   <data name="Gacha_Bucket_Pity" xml:space="preserve">
     <value>पिटी अंतराल</value>
   </data>
   <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
     <value>वर्तमान सबसे गहरा पिटी</value>
-  </data>
-  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
-    <value>निजी प्लगइन स्थापित किया जा रहा है: {0}</value>
   </data>
   <data name="Account_DataReadFailed" xml:space="preserve">
     <value>खाता डेटा पढ़ना विफल</value>
@@ -7591,11 +6560,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
     <value>पात्र इवेंट विश</value>
-  </data>
-  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
-    <value>प्लगइन "{0}" के लिए लॉन्चर संस्करण ≥ {1} की आवश्यकता है, वर्तमान संस्करण {2} है
-
-कृपया इस प्लगइन को स्थापित करने से पहले लॉन्चर को अपडेट करें।</value>
   </data>
   <data name="Common_Error_Format" xml:space="preserve">
     <value>त्रुटि: {0}</value>
@@ -7683,9 +6647,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
     <value>खाता_{0}_{1}</value>
   </data>
-  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
-    <value>बलपूर्वक निष्पादित करें (अनुशंसित नहीं)</value>
-  </data>
   <data name="Gacha_CapturingReadingData" xml:space="preserve">
     <value>कैप्चर प्रोग्राम डेटा पढ़ रहा है...</value>
   </data>
@@ -7694,9 +6655,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>वर्तमान में लॉग इन खाता</value>
-  </data>
-  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
-    <value>कैप्चा सत्यापन</value>
   </data>
   <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
     <value>शुरुआती प्रार्थना</value>
@@ -7712,9 +6670,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Main_GenshinCheckinDone" xml:space="preserve">
     <value>जेनशिन इम्पैक्ट दैनिक चेक-इन पूरा हुआ</value>
-  </data>
-  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
-    <value>Lua स्क्रिप्ट परीक्षण विफल: {0}</value>
   </data>
   <data name="Main_LiveWallpaper" xml:space="preserve">
     <value>लाइव वॉलपेपर</value>
@@ -7738,12 +6693,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
     <value>5-स्टार प्राप्तियाँ</value>
   </data>
-  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
-    <value>लॉग लिखने में विफल: {0}</value>
-  </data>
-  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
-    <value>संस्करण बहुत पुराना है</value>
-  </data>
   <data name="AutoClicker_MissingAdminError" xml:space="preserve">
     <value>त्रुटि: व्यवस्थापक विशेषाधिकार नहीं हैं; ऑटो क्लिकर प्रारंभ नहीं किया जा सकता</value>
   </data>
@@ -7755,9 +6704,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
     <value>डिफ़ॉल्ट (अनिर्दिष्ट)</value>
-  </data>
-  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
-    <value>Lua सुरक्षा जांच विफल: {0}।</value>
   </data>
   <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
     <value>FuFuPlugin स्थापित नहीं है</value>
@@ -7777,9 +6723,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
     <value>कृपया रोकने के लिए एक शॉर्टकट सेट करें</value>
   </data>
-  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
-    <value>अप्रत्याशित त्रुटि: {0}</value>
-  </data>
   <data name="Account_RefreshingCookie" xml:space="preserve">
     <value>कुकी ताज़ा की जा रही है...</value>
   </data>
@@ -7798,9 +6741,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Gacha_StartCapture" xml:space="preserve">
     <value>कैप्चर शुरू करें</value>
   </data>
-  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
-    <value>निजी प्लगइन</value>
-  </data>
   <data name="Account_NoAccount" xml:space="preserve">
     <value>कोई खाता नहीं</value>
   </data>
@@ -7815,9 +6755,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Account_DeleteFailed_Format" xml:space="preserve">
     <value>हटाना विफल: {0}</value>
-  </data>
-  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
-    <value>स्क्रिप्ट निष्पादन समय समाप्त (&gt;5s)</value>
   </data>
   <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
     <value>लागू करना विफल: {0}</value>
@@ -8011,23 +6948,14 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Common_DeleteFailed" xml:space="preserve">
     <value>हटाना विफल</value>
   </data>
-  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
-    <value>दस्तावेज़ प्राप्त करने में विफल (HTTP {0})</value>
-  </data>
   <data name="AdditionalProgram_PathApplied" xml:space="preserve">
     <value>पथ लागू किया गया</value>
   </data>
-  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
-    <value>प्लगइन "{0}" (ID: {1}) निजी है। स्थापना जारी रखने के लिए कृपया एक्सेस कुंजी दर्ज करें:</value>
-  </data>
-  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
-    <value>निर्देशिका ट्री लोड करने में विफल: {0}</value>
+  <data name="Help_LocalReadFailed" xml:space="preserve">
+    <value>स्थानीय सहायता पढ़ी नहीं जा सकी। फिर से प्रयास करें। समस्या बनी रहे तो पूरे इंस्टॉलर से इंस्टॉलेशन ठीक करें।</value>
   </data>
   <data name="Common_OpenFailed_Format" xml:space="preserve">
     <value>खोलने में विफल: {0}</value>
-  </data>
-  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
-    <value>Lua स्क्रिप्ट परीक्षण सफल रहा</value>
   </data>
   <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
     <value>स्थिति बदलना विफल: {0}</value>
@@ -8056,9 +6984,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
     <value>बैनर मेटाडेटा प्राप्त किया जा रहा है...</value>
   </data>
-  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
-    <value>Lua निष्पादन त्रुटि: {0}</value>
-  </data>
   <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
     <value>प्रीसेट हटाना विफल</value>
   </data>
@@ -8067,9 +6992,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
     <value>अपरिचित UIGF संस्करण; कृपया फ़ाइल प्रारूप सत्यापित करें</value>
-  </data>
-  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
-    <value>निजी प्लगइन सत्यापित किया जा रहा है...</value>
   </data>
   <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
     <value>कोई 5-स्टार रिकॉर्ड नहीं</value>
@@ -8082,9 +7004,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
     <value>मानक प्रार्थना</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
-    <value>निजी प्लगइन स्थापित करें</value>
   </data>
   <data name="Gacha_Rarity_5Star" xml:space="preserve">
     <value>5-स्टार</value>
@@ -8106,9 +7025,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
     <value>कैप्चर मैन्युअल रूप से रोक दिया गया था</value>
-  </data>
-  <data name="PluginStore_CaptchaDone" xml:space="preserve">
-    <value>सत्यापन पूर्ण हुआ</value>
   </data>
   <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
     <value>प्रीसेट में प्लगइन हैश वर्तमान प्लगइन से मेल नहीं खाता; यह किसी भिन्न संस्करण का हो सकता है</value>
@@ -8169,12 +7085,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Help_SelectTopicHint" xml:space="preserve">
     <value>विवरण देखने के लिए मेनू से एक विषय चुनें</value>
-  </data>
-  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
-    <value>सुरक्षा नीति उल्लंघन: {0}</value>
-  </data>
-  <data name="PluginStore_PluginId" xml:space="preserve">
-    <value>प्लगइन आईडी</value>
   </data>
   <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
     <value>लॉन्चर बंद करें</value>
@@ -8316,9 +7226,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Plugin_RenameFailedExists" xml:space="preserve">
     <value>नाम बदलना विफल: फ़ोल्डर का नाम पहले से मौजूद है</value>
-  </data>
-  <data name="PluginStore_DownloadVerification" xml:space="preserve">
-    <value>डाउनलोड सत्यापन</value>
   </data>
   <data name="Plugin_RenameFailed_Format" xml:space="preserve">
     <value>नाम बदलना विफल: {0}</value>
@@ -8727,10 +7634,10 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
     <value>CrashLog.txt का अंतिम भाग दिखाएँ।</value>
   </data>
   <data name="McpTool_CheckUpdate" xml:space="preserve">
-    <value>अपडेट जाँचें</value>
+    <value>स्थानीय संस्करण जाँचें</value>
   </data>
   <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
-    <value>केवल सर्वर से जाँच करता है; अपडेटर कभी नहीं चलाया जाता।</value>
+    <value>ऑनलाइन अपडेट खोजे बिना साथ दी गई जानकारी से संस्करण मिलाएँ।</value>
   </data>
   <data name="Mcp_AccessSection" xml:space="preserve">
     <value>एक्सेस नियंत्रण</value>
@@ -10756,15 +9663,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>पृष्ठभूमि से स्वचालित रूप से थीम रंग चुनें।</value>
   </data>
-  <data name="Fps_Repair_Cancelled" xml:space="preserve">
-    <value>FPS प्लगइन की मरम्मत रद्द कर दी गई।</value>
-  </data>
-  <data name="Fps_Repair_Fetching" xml:space="preserve">
-    <value>प्लगइन स्टोर से FPS प्लगइन प्राप्त किया जा रहा है...</value>
-  </data>
-  <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
-    <value>प्लगइन स्टोर में FPS प्लगइन नहीं मिला। कृपया बाद में पुनः प्रयास करें।</value>
-  </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>कैश्ड चंक्स सत्यापित किए जा रहे हैं...</value>
   </data>
@@ -10776,27 +9674,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="GameUpdate_RepairFailed" xml:space="preserve">
     <value>मरम्मत के बाद भी {0} फ़ाइलों का सत्यापन विफल रहा। गेम संस्करण नहीं बदला गया; पुनः प्रयास के लिए डाउनलोड डेटा सुरक्षित रखा गया है।</value>
-  </data>
-  <data name="PluginStoreArchivePasswordTitle" xml:space="preserve">
-    <value>संग्रह पासवर्ड</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPlaceholder" xml:space="preserve">
-    <value>संग्रह का पासवर्ड दर्ज करें</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPrompt" xml:space="preserve">
-    <value>“{0}” को एक्सट्रैक्ट करने के लिए पासवर्ड आवश्यक है।</value>
-  </data>
-  <data name="PluginStoreArchivePasswordRetry" xml:space="preserve">
-    <value>“{0}” का पासवर्ड गलत है, या संग्रह क्षतिग्रस्त है। पुनः एक्सट्रैक्ट करने के लिए पासवर्ड फिर से दर्ज करें।</value>
-  </data>
-  <data name="PluginStoreArchivePasswordExtract" xml:space="preserve">
-    <value>एक्सट्रैक्ट करें</value>
-  </data>
-  <data name="PluginStoreArchivePasswordCancel" xml:space="preserve">
-    <value>रद्द करें</value>
-  </data>
-  <data name="PluginStoreArchivePasswordUnavailable" xml:space="preserve">
-    <value>संग्रह के लिए पासवर्ड आवश्यक है, लेकिन पासवर्ड संवाद खोला नहीं जा सका।</value>
   </data>
   <data name="NavCycleChallenge" xml:space="preserve">
     <value>आवधिक चुनौती</value>
@@ -11163,12 +10040,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Checkin_MoveFailedMessage" xml:space="preserve">
     <value>नया चेक-इन क्रम सहेजा नहीं जा सका। पिछला क्रम पुनर्स्थापित कर दिया गया है।</value>
-  </data>
-  <data name="PluginInstallWindowTitle" xml:space="preserve">
-    <value>प्लगइन इंस्टॉलेशन</value>
-  </data>
-  <data name="PluginInstallWindowUninstallTitle" xml:space="preserve">
-    <value>प्लगइन अनइंस्टॉलेशन</value>
   </data>
   <data name="MiyousheShop_Title" xml:space="preserve">
     <value>रिडेम्पशन सेंटर</value>
@@ -11856,12 +10727,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="Agreement_WelcomeTitle" xml:space="preserve">
     <value>FufuLauncher में आपका स्वागत है</value>
   </data>
-  <data name="App_UpdateNoticeTitle_Format" xml:space="preserve">
-    <value>अपडेट नोट्स - v{0}</value>
-  </data>
-  <data name="App_UpdatePreviewNoticeTitle_Format" xml:space="preserve">
-    <value>पूर्वावलोकन अपडेट नोट्स - v{0}</value>
-  </data>
   <data name="AuthTicket_ApiError_Format" xml:space="preserve">
     <value>API त्रुटि: [{0}] {1}</value>
   </data>
@@ -11936,18 +10801,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Common_Warning" xml:space="preserve">
     <value>चेतावनी</value>
-  </data>
-  <data name="CommunityPage_AccountNickname_Format" xml:space="preserve">
-    <value>खाता उपनाम: {0}</value>
-  </data>
-  <data name="CommunityPage_WelcomeDesc" xml:space="preserve">
-    <value>यह फ़ोरम CodeCubist और Vanilla द्वारा संयुक्त रूप से शुरू किया गया है और FufuLauncher के माध्यम से होस्ट किया जाता है।
-
-QQ चैनलों या Miyoushe से अलग, इसका उद्देश्य उनकी जगह लेना नहीं है—इसका लक्ष्य खिलाड़ियों के लिए सामग्री साझा करना और जल्दी उत्तर पाना आसान बनाना है। समुदाय के नियमों का पालन करते हुए आप यहाँ गेम से जुड़ी सामग्री पोस्ट कर सकते हैं, लॉन्चर के बारे में कोई भी प्रश्न पूछ सकते हैं, या अपने दैनिक जीवन के अनुभव साझा कर सकते हैं।
-
-हम यहाँ सॉफ़्टवेयर अपडेट की सूचनाएँ भी प्रकाशित करते हैं, और आप सीधे हमारे डेवलपर्स से संवाद कर सकते हैं।
-
-वर्तमान में यह वेबसाइट परीक्षण संचालन में है; यदि प्रदर्शन अच्छा रहा, तो हम इसे औपचारिक रूप से पुनर्निर्मित कर लॉन्च करेंगे।</value>
   </data>
   <data name="ControlPanel_SecurityTipTitle" xml:space="preserve">
     <value>सुरक्षा सूचना</value>
@@ -12626,26 +11479,8 @@ QQ चैनलों या Miyoushe से अलग, इसका उद्�
   <data name="Passport_ParseResponseFailedDetail_Format" xml:space="preserve">
     <value>प्रतिक्रिया पार्स करने में विफल: {0}</value>
   </data>
-  <data name="Plugin_Download_HttpFailed_Format" xml:space="preserve">
-    <value>डाउनलोड विफल (HTTP {0})</value>
-  </data>
-  <data name="Plugin_Download_MainLineFailed" xml:space="preserve">
-    <value>प्राथमिक मार्ग विफल रहा</value>
-  </data>
-  <data name="PluginInstaller_ExecutingScript" xml:space="preserve">
-    <value>स्क्रिप्ट निष्पादित की जा रही है...</value>
-  </data>
-  <data name="PluginInstaller_ScriptCompleted" xml:space="preserve">
-    <value>निष्पादन पूर्ण</value>
-  </data>
-  <data name="PluginInstaller_ScriptFailed" xml:space="preserve">
-    <value>निष्पादन विफल</value>
-  </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>गाइड छवि खोलने में असमर्थ: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} सफलतापूर्वक इंस्टॉल हो गया!</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>आप अधिकतम 5 प्रीसेट पिन कर सकते हैं</value>
@@ -12662,12 +11497,6 @@ QQ चैनलों या Miyoushe से अलग, इसका उद्�
   <data name="Screenshot_SourceLauncher" xml:space="preserve">
     <value>लॉन्चर स्क्रीनशॉट</value>
   </data>
-  <data name="ServiceOverview_Loading" xml:space="preserve">
-    <value>सेवा स्थिति लोड हो रही है...</value>
-  </data>
-  <data name="ServiceOverview_Title" xml:space="preserve">
-    <value>सेवा स्थिति अवलोकन</value>
-  </data>
   <data name="Settings_CloudCheckinNoteDesc" xml:space="preserve">
     <value>क्लाउड गेमिंग चेक-इन के लिए खाते के क्लाउड गेमिंग क्रेडेंशियल आवश्यक हैं; अन्यथा इसे छोड़ दिया जाएगा।</value>
   </data>
@@ -12682,12 +11511,6 @@ QQ चैनलों या Miyoushe से अलग, इसका उद्�
 
 क्या प्रोजेक्ट पृष्ठ पर जाएँ?</value>
   </data>
-  <data name="Settings_ServiceOverview" xml:space="preserve">
-    <value>सेवा स्थिति अवलोकन</value>
-  </data>
-  <data name="Settings_ServiceOverviewDesc" xml:space="preserve">
-    <value>status.fu1.fun पर सभी सेवाओं की संचालन स्थिति देखें</value>
-  </data>
   <data name="StarPrompt_Title" xml:space="preserve">
     <value>FocalorsLauncher का समर्थन करें</value>
   </data>
@@ -12700,17 +11523,14 @@ QQ चैनलों या Miyoushe से अलग, इसका उद्�
   <data name="UpdateService_CancelledOrTimeout" xml:space="preserve">
     <value>अपडेट जाँच रद्द कर दी गई या समय समाप्त हो गया।</value>
   </data>
-  <data name="UpdateService_CheckFailed_Format" xml:space="preserve">
-    <value>अपडेट जाँच विफल: {0}</value>
+  <data name="UpdateService_LocalManifestNewer" xml:space="preserve">
+    <value>स्थानीय सूची में नया संस्करण दर्ज है।</value>
   </data>
-  <data name="UpdateService_NewVersionFound" xml:space="preserve">
-    <value>लॉन्चर का एक नया संस्करण उपलब्ध है।</value>
+  <data name="UpdateService_LocalManifestMissing" xml:space="preserve">
+    <value>स्थानीय संस्करण पढ़ा नहीं जा सका। इंस्टॉलेशन की फ़ाइलें जाँचें।</value>
   </data>
-  <data name="UpdateService_Unreachable" xml:space="preserve">
-    <value>अभी अपडेट सर्वर तक पहुँच नहीं हो पा रही है; अपडेट जाँच छोड़ दी गई।</value>
-  </data>
-  <data name="UpdateService_UpToDate" xml:space="preserve">
-    <value>FufuLauncher अद्यतन है।</value>
+  <data name="UpdateService_LocalManifestChecked" xml:space="preserve">
+    <value>स्थानीय संस्करण जाँचा गया। ऑनलाइन अपडेट नहीं खोजे गए।</value>
   </data>
   <data name="Yae_ErrConfigNotFound_Format" xml:space="preserve">
     <value>इस गेम संस्करण के लिए कोई Yae कॉन्फ़िगरेशन नहीं मिला (हैश 0x{0:X8})। कृपया गेम अपडेट करें या मेटाडेटा अपडेट की प्रतीक्षा करें।</value>

@@ -90,7 +90,6 @@ namespace FufuLauncher.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(AgreementErrorVisibility))]
         [NotifyPropertyChangedFor(nameof(HintVisibility))]
-        [NotifyPropertyChangedFor(nameof(SkipHintVisibility))]
         [NotifyPropertyChangedFor(nameof(CanAcceptAgreement))]
         private bool _hasAgreementLoadFailed;
 
@@ -98,8 +97,6 @@ namespace FufuLauncher.ViewModels
 
         public Visibility AgreementErrorVisibility =>
             HasAgreementLoadFailed ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility SkipHintVisibility => Visibility.Collapsed;
 
         public bool CanAcceptAgreement => HasReadAgreement && !HasAgreementLoadFailed && !IsAgreementLoading;
 
@@ -128,17 +125,17 @@ namespace FufuLauncher.ViewModels
 
             try
             {
-                var url = IsSimplifiedChinese ? ApiEndpoints.CnUserAgreementUrl : ApiEndpoints.EnUserAgreementUrl;
-                var remoteText = await FetchAgreementTextAsync(url);
+                var fileName = IsSimplifiedChinese ? "CN-UserAgreement.txt" : "EN-UserAgreement.txt";
+                var agreement = await ReadAgreementTextAsync(fileName);
 
-                if (IsUsableAgreement(remoteText))
+                if (IsUsableAgreement(agreement))
                 {
                     if (wasLoadFailed)
                     {
                         IsAgreementChecked = false;
                     }
 
-                    AgreementText = remoteText;
+                    AgreementText = agreement;
                 }
                 else
                 {
@@ -147,7 +144,7 @@ namespace FufuLauncher.ViewModels
             }
             catch (Exception ex)
             {
-                DebugLog.Info("AgreementViewModel", $"[Agreement] Remote agreement fetch failed: {ex.Message}");
+                DebugLog.Info("AgreementViewModel", $"[Agreement] Local agreement unavailable: {ex.GetType().Name}");
                 HasAgreementLoadFailed = true;
             }
             finally
@@ -165,17 +162,11 @@ namespace FufuLauncher.ViewModels
                    !head.Contains("<!DOCTYPE", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static async Task<string> FetchAgreementTextAsync(string url)
+        private static async Task<string> ReadAgreementTextAsync(string name)
         {
-            var name = url == ApiEndpoints.CnUserAgreementUrl ? "CN-UserAgreement.txt" : "EN-UserAgreement.txt";
             var bytes = await File.ReadAllBytesAsync(LocalFiles.Resolve(name));
             var text = Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');
             return text.Replace("\r\n", "\n").Replace('\r', '\n').Trim();
-        }
-
-        public IAsyncRelayCommand TroubleshootIconsCommand
-        {
-            get;
         }
 
         public IAsyncRelayCommand BrowseDataPathCommand
@@ -198,7 +189,6 @@ namespace FufuLauncher.ViewModels
         {
             _localSettingsService = localSettingsService;
 
-            TroubleshootIconsCommand = new AsyncRelayCommand(OnIconsMissingAsync);
             BrowseDataPathCommand = new AsyncRelayCommand(PickDataPathAsync);
             BrowseCachePathCommand = new AsyncRelayCommand(PickCachePathAsync);
         }
@@ -281,16 +271,6 @@ namespace FufuLauncher.ViewModels
 
             DebugLog.Info("AgreementViewModel", "[Agreement] Manual restart failed");
             return false;
-        }
-
-        private async Task OnIconsMissingAsync()
-        {
-            var helpUrl = ApiEndpoints.IconTroubleshootUrl;
-
-            if (!string.IsNullOrEmpty(helpUrl) && Uri.TryCreate(helpUrl, UriKind.Absolute, out var uri))
-            {
-                await Windows.System.Launcher.LaunchUriAsync(uri);
-            }
         }
 
         private async Task PickDataPathAsync()

@@ -42,32 +42,11 @@
   <data name="Avatar_SaveFail_Title" xml:space="preserve">
     <value>Falha ao salvar</value>
   </data>
-  <data name="Fps_CompatWarning_Content" xml:space="preserve">
-    <value>Se você ativou a geração de quadros por IA em placas NVIDIA RTX série 40 ou superior, ou usa softwares de exibição de FPS como RTSS ou MSI Afterburner, o jogo pode travar ou falhar ao iniciar.</value>
-  </data>
-  <data name="Fps_CompatWarning_DontShow" xml:space="preserve">
-    <value>Não mostrar este aviso novamente</value>
-  </data>
-  <data name="Fps_CompatWarning_Title" xml:space="preserve">
-    <value>Aviso de compatibilidade</value>
-  </data>
-  <data name="Fps_HashMismatch_Content" xml:space="preserve">
-    <value>O hash do plugin de exibição de FPS não corresponde. Ele pode ter sido adulterado ou corrompido. Reinstale o launcher.</value>
-  </data>
   <data name="Fps_Missing_Content" xml:space="preserve">
-    <value>O arquivo DLL do plugin de exibição de FPS não foi encontrado. Ele pode não estar instalado, ter sido excluído acidentalmente ou bloqueado pelo antivírus. Use "Reparar plugin de exibição de FPS" no menu Funções e tente novamente.</value>
+    <value>O plugin FPS independente não foi encontrado. Confira os arquivos no gerenciador de plugins.</value>
   </data>
   <data name="Fps_Missing_Title" xml:space="preserve">
     <value>Plugin de FPS ausente</value>
-  </data>
-  <data name="Fps_Repair_Fail_Title" xml:space="preserve">
-    <value>Falha no reparo</value>
-  </data>
-  <data name="Fps_Repair_Success" xml:space="preserve">
-    <value>O plugin de exibição de FPS foi reparado e instalado com sucesso</value>
-  </data>
-  <data name="Fps_Repair_Title" xml:space="preserve">
-    <value>Reparando o plugin de FPS</value>
   </data>
   <data name="LanguageChangedTitle" xml:space="preserve">
     <value>Idioma alterado</value>
@@ -109,51 +88,16 @@
     <value>Aviso de compatibilidade de arquitetura</value>
   </data>
   <data name="Plugin_Corrupted_Content" xml:space="preserve">
-    <value>Os arquivos do plugin estão anormais.
-Isso geralmente acontece porque o plugin foi bloqueado por engano pelo antivírus (como o Windows Defender) ou foi danificado.
-
-Recomendações:
-1. Adicione o diretório do software à lista de permissões do antivírus
-2. Baixe e instale o plugin novamente nesta página</value>
+    <value>Pode haver arquivos de plugin ausentes ou danificados. Confira o gerenciador de plugins e reinstale o plugin afetado de uma fonte confiável.</value>
   </data>
   <data name="Plugin_Corrupted_Title" xml:space="preserve">
     <value>O plugin pode estar corrompido</value>
-  </data>
-  <data name="Plugin_Download_BackupLine" xml:space="preserve">
-    <value>Reserva</value>
-  </data>
-  <data name="Plugin_Download_Connecting" xml:space="preserve">
-    <value>Conectando...</value>
-  </data>
-  <data name="Plugin_Download_Extracting" xml:space="preserve">
-    <value>Extraindo e instalando...</value>
-  </data>
-  <data name="Plugin_Download_Fail_Content_Format" xml:space="preserve">
-    <value>Falha na instalação: {0}</value>
-  </data>
-  <data name="Plugin_Download_Fallback" xml:space="preserve">
-    <value>Falha na conexão, tentando linha reserva...</value>
-  </data>
-  <data name="Plugin_Download_MainLine" xml:space="preserve">
-    <value>Principal</value>
-  </data>
-  <data name="Plugin_Download_Manual" xml:space="preserve">
-    <value>Download manual</value>
-  </data>
-  <data name="Plugin_Download_Progress_Format" xml:space="preserve">
-    <value>Baixando pela linha {0}... {1}%</value>
-  </data>
-  <data name="Plugin_Download_Success" xml:space="preserve">
-    <value>Plugin instalado e atualizado</value>
-  </data>
-  <data name="Plugin_Download_Title" xml:space="preserve">
-    <value>Obtendo plugin</value>
   </data>
   <data name="Plugin_FileNotFound" xml:space="preserve">
     <value>Arquivo não encontrado. Confirme se os arquivos do launcher estão completos</value>
   </data>
   <data name="Plugin_MainMissing_Content" xml:space="preserve">
-    <value>Arquivo DLL do plugin principal não encontrado. O plugin pode não estar instalado, pode ter sido excluído por engano ou bloqueado pelo antivírus. Baixe o plugin novamente ou adicione o diretório do launcher à lista de permissões do antivírus e tente de novo.</value>
+    <value>O plugin principal não foi encontrado. Verifique os arquivos no gerenciador de plugins e restaure os ausentes com o instalador completo.</value>
   </data>
   <data name="Plugin_MainMissing_Title" xml:space="preserve">
     <value>Plugin principal ausente</value>
@@ -181,15 +125,6 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
   <data name="Preset_Locked_Title" xml:space="preserve">
     <value>Predefinição de configuração bloqueada</value>
   </data>
-  <data name="Preset_ResetAll_ConfirmBtn" xml:space="preserve">
-    <value>Confirmar redefinição</value>
-  </data>
-  <data name="Preset_ResetAll_Content" xml:space="preserve">
-    <value>Tem certeza de que deseja remover todas as predefinições do plugin atual e baixar os padrões novamente? Esta ação não pode ser desfeita!</value>
-  </data>
-  <data name="Preset_ResetAll_Title" xml:space="preserve">
-    <value>Redefinir todas as predefinições</value>
-  </data>
   <data name="RestartNowBtn" xml:space="preserve">
     <value>Reiniciar agora</value>
   </data>
@@ -209,7 +144,7 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
     <value>Iniciar e injetar via programa externo</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Mostrar</value>
@@ -320,7 +255,7 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
     <value>Configurações de captura de tela</value>
   </data>
   <data name="SectionUpdate" xml:space="preserve">
-    <value>Verificar atualizações</value>
+    <value>Notas da versão</value>
   </data>
   <data name="SectionAbout" xml:space="preserve">
     <value>Sobre</value>
@@ -892,21 +827,6 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
   <data name="OpenScreenshotFolder" xml:space="preserve">
     <value>Abrir pasta de capturas</value>
   </data>
-  <data name="VersionUpdateTitle" xml:space="preserve">
-    <value>Atualização de versão</value>
-  </data>
-  <data name="VersionUpdateCaption" xml:space="preserve">
-    <value>Verificar e baixar a versão mais recente usando o atualizador</value>
-  </data>
-  <data name="UpdateAnnouncementTitle" xml:space="preserve">
-    <value>Aviso de atualização</value>
-  </data>
-  <data name="UpdateAnnouncementCaption" xml:space="preserve">
-    <value>Ver novamente o aviso de atualização atual</value>
-  </data>
-  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
-    <value>Ver</value>
-  </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>Sobre nós</value>
   </data>
@@ -918,9 +838,6 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
   </data>
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Carregar plugins ao iniciar o jogo</value>
-  </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Obter plugins</value>
   </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Como usar a câmera livre</value>
@@ -1006,17 +923,8 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
   <data name="FunctionsMenuBtn" xml:space="preserve">
     <value>Funções (Download/Reparo)</value>
   </data>
-  <data name="DownloadPluginBtn" xml:space="preserve">
-    <value>Baixar plugin</value>
-  </data>
-  <data name="RepairFpsPluginBtn" xml:space="preserve">
-    <value>Reparar plugin de exibição de FPS</value>
-  </data>
   <data name="MainPluginEnabledLabel" xml:space="preserve">
     <value>Plugin principal ativado</value>
-  </data>
-  <data name="FpsPluginEnabledLabel" xml:space="preserve">
-    <value>Plugin de FPS ativado</value>
   </data>
   <data name="AvatarPluginEnabledLabel" xml:space="preserve">
     <value>Plugin de Avatar ativado</value>
@@ -1635,7 +1543,7 @@ Ir para o site da Microsoft para baixar e instalar?</value>
     <value>Ignorar aviso</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>Inacessível</value>
@@ -2123,15 +2031,6 @@ Ir para o site da Microsoft para baixar e instalar?</value>
   <data name="Panel_Resources" xml:space="preserve">
     <value>Gerenciamento de recursos</value>
   </data>
-  <data name="Panel_CommunityDesc" xml:space="preserve">
-    <value>Fórum de jogadores, trocas e feedback</value>
-  </data>
-  <data name="Panel_CommunityTooltip" xml:space="preserve">
-    <value>Participe do fórum de jogadores para compartilhar dicas e obter ajuda</value>
-  </data>
-  <data name="CommunityWindow_Title" xml:space="preserve">
-    <value>VanillaBBS</value>
-  </data>
   <data name="Panel_ResourcesDesc" xml:space="preserve">
     <value>Biblioteca de mídia e recursos</value>
   </data>
@@ -2180,38 +2079,14 @@ Ir para o site da Microsoft para baixar e instalar?</value>
   <data name="Announcement_OpenInEdge" xml:space="preserve">
     <value>Abrir no Edge</value>
   </data>
-  <data name="CommunityPage_Back" xml:space="preserve">
-    <value>Voltar</value>
-  </data>
-  <data name="CommunityPage_Forward" xml:space="preserve">
-    <value>Avançar</value>
-  </data>
-  <data name="CommunityPage_Refresh" xml:space="preserve">
-    <value>Atualizar</value>
-  </data>
   <data name="HelpPage_SearchPlaceholder" xml:space="preserve">
     <value>Pesquisar título, nome do arquivo ou conteúdo...</value>
-  </data>
-  <data name="AboutPage_GetBuildFromActions" xml:space="preserve">
-    <value>Obter build do GitHub Actions</value>
   </data>
   <data name="AboutPage_Contributors" xml:space="preserve">
     <value>Contribuidores</value>
   </data>
-  <data name="AboutPage_LoadFailed" xml:space="preserve">
-    <value>Falha ao carregar</value>
-  </data>
   <data name="AboutPage_ReportIssue" xml:space="preserve">
     <value>Reportar problema</value>
-  </data>
-  <data name="AboutPage_OfficialWebsite" xml:space="preserve">
-    <value>Site oficial</value>
-  </data>
-  <data name="AboutPage_ContactAuthor" xml:space="preserve">
-    <value>Contatar autor</value>
-  </data>
-  <data name="AboutPage_ContactEmailOption" xml:space="preserve">
-    <value>E-mail ({0})</value>
   </data>
   <data name="SponsorWindow_Title" xml:space="preserve">
     <value>Apoiar</value>
@@ -2443,12 +2318,6 @@ Ir para o site da Microsoft para baixar e instalar?</value>
   </data>
   <data name="PluginConfigPage_PluginInfo" xml:space="preserve">
     <value>Informações do plugin</value>
-  </data>
-  <data name="UpdateNotification_Title" xml:space="preserve">
-    <value>Aviso de atualização de versão</value>
-  </data>
-  <data name="UpdateNotification_UpdateNow" xml:space="preserve">
-    <value>Atualizar agora</value>
   </data>
   <data name="VideoResources_Title" xml:space="preserve">
     <value>Biblioteca de recursos de vídeo</value>
@@ -2923,13 +2792,13 @@ Ir para o site da Microsoft para baixar e instalar?</value>
     <value>Por favor, role para ler o acordo completo antes de concordar</value>
   </data>
   <data name="AgreementPage_LoadFailed" xml:space="preserve">
-    <value>Falha ao carregar o acordo. Verifique sua conexão e tente novamente.</value>
+    <value>Não foi possível ler o contrato local. Tente de novo e, se necessário, repare a instalação com o instalador completo.</value>
   </data>
   <data name="AgreementPage_Retry" xml:space="preserve">
     <value>Recarregar</value>
   </data>
-  <data name="AgreementPage_SkipHint" xml:space="preserve">
-    <value>Se o acordo não puder ser carregado, você pode pular a leitura e continuar marcando a caixa.</value>
+  <data name="AgreementPage_IconHelp" xml:space="preserve">
+    <value>Se os ícones estiverem em branco ou aparecerem como quadrados, verifique Segoe Fluent Icons ou Segoe MDL2 Assets em Configurações do Windows → Personalização → Fontes. Repare as fontes e reabra o inicializador.</value>
   </data>
   <data name="AgreementPage_IconCheckHint" xml:space="preserve">
     <value>Para garantir a qualidade de exibição, confirme se os ícones abaixo estão sendo exibidos corretamente</value>
@@ -3385,78 +3254,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DownloadWindow_InitTask" xml:space="preserve">
     <value>Inicializando tarefa...</value>
   </data>
-  <data name="CommunityPage_WelcomeTitle" xml:space="preserve">
-    <value>Bem-vindo ao VanillaBBS, por favor leia o seguinte</value>
-  </data>
-  <data name="CommunityPage_AuthTitle" xml:space="preserve">
-    <value>Solicitação de autorização</value>
-  </data>
-  <data name="CommunityPage_Agree" xml:space="preserve">
-    <value>Concordar</value>
-  </data>
-  <data name="CommunityPage_Deny" xml:space="preserve">
-    <value>Negar</value>
-  </data>
-  <data name="CommunityPage_Unknown" xml:space="preserve">
-    <value>Desconhecido</value>
-  </data>
-  <data name="CommunityPage_DataRequest" xml:space="preserve">
-    <value>A página atual solicita acesso aos seguintes dados:</value>
-  </data>
-  <data name="CommunityPage_ConsentPrompt" xml:space="preserve">
-    <value>Você concorda em fornecer?</value>
-  </data>
-  <data name="AboutPage_FetchFailed" xml:space="preserve">
-    <value>Falha ao buscar</value>
-  </data>
-  <data name="AboutPage_LoadingBio" xml:space="preserve">
-    <value>Carregando bio...</value>
-  </data>
-  <data name="AboutPage_OpenInBrowser" xml:space="preserve">
-    <value>Abrir página inicial no navegador externo</value>
-  </data>
-  <data name="AboutPage_NoBio" xml:space="preserve">
-    <value>Este usuário não tem bio.</value>
-  </data>
-  <data name="AboutPage_ConfirmNav" xml:space="preserve">
-    <value>Confirmar navegação / Copiar</value>
-  </data>
-  <data name="AboutPage_GitHubToken" xml:space="preserve">
-    <value>Token do GitHub</value>
-  </data>
-  <data name="AboutPage_FetchSuccess" xml:space="preserve">
-    <value>Busca bem-sucedida! Script de download gerado.</value>
-  </data>
-  <data name="AboutPage_EnterToken" xml:space="preserve">
-    <value>Por favor, insira seu Token!</value>
-  </data>
-  <data name="AboutPage_FetchFailedArtifact" xml:space="preserve">
-    <value>Falha ao buscar (artefato não encontrado)</value>
-  </data>
-  <data name="AboutPage_FetchFailedRun" xml:space="preserve">
-    <value>Falha ao buscar (execução bem-sucedida não encontrada)</value>
-  </data>
-  <data name="AboutPage_FetchFailedWorkflow" xml:space="preserve">
-    <value>Falha ao buscar (workflow não encontrado)</value>
-  </data>
-  <data name="AboutPage_Exception" xml:space="preserve">
-    <value>Ocorreu uma exceção</value>
-  </data>
-  <data name="AboutPage_GitHubTokenPlaceholder" xml:space="preserve">
-    <value>Por favor, insira seu Token do GitHub</value>
-  </data>
-  <data name="AboutPage_SelectContact" xml:space="preserve">
-    <value>Selecionar método de contato</value>
-  </data>
-  <data name="AboutPage_DiscordCopied" xml:space="preserve">
-    <value>ID do Discord copiado!</value>
-  </data>
-  <data name="AboutPage_EmailCopied" xml:space="preserve">
-    <value>E-mail copiado!</value>
-  </data>
-  <data name="AboutPage_Loading" xml:space="preserve">
-    <value>Carregando...</value>
-  </data>
   <data name="AchievementWindow_DefaultProfile" xml:space="preserve">
     <value>Perfil padrão</value>
   </data>
@@ -3617,9 +3414,6 @@ Arquivos pesquisados:
   </data>
   <data name="LaunchErr_PluginDamagedTitle" xml:space="preserve">
     <value>Plugin pode estar corrompido</value>
-  </data>
-  <data name="LaunchErr_PluginDamagedMsg" xml:space="preserve">
-    <value>Arquivos do plugin foram danificados ou bloqueados pelo antivírus. Os recursos podem não funcionar corretamente. Reinstale o plugin.</value>
   </data>
   <data name="Status_Success" xml:space="preserve">
     <value>Sucesso</value>
@@ -4388,69 +4182,6 @@ Detalhes: {0}</value>
   <data name="DisableCaptchaPopupCaption" xml:space="preserve">
     <value>Quando ativado, a janela de captcha de controle de risco da conta não será exibida. Ignorar a verificação pode impedir temporariamente o funcionamento de recursos como as notas.</value>
   </data>
-  <data name="UseThirdPartyCDNTitle" xml:space="preserve">
-    <value>Usar CDN de terceiros para atualizações</value>
-  </data>
-  <data name="UseThirdPartyCDNCaption" xml:space="preserve">
-    <value>Acelera o download por meio de nós CDN de terceiros. Desative para baixar diretamente do GitHub.</value>
-  </data>
-  <data name="PluginStoreSubtitle" xml:space="preserve">
-    <value>Descubra e instale plugins da comunidade para ampliar o inicializador</value>
-  </data>
-  <data name="PluginStorePluginsSection" xml:space="preserve">
-    <value>Lista de plugins</value>
-  </data>
-  <data name="PluginStoreMoreActions" xml:space="preserve">
-    <value>Mais ações</value>
-  </data>
-  <data name="PluginStorePrivatePlugin" xml:space="preserve">
-    <value>Plugin privado</value>
-  </data>
-  <data name="PluginStorePrivatePluginTooltip" xml:space="preserve">
-    <value>Adicionar um plugin privado (requer ID do plugin e chave de acesso)</value>
-  </data>
-  <data name="PluginStorePrivateBadge" xml:space="preserve">
-    <value>Privado</value>
-  </data>
-  <data name="PluginStoreLuaTestTooltip" xml:space="preserve">
-    <value>Execute o script de instalação Lua em modo de teste e veja o log</value>
-  </data>
-  <data name="PluginStoreCancelInstall" xml:space="preserve">
-    <value>Cancelar instalação</value>
-  </data>
-  <data name="PluginStoreEmptyHint" xml:space="preserve">
-    <value>Tente outra categoria ou ajuste as palavras-chave da busca</value>
-  </data>
-  <data name="PluginStoreResetFilters" xml:space="preserve">
-    <value>Redefinir filtros</value>
-  </data>
-  <data name="PluginStoreErrorTitle" xml:space="preserve">
-    <value>Não foi possível acessar a loja de plugins</value>
-  </data>
-  <data name="PluginStoreCategoryLabel" xml:space="preserve">
-    <value>Categoria</value>
-  </data>
-  <data name="PluginStoreUpdateType" xml:space="preserve">
-    <value>Tipo de atualização</value>
-  </data>
-  <data name="PluginStoreMinAppVersion" xml:space="preserve">
-    <value>Versão mínima do inicializador</value>
-  </data>
-  <data name="PluginStoreVersionTooLow" xml:space="preserve">
-    <value>v{0} (a atual {1} é muito antiga)</value>
-  </data>
-  <data name="PluginStoreVisibility" xml:space="preserve">
-    <value>Visibilidade</value>
-  </data>
-  <data name="PluginStoreDependencies" xml:space="preserve">
-    <value>Dependências</value>
-  </data>
-  <data name="PluginStoreLongDescription" xml:space="preserve">
-    <value>Sobre este plugin</value>
-  </data>
-  <data name="PluginStoreDownloadingLua" xml:space="preserve">
-    <value>Baixando o script de instalação...</value>
-  </data>
   <data name="DataPage_Title" xml:space="preserve">
     <value>Central de dados</value>
   </data>
@@ -5099,292 +4830,11 @@ Detalhes: {0}</value>
   <data name="HelpPage_TranslateComplete" xml:space="preserve">
     <value>Tradução concluída</value>
   </data>
-  <data name="PluginStoreTitle" xml:space="preserve">
-    <value>Loja de Plugins</value>
-  </data>
-  <data name="PluginStoreSearch" xml:space="preserve">
-    <value>Pesquisar plugins...</value>
-  </data>
-  <data name="PluginStoreInstall" xml:space="preserve">
-    <value>Instalar</value>
-  </data>
-  <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>Desinstalar</value>
-  </data>
-  <data name="PluginStoreUpdate" xml:space="preserve">
-    <value>Atualizar</value>
-  </data>
-  <data name="PluginStoreUninstall" xml:space="preserve">
-    <value>Desinstalar</value>
-  </data>
-  <data name="PluginStoreInstalling" xml:space="preserve">
-    <value>Instalando...</value>
-  </data>
-  <data name="PluginStoreRating" xml:space="preserve">
-    <value>Avaliação</value>
-  </data>
-  <data name="PluginStoreDownloads" xml:space="preserve">
-    <value>Downloads</value>
-  </data>
-  <data name="PluginStoreSize" xml:space="preserve">
-    <value>Tamanho</value>
-  </data>
-  <data name="PluginStoreVersion" xml:space="preserve">
-    <value>Versão</value>
-  </data>
-  <data name="PluginStoreNoResults" xml:space="preserve">
-    <value>Nenhum plugin encontrado</value>
-  </data>
-  <data name="PluginStoreError" xml:space="preserve">
-    <value>Falha ao carregar</value>
-  </data>
-  <data name="PluginStoreLoading" xml:space="preserve">
+  <data name="PluginConfigLoading" xml:space="preserve">
     <value>Carregando...</value>
   </data>
-  <data name="PluginStoreRetry" xml:space="preserve">
+  <data name="Common_Retry" xml:space="preserve">
     <value>Tentar novamente</value>
-  </data>
-  <data name="PluginStorePrevious" xml:space="preserve">
-    <value>Anterior</value>
-  </data>
-  <data name="PluginStoreNext" xml:space="preserve">
-    <value>Próxima</value>
-  </data>
-  <data name="PluginStoreAll" xml:space="preserve">
-    <value>Todos</value>
-  </data>
-  <data name="PluginStoreSortPopular" xml:space="preserve">
-    <value>Populares</value>
-  </data>
-  <data name="PluginStoreSortNewest" xml:space="preserve">
-    <value>Mais recentes</value>
-  </data>
-  <data name="PluginStoreSortRating" xml:space="preserve">
-    <value>Melhor avaliados</value>
-  </data>
-  <data name="PluginStoreInstallSuccess" xml:space="preserve">
-    <value>Instalado: {0}</value>
-  </data>
-  <data name="PluginStoreInstallFailed" xml:space="preserve">
-    <value>Falha na instalação: {0}</value>
-  </data>
-  <data name="PluginStoreUninstallSuccess" xml:space="preserve">
-    <value>Desinstalado: {0}</value>
-  </data>
-  <data name="PluginStoreVerifying" xml:space="preserve">
-    <value>Verificando...</value>
-  </data>
-  <data name="PluginStoreHashMismatch" xml:space="preserve">
-    <value>Falha na verificação de integridade do arquivo. O download pode estar corrompido ou adulterado</value>
-  </data>
-  <data name="PluginStoreLuaHashMismatch" xml:space="preserve">
-    <value>Falha na verificação de integridade do script de instalação</value>
-  </data>
-  <data name="PluginStoreSecurityBlocked" xml:space="preserve">
-    <value>Instalação bloqueada: {0}</value>
-  </data>
-  <data name="PluginStoreSecurityBlockedShort" xml:space="preserve">
-    <value>Bloqueio de segurança</value>
-  </data>
-  <data name="PluginStorePathTraversal" xml:space="preserve">
-    <value>Segurança: tentativa de path traversal bloqueada</value>
-  </data>
-  <data name="PluginStoreHashVerified" xml:space="preserve">
-    <value>Verificação de integridade concluída</value>
-  </data>
-  <data name="PluginStoreDiscover" xml:space="preserve">
-    <value>Explorar e descobrir</value>
-  </data>
-  <data name="PluginStoreSearchPlaceholder" xml:space="preserve">
-    <value>Pesquisar nome ou palavra-chave do plugin...</value>
-  </data>
-  <data name="PluginStoreRefresh" xml:space="preserve">
-    <value>Atualizar</value>
-  </data>
-  <data name="PluginStoreSyncing" xml:space="preserve">
-    <value>Sincronizando lista de plugins...</value>
-  </data>
-  <data name="PluginStoreDeveloper" xml:space="preserve">
-    <value>Desenvolvido por</value>
-  </data>
-  <data name="PluginStoreDetails" xml:space="preserve">
-    <value>Detalhes da função</value>
-  </data>
-  <data name="PluginStoreUpdateNow" xml:space="preserve">
-    <value>Atualizar agora</value>
-  </data>
-  <data name="PluginStoreInstallPlugin" xml:space="preserve">
-    <value>Instalar este plugin</value>
-  </data>
-  <data name="PluginStoreCancel" xml:space="preserve">
-    <value>Cancelar e voltar</value>
-  </data>
-  <data name="PluginStoreNoMatch" xml:space="preserve">
-    <value>Nenhum plugin correspondente encontrado</value>
-  </data>
-  <data name="PluginStoreNoAvailable" xml:space="preserve">
-    <value>Nenhum plugin disponível no momento</value>
-  </data>
-  <data name="PluginStoreTotalPlugins" xml:space="preserve">
-    <value>Total de {0} plugins</value>
-  </data>
-  <data name="PluginStoreConnectionFailed" xml:space="preserve">
-    <value>Falha na conexão</value>
-  </data>
-  <data name="PluginStoreLoadFailed" xml:space="preserve">
-    <value>Falha ao carregar a lista de plugins. Tente novamente mais tarde</value>
-  </data>
-  <data name="PluginStoreInstallComplete" xml:space="preserve">
-    <value>Instalação concluída</value>
-  </data>
-  <data name="PluginStoreHashFailed" xml:space="preserve">
-    <value>Falha na verificação</value>
-  </data>
-  <data name="PluginStoreCancelled" xml:space="preserve">
-    <value>Cancelado</value>
-  </data>
-  <data name="PluginStoreInstallFailedShort" xml:space="preserve">
-    <value>Falha na instalação</value>
-  </data>
-  <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
-    <value>Arquivos do plugin não encontrados após a instalação; o plugin pode não ter sido instalado</value>
-  </data>
-  <data name="PluginStoreUninstalling" xml:space="preserve">
-    <value>Desinstalando...</value>
-  </data>
-  <data name="PluginStoreUninstallComplete" xml:space="preserve">
-    <value>Desinstalado</value>
-  </data>
-  <data name="PluginStoreUninstallFailed" xml:space="preserve">
-    <value>Falha na desinstalação</value>
-  </data>
-  <data name="PluginStoreServerUnreachable" xml:space="preserve">
-    <value>Não foi possível conectar ao servidor da loja de plugins. Verifique sua rede ou o status do servidor</value>
-  </data>
-  <data name="PluginStoreServerTimeout" xml:space="preserve">
-    <value>Tempo de conexão com a loja de plugins esgotado. Tente novamente mais tarde</value>
-  </data>
-  <data name="PluginStoreLoadListFailed" xml:space="preserve">
-    <value>Falha ao carregar a lista de plugins: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadLuaFailed" xml:space="preserve">
-    <value>Não foi possível baixar o script de instalação. Servidor indisponível</value>
-  </data>
-  <data name="PluginStoreDownloadLuaError" xml:space="preserve">
-    <value>Falha ao baixar o script de instalação: {0}</value>
-  </data>
-  <data name="PluginStoreDownloading" xml:space="preserve">
-    <value>Baixando {0}%</value>
-  </data>
-  <data name="PluginStoreDownloadFileFailed" xml:space="preserve">
-    <value>Não foi possível baixar o arquivo do plugin. Servidor indisponível</value>
-  </data>
-  <data name="PluginStoreDownloadFileError" xml:space="preserve">
-    <value>Falha ao baixar o arquivo do plugin: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadCountWan" xml:space="preserve">
-    <value>{0:F1}M</value>
-  </data>
-  <data name="PluginStoreDownloadCountK" xml:space="preserve">
-    <value>{0:F1}k</value>
-  </data>
-  <data name="PluginStoreScriptDownloading" xml:space="preserve">
-    <value>Baixando script de instalação...</value>
-  </data>
-  <data name="PluginStoreScriptScanning" xml:space="preserve">
-    <value>Escaneando...</value>
-  </data>
-  <data name="PluginStoreScriptExecuting" xml:space="preserve">
-    <value>Executando script de instalação...</value>
-  </data>
-  <data name="PluginStoreLuaSecurityFailed" xml:space="preserve">
-    <value>O script Lua não passou na verificação de segurança.</value>
-  </data>
-  <data name="PluginStoreLuaScriptError" xml:space="preserve">
-    <value>Erro no script Lua: {0}</value>
-  </data>
-  <data name="PluginStoreLuaScriptFailed" xml:space="preserve">
-    <value>Falha ao executar o script Lua: {0}</value>
-  </data>
-  <data name="PluginStoreDialogClose" xml:space="preserve">
-    <value>Fechar</value>
-  </data>
-  <data name="PluginStoreSecurityEmptyPath" xml:space="preserve">
-    <value>Segurança: caminho vazio informado para a operação {0}.</value>
-  </data>
-  <data name="PluginStoreSecurityInvalidPath" xml:space="preserve">
-    <value>Segurança: caminho inválido ({0}): {1}</value>
-  </data>
-  <data name="PluginStoreSecurityOutsideDir" xml:space="preserve">
-    <value>Segurança: o caminho deve estar dentro do diretório de plugins ({0}).</value>
-  </data>
-  <data name="PluginStoreSecurityBannedOp" xml:space="preserve">
-    <value>O script contém uma operação proibida ({0}).</value>
-  </data>
-  <data name="PluginStoreSecurityPathTraversalShort" xml:space="preserve">
-    <value>Tentativa de path traversal</value>
-  </data>
-  <data name="PluginStoreSecurityScriptTooLarge" xml:space="preserve">
-    <value>Script grande demais</value>
-  </data>
-  <data name="PluginStoreUpload" xml:space="preserve">
-    <value>Enviar plugin</value>
-  </data>
-  <data name="PluginStoreUploadTooltip" xml:space="preserve">
-    <value>Envie seu plugin pelo GitHub</value>
-  </data>
-  <data name="PluginStoreLuaTestButton" xml:space="preserve">
-    <value>Teste Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestTitle" xml:space="preserve">
-    <value>Teste de script de instalação de plugin Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestDescription" xml:space="preserve">
-    <value>Insira o script de instalação do plugin Lua abaixo e clique em Executar teste para validá-lo. O script será executado em um ambiente sandbox, com todas as operações de arquivo restritas ao diretório Plugins.</value>
-  </data>
-  <data name="PluginStoreLuaTestInputHint" xml:space="preserve">
-    <value>-- Insira aqui o script de instalação do plugin Lua
--- APIs disponíveis: install.download(), install.extract(), install.download_plugin(id), etc.
--- Consulte o Guia de Desenvolvimento de Plugins Lua para detalhes</value>
-  </data>
-  <data name="PluginStoreLuaTestRun" xml:space="preserve">
-    <value>Executar teste</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityWarning" xml:space="preserve">
-    <value>Aviso de segurança</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityBlocked" xml:space="preserve">
-    <value>O script não passou na verificação de segurança: {0}
-
-Deseja executá-lo mesmo assim? (Não recomendado)</value>
-  </data>
-  <data name="PluginStoreLuaTestExecuting" xml:space="preserve">
-    <value>Executando script Lua...</value>
-  </data>
-  <data name="PluginStoreLuaTestSuccess" xml:space="preserve">
-    <value>Script Lua executado com sucesso</value>
-  </data>
-  <data name="PluginStoreLuaTestFailed" xml:space="preserve">
-    <value>Falha ao executar o script Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestLogSaved" xml:space="preserve">
-    <value>Log salvo em:
-{0}</value>
-  </data>
-  <data name="PluginStoreLuaTestOpenLog" xml:space="preserve">
-    <value>Abrir arquivo de log</value>
-  </data>
-  <data name="PluginStoreLuaTestClose" xml:space="preserve">
-    <value>Fechar</value>
-  </data>
-  <data name="PluginStoreCategoryUtility" xml:space="preserve">
-    <value>Utilitários</value>
-  </data>
-  <data name="PluginStoreCategoryGameplay" xml:space="preserve">
-    <value>Jogabilidade</value>
-  </data>
-  <data name="PluginStoreCategoryVisuals" xml:space="preserve">
-    <value>Visual</value>
   </data>
   <data name="RemoveCloudCredentialTooltip" xml:space="preserve">
     <value>Remover credenciais de jogo na nuvem</value>
@@ -5395,139 +4845,8 @@ Deseja executá-lo mesmo assim? (Não recomendado)</value>
   <data name="RemoveCloudCredentialConfirmContent" xml:space="preserve">
     <value>Tem certeza de que deseja remover as credenciais de check-in de jogo na nuvem desta conta?</value>
   </data>
-  <data name="PluginMirrorAccelerationTitle" xml:space="preserve">
-    <value>Aceleração por espelho na loja de plugins</value>
-  </data>
-  <data name="PluginMirrorAccelerationCaption" xml:space="preserve">
-    <value>Links do GitHub dos plugins serão baixados por sites espelho</value>
-  </data>
-  <data name="PluginMirrorAccelerationShort" xml:space="preserve">
-    <value>Espelho</value>
-  </data>
-  <data name="PluginMirrorWindowTitle" xml:space="preserve">
-    <value>Acelerador de download</value>
-  </data>
-  <data name="PluginMirrorWindowDesc" xml:space="preserve">
-    <value>Escolha uma rota de download para iniciar o download acelerado</value>
-  </data>
-  <data name="PluginMirrorTesting" xml:space="preserve">
-    <value>Testando espelhos...</value>
-  </data>
-  <data name="PluginMirrorTestingCount" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
-  <data name="PluginMirrorSelectSourceHint" xml:space="preserve">
-    <value>Escolha uma rota de download</value>
-  </data>
-  <data name="PluginMirrorSelectSourceFirst" xml:space="preserve">
-    <value>Selecione primeiro um nó da lista</value>
-  </data>
-  <data name="PluginMirrorStartDownload" xml:space="preserve">
-    <value>Iniciar download</value>
-  </data>
-  <data name="PluginMirrorDirectOfficial" xml:space="preserve">
-    <value>Fonte oficial direta</value>
-  </data>
-  <data name="PluginMirrorRetest" xml:space="preserve">
-    <value>Testar novamente</value>
-  </data>
-  <data name="PluginMirrorStopDownload" xml:space="preserve">
-    <value>Parar</value>
-  </data>
-  <data name="PluginMirrorSwitchSource" xml:space="preserve">
-    <value>Trocar de fonte</value>
-  </data>
-  <data name="PluginMirrorRetrySwitch" xml:space="preserve">
-    <value>Tentar com outra fonte</value>
-  </data>
-  <data name="PluginMirrorCancelInstall" xml:space="preserve">
-    <value>Cancelar instalação</value>
-  </data>
-  <data name="PluginMirrorDownloading" xml:space="preserve">
-    <value>Baixando...</value>
-  </data>
-  <data name="PluginMirrorDownloadComplete" xml:space="preserve">
-    <value>Download concluído</value>
-  </data>
-  <data name="PluginMirrorAllFailedTitle" xml:space="preserve">
-    <value>Espelhos indisponíveis</value>
-  </data>
-  <data name="PluginMirrorAllFailedMessage" xml:space="preserve">
-    <value>Todos os nós espelho falharam na verificação de integridade ou expiraram.
-
-Você pode tentar a fonte oficial direta ou cancelar a instalação.</value>
-  </data>
-  <data name="PluginMirrorHashFailedTitle" xml:space="preserve">
-    <value>Falha na verificação do arquivo</value>
-  </data>
-  <data name="PluginMirrorHashFailedMessage" xml:space="preserve">
-    <value>O arquivo baixado não passou na verificação SHA-256; pode ter sido corrompido e foi excluído.
-
-Tente novamente com outro nó ou com a fonte oficial.</value>
-  </data>
-  <data name="PluginMirrorStuckTitle" xml:space="preserve">
-    <value>Download lento</value>
-  </data>
-  <data name="PluginMirrorStuckMessage" xml:space="preserve">
-    <value>O progresso do download está parado há muito tempo, provavelmente problema de rede.
-
-Parar o download e trocar de fonte?</value>
-  </data>
-  <data name="PluginMirrorStuckSwitch" xml:space="preserve">
-    <value>Parar e trocar</value>
-  </data>
-  <data name="PluginMirrorStuckContinue" xml:space="preserve">
-    <value>Continuar aguardando</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedTitle" xml:space="preserve">
-    <value>Falha no download</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedMessage" xml:space="preserve">
-    <value>Falha no download: {0}
-
-Você pode tentar outro nó ou usar a fonte oficial direta.</value>
-  </data>
-  <data name="PluginMirrorAbortedMessage" xml:space="preserve">
-    <value>Instalação do plugin cancelada</value>
-  </data>
-  <data name="PluginMirrorStatusExcellent" xml:space="preserve">
-    <value>Excelente</value>
-  </data>
-  <data name="PluginMirrorStatusNormal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="PreviewUpdateTitle" xml:space="preserve">
-    <value>Atualização de prévia</value>
-  </data>
-  <data name="PreviewUpdateCaption" xml:space="preserve">
-    <value>Baixar a compilação prévia (beta)</value>
-  </data>
-  <data name="UpdateNotification_PreviewTitle" xml:space="preserve">
-    <value>Anúncio de atualização de prévia</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementTitle" xml:space="preserve">
-    <value>Anúncios de atualização de prévia</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementCaption" xml:space="preserve">
-    <value>Quando ativado, uma janela de anúncio de atualização é exibida automaticamente ao detectar uma nova compilação prévia.</value>
-  </data>
-  <data name="SuppressAnnouncementInGameTitle" xml:space="preserve">
-    <value>Pausar anúncios do launcher durante o jogo</value>
-  </data>
-  <data name="SuppressAnnouncementInGameCaption" xml:space="preserve">
-    <value>Quando ativado, os anúncios do launcher não aparecem automaticamente enquanto o jogo estiver em execução. Eles voltarão a aparecer normalmente após sair do jogo ou reiniciar o launcher.</value>
-  </data>
-  <data name="UpdateNotification_PreviewBanner" xml:space="preserve">
-    <value>Esta é uma atualização prévia (Pre-release) e pode estar instável. Atualize com cautela.</value>
-  </data>
   <data name="PreviewVersionBadgeFormat" xml:space="preserve">
     <value>v{0} Prévia</value>
-  </data>
-  <data name="RollbackToStableTitle" xml:space="preserve">
-    <value>Reverter para versão estável</value>
-  </data>
-  <data name="RollbackToStableCaption" xml:space="preserve">
-    <value>Disponível apenas em compilações prévias. Baixa e instala a versão estável mais recente, substituindo a prévia atual.</value>
   </data>
   <data name="DevVersionBadgeFormat" xml:space="preserve">
     <value>v{0} Dev</value>
@@ -5622,83 +4941,17 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
   <data name="BrowseOfficialBgCaption" xml:space="preserve">
     <value>Explore todos os planos de fundo publicados pelo jogo, veja a prévia e salve-os localmente; imagens estáticas podem ser definidas diretamente como fundo do launcher.</value>
   </data>
-  <data name="LightweightMode_StandardTooltip" xml:space="preserve">
-    <value>Modo padrão (plugin principal)</value>
-  </data>
-  <data name="LightweightMode_LiteTooltip" xml:space="preserve">
-    <value>Modo leve (YuanShen-UnlockerLite)</value>
-  </data>
   <data name="LightweightMode_PluginComboLabel" xml:space="preserve">
     <value>YuanShen-UnlockerLite (Plugin Leve)</value>
   </data>
   <data name="LightweightMode_LiteEnabledLabel" xml:space="preserve">
     <value>Plugin Leve ativado</value>
   </data>
-  <data name="LightweightMode_ReinstallBtn" xml:space="preserve">
-    <value>Reinstalar Plugin Leve</value>
-  </data>
-  <data name="LightweightMode_EnterTitle" xml:space="preserve">
-    <value>Mudar para o Modo Leve</value>
-  </data>
-  <data name="LightweightMode_EnterContent" xml:space="preserve">
-    <value>O plugin principal será desativado, a versão mais recente do YuanShen-UnlockerLite será baixada e instalada, e esta página passará a exibir as configurações do plugin leve.</value>
-  </data>
-  <data name="LightweightMode_EnterConfirm" xml:space="preserve">
-    <value>Alternar</value>
-  </data>
-  <data name="LightweightMode_ExitTitle" xml:space="preserve">
-    <value>Voltar para o Modo Padrão</value>
-  </data>
-  <data name="LightweightMode_ExitContent" xml:space="preserve">
-    <value>O plugin leve será removido e o plugin principal será reativado.</value>
-  </data>
-  <data name="LightweightMode_ExitConfirm" xml:space="preserve">
-    <value>Alternar</value>
-  </data>
-  <data name="LightweightMode_EnterSuccess" xml:space="preserve">
-    <value>Alternado para o modo leve</value>
-  </data>
-  <data name="LightweightMode_ExitSuccess" xml:space="preserve">
-    <value>Alternado de volta para o modo padrão</value>
-  </data>
-  <data name="LightweightMode_ExitSuccessNoMain" xml:space="preserve">
-    <value>Alternado de volta para o modo padrão, mas o plugin principal não foi encontrado. Baixe e instale-o primeiro.</value>
-  </data>
-  <data name="LightweightMode_InstallTitle" xml:space="preserve">
-    <value>Instalando Plugin Leve</value>
-  </data>
-  <data name="LightweightMode_ReinstallTitle" xml:space="preserve">
-    <value>Reinstalando Plugin Leve</value>
-  </data>
-  <data name="LightweightMode_StatusResolving" xml:space="preserve">
-    <value>Obtendo a versão mais recente...</value>
-  </data>
-  <data name="LightweightMode_StatusDownloading" xml:space="preserve">
-    <value>Baixando...</value>
-  </data>
-  <data name="LightweightMode_StatusInstalling" xml:space="preserve">
-    <value>Instalando...</value>
-  </data>
-  <data name="LightweightMode_DownloadFailed" xml:space="preserve">
-    <value>Falha ao baixar o plugin leve: {0}</value>
-  </data>
-  <data name="LightweightMode_InvalidPackage" xml:space="preserve">
-    <value>Conteúdo do pacote inválido: YuanShen-UnlockerLite.dll não foi encontrado.</value>
-  </data>
-  <data name="LightweightMode_InstallFailed" xml:space="preserve">
-    <value>Falha ao instalar o plugin leve: {0} Verifique sua rede e tente novamente.</value>
-  </data>
-  <data name="LightweightMode_ReinstallSuccess" xml:space="preserve">
-    <value>O plugin leve foi reinstalado.</value>
-  </data>
   <data name="LightweightMode_BlockMainInstall" xml:space="preserve">
     <value>A instalação e a ativação do plugin principal ficam desativadas no modo leve. Volte para o modo padrão para restaurá-lo.</value>
   </data>
   <data name="LightweightMode_BlockLiteInstall" xml:space="preserve">
     <value>O plugin leve só pode ser instalado ou ativado no modo leve.</value>
-  </data>
-  <data name="LightweightMode_LiteDisabledOverlay" xml:space="preserve">
-    <value>O plugin leve está desativado ou não instalado. Reinstale-o no menu Funções.</value>
   </data>
   <data name="LightweightMode_LiteNotInstalled" xml:space="preserve">
     <value>YuanShen-UnlockerLite não está instalado</value>
@@ -5707,7 +4960,7 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
     <value>Plugin leve ausente</value>
   </data>
   <data name="LightweightMode_LiteMissing_Content" xml:space="preserve">
-    <value>O arquivo DLL do plugin leve não foi encontrado. Ele pode não estar instalado, ter sido excluído por engano ou bloqueado por um antivírus. Reinstale-o no menu Funções.</value>
+    <value>O plugin leve está desativado ou incompleto. Confira o gerenciador de plugins ou volte ao modo padrão.</value>
   </data>
   <data name="Constraint_BlockedTitle" xml:space="preserve">
     <value>Ação restrita</value>
@@ -5716,7 +4969,7 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
     <value>Não é possível ativar o plugin principal no estado atual. Use o modo leve.</value>
   </data>
   <data name="Constraint_AutoApplied" xml:space="preserve">
-    <value>O plugin principal foi desativado e o modo leve foi ativado automaticamente pela política do servidor.</value>
+    <value>As configurações locais ativaram o modo leve.</value>
   </data>
   <data name="Settings_IgnoreConstraint_Title" xml:space="preserve">
     <value>Ignorar restrições de uso</value>
@@ -5725,7 +4978,7 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
     <value>Desativar esta restrição afeta a política de restrição de uso aplicada durante atualizações do software. Prossiga com cautela.</value>
   </data>
   <data name="Constraint_ModeSwitchExplanation" xml:space="preserve">
-    <value>Por que fazemos isso: quando o jogo é atualizado, o plugin principal antigo pode apresentar problemas inesperados ou até riscos de segurança. O plugin leve funciona em todas as versões do jogo, portanto alternamos você temporariamente para o modo leve durante atualizações do jogo para manter os recursos básicos funcionando e voltamos automaticamente assim que o plugin principal for adaptado.</value>
+    <value>Após atualizar o jogo, pode ser preciso atualizar o plugin principal. Confira a compatibilidade do plugin leve e volte ao modo padrão quando o principal for compatível.</value>
   </data>
   <data name="PinSettingTooltip" xml:space="preserve">
     <value>Fixar este item no topo</value>
@@ -5775,82 +5028,11 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignorar</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Obter plugins</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Visualização em lista</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Visualização em grade</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Baixar / Atualizar plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Link personalizado do plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Insira um link direto de download</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Nota: o jogo já inclui troca rápida de controle nativa.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Escolha o pacote de plugin para baixar e instalar:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Um proxy é usado por padrão para acelerar; se falhar, o launcher alterna para conexão direta com o GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Baixar e instalar</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Entrada inválida</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Insira um link válido para download do plugin.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Obtendo {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Conectando...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Falha na conexão, tentando a rota alternativa...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Falha no download (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>rota alternativa</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>rota principal</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Baixando pela {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Extraindo...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Instalando...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Erro de download / instalação</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Falha no download automático: {0}
-
-Clique no botão abaixo para abrir o navegador e baixar manualmente.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Download manual</value>
-  </data>
-  <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
-    <value>O software de segurança pode bloquear a injeção deste programa. Se parar de funcionar ou os plugins desaparecerem, desative a central de segurança do seu computador.</value>
   </data>
   <data name="PluginPage_RenameFolderTitle" xml:space="preserve">
     <value>Renomear pasta do plugin</value>
@@ -5968,45 +5150,6 @@ Clique no botão abaixo para abrir o navegador e baixar manualmente.</value>
   </data>
   <data name="DailyNote_NoIdentityService" xml:space="preserve">
     <value>O serviço de identidade da conta está indisponível, portanto os dados de notas diárias não podem ser lidos.</value>
-  </data>
-  <data name="PluginStoreAccessDenied" xml:space="preserve">
-    <value>Acesso negado.</value>
-  </data>
-  <data name="PluginStoreCancelling" xml:space="preserve">
-    <value>Cancelando...</value>
-  </data>
-  <data name="PluginStoreCaptchaCancelled" xml:space="preserve">
-    <value>A verificação por captcha foi cancelada.</value>
-  </data>
-  <data name="PluginStoreCaptchaFailed" xml:space="preserve">
-    <value>Falha na verificação por captcha.</value>
-  </data>
-  <data name="PluginStoreCaptchaRequired" xml:space="preserve">
-    <value>É necessário concluir a verificação por captcha.</value>
-  </data>
-  <data name="PluginStoreCaptchaRetryExhausted" xml:space="preserve">
-    <value>Limite de tentativas do captcha atingido. Tente novamente mais tarde.</value>
-  </data>
-  <data name="PluginStoreExtracting" xml:space="preserve">
-    <value>Extraindo...</value>
-  </data>
-  <data name="PluginStoreHttpError" xml:space="preserve">
-    <value>Falha na solicitação (HTTP {0}): {1}</value>
-  </data>
-  <data name="PluginStorePrivateAccessCancelled" xml:space="preserve">
-    <value>A verificação de acesso ao plugin privado foi cancelada.</value>
-  </data>
-  <data name="PluginStorePrivateAccessDenied" xml:space="preserve">
-    <value>O acesso ao plugin privado foi negado.</value>
-  </data>
-  <data name="PluginStorePrivateAccessRequired" xml:space="preserve">
-    <value>É necessária autorização de acesso ao plugin privado.</value>
-  </data>
-  <data name="PluginStoreRetrying" xml:space="preserve">
-    <value>Tentando novamente...</value>
-  </data>
-  <data name="PluginStoreWritingConfig" xml:space="preserve">
-    <value>Gravando configuração...</value>
   </data>
   <data name="EnableCaptchaNotice" xml:space="preserve">
     <value>Mostrar aviso na janela de captcha</value>
@@ -6162,169 +5305,10 @@ Clique no botão abaixo para abrir o navegador e baixar manualmente.</value>
     <value>Perfis e banco de dados</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
-    <value>Status dos serviços</value>
+    <value>Status local</value>
   </data>
-  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
-    <value>Status dos serviços</value>
-  </data>
-  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
-    <value>Disponibilidade</value>
-  </data>
-  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
-    <value>Ver disponibilidade de todos os serviços</value>
-  </data>
-  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+  <data name="LocalStatus_OpenButton" xml:space="preserve">
     <value>Ver</value>
-  </data>
-  <data name="ServiceStatus_AllOperational" xml:space="preserve">
-    <value>Todos os serviços operacionais</value>
-  </data>
-  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
-    <value>Alguns serviços estão com problemas</value>
-  </data>
-  <data name="ServiceStatus_Operational" xml:space="preserve">
-    <value>Operacional</value>
-  </data>
-  <data name="ServiceStatus_Degraded" xml:space="preserve">
-    <value>Degradado</value>
-  </data>
-  <data name="ServiceStatus_Outage" xml:space="preserve">
-    <value>Interrupção</value>
-  </data>
-  <data name="ServiceStatus_Paused" xml:space="preserve">
-    <value>Pausado</value>
-  </data>
-  <data name="ServiceStatus_Unknown" xml:space="preserve">
-    <value>Desconhecido</value>
-  </data>
-  <data name="ServiceStatus_Uptime90" xml:space="preserve">
-    <value>Disponibilidade em 90 dias</value>
-  </data>
-  <data name="ServiceStatus_Updated" xml:space="preserve">
-    <value>Atualizado às {0}</value>
-  </data>
-  <data name="ServiceStatus_Refresh" xml:space="preserve">
-    <value>Atualizar</value>
-  </data>
-  <data name="ServiceStatus_LoadMore" xml:space="preserve">
-    <value>Carregar mais</value>
-  </data>
-  <data name="ServiceStatus_Loading" xml:space="preserve">
-    <value>Carregando status dos serviços</value>
-  </data>
-  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
-    <value>Não foi possível carregar o status dos serviços</value>
-  </data>
-  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
-    <value>Tente novamente mais tarde.</value>
-  </data>
-  <data name="ServiceStatus_Retry" xml:space="preserve">
-    <value>Tentar novamente</value>
-  </data>
-  <data name="ServiceStatus_Services" xml:space="preserve">
-    <value>Serviços</value>
-  </data>
-  <data name="ServiceStatus_Last90Days" xml:space="preserve">
-    <value>Últimos 90 dias</value>
-  </data>
-  <data name="ServiceStatus_Days90Short" xml:space="preserve">
-    <value>90 dias</value>
-  </data>
-  <data name="ServiceStatus_LastIncident" xml:space="preserve">
-    <value>Última interrupção {0}</value>
-  </data>
-  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
-    <value>Nenhuma interrupção em 90 dias</value>
-  </data>
-  <data name="ServiceStatus_CountFormat" xml:space="preserve">
-    <value>{0} serviços</value>
-  </data>
-  <data name="ServiceStatus_CountOperational" xml:space="preserve">
-    <value>Operacionais {0}</value>
-  </data>
-  <data name="ServiceStatus_CountOutage" xml:space="preserve">
-    <value>Interrupções {0}</value>
-  </data>
-  <data name="ServiceStatus_CountPaused" xml:space="preserve">
-    <value>Pausados {0}</value>
-  </data>
-  <data name="ServiceStatus_NoData" xml:space="preserve">
-    <value>Sem dados</value>
-  </data>
-  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
-    <value>Ver detalhes</value>
-  </data>
-  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
-    <value>Voltar ao status dos serviços</value>
-  </data>
-  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
-    <value>Não foi possível carregar os detalhes do serviço</value>
-  </data>
-  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
-    <value>Tente novamente mais tarde.</value>
-  </data>
-  <data name="ServiceDetail_Loading" xml:space="preserve">
-    <value>Carregando detalhes do serviço</value>
-  </data>
-  <data name="ServiceDetail_Uptime" xml:space="preserve">
-    <value>Disponibilidade</value>
-  </data>
-  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
-    <value>Disponibilidade geral</value>
-  </data>
-  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
-    <value>Últimas 24 horas</value>
-  </data>
-  <data name="ServiceDetail_Last7Days" xml:space="preserve">
-    <value>Últimos 7 dias</value>
-  </data>
-  <data name="ServiceDetail_Last30Days" xml:space="preserve">
-    <value>Últimos 30 dias</value>
-  </data>
-  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
-    <value>Tempo de resposta</value>
-  </data>
-  <data name="ServiceDetail_Last2Days" xml:space="preserve">
-    <value>Últimos 2 dias</value>
-  </data>
-  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
-    <value>Tempo de resposta médio</value>
-  </data>
-  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
-    <value>Tempo de resposta máximo</value>
-  </data>
-  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
-    <value>Tempo de resposta mínimo</value>
-  </data>
-  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
-    <value>Verificações</value>
-  </data>
-  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
-    <value>Eventos recentes</value>
-  </data>
-  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
-    <value>Mostrar mais</value>
-  </data>
-  <data name="ServiceDetail_NoEvents" xml:space="preserve">
-    <value>Nenhum evento recente</value>
-  </data>
-  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
-    <value>Sem dados de tempo de resposta</value>
-  </data>
-  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
-    <value>Duração: {0} s</value>
-  </data>
-  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
-    <value>Duração: {0} min</value>
-  </data>
-  <data name="ServiceDetail_DurationHours" xml:space="preserve">
-    <value>Duração: {0} h</value>
-  </data>
-  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
-    <value>Duração: {0} h {1} min</value>
-  </data>
-  <data name="ServiceDetail_DurationDays" xml:space="preserve">
-    <value>Duração: {0} d {1} h</value>
   </data>
   <data name="Restart_FailedTitle" xml:space="preserve">
     <value>Não foi possível reiniciar automaticamente</value>
@@ -7427,9 +6411,6 @@ Erro: {0}</value>
   <data name="Common_Disabled" xml:space="preserve">
     <value>Desabilitado</value>
   </data>
-  <data name="PluginStore_AccessKey" xml:space="preserve">
-    <value>Chave de acesso</value>
-  </data>
   <data name="Account_LoggedInNoRole" xml:space="preserve">
     <value>Conta conectada (nenhum personagem vinculado)</value>
   </data>
@@ -7462,9 +6443,6 @@ Erro: {0}</value>
   </data>
   <data name="Help_InitFailed" xml:space="preserve">
     <value>Falha na inicialização</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
-    <value>Falha ao instalar plugin privado: {0}</value>
   </data>
   <data name="Account_LoggedIn" xml:space="preserve">
     <value>Conta conectada</value>
@@ -7536,9 +6514,6 @@ Detalhes: {0}</value>
   <data name="Common_UnknownSize" xml:space="preserve">
     <value>Tamanho desconhecido</value>
   </data>
-  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
-    <value>Digite o ID do plugin privado e a chave de acesso:</value>
-  </data>
   <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
     <value>CaptureApp.exe não encontrado</value>
   </data>
@@ -7577,17 +6552,11 @@ Detalhes: {0}</value>
   <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
     <value>Com base em 160 Gemas por oração</value>
   </data>
-  <data name="Help_DocDownloadException_Format" xml:space="preserve">
-    <value>Exceção ao baixar documento: {0}</value>
-  </data>
   <data name="Gacha_Bucket_Pity" xml:space="preserve">
     <value>Faixa de pity</value>
   </data>
   <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
     <value>Pity atual mais alto</value>
-  </data>
-  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
-    <value>Instalando plugin privado: {0}</value>
   </data>
   <data name="Account_DataReadFailed" xml:space="preserve">
     <value>Falha ao ler dados da conta</value>
@@ -7597,11 +6566,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
     <value>Oração do Evento de Personagem</value>
-  </data>
-  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
-    <value>O plugin "{0}" requer a versão do iniciador ≥ {1}, a versão atual é {2}
-
-Atualize o iniciador antes de instalar este plugin.</value>
   </data>
   <data name="Common_Error_Format" xml:space="preserve">
     <value>Erro: {0}</value>
@@ -7689,9 +6653,6 @@ Detalhes: {0}</value>
   <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
     <value>Conta_{0}_{1}</value>
   </data>
-  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
-    <value>Forçar execução (não recomendado)</value>
-  </data>
   <data name="Gacha_CapturingReadingData" xml:space="preserve">
     <value>O programa de captura está lendo os dados...</value>
   </data>
@@ -7700,9 +6661,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>Conta atualmente conectada</value>
-  </data>
-  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
-    <value>Verificação Captcha</value>
   </data>
   <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
     <value>Oração de Novatos</value>
@@ -7718,9 +6676,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Main_GenshinCheckinDone" xml:space="preserve">
     <value>Check-in diário do Genshin Impact concluído</value>
-  </data>
-  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
-    <value>Falha no teste do script Lua: {0}</value>
   </data>
   <data name="Main_LiveWallpaper" xml:space="preserve">
     <value>Papel de parede animado</value>
@@ -7744,12 +6699,6 @@ Detalhes: {0}</value>
   <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
     <value>Itens 5 estrelas</value>
   </data>
-  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
-    <value>Falha ao gravar registro: {0}</value>
-  </data>
-  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
-    <value>Versão muito antiga</value>
-  </data>
   <data name="AutoClicker_MissingAdminError" xml:space="preserve">
     <value>Erro: Faltam privilégios de administrador; não é possível iniciar o clique automático</value>
   </data>
@@ -7761,9 +6710,6 @@ Detalhes: {0}</value>
   </data>
   <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
     <value>Padrão (não especificado)</value>
-  </data>
-  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
-    <value>Falha na verificação de segurança do Lua: {0}.</value>
   </data>
   <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
     <value>FuFuPlugin não está instalado</value>
@@ -7783,9 +6729,6 @@ Detalhes: {0}</value>
   <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
     <value>Defina uma tecla de parada</value>
   </data>
-  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
-    <value>Erro inesperado: {0}</value>
-  </data>
   <data name="Account_RefreshingCookie" xml:space="preserve">
     <value>Atualizando Cookie...</value>
   </data>
@@ -7804,9 +6747,6 @@ Detalhes: {0}</value>
   <data name="Gacha_StartCapture" xml:space="preserve">
     <value>Iniciar captura</value>
   </data>
-  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
-    <value>Plugin privado</value>
-  </data>
   <data name="Account_NoAccount" xml:space="preserve">
     <value>Nenhuma conta</value>
   </data>
@@ -7821,9 +6761,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Account_DeleteFailed_Format" xml:space="preserve">
     <value>Falha ao excluir: {0}</value>
-  </data>
-  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
-    <value>Tempo limite de execução do script esgotado (&gt;5s)</value>
   </data>
   <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
     <value>Falha ao aplicar: {0}</value>
@@ -8017,23 +6954,14 @@ Detalhes: {0}</value>
   <data name="Common_DeleteFailed" xml:space="preserve">
     <value>Falha ao excluir</value>
   </data>
-  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
-    <value>Falha ao obter documento (HTTP {0})</value>
-  </data>
   <data name="AdditionalProgram_PathApplied" xml:space="preserve">
     <value>Caminho aplicado</value>
   </data>
-  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
-    <value>O plugin "{0}" (ID: {1}) é privado. Digite a chave de acesso para continuar a instalação:</value>
-  </data>
-  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
-    <value>Falha ao carregar a árvore de diretórios: {0}</value>
+  <data name="Help_LocalReadFailed" xml:space="preserve">
+    <value>Não foi possível ler a ajuda local. Tente novamente. Se o problema persistir, repare a instalação com o instalador completo.</value>
   </data>
   <data name="Common_OpenFailed_Format" xml:space="preserve">
     <value>Falha ao abrir: {0}</value>
-  </data>
-  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
-    <value>Teste do script Lua bem-sucedido</value>
   </data>
   <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
     <value>Falha ao alternar estado: {0}</value>
@@ -8062,9 +6990,6 @@ Detalhes: {0}</value>
   <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
     <value>Obtendo metadados de banners...</value>
   </data>
-  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
-    <value>Erro de execução Lua: {0}</value>
-  </data>
   <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
     <value>Falha ao excluir predefinição</value>
   </data>
@@ -8073,9 +6998,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
     <value>Versão UIGF não reconhecida; verifique o formato</value>
-  </data>
-  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
-    <value>Verificando plugin privado...</value>
   </data>
   <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
     <value>Nenhum registro de 5 estrelas</value>
@@ -8088,9 +7010,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
     <value>Oração Comum</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
-    <value>Instalar plugin privado</value>
   </data>
   <data name="Gacha_Rarity_5Star" xml:space="preserve">
     <value>5 estrelas</value>
@@ -8112,9 +7031,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
     <value>A captura foi interrompida manualmente</value>
-  </data>
-  <data name="PluginStore_CaptchaDone" xml:space="preserve">
-    <value>Verificação concluída</value>
   </data>
   <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
     <value>O hash do plugin na predefinição não coincide; pode pertencer a uma versão diferente</value>
@@ -8175,12 +7091,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Help_SelectTopicHint" xml:space="preserve">
     <value>Selecione um item do menu para ver os detalhes</value>
-  </data>
-  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
-    <value>Violação da política de segurança: {0}</value>
-  </data>
-  <data name="PluginStore_PluginId" xml:space="preserve">
-    <value>ID do plugin</value>
   </data>
   <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
     <value>Fechar iniciador</value>
@@ -8322,9 +7232,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Plugin_RenameFailedExists" xml:space="preserve">
     <value>Falha ao renomear: o nome da pasta já existe</value>
-  </data>
-  <data name="PluginStore_DownloadVerification" xml:space="preserve">
-    <value>Verificação de download</value>
   </data>
   <data name="Plugin_RenameFailed_Format" xml:space="preserve">
     <value>Falha ao renomear: {0}</value>
@@ -8733,10 +7640,10 @@ Detalhes: {0}</value>
     <value>Mostra o final do CrashLog.txt.</value>
   </data>
   <data name="McpTool_CheckUpdate" xml:space="preserve">
-    <value>Verificar atualizações</value>
+    <value>Verificar versão local</value>
   </data>
   <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
-    <value>Apenas consulta o servidor; o programa de atualização nunca é iniciado.</value>
+    <value>Compara a versão com os dados incluídos, sem consultar atualizações online.</value>
   </data>
   <data name="Mcp_AccessSection" xml:space="preserve">
     <value>Controle de acesso</value>
@@ -10768,15 +9675,6 @@ Detalhes: {0}</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>Cor automática do plano de fundo.</value>
   </data>
-  <data name="Fps_Repair_Cancelled" xml:space="preserve">
-    <value>O reparo do plugin de FPS foi cancelado.</value>
-  </data>
-  <data name="Fps_Repair_Fetching" xml:space="preserve">
-    <value>Obtendo o plugin de FPS na loja de plugins...</value>
-  </data>
-  <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
-    <value>O plugin de FPS não foi encontrado na loja de plugins. Tente novamente mais tarde.</value>
-  </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>Verificando partes em cache...</value>
   </data>
@@ -10788,27 +9686,6 @@ Detalhes: {0}</value>
   </data>
   <data name="GameUpdate_RepairFailed" xml:space="preserve">
     <value>A verificação ainda falhou em {0} arquivos após o reparo. A versão do jogo não foi alterada; os dados baixados foram mantidos para nova tentativa.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordTitle" xml:space="preserve">
-    <value>Senha do arquivo compactado</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPlaceholder" xml:space="preserve">
-    <value>Digite a senha do arquivo compactado</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPrompt" xml:space="preserve">
-    <value>"{0}" exige uma senha para extrair.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordRetry" xml:space="preserve">
-    <value>A senha de "{0}" está incorreta ou o arquivo está corrompido. Digite a senha novamente para tentar extrair.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordExtract" xml:space="preserve">
-    <value>Extrair</value>
-  </data>
-  <data name="PluginStoreArchivePasswordCancel" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="PluginStoreArchivePasswordUnavailable" xml:space="preserve">
-    <value>O arquivo exige senha, mas não foi possível abrir a janela de entrada de senha.</value>
   </data>
   <data name="NavCycleChallenge" xml:space="preserve">
     <value>Desafio Periódico</value>
@@ -11175,12 +10052,6 @@ Detalhes: {0}</value>
   </data>
   <data name="Checkin_MoveFailedMessage" xml:space="preserve">
     <value>A nova ordem de check-in não pôde ser salva. A ordem anterior foi restaurada.</value>
-  </data>
-  <data name="PluginInstallWindowTitle" xml:space="preserve">
-    <value>Instalação de plugin</value>
-  </data>
-  <data name="PluginInstallWindowUninstallTitle" xml:space="preserve">
-    <value>Desinstalação de plugin</value>
   </data>
   <data name="MiyousheShop_Title" xml:space="preserve">
     <value>Centro de Resgate</value>
@@ -11868,12 +10739,6 @@ Continuar?</value>
   <data name="Agreement_WelcomeTitle" xml:space="preserve">
     <value>Bem-vindo ao FufuLauncher</value>
   </data>
-  <data name="App_UpdateNoticeTitle_Format" xml:space="preserve">
-    <value>Notas da atualização - v{0}</value>
-  </data>
-  <data name="App_UpdatePreviewNoticeTitle_Format" xml:space="preserve">
-    <value>Notas da atualização prévia - v{0}</value>
-  </data>
   <data name="AuthTicket_ApiError_Format" xml:space="preserve">
     <value>Erro da API: [{0}] {1}</value>
   </data>
@@ -11942,18 +10807,6 @@ Continuar?</value>
   </data>
   <data name="Common_Warning" xml:space="preserve">
     <value>Aviso</value>
-  </data>
-  <data name="CommunityPage_AccountNickname_Format" xml:space="preserve">
-    <value>Apelido da conta: {0}</value>
-  </data>
-  <data name="CommunityPage_WelcomeDesc" xml:space="preserve">
-    <value>Este fórum foi cofundado por CodeCubist e Vanilla e é hospedado por meio do FufuLauncher.
-
-Diferente dos Canais QQ ou do Miyoushe, ele não pretende substituí-los — seu objetivo é facilitar o compartilhamento entre jogadores e agilizar respostas a dúvidas. Sinta-se à vontade para publicar conteúdo sobre os jogos, tirar dúvidas sobre o launcher ou compartilhar seu dia a dia, desde que siga as diretrizes da comunidade.
-
-Também publicamos atualizações do software aqui, e você pode conversar diretamente com nossos desenvolvedores.
-
-O site está em fase de testes no momento; se tiver um bom desempenho, planejamos reconstruí-lo e lançá-lo oficialmente.</value>
   </data>
   <data name="ControlPanel_SecurityTipTitle" xml:space="preserve">
     <value>Aviso de segurança</value>
@@ -12632,26 +11485,8 @@ Usuários do Servidor Global ainda podem importar o histórico de orações usan
   <data name="Passport_ParseResponseFailedDetail_Format" xml:space="preserve">
     <value>Falha ao analisar a resposta: {0}</value>
   </data>
-  <data name="Plugin_Download_HttpFailed_Format" xml:space="preserve">
-    <value>Falha no download (HTTP {0})</value>
-  </data>
-  <data name="Plugin_Download_MainLineFailed" xml:space="preserve">
-    <value>Falha na rota principal</value>
-  </data>
-  <data name="PluginInstaller_ExecutingScript" xml:space="preserve">
-    <value>Executando script...</value>
-  </data>
-  <data name="PluginInstaller_ScriptCompleted" xml:space="preserve">
-    <value>Execução concluída</value>
-  </data>
-  <data name="PluginInstaller_ScriptFailed" xml:space="preserve">
-    <value>Falha na execução</value>
-  </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Não foi possível abrir a imagem de guia: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} instalado com sucesso!</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>Você pode fixar até 5 predefinições</value>
@@ -12668,12 +11503,6 @@ Usuários do Servidor Global ainda podem importar o histórico de orações usan
   <data name="Screenshot_SourceLauncher" xml:space="preserve">
     <value>Capturas do launcher</value>
   </data>
-  <data name="ServiceOverview_Loading" xml:space="preserve">
-    <value>Carregando status dos serviços...</value>
-  </data>
-  <data name="ServiceOverview_Title" xml:space="preserve">
-    <value>Visão geral de status dos serviços</value>
-  </data>
   <data name="Settings_CloudCheckinNoteDesc" xml:space="preserve">
     <value>O check-in de jogos na nuvem exige credenciais de cloud gaming para a conta; caso contrário, ele será ignorado.</value>
   </data>
@@ -12688,12 +11517,6 @@ Usuários do Servidor Global ainda podem importar o histórico de orações usan
 
 Continuar para a página do projeto?</value>
   </data>
-  <data name="Settings_ServiceOverview" xml:space="preserve">
-    <value>Visão geral de status dos serviços</value>
-  </data>
-  <data name="Settings_ServiceOverviewDesc" xml:space="preserve">
-    <value>Ver o status operacional de todos os serviços em status.fu1.fun</value>
-  </data>
   <data name="StarPrompt_Title" xml:space="preserve">
     <value>Apoie o FocalorsLauncher</value>
   </data>
@@ -12706,17 +11529,14 @@ Continuar para a página do projeto?</value>
   <data name="UpdateService_CancelledOrTimeout" xml:space="preserve">
     <value>A verificação de atualizações foi cancelada ou atingiu o tempo limite.</value>
   </data>
-  <data name="UpdateService_CheckFailed_Format" xml:space="preserve">
-    <value>Falha ao verificar atualizações: {0}</value>
+  <data name="UpdateService_LocalManifestNewer" xml:space="preserve">
+    <value>O manifesto local indica uma versão mais recente.</value>
   </data>
-  <data name="UpdateService_NewVersionFound" xml:space="preserve">
-    <value>Uma nova versão do launcher está disponível.</value>
+  <data name="UpdateService_LocalManifestMissing" xml:space="preserve">
+    <value>Não foi possível ler a versão local. Verifique os arquivos instalados.</value>
   </data>
-  <data name="UpdateService_Unreachable" xml:space="preserve">
-    <value>Não foi possível acessar o servidor de atualizações no momento; a verificação foi ignorada.</value>
-  </data>
-  <data name="UpdateService_UpToDate" xml:space="preserve">
-    <value>O FufuLauncher está atualizado.</value>
+  <data name="UpdateService_LocalManifestChecked" xml:space="preserve">
+    <value>Versão local verificada. Nenhuma consulta online foi realizada.</value>
   </data>
   <data name="Yae_ErrConfigNotFound_Format" xml:space="preserve">
     <value>Nenhuma configuração do Yae encontrada para esta versão do jogo (hash 0x{0:X8}). Atualize o jogo ou aguarde atualizações de metadados.</value>

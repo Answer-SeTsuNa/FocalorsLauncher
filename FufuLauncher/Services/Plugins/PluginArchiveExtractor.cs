@@ -247,3 +247,5 @@ public sealed class PluginArchiveExtractor
 }
 
 public sealed class PluginArchivePasswordException(string message) : Exception(message);
+
+public sealed class SecurityViolationException(string message) : Exception(message);

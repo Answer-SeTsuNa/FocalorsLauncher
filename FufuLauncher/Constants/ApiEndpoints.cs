@@ -19,11 +19,6 @@ namespace FufuLauncher.Constants
         public const string AccountSecurityUrl =
             "https://user.mihoyo.com/passport/index.html?legacy_env=production#/home/security";
 
-        public const string AgreementUrl = "offline://desktop/";
-        public const string CnUserAgreementUrl = "offline://desktop/CN-UserAgreement.txt";
-        public const string EnUserAgreementUrl = "offline://desktop/EN-UserAgreement.txt";
-        public const string AgreementFallbackUrl = "offline://desktop/";
-        public const string IconTroubleshootUrl = "https://wwaoi.lanzouu.com/ig75f3hedlaj";
         public const string RoleAvgUrl = "https://api.lelaer.com/ys/getRoleAvg.php?star=all&lang=zh-Hans";
 
         public const string AbyssRank2Url =
@@ -61,22 +56,6 @@ namespace FufuLauncher.Constants
         public const string MihoyoBbsCheckinRewardsUrl = MihoyoBbsWebApi + "/event/luna/home";
         public const string MihoyoBbsIsSignUrl = MihoyoBbsWebApi + "/event/luna/info";
         public const string MihoyoBbsSignUrl = MihoyoBbsWebApi + "/event/luna/sign";
-
-        public const string PluginProxyUrl =
-            "offline://cdn/dll/FuFuPlugin.zip";
-
-        public const string UpdateJsonUrl = "offline://desktop/Update.json";
-        public const string UpdateJsonFallbackUrl = "offline://desktop/Update.json";
-        public const string UpdateHtmlUrl = "offline://desktop/Update.html";
-        public const string UpdateHtmlFallbackUrl = "offline://desktop/Update.html";
-        public const string PluginConfigIniUrl = "offline://desktop/config.ini";
-        public const string PluginConfigIniFallbackUrl = "offline://desktop/config.ini";
-
-        public const string UpdatePreHtmlUrl = "offline://desktop/UpdatePre.html";
-        public const string UpdatePreHtmlFallbackUrl = "offline://desktop/UpdatePre.html";
-
-        public const string EasterEggVideoUrl = "offline://cdn/BgVideo.mp4";
-        public const string EasterEggMusicUrl = "offline://cdn/BgMusic.wav";
 
         public const string MihoyoBbsUserGameRolesUrl =
             "https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie?game_biz=hk4e_cn";
@@ -229,26 +208,8 @@ namespace FufuLauncher.Constants
         public const string MicrosoftNetworkCheckUrl = "https://www.microsoft.com";
         public const string VcRedistDownloadUrl = "https://aka.ms/vc14/vc_redist.x64.exe";
         public const string PaimonTimelineUrl = "https://paimon.moe/timeline";
-        public const string PluginStoreBaseUrl = "offline://desktop";
-        public const string PluginStoreApiPrefix = "/api/v1/plugins";
-        public const string PluginStoreListUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/list";
-        public const string PluginStoreDetailUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/detail";
-        public const string PluginStoreCategoriesUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/categories";
-        public const string PluginStoreHashUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/hash";
-        public const string PluginStoreStatsUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/stats";
-        public const string PluginStoreLeaderboardUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/leaderboard";
-        public const string PluginStoreDownloadTokenUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/download-token";
-        public const string PluginStorePrivateAccessUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/private-access";
-        public const string ConstraintStatusUrl = "offline://desktop/constraint.json";
-
-        public const string TelemetryBaseUrl = "offline://data";
-        public const string TelemetryChallengeUrl = TelemetryBaseUrl + "/api/v1/challenge";
-        public const string TelemetrySubmitUrl = TelemetryBaseUrl + "/api/v1/telemetry";
 
         public const string BanCheckUrl = "offline://desktop/Unlock.json";
-
-        public const string SentryDsn =
-            "offline://telemetry";
 
         public const string ActMihoyoHost = "act.mihoyo.com";
         public const string ActMihoyoBase = "https://" + ActMihoyoHost;
@@ -300,7 +261,6 @@ namespace FufuLauncher.Constants
         public const string GithubWebBase = ProjectRepositories.Web;
         public const string GhProxyBase = "https://gh-proxy.org";
         public const string BingBase = "https://www.bing.com";
-        public const string StatsUptimeRobotBase = "https://stats.uptimerobot.com";
         public const string MyMemoryTranslateUrl = "https://api.mymemory.translated.net/get";
         public const string CloudGamePageUrl = "https://ys.mihoyo.com/cloud/#/";
         public const string UigfHomeUrl = "https://uigf.org/";
@@ -340,12 +300,6 @@ namespace FufuLauncher.Constants
 
         public const string GithubPullsUrl = GithubRepoUrl + "/pulls";
         public const string MiyoQianUrl = "https://github.com/Marchen-orz/MiyoQian";
-        public const string DeveloperPortalUrl = PluginStoreBaseUrl + "/dev-add";
-        public const string DocsConfigUrl = PluginStoreBaseUrl + "/api/docs-config";
-        public const string DocsContentBaseUrl = PluginStoreBaseUrl + "/api/docs/zh-CN";
-
-        public const string UnlockerLiteCdnZipUrl =
-            "offline://cdn/dll/YuanShen-UnlockerLite.zip";
 
         public const string UnlockerLiteReleaseApiUrl =
             GithubApiBase + "/repos/" + ProjectRepositories.LitePlugin + "/releases/latest";
@@ -365,9 +319,6 @@ namespace FufuLauncher.Constants
 
         public const string WebstaticSigninNxxUrl =
             "https://webstatic.mihoyo.com/bbs/event/signin/nxx/index.html?act_id=e202202251749321";
-
-        public static string GetPluginFileDownloadUrl(string pluginId) =>
-            $"{PluginStoreBaseUrl}/plugins/files/{Uri.EscapeDataString(pluginId)}.zip";
 
         public const string LoopbackHost = "127.0.0.1";
         public const string LocalhostHost = "localhost";
@@ -394,12 +345,7 @@ namespace FufuLauncher.Constants
         public const string RepositoryOwner = ProjectRepositories.Owner;
         public const string GithubRepoUrl = ProjectRepositories.Home;
         public const string GithubIssuesUrl = GithubRepoUrl + "/issues";
-        public const string ServiceStatusWebUrl = "offline://status/";
-        public const string CommunityForumUrl = "https://bbs.xcnahida.cn/";
-        public const string StatsMonitorListUrl = StatsUptimeRobotBase + "/api/getMonitorList/sPFa3CV3SA";
-        public const string StatsMonitorDetailUrl = StatsUptimeRobotBase + "/api/getMonitor/sPFa3CV3SA";
         public const string IpCountryCodeUrl = "http://ip-api.com/line/?fields=countryCode";
-
 
         public const string ActUploadWidgetIconBase = "https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358";
 
@@ -444,10 +390,6 @@ namespace FufuLauncher.Constants
 
         public const string BingWallpaperHistoricalRandomUrl =
             BingWallpaperHistoricalBaseUrl + "/?index=random&format=json";
-
-        public const string RandomBackgroundBaseUrl = "offline://image/";
-        public const string RandomBackgroundHomeUrl = RandomBackgroundBaseUrl + "?type=home";
-        public const string RandomBackgroundCgUrl = RandomBackgroundBaseUrl + "?type=cg";
 
         public const string CloudSyncBaseUrl = "offline://cloud";
         public const string CloudSyncAuthLoginPath = "/api/auth/login";
@@ -500,7 +442,6 @@ namespace FufuLauncher.Constants
         public const string HutaoStatisticsAttendanceRatePath = "/Statistics/Avatar/AttendanceRate";
         public const string HutaoStatisticsHoldingRatePath = "/Statistics/Avatar/HoldingRate";
         public const string HutaoStatisticsTeamCombinationPath = "/Statistics/Team/Combination";
-
 
         public const string GeetestCnApiServer = "api.geetest.com";
         public const string GeetestOverseaApiServer = "api-na.geetest.com";
@@ -657,12 +598,6 @@ namespace FufuLauncher.Constants
         public const string HelpCustomFontUrl = "https://" + HelpFontVirtualHost + "/MiSans-Regular.ttf";
 
         public static Uri ToUri(string url) => new(url);
-
-        public static string GetStatsMonitorListUrl(int page) =>
-            $"{StatsMonitorListUrl}?page={page}";
-
-        public static string GetStatsMonitorDetailUrl(int monitorId) =>
-            $"{StatsMonitorDetailUrl}?m={monitorId}&region=_default";
 
         public static string GetBingWallpaperArchiveUrl(int count, string market) =>
             $"{BingBase}{BingWallpaperArchivePath}?format=js&idx=0&n={count}&mkt={Uri.EscapeDataString(market)}";

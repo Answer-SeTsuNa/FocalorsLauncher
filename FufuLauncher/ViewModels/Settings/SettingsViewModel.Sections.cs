@@ -78,7 +78,7 @@ public partial class SettingsViewModel
         RegisterSection(SettingsSectionIds.StartupSound, LoadStartupSoundSectionAsync);
         RegisterSection(SettingsSectionIds.AdvancedOptions, LoadAdvancedOptionsSectionAsync);
         RegisterSection(SettingsSectionIds.StoragePaths, LoadStoragePathSectionAsync);
-        RegisterSection(SettingsSectionIds.Updates, LoadUpdateSectionAsync);
+        RegisterSection(SettingsSectionIds.Updates, () => Task.CompletedTask);
         RegisterSection(SettingsSectionIds.About, LoadAboutSectionAsync);
         RegisterSection(SettingsSectionIds.SecurityAuth, LoadSecurityAuthSectionAsync);
         RegisterSection(SettingsSectionIds.ServiceStatus, () => Task.CompletedTask);

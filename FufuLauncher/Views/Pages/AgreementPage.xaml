@@ -88,7 +88,7 @@
                                       HorizontalAlignment="Center"
                                       VerticalAlignment="Center" />
 
-                        <StackPanel Spacing="12"
+                        <StackPanel Spacing="12" Margin="16,8"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Visibility="{x:Bind ViewModel.AgreementErrorVisibility, Mode=OneWay}">
@@ -127,14 +127,6 @@
                            FontSize="11"
                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                            Visibility="{x:Bind ViewModel.HintVisibility, Mode=OneWay}"
-                           Margin="28,2,0,0" />
-
-                <TextBlock Grid.Row="2"
-                           Text="{helpers:Loc Key=AgreementPage_SkipHint}"
-                           FontSize="11"
-                           Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                           TextWrapping="Wrap"
-                           Visibility="{x:Bind ViewModel.SkipHintVisibility, Mode=OneWay}"
                            Margin="28,2,0,0" />
             </Grid>
         </Grid>
@@ -195,9 +187,15 @@
 
             <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
                 <Button Content="{helpers:Loc Key=AgreementPage_CannotDisplay}"
-                        Command="{x:Bind ViewModel.TroubleshootIconsCommand}"
                         Style="{StaticResource DefaultButtonStyle}"
-                        MinWidth="120" />
+                        MinWidth="120">
+                    <Button.Flyout>
+                        <Flyout Placement="Top">
+                            <TextBlock Text="{helpers:Loc Key=AgreementPage_IconHelp}"
+                                       MaxWidth="320" TextWrapping="Wrap" />
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
 
                 <Button Content="{helpers:Loc Key=AgreementPage_DisplayNormal}"
                         Click="OnIconCheckConfirmClick"

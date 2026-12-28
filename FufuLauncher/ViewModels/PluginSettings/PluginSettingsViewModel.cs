@@ -22,12 +22,10 @@ public partial class PluginSettingsViewModel : ObservableObject
     private readonly LightweightPluginService _lightweightPlugin;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsDownloadSupported))]
     [NotifyPropertyChangedFor(nameof(ModeTabVisibility))]
     [NotifyPropertyChangedFor(nameof(SelectedPluginComboLabel))]
     private int selectedPluginIndex = 0;
 
-    public bool IsDownloadSupported => SelectedPluginIndex == 0 && !IsLightweightMode;
 
     public bool IsLightweightMode => _lightweightPlugin.IsLightweightMode;
 
@@ -219,7 +217,6 @@ public partial class PluginSettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(IsLightweightMode));
         OnPropertyChanged(nameof(IsStandardModeTab));
         OnPropertyChanged(nameof(IsLightweightModeTab));
-        OnPropertyChanged(nameof(IsDownloadSupported));
         OnPropertyChanged(nameof(IsLitePluginInstallSupported));
         OnPropertyChanged(nameof(PluginToggleLabel));
         OnPropertyChanged(nameof(SelectedPluginComboLabel));

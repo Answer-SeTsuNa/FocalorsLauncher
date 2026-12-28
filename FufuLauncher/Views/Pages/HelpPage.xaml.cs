@@ -40,7 +40,7 @@ public sealed partial class HelpPage : Page
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(HelpViewModel.MarkdownContent) or nameof(HelpViewModel.MarkdownUriPrefix)
+        if (e.PropertyName is nameof(HelpViewModel.HelpLoadFailed) or nameof(HelpViewModel.MarkdownContent) or nameof(HelpViewModel.MarkdownUriPrefix)
             or nameof(HelpViewModel.CurrentTitle) or nameof(HelpViewModel.CurrentCategory)
             or nameof(HelpViewModel.CurrentAuthor) or nameof(HelpViewModel.CurrentDate))
             RequestRender();
@@ -65,17 +65,43 @@ public sealed partial class HelpPage : Page
 
     private async Task RenderAsync()
     {
-        var core = await EnsureCoreWebViewAsync();
-        if (core is null)
+        if (ViewModel.HelpLoadFailed)
+        {
+            HelpWebView.Visibility = PlainHelp.Visibility = Visibility.Collapsed;
             return;
+        }
 
-        var dark = ActualTheme == ElementTheme.Dark;
-        var meta = new HelpDocumentMeta(ViewModel.CurrentTitle, ViewModel.CurrentCategory, ViewModel.CurrentAuthor,
-            ViewModel.CurrentDate);
-        var html = HelpDocumentRenderer.Render(ViewModel.MarkdownContent, meta, ViewModel.MarkdownUriPrefix, dark,
-            AccentColor);
+        try
+        {
+            var core = await EnsureCoreWebViewAsync();
+            if (!IsLoaded || ViewModel.HelpLoadFailed) return;
+            if (core != null)
+            {
+                var meta = new HelpDocumentMeta(ViewModel.CurrentTitle, ViewModel.CurrentCategory,
+                    ViewModel.CurrentAuthor, ViewModel.CurrentDate);
+                var html = HelpDocumentRenderer.Render(ViewModel.MarkdownContent, meta, ViewModel.MarkdownUriPrefix,
+                    ActualTheme == ElementTheme.Dark, AccentColor);
+                core.NavigateToString(html);
+                PlainHelp.Visibility = Visibility.Collapsed;
+                HelpWebView.Visibility = Visibility.Visible;
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("Help", $"Using plain text: {ex.GetType().Name}");
+        }
 
-        core.NavigateToString(html);
+        HelpWebView.Visibility = Visibility.Collapsed;
+        PlainHelp.Visibility = Visibility.Visible;
+    }
+
+    private async void OnRetryHelpClick(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.IsLoading) return;
+        var reloadTree = ViewModel.AllCategories.Count == 0;
+        await ViewModel.RetryLoadAsync();
+        if (reloadTree && IsLoaded) BuildTree(SearchBox.Text);
     }
 
     private string AccentColor

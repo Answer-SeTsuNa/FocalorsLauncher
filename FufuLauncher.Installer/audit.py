@@ -4,7 +4,7 @@ import json
 import re
 import zipfile
 import argparse
-from official_plugins import PLUGIN_FILES, RETIRED_VIEWS, SIGNATURES, installer_entries, verify_official_signatures
+from official_plugins import PLUGIN_FILES, RETIRED_FILES, SIGNATURES, installer_entries, replacement_targets, verify_official_signatures
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--with-plugins', action='store_true')
@@ -23,6 +23,8 @@ assert not any(path.lower().startswith(('assets/trust/', 'trust/')) for path in 
 assert {path for path in actual_paths if path.lower().endswith('.sig')} == (SIGNATURES if args.with_plugins else set())
 installer_list = (payload.parent / 'payload-files.iss').read_text(encoding='utf-8-sig').splitlines()
 assert installer_list == [line for record in manifest for line in installer_entries(record['path'])], 'Installer file list mismatch'
+target_list = (payload.parent / 'replace-targets.txt').read_text(encoding='utf-8-sig').splitlines()
+assert target_list == list(replacement_targets(manifest)), 'Upgrade check file list mismatch'
 forbidden_suffixes = {'.db', '.sqlite', '.sqlite3', '.log', '.pdb', '.pfx', '.key', '.dpapi', '.user'}
 forbidden_suffixes.update({'.cer', '.pem', '.p12', '.der', '.crt'})
 forbidden_suffixes.update({'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inl', '.asm',
@@ -60,8 +62,8 @@ required = {'FufuLauncher.exe', 'FufuLauncher.dll', 'FufuLauncher.pri', 'App.xbf
             'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
 required.add('LocalFiles/WinUI.zip')
 assert required <= actual_paths, required - actual_paths
-assert not RETIRED_VIEWS.intersection(
-    path.lower() for path in actual_paths), 'Retired plugin store UI in payload'
+assert not RETIRED_FILES.intersection(
+    path.lower() for path in actual_paths), 'Retired application files in payload'
 with zipfile.ZipFile(payload / 'LocalFiles/WinUI.zip') as archive:
     version = json.loads((payload / 'LocalFiles/Update.json').read_text(encoding='utf-8-sig'))['Version']
     pri = (payload / 'FufuLauncher.pri').read_bytes()
