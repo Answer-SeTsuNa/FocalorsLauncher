@@ -160,8 +160,19 @@
                         Style="{StaticResource AccentButtonStyle}" />
             </StackPanel>
 
-            <controls:WebView2 x:Name="HelpWebView"
-                               Grid.Row="1" />
+            <controls:WebView2 x:Name="HelpWebView" Grid.Row="1" />
+            <ScrollViewer x:Name="PlainHelp" Grid.Row="1" Visibility="Collapsed" Padding="24">
+                <TextBlock Text="{x:Bind ViewModel.MarkdownContent, Mode=OneWay}"
+                           TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            </ScrollViewer>
+            <InfoBar x:Name="HelpLoadErrorBar" Grid.Row="1" VerticalAlignment="Top"
+                     Margin="16,16,24,0" Severity="Warning" IsClosable="False"
+                     IsOpen="{x:Bind ViewModel.HelpLoadFailed, Mode=OneWay}"
+                     FontFamily="{StaticResource AppGlobalFont}" Message="{helpers:Loc Key=Help_LocalReadFailed}">
+                <InfoBar.ActionButton>
+                    <Button x:Name="RetryHelpButton" Content="{helpers:Loc Key=Common_Retry}" Click="OnRetryHelpClick" />
+                </InfoBar.ActionButton>
+            </InfoBar>
         </Grid>
     </Grid>
 </Page>

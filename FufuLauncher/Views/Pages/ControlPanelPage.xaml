@@ -551,71 +551,34 @@
                         <ThemeShadow />
                     </Border.Shadow>
                     <StackPanel Spacing="14">
-                        <StackPanel Spacing="2">
-                            <TextBlock
-                                FontSize="16"
-                                FontWeight="SemiBold"
-                                Foreground="{ThemeResource PanelTextBrush}"
-                                Text="{helpers:Loc Key=NavCommunity}" />
-                            <TextBlock
-                                FontSize="12"
-                                Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                Text="{helpers:Loc Key=Panel_CommunityDesc}" />
-                        </StackPanel>
-
-                        <Grid ColumnSpacing="12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Button Style="{StaticResource ToolCardButtonStyle}" Click="OnOpenCommunityClick">
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="48" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
-                                            CornerRadius="10">
-                                        <FontIcon
-                                            Glyph="&#xE716;"
-                                            FontSize="22"
-                                            Foreground="{ThemeResource PanelTextBrush}"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock FontSize="17" FontWeight="SemiBold"
-                                                   Foreground="{ThemeResource PanelTextBrush}"
-                                                   Text="{helpers:Loc Key=CommunityWindow_Title}" />
-                                        <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                                   Text="{helpers:Loc Key=Panel_CommunityTooltip}" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-                            <Button Grid.Column="1" Style="{StaticResource ToolCardButtonStyle}"
-                                    Click="OnOpenMiyousheClick">
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="48" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
-                                            CornerRadius="10">
-                                        <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xF45A;"
-                                                  FontSize="27.5"
-                                                  Foreground="{ThemeResource PanelTextBrush}"
-                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock FontSize="17" FontWeight="SemiBold"
-                                                   Foreground="{ThemeResource PanelTextBrush}"
-                                                   Text="{helpers:Loc Key=Miyoushe_Title}" />
-                                        <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                                   Text="{helpers:Loc Key=Miyoushe_CardHint}" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-                        </Grid>
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource PanelTextBrush}"
+                            Text="{helpers:Loc Key=NavCommunity}" />
+                        <Button Style="{StaticResource ToolCardButtonStyle}"
+                                Click="OnOpenMiyousheClick">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
+                                        CornerRadius="10">
+                                    <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xF45A;"
+                                              FontSize="27.5"
+                                              Foreground="{ThemeResource PanelTextBrush}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock FontSize="17" FontWeight="SemiBold"
+                                               Foreground="{ThemeResource PanelTextBrush}"
+                                               Text="{helpers:Loc Key=Miyoushe_Title}" />
+                                    <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
+                                               Text="{helpers:Loc Key=Miyoushe_CardHint}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
                     </StackPanel>
                 </Border>
             </Grid>

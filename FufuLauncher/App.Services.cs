@@ -153,22 +153,17 @@ public partial class App
                 services.AddSingleton<IGameAnnouncementService, GameAnnouncementService>();
                 services.AddSingleton<IGameAnnouncementImageService, GameAnnouncementImageService>();
                 services.AddTransient<GameAnnouncementViewModel>();
-                services.AddTransient<IPluginUpdateService, PluginUpdateService>();
                 services.AddTransient<GachaAnalysisViewModel>();
-                services.AddSingleton<PluginStoreService>();
                 services.AddSingleton<LightweightPluginService>();
                 services.AddSingleton<PluginGameVersionGuard>();
                 services.AddSingleton<PluginConfigGuardService>();
                 services.AddSingleton<PluginProvenanceStore>();
                 services.AddSingleton<ConstraintService>();
-                services.AddSingleton<LuaPluginInstaller>();
                 services.AddSingleton<GameSessionService>();
                 services.AddSingleton<Services.Mcp.McpInstallJobService>();
                 services.AddSingleton<Services.Mcp.McpToolInvoker>();
                 services.AddSingleton<Services.Mcp.McpHostService>();
                 services.AddSingleton<Services.Mcp.McpAgentConfigService>();
-                services.AddSingleton<Services.PluginMirror.MirrorSiteProvider>();
-                services.AddSingleton<Services.PluginMirror.PluginMirrorDownloadService>();
 
                 services.AddSingleton<Services.GameServer.GameServerHttpClientProvider>();
                 services.AddSingleton<Services.GameServer.ChunkDownloader>();
@@ -178,9 +173,6 @@ public partial class App
                 services.AddTransient<Services.GameServer.GameServerConverter>();
 
                 services.AddSingleton<Services.GameServer.GameUpdateService>();
-
-                services.AddSingleton<ICloudSyncService, CloudSyncService>();
-                services.AddSingleton<IHutaoCloudService, HutaoCloudService>();
 
                 services.Configure<LocalSettingsOptions>(
                     context.Configuration.GetSection(nameof(LocalSettingsOptions)));

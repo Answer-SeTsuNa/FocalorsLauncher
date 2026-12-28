@@ -3,7 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.IO.Compression;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -12,7 +11,6 @@ using CommunityToolkit.Mvvm.Messaging;
 using FufuLauncher.Messages;
 using FufuLauncher.Helpers;
 using FufuLauncher.Services;
-using Windows.System;
 
 namespace FufuLauncher.Views;
 
@@ -69,19 +67,6 @@ public sealed partial class PluginSettingsPage
         }
 
         ViewModel.IsMainPluginEnabled = toggleSwitch.IsOn;
-    }
-
-    private async Task ShowLockedFileDialogAsync(string lockedFilePath)
-    {
-        var dialog = new ContentDialog
-        {
-            Title = FileLockHelper.GetLockedFileTitle(),
-            Content = FileLockHelper.GetLockedFileMessage(lockedFilePath),
-            CloseButtonText = "CloseBtn".GetLocalized(),
-            XamlRoot = XamlRoot
-        };
-
-        await dialog.ShowAsync();
     }
 
     private async Task ShowConstraintBlockedDialogAsync(bool showModeSwitchExplanation = false)
@@ -190,189 +175,5 @@ public sealed partial class PluginSettingsPage
                 : "Plugin_MainMissing_Content".GetLocalized(),
             NotificationType.Error,
             6000));
-    }
-
-    private async void OnDownloadPluginClick(object sender, RoutedEventArgs e)
-    {
-        if (ViewModel.IsLightweightMode)
-        {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "AdminWarningTitle".GetLocalized(),
-                "LightweightMode_BlockMainInstall".GetLocalized(),
-                NotificationType.Warning,
-                5000));
-            return;
-        }
-
-        string urlLatest = ApiEndpoints.PluginProxyUrl;
-        await DownloadAndInstallPluginAsync(urlLatest);
-    }
-
-
-    private async Task DownloadAndInstallPluginAsync(string proxyUrl)
-    {
-        var blockReason = App.GetService<LightweightPluginService>()
-            .GetInstallBlockReason(LightweightPluginService.MainPluginFolderName, null);
-        if (blockReason != null)
-        {
-            WeakReferenceMessenger.Default.Send(new NotificationMessage(
-                "AdminWarningTitle".GetLocalized(),
-                blockReason,
-                NotificationType.Warning,
-                5000));
-            return;
-        }
-
-        var preLockedFile = FileLockHelper.FindLockedFileInDirectory(LightweightPluginService.MainPluginDir);
-        if (preLockedFile != null)
-        {
-            await ShowLockedFileDialogAsync(preLockedFile);
-            return;
-        }
-
-        var fileName = proxyUrl.Split('/').Last();
-        if (fileName.Contains("?")) fileName = fileName.Split('?')[0];
-        if (string.IsNullOrEmpty(fileName) || !fileName.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
-            fileName = "FuFuPlugin.zip";
-
-        var rawGithubUrl = proxyUrl.Replace(ApiEndpoints.GhProxyBase + "/", "");
-        if (rawGithubUrl.Contains(ApiEndpoints.GithubHost) && rawGithubUrl.Contains("/blob/") &&
-            !rawGithubUrl.Contains("?raw=true"))
-        {
-            rawGithubUrl += "?raw=true";
-        }
-
-        var tempPath = Path.Combine(Path.GetTempPath(), fileName);
-        var extractPath = Path.Combine(Path.GetTempPath(),
-            Path.GetFileNameWithoutExtension(fileName) + "_Extract_" + Guid.NewGuid());
-        var pluginsDir = Path.Combine(AppContext.BaseDirectory, "Plugins");
-
-        if (!Directory.Exists(pluginsDir)) Directory.CreateDirectory(pluginsDir);
-
-        var progressBar = new ProgressBar
-            { Minimum = 0, Maximum = 100, Value = 0, Height = 20, Margin = new Thickness(0, 10, 0, 0) };
-        var statusText = new TextBlock
-            { Text = "Plugin_Download_Connecting".GetLocalized(), HorizontalAlignment = HorizontalAlignment.Center };
-        var stackPanel = new StackPanel();
-        stackPanel.Children.Add(statusText);
-        stackPanel.Children.Add(progressBar);
-
-        var progressDialog = new ContentDialog
-        {
-            Title = "Plugin_Download_Title".GetLocalized(),
-            Content = stackPanel,
-            XamlRoot = XamlRoot
-        };
-
-        _ = progressDialog.ShowAsync();
-
-        try
-        {
-            if (File.Exists(tempPath)) File.Delete(tempPath);
-
-            using (var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })
-            {
-                HttpResponseMessage response;
-                bool usedFallback = false;
-
-                try
-                {
-                    response = await client.GetAsync(proxyUrl, HttpCompletionOption.ResponseHeadersRead);
-                    if (!response.IsSuccessStatusCode) throw new Exception("Plugin_Download_MainLineFailed".GetLocalized());
-                }
-                catch
-                {
-                    statusText.Text = "Plugin_Download_Fallback".GetLocalized();
-                    usedFallback = true;
-                    response = await client.GetAsync(rawGithubUrl, HttpCompletionOption.ResponseHeadersRead);
-                    if (!response.IsSuccessStatusCode) throw new Exception(string.Format("Plugin_Download_HttpFailed_Format".GetLocalized(), response.StatusCode));
-                }
-
-                using (response)
-                {
-                    var totalBytes = response.Content.Headers.ContentLength ?? -1L;
-                    var totalRead = 0L;
-                    var buffer = new byte[8192];
-
-                    using (var stream = await response.Content.ReadAsStreamAsync())
-                    using (var fileStream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None,
-                               8192, true))
-                    {
-                        int read;
-                        while ((read = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
-                        {
-                            await fileStream.WriteAsync(buffer, 0, read);
-                            totalRead += read;
-                            if (totalBytes != -1)
-                            {
-                                progressBar.Value = Math.Round((double)totalRead / totalBytes * 100, 0);
-                                var lineName = usedFallback
-                                    ? "Plugin_Download_BackupLine".GetLocalized()
-                                    : "Plugin_Download_MainLine".GetLocalized();
-                                statusText.Text = string.Format("Plugin_Download_Progress_Format".GetLocalized(),
-                                    lineName, progressBar.Value);
-                            }
-                        }
-                    }
-                }
-            }
-
-            statusText.Text = "Plugin_Download_Extracting".GetLocalized();
-            progressBar.IsIndeterminate = true;
-
-            if (Directory.Exists(extractPath)) Directory.Delete(extractPath, true);
-            Directory.CreateDirectory(extractPath);
-
-            await Task.Run(() => ZipFile.ExtractToDirectory(tempPath, extractPath));
-
-            var targetFolderName = "FuFuPlugin";
-            var finalDestDir = Path.Combine(pluginsDir, targetFolderName);
-
-            var subDirs = Directory.GetDirectories(extractPath);
-            string sourceDirToMove = (subDirs.Length == 1 && Directory.GetFiles(extractPath).Length == 0)
-                ? subDirs[0]
-                : extractPath;
-
-            if (Directory.Exists(finalDestDir)) Directory.Delete(finalDestDir, true);
-
-            await Task.Run(() => MoveDirectorySafe(sourceDirToMove, finalDestDir));
-
-            progressDialog.Hide();
-            ViewModel.LoadConfiguration();
-
-            WeakReferenceMessenger.Default.Send(new NotificationMessage("Success".GetLocalized(),
-                "Plugin_Download_Success".GetLocalized(), NotificationType.Success));
-
-            ViewModel.RefreshPluginStates();
-        }
-        catch (Exception ex)
-        {
-            progressDialog.Hide();
-
-            var lockedFile = FileLockHelper.FindLockedFileInDirectory(LightweightPluginService.MainPluginDir);
-            if (lockedFile != null)
-            {
-                await ShowLockedFileDialogAsync(lockedFile);
-                return;
-            }
-
-            var failDialog = new ContentDialog
-            {
-                Title = "ErrorTitle".GetLocalized(),
-                Content = string.Format("Plugin_Download_Fail_Content_Format".GetLocalized(), ex.Message),
-                PrimaryButtonText = "Plugin_Download_Manual".GetLocalized(),
-                CloseButtonText = "CloseBtn".GetLocalized(),
-                XamlRoot = XamlRoot
-            };
-            if (await failDialog.ShowAsync() == ContentDialogResult.Primary)
-            {
-                await Launcher.LaunchUriAsync(new Uri(rawGithubUrl));
-            }
-        }
-        finally
-        {
-            if (File.Exists(tempPath)) File.Delete(tempPath);
-            if (Directory.Exists(extractPath)) Directory.Delete(extractPath, true);
-        }
     }
 }

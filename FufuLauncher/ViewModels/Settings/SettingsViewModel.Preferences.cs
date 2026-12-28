@@ -8,7 +8,6 @@ using FufuLauncher.Models;
 using FufuLauncher.Models.GameAnnouncement;
 using FufuLauncher.Services;
 using FufuLauncher.Services.Background;
-using FufuLauncher.Services.PluginMirror;
 
 namespace FufuLauncher.ViewModels;
 
@@ -362,20 +361,6 @@ public partial class SettingsViewModel
     {
         RefreshStoragePaths();
         return Task.CompletedTask;
-    }
-
-    private async Task LoadUpdateSectionAsync()
-    {
-        var useThirdPartyCDNJson = await _localSettingsService.ReadSettingAsync("IsUseThirdPartyCDNEnabled");
-        IsUseThirdPartyCDNEnabled = useThirdPartyCDNJson == null || Convert.ToBoolean(useThirdPartyCDNJson);
-
-        var previewAnnouncementJson =
-            await _localSettingsService.ReadSettingAsync("IsPreviewUpdateAnnouncementEnabled");
-        IsPreviewUpdateAnnouncementEnabled =
-            previewAnnouncementJson == null || Convert.ToBoolean(previewAnnouncementJson);
-
-        var pluginMirrorJson = await _localSettingsService.ReadSettingAsync(PluginMirrorDownloadService.SettingKey);
-        IsPluginMirrorAccelerationEnabled = pluginMirrorJson == null || Convert.ToBoolean(pluginMirrorJson);
     }
 
     private static Task LoadAboutSectionAsync() => Task.CompletedTask;

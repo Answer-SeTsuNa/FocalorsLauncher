@@ -5,8 +5,6 @@ Licensed under the MIT License.
 
 using System.Net.Http;
 using FufuLauncher.Helpers;
-using FufuLauncher.Models;
-using FufuLauncher.Views;
 
 namespace FufuLauncher.Services.Mcp;
 
@@ -17,7 +15,6 @@ public sealed record McpInstallJobSnapshot(
     string Message,
     string? PluginId,
     string? PluginName,
-    string? CaptchaUrl,
     string? Error,
     DateTimeOffset StartedAt,
     DateTimeOffset UpdatedAt);
@@ -25,33 +22,16 @@ public sealed record McpInstallJobSnapshot(
 public sealed class McpInstallJobService
 {
     private const int MaxJobs = 20;
-    private const int MaxCaptchaRetries = 3;
 
-    private readonly PluginStoreService _store;
-    private readonly LuaPluginInstaller _installer;
     private readonly LightweightPluginService _lightweightPlugin;
     private readonly object _gate = new();
     private readonly List<InstallJob> _jobs = new();
     private InstallJob? _active;
     private int _counter;
 
-    public McpInstallJobService(PluginStoreService store, LuaPluginInstaller installer,
-        LightweightPluginService lightweightPlugin)
+    public McpInstallJobService(LightweightPluginService lightweightPlugin)
     {
-        _store = store;
-        _installer = installer;
         _lightweightPlugin = lightweightPlugin;
-    }
-
-    public McpInstallJobSnapshot StartStoreInstall(string pluginId, string? accessKey)
-    {
-        if (string.IsNullOrWhiteSpace(pluginId))
-        {
-            throw new McpToolException("pluginId is required.");
-        }
-
-        var id = pluginId.Trim();
-        return StartJob(id, (job, ct) => RunStoreAsync(job, id, accessKey, ct));
     }
 
     public McpInstallJobSnapshot StartPathInstall(string path, bool overwrite)
@@ -62,7 +42,7 @@ public sealed class McpInstallJobService
             throw new McpToolException($"File not found: {fullPath}");
         }
 
-        return StartJob(null, (job, ct) => RunPathAsync(job, fullPath, overwrite, ct));
+        return StartJob((job, ct) => RunPathAsync(job, fullPath, overwrite, ct));
     }
 
     public McpInstallJobSnapshot StartUrlInstall(string url, bool overwrite)
@@ -73,7 +53,7 @@ public sealed class McpInstallJobService
             throw new McpToolException("url must be an http or https address.");
         }
 
-        return StartJob(null, (job, ct) => RunUrlAsync(job, url.Trim(), overwrite, ct));
+        return StartJob((job, ct) => RunUrlAsync(job, url.Trim(), overwrite, ct));
     }
 
     public McpInstallJobSnapshot? GetJob(string jobId)
@@ -127,7 +107,7 @@ public sealed class McpInstallJobService
         return true;
     }
 
-    private McpInstallJobSnapshot StartJob(string? pluginId, Func<InstallJob, CancellationToken, Task> run)
+    private McpInstallJobSnapshot StartJob(Func<InstallJob, CancellationToken, Task> run)
     {
         InstallJob job;
         lock (_gate)
@@ -138,7 +118,7 @@ public sealed class McpInstallJobService
                     $"Another installation is already running ({_active.Id}). Use get_install_status or cancel_install first.");
             }
 
-            job = new InstallJob($"install-{++_counter}", pluginId);
+            job = new InstallJob($"install-{++_counter}");
             _jobs.Insert(0, job);
             if (_jobs.Count > MaxJobs)
             {
@@ -212,176 +192,6 @@ public sealed class McpInstallJobService
 
             job.Cts.Dispose();
         }
-    }
-
-    private async Task RunStoreAsync(InstallJob job, string pluginId, string? accessKey,
-        CancellationToken cancellationToken)
-    {
-        Update(job, state =>
-        {
-            state.Message = "Reading plugin information.";
-        });
-
-        PluginStoreItem? fetched;
-        try
-        {
-            fetched = await _store.GetPluginDetailAsync(pluginId).ConfigureAwait(false);
-        }
-        catch (Exception ex) when (ex is not OperationCanceledException)
-        {
-            throw new McpToolException($"Failed to read plugin information: {ex.Message}");
-        }
-
-        var detail = fetched ??
-                     throw new McpToolException($"Plugin not found in the store: {pluginId}");
-
-        if (!string.IsNullOrWhiteSpace(detail.MinAppVersion) &&
-            AppVersionHelper.IsNewerVersion(detail.MinAppVersion, AppVersionHelper.NumericVersion))
-        {
-            throw new McpToolException(
-                $"This plugin requires launcher version {detail.MinAppVersion} or newer; current version is {AppVersionHelper.NumericVersion}.");
-        }
-
-        Update(job, state =>
-        {
-            state.PluginId = detail.Id;
-            state.PluginName = detail.Name;
-        });
-
-        string? accessToken = null;
-        string? archivePassword = null;
-
-        if (detail.IsPrivate)
-        {
-            if (string.IsNullOrWhiteSpace(accessKey))
-            {
-                throw new McpToolException(
-                    "This is a private plugin. Provide accessKey or install it manually from the launcher plugin store.");
-            }
-
-            try
-            {
-                var access = await _store.GetPrivateAccessAsync(detail.Id, accessKey).ConfigureAwait(false);
-                accessToken = access.AccessToken;
-                archivePassword = access.ArchivePassword;
-                if (access.Plugin != null)
-                {
-                    detail = access.Plugin;
-                }
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                throw new McpToolException($"Private plugin authorization failed: {ex.Message}");
-            }
-        }
-
-        if (string.IsNullOrWhiteSpace(detail.LuaInstallUrl))
-        {
-            throw new McpToolException("This plugin has no install script URL and cannot be installed through MCP.");
-        }
-
-        void OnProgress(DownloadProgressInfo info)
-        {
-            var percent = Math.Clamp((int)Math.Round(info.Percent), 0, 99);
-            Update(job, state =>
-            {
-                if (state.Status == "running")
-                {
-                    state.ProgressPercent = Math.Max(state.ProgressPercent, percent);
-                }
-            });
-        }
-
-        _installer.ProgressChanged += OnProgress;
-        try
-        {
-            string? downloadToken = null;
-            var captchaAttempts = 0;
-
-            while (true)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-
-                try
-                {
-                    await _installer.ExecuteInstallScriptAsync(
-                        detail.LuaInstallUrl,
-                        detail.LuaHash,
-                        detail.FileHash,
-                        cancellationToken,
-                        detail.DllFileName,
-                        detail.Id,
-                        downloadToken,
-                        accessToken,
-                        detail.DownloadUrl,
-                        archivePassword,
-                        detail.ArchiveFileName).ConfigureAwait(false);
-                    break;
-                }
-                catch (CaptchaRequiredException ex)
-                {
-                    captchaAttempts++;
-                    if (captchaAttempts > MaxCaptchaRetries)
-                    {
-                        throw new McpToolException(
-                            "Verification was required too many times; install the plugin manually from the plugin store.");
-                    }
-
-                    Update(job, state =>
-                    {
-                        state.Status = "awaiting_verification";
-                        state.CaptchaUrl = ex.VerifyUrl;
-                        state.Message = "Waiting for the user to complete verification in the opened window.";
-                    });
-
-                    var token = await PluginCaptchaDialog.ShowAsync(ex.VerifyUrl, cancellationToken)
-                        .ConfigureAwait(false);
-
-                    if (string.IsNullOrWhiteSpace(token))
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
-                        throw new McpToolException(
-                            "The verification window was closed before verification completed.");
-                    }
-
-                    downloadToken = token;
-                    Update(job, state =>
-                    {
-                        state.Status = "running";
-                        state.CaptchaUrl = null;
-                        state.Message = "Verification completed; retrying installation.";
-                    });
-                }
-                catch (PluginArchivePasswordException)
-                {
-                    throw new McpToolException(
-                        "The plugin archive requires a password; install it manually from the plugin store.");
-                }
-                catch (PrivatePluginAccessException ex)
-                {
-                    throw new McpToolException($"Private plugin access failed: {ex.Message}");
-                }
-            }
-        }
-        finally
-        {
-            _installer.ProgressChanged -= OnProgress;
-        }
-
-        var pluginDirectory = Path.Combine(PluginsDirectory, detail.Id);
-        _installer.EnsureConfigFileEntry(pluginDirectory, detail.DllFileName);
-
-        if (!Directory.Exists(pluginDirectory))
-        {
-            throw new McpToolException("The install script finished but the plugin folder was not created.");
-        }
-
-        Update(job, state =>
-        {
-            state.PluginId = detail.Id;
-            state.PluginName = detail.Name;
-            state.Message = "Installation completed.";
-        });
     }
 
     private async Task RunPathAsync(InstallJob job, string fullPath, bool overwrite,
@@ -529,7 +339,7 @@ public sealed class McpInstallJobService
 
         Directory.CreateDirectory(destinationDirectory);
         File.Copy(dllPath, Path.Combine(destinationDirectory, fileName), true);
-        _installer.EnsureConfigFileEntry(destinationDirectory, fileName);
+        PluginConfigEntry.EnsureConfigFileEntry(destinationDirectory, fileName);
 
         Update(job, state =>
         {
@@ -611,7 +421,7 @@ public sealed class McpInstallJobService
 
         Directory.CreateDirectory(PluginsDirectory);
         CopyDirectory(sourceDirectory, destinationDirectory);
-        _installer.EnsureConfigFileEntry(destinationDirectory);
+        PluginConfigEntry.EnsureConfigFileEntry(destinationDirectory);
 
         Update(job, state =>
         {
@@ -694,7 +504,6 @@ public sealed class McpInstallJobService
         job.Message,
         job.PluginId,
         job.PluginName,
-        job.CaptchaUrl,
         job.Error,
         job.StartedAt,
         job.UpdatedAt);
@@ -704,10 +513,9 @@ public sealed class McpInstallJobService
 
     private sealed class InstallJob
     {
-        public InstallJob(string id, string? pluginId)
+        public InstallJob(string id)
         {
             Id = id;
-            PluginId = pluginId;
             StartedAt = DateTimeOffset.Now;
             UpdatedAt = StartedAt;
             Status = "queued";
@@ -754,12 +562,6 @@ public sealed class McpInstallJobService
         }
 
         public string? PluginName
-        {
-            get;
-            set;
-        }
-
-        public string? CaptchaUrl
         {
             get;
             set;

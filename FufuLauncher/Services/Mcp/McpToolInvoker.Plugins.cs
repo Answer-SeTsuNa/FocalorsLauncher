@@ -310,7 +310,6 @@ public sealed partial class McpToolInvoker
         message = job.Message,
         pluginId = job.PluginId,
         pluginName = job.PluginName,
-        captchaUrl = job.CaptchaUrl,
         error = job.Error,
         startedAt = job.StartedAt.ToString("yyyy-MM-dd HH:mm:ss"),
         updatedAt = job.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")

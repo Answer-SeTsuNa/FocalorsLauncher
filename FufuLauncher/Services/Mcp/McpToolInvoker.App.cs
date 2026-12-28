@@ -41,7 +41,6 @@ public sealed partial class McpToolInvoker
             ["daily_note"] = () => new DailyNoteWindow(),
             ["bbs"] = () => new BBSWindow(),
             ["video_resources"] = () => new VideoResourcesWindow(),
-            ["community"] = () => new CommunityWindow(),
             ["miyoushe"] = () =>
             {
                 MiyousheWindow.Show();

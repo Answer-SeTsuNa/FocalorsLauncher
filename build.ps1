@@ -76,6 +76,13 @@ Copy-Item -LiteralPath (Join-Path $sourceDir 'Assets\Launcher\hash.txt') -Destin
 # Incremental WinUI builds may still carry retired XBF and certificate resources.
 foreach ($stale in @(
     'Views\Pages\PluginStorePage.xbf', 'Views\Windows\PluginInstallWindow.xbf', 'Views\Windows\DeviceInfoWindow.xbf',
+    'Views\Windows\CommunityWindow.xbf', 'Views\Windows\PluginMirrorDownloadWindow.xbf',
+    'Views\Windows\ServiceOverviewWebWindow.xbf', 'MoonSharp.Interpreter.dll',
+    'Controls\ServiceResponseTimeGraph.xbf',
+    'Controls\ServiceUptimeGraph.xbf',
+    'Views\Windows\ServiceMonitorDetailWindow.xbf',
+    'Views\Windows\ServiceStatusWindow.xbf',
+    'Views\Windows\UpdateNotificationWindow.xbf',
     'Assets\Trust\ModsIntermediateCA.cer', 'Assets\Trust\ModsManifestSigner.cer', 'Assets\Trust\ModsRootCA.cer',
     'Assets\Trust\POLICY.txt', 'Assets\Trust\trust-manifest.json', 'Assets\Trust\trust-manifest.json.sig'
 )) {

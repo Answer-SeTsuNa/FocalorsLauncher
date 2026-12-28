@@ -13,7 +13,6 @@ using FufuLauncher.Constants;
 using FufuLauncher.Helpers;
 using FufuLauncher.Models.GameServer;
 using FufuLauncher.Protobuf;
-using FufuLauncher.Services.PluginMirror;
 
 namespace FufuLauncher.Services.GameServer;
 
@@ -949,7 +948,7 @@ internal static partial class CutsceneCatalogUpdater
                 ApiEndpoints.BuildMirrorUrl(new Uri(ApiEndpoints.GhProxyBase).Host, rawUrl))
         };
 
-        var mirrorConfig = new MirrorSiteProvider().LoadConfig();
+        var mirrorConfig = MirrorSiteProvider.LoadConfig();
         foreach (string domain in mirrorConfig.Mirrors.Take(10))
         {
             if (string.IsNullOrWhiteSpace(domain))

@@ -3,11 +3,8 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.Diagnostics;
-using System.Net.Http.Headers;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.Messaging;
-using FufuLauncher.Constants;
 using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 using FufuLauncher.Messages;
@@ -21,13 +18,8 @@ namespace FufuLauncher.Services
         public const string PreviousLightweightModeKey = "ConstraintPreviousLightweightMode";
         public const string IgnoreSettingKey = "IgnoreConstraintRestrictions";
 
-        private const int RequestTimeoutSeconds = 15;
-
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(RequestTimeoutSeconds) };
-
         private readonly ILocalSettingsService _localSettings;
         private readonly LightweightPluginService _lightweightPlugin;
-        private readonly IPluginUpdateService _pluginUpdateService;
         private readonly SemaphoreSlim _refreshGate = new(1, 1);
         private readonly object _stateLock = new();
 
@@ -37,12 +29,10 @@ namespace FufuLauncher.Services
 
         public ConstraintService(
             ILocalSettingsService localSettings,
-            LightweightPluginService lightweightPlugin,
-            IPluginUpdateService pluginUpdateService)
+            LightweightPluginService lightweightPlugin)
         {
             _localSettings = localSettings;
             _lightweightPlugin = lightweightPlugin;
-            _pluginUpdateService = pluginUpdateService;
         }
 
         public bool IsRestricted
@@ -103,14 +93,11 @@ namespace FufuLauncher.Services
             if (IsRestricted)
             {
                 await MarkForcedAsync();
-                await ApplyRestrictionAsync(installIfMissing: false);
+                await ApplyRestrictionAsync();
                 return;
             }
 
-            if (forced && await RestoreForcedModeAsync(reinstallMainPlugin: false))
-            {
-                _ = Task.Run(async () => await _pluginUpdateService.InstallOrUpdateMainPluginAsync());
-            }
+            if (forced) await RestoreForcedModeAsync();
         }
 
         public void TriggerBackgroundRefresh()
@@ -158,7 +145,7 @@ namespace FufuLauncher.Services
             {
                 if (IsForced)
                 {
-                    await RestoreForcedModeAsync(reinstallMainPlugin: true);
+                    await RestoreForcedModeAsync();
                 }
 
                 if (wasRestricted)
@@ -172,7 +159,7 @@ namespace FufuLauncher.Services
             if (IsPolicyActive)
             {
                 await MarkForcedAsync();
-                await ApplyRestrictionAsync(installIfMissing: true);
+                await ApplyRestrictionAsync();
                 await GetBlockMessageAsync();
                 NotifyStateChanged();
             }
@@ -218,7 +205,7 @@ namespace FufuLauncher.Services
                 if (IgnoreRestrictions) return;
 
                 await MarkForcedAsync();
-                await ApplyRestrictionAsync(installIfMissing: true);
+                await ApplyRestrictionAsync();
                 await GetBlockMessageAsync();
 
                 if (wasRestricted) return;
@@ -239,7 +226,7 @@ namespace FufuLauncher.Services
 
             if (IsForced)
             {
-                await RestoreForcedModeAsync(reinstallMainPlugin: true);
+                await RestoreForcedModeAsync();
             }
 
             if (wasRestricted)
@@ -271,7 +258,7 @@ namespace FufuLauncher.Services
             }
         }
 
-        private async Task<bool> RestoreForcedModeAsync(bool reinstallMainPlugin)
+        private async Task RestoreForcedModeAsync()
         {
             bool previousWasLightweight = false;
 
@@ -285,21 +272,12 @@ namespace FufuLauncher.Services
                 DebugLog.Info("ConstraintService", $"[PolicyConstraint] Failed to read historical mode: {ex.Message}");
             }
 
-            bool restoredStandardMode = false;
-
             if (!previousWasLightweight)
             {
-                restoredStandardMode = true;
-
                 await _lightweightPlugin.SetLightweightModeAsync(false);
-                LightweightPluginService.RemoveOrDisableLitePlugin();
+                LightweightPluginService.DisableLitePluginIfPresent();
 
-                bool installed = reinstallMainPlugin && await _pluginUpdateService.InstallOrUpdateMainPluginAsync();
-
-                if (!installed)
-                {
-                    LightweightPluginService.TryEnableMainPlugin();
-                }
+                LightweightPluginService.TryEnableMainPlugin();
             }
 
             await _localSettings.SaveSettingAsync(ForcedSettingKey, false);
@@ -308,26 +286,21 @@ namespace FufuLauncher.Services
             {
                 _forced = false;
             }
-
-            return restoredStandardMode;
         }
 
-        private async Task ApplyRestrictionAsync(bool installIfMissing)
+        private async Task ApplyRestrictionAsync()
         {
             try
             {
-                if (!File.Exists(LightweightPluginService.LitePluginDllPath) &&
-                    !LightweightPluginService.TryEnableLitePlugin() &&
-                    !LightweightPluginService.IsLitePluginInstalled &&
-                    installIfMissing && LocalFiles.HasOnlineStore)
+                if (!File.Exists(LightweightPluginService.LitePluginDllPath))
                 {
-                    await _lightweightPlugin.InstallOrUpdateLitePluginAsync();
+                    LightweightPluginService.TryEnableLitePlugin();
                 }
             }
             catch (Exception ex)
             {
                 DebugLog.Info("ConstraintService",
-                    $"[PolicyConstraint] Failed to auto-deploy lightweight plugin: {ex.Message}");
+                    $"[PolicyConstraint] Failed to enable local lightweight plugin: {ex.Message}");
             }
 
             LightweightPluginService.DisableMainPluginIfPresent();
@@ -345,20 +318,15 @@ namespace FufuLauncher.Services
 
         private static async Task<bool?> FetchStatusAsync()
         {
-            var json = await FetchJsonAsync(ApiEndpoints.ConstraintStatusUrl);
-            return string.IsNullOrEmpty(json) ? null : ParseStatus(json);
-        }
-
-        private static async Task<string> FetchJsonAsync(string url)
-        {
             try
             {
-                return await LocalFiles.ReadAsync("constraint.json");
+                var json = await LocalFiles.ReadAsync("constraint.json");
+                return string.IsNullOrEmpty(json) ? null : ParseStatus(json);
             }
             catch (Exception ex)
             {
-                DebugLog.Info("ConstraintService", $"[PolicyConstraint] Request failed {url}: {ex.Message}");
-                return string.Empty;
+                DebugLog.Info("ConstraintService", $"[PolicyConstraint] Cannot read constraint.json: {ex.Message}");
+                return null;
             }
         }
 

@@ -83,7 +83,7 @@ internal static class McpToolCatalog
         new("open_tool_window", McpToolCategories.Interface, "McpTool_OpenToolWindow",
             "McpTool_OpenToolWindowCaption",
             "Open one of the toolbox tool windows, for example gacha analysis, data center, calculator or achievements.",
-            """{"type":"object","properties":{"tool":{"type":"string","enum":["gacha_analysis","data_center","calculator","cycle_challenge","achievements","inventory","player_info","daily_note","bbs","video_resources","community","miyoushe"],"description":"Tool id."}},"required":["tool"],"additionalProperties":false}"""),
+            """{"type":"object","properties":{"tool":{"type":"string","enum":["gacha_analysis","data_center","calculator","cycle_challenge","achievements","inventory","player_info","daily_note","bbs","video_resources","miyoushe"],"description":"Tool id."}},"required":["tool"],"additionalProperties":false}"""),
 
         new("set_window_state", McpToolCategories.Interface, "McpTool_SetWindowState",
             "McpTool_SetWindowStateCaption",
@@ -130,7 +130,7 @@ internal static class McpToolCatalog
             """{"type":"object","properties":{"maxLines":{"type":"integer","minimum":1,"maximum":500,"default":120,"description":"Number of trailing lines to return."}},"additionalProperties":false}"""),
 
         new("check_update", McpToolCategories.System, "McpTool_CheckUpdate", "McpTool_CheckUpdateCaption",
-            "Check whether a newer launcher version is available. This only queries the update server: the update program is never launched and no local state is changed.",
+            "Compare the launcher version with its bundled Update.json. The serverVersion field refers to the local manifest. No online query or updater is started.",
             EmptySchema)
     ];
 

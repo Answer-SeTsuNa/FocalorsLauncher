@@ -116,8 +116,6 @@ public partial class App
 
                 _ = Task.Run(async () => await GetService<ConstraintService>().RefreshAsync());
 
-                // Local edition: RunStartupUpdateCheckAsync is not scheduled.
-
                 _ = Task.Run(CheckStoragePathsAsync);
 
                 _ = Task.Run(ReportAccountStorageWarningAsync);

@@ -52,7 +52,7 @@
     <value>使用外部程序启动并注入</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>显示</value>
@@ -247,7 +247,7 @@
     <value>以管理员身份重启</value>
   </data>
   <data name="SectionUpdate" xml:space="preserve">
-    <value>检查更新</value>
+    <value>版本说明</value>
   </data>
   <data name="SectionAbout" xml:space="preserve">
     <value>关于</value>
@@ -903,27 +903,6 @@
   <data name="OpenScreenshotFolder" xml:space="preserve">
     <value>打开截图文件夹</value>
   </data>
-  <data name="VersionUpdateTitle" xml:space="preserve">
-    <value>版本更新</value>
-  </data>
-  <data name="VersionUpdateCaption" xml:space="preserve">
-    <value>检查并获取最新版本。点击后将启动更新程序</value>
-  </data>
-  <data name="UpdateAnnouncementTitle" xml:space="preserve">
-    <value>更新公告</value>
-  </data>
-  <data name="UpdateAnnouncementCaption" xml:space="preserve">
-    <value>重新查看当前版本的更新公告</value>
-  </data>
-  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
-    <value>查看公告</value>
-  </data>
-  <data name="UseThirdPartyCDNTitle" xml:space="preserve">
-    <value>使用第三方加速节点下载更新</value>
-  </data>
-  <data name="UseThirdPartyCDNCaption" xml:space="preserve">
-    <value>通过第三方CDN节点加速下载更新。关闭后将直连GitHub下载</value>
-  </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>关于我们</value>
   </data>
@@ -935,9 +914,6 @@
   </data>
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>启动游戏时加载插件</value>
-  </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>获取插件(Get Plugins)</value>
   </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>自由视角怎么用</value>
@@ -1023,53 +999,14 @@
   <data name="FunctionsMenuBtn" xml:space="preserve">
     <value>功能</value>
   </data>
-  <data name="DownloadPluginBtn" xml:space="preserve">
-    <value>下载插件</value>
-  </data>
-  <data name="RepairFpsPluginBtn" xml:space="preserve">
-    <value>修复FPS显示插件</value>
-  </data>
   <data name="MainPluginEnabledLabel" xml:space="preserve">
     <value>主插件启用</value>
   </data>
-  <data name="FpsPluginEnabledLabel" xml:space="preserve">
-    <value>FPS插件启用</value>
-  </data>
-  <data name="Fps_CompatWarning_Content" xml:space="preserve">
-    <value>如果开启了NVIDIA RTX40系及以上显卡的AI插帧，或者使用了类似于RTSS、微星小飞机等帧数显示软件，都可能会导致游戏画面卡死或者游戏无法正常启动</value>
-  </data>
-  <data name="Fps_CompatWarning_DontShow" xml:space="preserve">
-    <value>不再显示此警告</value>
-  </data>
-  <data name="Fps_CompatWarning_Title" xml:space="preserve">
-    <value>兼容性警告</value>
-  </data>
-  <data name="Fps_HashMismatch_Content" xml:space="preserve">
-    <value>帧数显示插件哈希不匹配，可能已被篡改或损坏，请重新安装启动器</value>
-  </data>
   <data name="Fps_Missing_Content" xml:space="preserve">
-    <value>未找到FPS插件DLL文件，插件可能未安装、被误删或被杀毒软件拦截。请点击功能菜单中的“修复FPS显示插件”后重试。</value>
+    <value>未找到独立 FPS 插件。请在「插件管理」检查本地文件。</value>
   </data>
   <data name="Fps_Missing_Title" xml:space="preserve">
     <value>FPS插件缺失</value>
-  </data>
-  <data name="Fps_Repair_Cancelled" xml:space="preserve">
-    <value>已取消修复FPS插件</value>
-  </data>
-  <data name="Fps_Repair_Fail_Title" xml:space="preserve">
-    <value>修复失败</value>
-  </data>
-  <data name="Fps_Repair_Fetching" xml:space="preserve">
-    <value>正在从插件商城获取FPS插件...</value>
-  </data>
-  <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
-    <value>插件商城中未找到FPS插件，请稍后重试</value>
-  </data>
-  <data name="Fps_Repair_Success" xml:space="preserve">
-    <value>FPS显示插件已成功修复并安装</value>
-  </data>
-  <data name="Fps_Repair_Title" xml:space="preserve">
-    <value>正在修复FPS插件</value>
   </data>
   <data name="AvatarPluginEnabledLabel" xml:space="preserve">
     <value>头像插件启用</value>
@@ -1285,51 +1222,16 @@
     <value>架构兼容性警告</value>
   </data>
   <data name="Plugin_Corrupted_Content" xml:space="preserve">
-    <value>插件文件异常
-这通常是因为插件被杀毒软件（如 Windows Defender）误判拦截或遭到破坏
-
-建议您：
-1. 将本软件目录加入杀毒软件白名单
-2. 在本页面重新下载并安装插件</value>
+    <value>插件文件可能不完整。请在「插件管理」检查文件，并从可信来源重新安装受影响的插件。</value>
   </data>
   <data name="Plugin_Corrupted_Title" xml:space="preserve">
     <value>插件可能已损坏</value>
-  </data>
-  <data name="Plugin_Download_Connecting" xml:space="preserve">
-    <value>正在连接...</value>
-  </data>
-  <data name="Plugin_Download_Extracting" xml:space="preserve">
-    <value>正在解压并安装...</value>
-  </data>
-  <data name="Plugin_Download_Fail_Content_Format" xml:space="preserve">
-    <value>安装失败：{0}</value>
-  </data>
-  <data name="Plugin_Download_Fallback" xml:space="preserve">
-    <value>连接失败，正在尝试备用线路...</value>
-  </data>
-  <data name="Plugin_Download_MainLine" xml:space="preserve">
-    <value>主</value>
-  </data>
-  <data name="Plugin_Download_BackupLine" xml:space="preserve">
-    <value>备用</value>
-  </data>
-  <data name="Plugin_Download_Manual" xml:space="preserve">
-    <value>手动下载</value>
-  </data>
-  <data name="Plugin_Download_Progress_Format" xml:space="preserve">
-    <value>{0}线路下载中... {1}%</value>
-  </data>
-  <data name="Plugin_Download_Success" xml:space="preserve">
-    <value>插件已安装并刷新</value>
-  </data>
-  <data name="Plugin_Download_Title" xml:space="preserve">
-    <value>正在获取插件</value>
   </data>
   <data name="Plugin_FileNotFound" xml:space="preserve">
     <value>未找到文件，请确认启动器文件完整</value>
   </data>
   <data name="Plugin_MainMissing_Content" xml:space="preserve">
-    <value>未找到主插件DLL文件，插件可能未安装、被误删或被杀毒软件拦截。请重新下载插件，或将启动器目录加入杀毒软件白名单后再试。</value>
+    <value>未找到主插件。请在「插件管理」检查主插件文件。若文件缺失，请用完整安装包修复。</value>
   </data>
   <data name="Plugin_MainMissing_Title" xml:space="preserve">
     <value>主插件缺失</value>
@@ -1783,7 +1685,7 @@
     <value>忽略警告</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>无法访问</value>
@@ -2385,15 +2287,6 @@
   <data name="Panel_Resources" xml:space="preserve">
     <value>资源管理</value>
   </data>
-  <data name="Panel_CommunityDesc" xml:space="preserve">
-    <value>玩家论坛、交流分享与问题反馈</value>
-  </data>
-  <data name="Panel_CommunityTooltip" xml:space="preserve">
-    <value>进入玩家论坛，交流游戏心得与获取帮助</value>
-  </data>
-  <data name="CommunityWindow_Title" xml:space="preserve">
-    <value>VanillaBBS</value>
-  </data>
   <data name="Panel_ResourcesDesc" xml:space="preserve">
     <value>浏览视频与管理本地过场动画</value>
   </data>
@@ -2451,35 +2344,14 @@
   <data name="Announcement_OpenInEdge" xml:space="preserve">
     <value>在 Edge 中打开</value>
   </data>
-  <data name="CommunityPage_Back" xml:space="preserve">
-    <value>后退</value>
-  </data>
-  <data name="CommunityPage_Forward" xml:space="preserve">
-    <value>前进</value>
-  </data>
-  <data name="CommunityPage_Refresh" xml:space="preserve">
-    <value>刷新</value>
-  </data>
   <data name="HelpPage_SearchPlaceholder" xml:space="preserve">
     <value>搜索标题、文件名或内容...</value>
   </data>
   <data name="AboutPage_Contributors" xml:space="preserve">
     <value>贡献者名单</value>
   </data>
-  <data name="AboutPage_LoadFailed" xml:space="preserve">
-    <value>加载失败</value>
-  </data>
   <data name="AboutPage_ReportIssue" xml:space="preserve">
     <value>反馈问题</value>
-  </data>
-  <data name="AboutPage_OfficialWebsite" xml:space="preserve">
-    <value>官方网站</value>
-  </data>
-  <data name="AboutPage_ContactAuthor" xml:space="preserve">
-    <value>联系作者</value>
-  </data>
-  <data name="AboutPage_ContactEmailOption" xml:space="preserve">
-    <value>邮箱 ({0})</value>
   </data>
   <data name="SponsorWindow_Title" xml:space="preserve">
     <value>赞赏作者</value>
@@ -2688,15 +2560,6 @@
   <data name="Preset_Locked_Title" xml:space="preserve">
     <value>配置预设已锁定</value>
   </data>
-  <data name="Preset_ResetAll_ConfirmBtn" xml:space="preserve">
-    <value>确认重置</value>
-  </data>
-  <data name="Preset_ResetAll_Content" xml:space="preserve">
-    <value>确定要移除当前插件的所有预设并重新下载恢复默认吗？此操作无法恢复！</value>
-  </data>
-  <data name="Preset_ResetAll_Title" xml:space="preserve">
-    <value>重置全部预设</value>
-  </data>
   <data name="PR_Description" xml:space="preserve">
     <value>欢迎为芙卡洛斯启动器提交修改。请在主仓库说明改动、原因和测试结果，不要附上个人数据或私有插件源码。</value>
   </data>
@@ -2858,12 +2721,6 @@
   </data>
   <data name="PluginConfigPage_PluginInfo" xml:space="preserve">
     <value>插件信息</value>
-  </data>
-  <data name="UpdateNotification_Title" xml:space="preserve">
-    <value>版本更新公告</value>
-  </data>
-  <data name="UpdateNotification_UpdateNow" xml:space="preserve">
-    <value>立即更新</value>
   </data>
   <data name="VideoResources_Title" xml:space="preserve">
     <value>视频资源库</value>
@@ -3410,13 +3267,13 @@
     <value>请滚动阅读完整协议后勾选同意</value>
   </data>
   <data name="AgreementPage_LoadFailed" xml:space="preserve">
-    <value>用户协议加载失败，请检查网络连接后重试</value>
+    <value>无法读取本地用户协议。请点击「重新加载」。若仍无法打开，请用完整安装包修复。</value>
   </data>
   <data name="AgreementPage_Retry" xml:space="preserve">
     <value>重新加载</value>
   </data>
-  <data name="AgreementPage_SkipHint" xml:space="preserve">
-    <value>网络不可用，你可直接勾选同意并继续</value>
+  <data name="AgreementPage_IconHelp" xml:space="preserve">
+    <value>如果图标显示为空白或方框，请在 Windows 设置的「个性化 → 字体」里检查 Segoe Fluent Icons 或 Segoe MDL2 Assets。修复系统字体后，重新打开启动器。</value>
   </data>
   <data name="AgreementPage_IconCheckHint" xml:space="preserve">
     <value>为了确保显示效果，请确认下方图标是否正常显示</value>
@@ -3911,51 +3768,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DownloadWindow_InitTask" xml:space="preserve">
     <value>初始化任务...</value>
   </data>
-  <data name="CommunityPage_WelcomeTitle" xml:space="preserve">
-    <value>欢迎访问VanillaBBS，请仔细阅读以下说明</value>
-  </data>
-  <data name="CommunityPage_AuthTitle" xml:space="preserve">
-    <value>授权请求</value>
-  </data>
-  <data name="CommunityPage_Agree" xml:space="preserve">
-    <value>同意</value>
-  </data>
-  <data name="CommunityPage_Deny" xml:space="preserve">
-    <value>拒绝</value>
-  </data>
-  <data name="CommunityPage_Unknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
-  <data name="CommunityPage_DataRequest" xml:space="preserve">
-    <value>当前网页请求访问您的以下数据：</value>
-  </data>
-  <data name="CommunityPage_ConsentPrompt" xml:space="preserve">
-    <value>是否同意提供？</value>
-  </data>
-  <data name="AboutPage_FetchFailed" xml:space="preserve">
-    <value>获取失败</value>
-  </data>
-  <data name="AboutPage_LoadingBio" xml:space="preserve">
-    <value>正在获取简介信息...</value>
-  </data>
-  <data name="AboutPage_OpenInBrowser" xml:space="preserve">
-    <value>在外部浏览器中打开主页</value>
-  </data>
-  <data name="AboutPage_NoBio" xml:space="preserve">
-    <value>该用户暂无简介。</value>
-  </data>
-  <data name="AboutPage_ConfirmNav" xml:space="preserve">
-    <value>确认跳转/复制</value>
-  </data>
-  <data name="AboutPage_SelectContact" xml:space="preserve">
-    <value>选择联系方式</value>
-  </data>
-  <data name="AboutPage_DiscordCopied" xml:space="preserve">
-    <value>Discord ID 已复制!</value>
-  </data>
-  <data name="AboutPage_EmailCopied" xml:space="preserve">
-    <value>邮箱已复制</value>
-  </data>
   <data name="AchievementWindow_DefaultProfile" xml:space="preserve">
     <value>默认存档</value>
   </data>
@@ -4116,9 +3928,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="LaunchErr_PluginDamagedTitle" xml:space="preserve">
     <value>插件可能已损坏</value>
-  </data>
-  <data name="LaunchErr_PluginDamagedMsg" xml:space="preserve">
-    <value>插件文件被杀毒软件破坏或拦截，功能可能失效或者直接无法运行，建议重新安装插件</value>
   </data>
   <data name="Status_Success" xml:space="preserve">
     <value>成功</value>
@@ -4902,292 +4711,11 @@ UIGF v4.x/3.0/2.x</value>
     <value>写入配置时发生错误
 反馈: {0}</value>
   </data>
-  <data name="PluginStoreTitle" xml:space="preserve">
-    <value>插件商城</value>
-  </data>
-  <data name="PluginStoreSearch" xml:space="preserve">
-    <value>搜索插件...</value>
-  </data>
-  <data name="PluginStoreInstall" xml:space="preserve">
-    <value>安装</value>
-  </data>
-  <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>卸载</value>
-  </data>
-  <data name="PluginStoreUpdate" xml:space="preserve">
-    <value>更新</value>
-  </data>
-  <data name="PluginStoreUninstall" xml:space="preserve">
-    <value>卸载</value>
-  </data>
-  <data name="PluginStoreInstalling" xml:space="preserve">
-    <value>安装中...</value>
-  </data>
-  <data name="PluginStoreRating" xml:space="preserve">
-    <value>评分</value>
-  </data>
-  <data name="PluginStoreDownloads" xml:space="preserve">
-    <value>下载</value>
-  </data>
-  <data name="PluginStoreSize" xml:space="preserve">
-    <value>大小</value>
-  </data>
-  <data name="PluginStoreVersion" xml:space="preserve">
-    <value>版本</value>
-  </data>
-  <data name="PluginStoreNoResults" xml:space="preserve">
-    <value>没有找到插件</value>
-  </data>
-  <data name="PluginStoreError" xml:space="preserve">
-    <value>加载失败</value>
-  </data>
-  <data name="PluginStoreLoading" xml:space="preserve">
+  <data name="PluginConfigLoading" xml:space="preserve">
     <value>加载中...</value>
   </data>
-  <data name="PluginStoreRetry" xml:space="preserve">
+  <data name="Common_Retry" xml:space="preserve">
     <value>重试</value>
-  </data>
-  <data name="PluginStorePrevious" xml:space="preserve">
-    <value>上一页</value>
-  </data>
-  <data name="PluginStoreNext" xml:space="preserve">
-    <value>下一页</value>
-  </data>
-  <data name="PluginStoreAll" xml:space="preserve">
-    <value>全部</value>
-  </data>
-  <data name="PluginStoreSortPopular" xml:space="preserve">
-    <value>热门</value>
-  </data>
-  <data name="PluginStoreSortNewest" xml:space="preserve">
-    <value>最新</value>
-  </data>
-  <data name="PluginStoreSortRating" xml:space="preserve">
-    <value>评分最高</value>
-  </data>
-  <data name="PluginStoreInstallSuccess" xml:space="preserve">
-    <value>已安装: {0}</value>
-  </data>
-  <data name="PluginStoreInstallFailed" xml:space="preserve">
-    <value>安装失败: {0}</value>
-  </data>
-  <data name="PluginStoreUninstallSuccess" xml:space="preserve">
-    <value>已卸载: {0}</value>
-  </data>
-  <data name="PluginStoreVerifying" xml:space="preserve">
-    <value>验证中...</value>
-  </data>
-  <data name="PluginStoreHashMismatch" xml:space="preserve">
-    <value>文件完整性校验失败，下载可能已损坏或被篡改</value>
-  </data>
-  <data name="PluginStoreLuaHashMismatch" xml:space="preserve">
-    <value>安装脚本完整性校验失败</value>
-  </data>
-  <data name="PluginStoreSecurityBlocked" xml:space="preserve">
-    <value>安装已阻止: {0}</value>
-  </data>
-  <data name="PluginStoreSecurityBlockedShort" xml:space="preserve">
-    <value>安全阻止</value>
-  </data>
-  <data name="PluginStorePathTraversal" xml:space="preserve">
-    <value>安全: 已阻止路径穿越尝试</value>
-  </data>
-  <data name="PluginStoreHashVerified" xml:space="preserve">
-    <value>完整性校验通过</value>
-  </data>
-  <data name="PluginStoreDiscover" xml:space="preserve">
-    <value>探索与发现</value>
-  </data>
-  <data name="PluginStoreSearchPlaceholder" xml:space="preserve">
-    <value>搜索插件名称或关键字...</value>
-  </data>
-  <data name="PluginStoreRefresh" xml:space="preserve">
-    <value>刷新</value>
-  </data>
-  <data name="PluginStoreSyncing" xml:space="preserve">
-    <value>正在同步插件列表...</value>
-  </data>
-  <data name="PluginStoreDeveloper" xml:space="preserve">
-    <value>开发提供</value>
-  </data>
-  <data name="PluginStoreDetails" xml:space="preserve">
-    <value>功能详情</value>
-  </data>
-  <data name="PluginStoreUpdateNow" xml:space="preserve">
-    <value>立刻更新</value>
-  </data>
-  <data name="PluginStoreInstallPlugin" xml:space="preserve">
-    <value>安装此插件</value>
-  </data>
-  <data name="PluginStoreCancel" xml:space="preserve">
-    <value>取消返回</value>
-  </data>
-  <data name="PluginStoreNoMatch" xml:space="preserve">
-    <value>没有找到匹配的插件</value>
-  </data>
-  <data name="PluginStoreNoAvailable" xml:space="preserve">
-    <value>暂无可用的插件</value>
-  </data>
-  <data name="PluginStoreTotalPlugins" xml:space="preserve">
-    <value>共 {0} 个插件</value>
-  </data>
-  <data name="PluginStoreConnectionFailed" xml:space="preserve">
-    <value>连接失败</value>
-  </data>
-  <data name="PluginStoreLoadFailed" xml:space="preserve">
-    <value>加载插件列表失败，请稍后重试</value>
-  </data>
-  <data name="PluginStoreInstallComplete" xml:space="preserve">
-    <value>安装完成</value>
-  </data>
-  <data name="PluginStoreHashFailed" xml:space="preserve">
-    <value>校验失败</value>
-  </data>
-  <data name="PluginStoreCancelled" xml:space="preserve">
-    <value>已取消</value>
-  </data>
-  <data name="PluginStoreInstallFailedShort" xml:space="preserve">
-    <value>安装失败</value>
-  </data>
-  <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
-    <value>安装后未检测到插件文件，可能未成功安装</value>
-  </data>
-  <data name="PluginStoreUninstalling" xml:space="preserve">
-    <value>卸载中...</value>
-  </data>
-  <data name="PluginStoreUninstallComplete" xml:space="preserve">
-    <value>已卸载</value>
-  </data>
-  <data name="PluginStoreUninstallFailed" xml:space="preserve">
-    <value>卸载失败</value>
-  </data>
-  <data name="PluginStoreServerUnreachable" xml:space="preserve">
-    <value>无法连接到插件商城服务器，请检查网络或服务器状态</value>
-  </data>
-  <data name="PluginStoreServerTimeout" xml:space="preserve">
-    <value>连接插件商城超时，请稍后重试</value>
-  </data>
-  <data name="PluginStoreLoadListFailed" xml:space="preserve">
-    <value>加载插件列表失败: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadLuaFailed" xml:space="preserve">
-    <value>无法下载安装脚本，服务器不可用</value>
-  </data>
-  <data name="PluginStoreDownloadLuaError" xml:space="preserve">
-    <value>下载安装脚本失败: {0}</value>
-  </data>
-  <data name="PluginStoreDownloading" xml:space="preserve">
-    <value>下载中 {0}%</value>
-  </data>
-  <data name="PluginStoreDownloadFileFailed" xml:space="preserve">
-    <value>无法下载插件文件，服务器不可用</value>
-  </data>
-  <data name="PluginStoreDownloadFileError" xml:space="preserve">
-    <value>下载插件文件失败: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadCountWan" xml:space="preserve">
-    <value>{0:F1}万</value>
-  </data>
-  <data name="PluginStoreDownloadCountK" xml:space="preserve">
-    <value>{0:F1}k</value>
-  </data>
-  <data name="PluginStoreScriptDownloading" xml:space="preserve">
-    <value>下载安装脚本...</value>
-  </data>
-  <data name="PluginStoreScriptScanning" xml:space="preserve">
-    <value>扫描中...</value>
-  </data>
-  <data name="PluginStoreScriptExecuting" xml:space="preserve">
-    <value>执行安装脚本...</value>
-  </data>
-  <data name="PluginStoreLuaSecurityFailed" xml:space="preserve">
-    <value>Lua脚本未通过安全验证。</value>
-  </data>
-  <data name="PluginStoreLuaScriptError" xml:space="preserve">
-    <value>Lua脚本错误: {0}</value>
-  </data>
-  <data name="PluginStoreLuaScriptFailed" xml:space="preserve">
-    <value>Lua脚本执行失败: {0}</value>
-  </data>
-  <data name="PluginStoreDialogClose" xml:space="preserve">
-    <value>关闭</value>
-  </data>
-  <data name="PluginStoreSecurityEmptyPath" xml:space="preserve">
-    <value>安全: {0} 操作传入了空路径。</value>
-  </data>
-  <data name="PluginStoreSecurityInvalidPath" xml:space="preserve">
-    <value>安全: 无效路径 ({0}): {1}</value>
-  </data>
-  <data name="PluginStoreSecurityOutsideDir" xml:space="preserve">
-    <value>安全: 路径必须在插件目录内 ({0})。</value>
-  </data>
-  <data name="PluginStoreSecurityBannedOp" xml:space="preserve">
-    <value>脚本包含禁止的操作 ({0})。</value>
-  </data>
-  <data name="PluginStoreSecurityPathTraversalShort" xml:space="preserve">
-    <value>路径穿越尝试</value>
-  </data>
-  <data name="PluginStoreSecurityScriptTooLarge" xml:space="preserve">
-    <value>脚本过大</value>
-  </data>
-  <data name="PluginStoreUpload" xml:space="preserve">
-    <value>上传插件</value>
-  </data>
-  <data name="PluginStoreUploadTooltip" xml:space="preserve">
-    <value>前往 GitHub 提交你的插件</value>
-  </data>
-  <data name="PluginStoreLuaTestButton" xml:space="preserve">
-    <value>Lua测试</value>
-  </data>
-  <data name="PluginStoreLuaTestTitle" xml:space="preserve">
-    <value>Lua 插件安装脚本测试</value>
-  </data>
-  <data name="PluginStoreLuaTestDescription" xml:space="preserve">
-    <value>在下方输入 Lua 插件安装脚本，点击执行测试来验证脚本。脚本将在沙箱环境中运行，所有文件操作限制在 Plugins 目录内。</value>
-  </data>
-  <data name="PluginStoreLuaTestInputHint" xml:space="preserve">
-    <value>-- 在此输入 Lua 插件安装脚本
--- 可使用的 API: install.download(), install.extract(), install.download_plugin(id) 等
--- 详见 Lua 插件开发指南</value>
-  </data>
-  <data name="PluginStoreLuaTestRun" xml:space="preserve">
-    <value>执行测试</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityWarning" xml:space="preserve">
-    <value>安全警告</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityBlocked" xml:space="preserve">
-    <value>脚本未通过安全验证：{0}
-
-是否仍要执行？（不推荐）</value>
-  </data>
-  <data name="PluginStoreLuaTestExecuting" xml:space="preserve">
-    <value>正在执行 Lua 脚本...</value>
-  </data>
-  <data name="PluginStoreLuaTestSuccess" xml:space="preserve">
-    <value>Lua 脚本执行成功</value>
-  </data>
-  <data name="PluginStoreLuaTestFailed" xml:space="preserve">
-    <value>Lua 脚本执行失败</value>
-  </data>
-  <data name="PluginStoreLuaTestLogSaved" xml:space="preserve">
-    <value>日志已保存至：
-{0}</value>
-  </data>
-  <data name="PluginStoreLuaTestOpenLog" xml:space="preserve">
-    <value>打开日志文件</value>
-  </data>
-  <data name="PluginStoreLuaTestClose" xml:space="preserve">
-    <value>关闭</value>
-  </data>
-  <data name="PluginStoreCategoryUtility" xml:space="preserve">
-    <value>实用工具</value>
-  </data>
-  <data name="PluginStoreCategoryGameplay" xml:space="preserve">
-    <value>游戏玩法</value>
-  </data>
-  <data name="PluginStoreCategoryVisuals" xml:space="preserve">
-    <value>视觉美化</value>
   </data>
   <data name="DisableCaptchaPopup" xml:space="preserve">
     <value>禁用风控验证码弹窗</value>
@@ -5212,63 +4740,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="SettingsSearchPlaceholder" xml:space="preserve">
     <value>搜索设置…</value>
-  </data>
-  <data name="PluginStoreSubtitle" xml:space="preserve">
-    <value>发现并安装社区插件，扩展启动器的能力</value>
-  </data>
-  <data name="PluginStorePluginsSection" xml:space="preserve">
-    <value>插件列表</value>
-  </data>
-  <data name="PluginStoreMoreActions" xml:space="preserve">
-    <value>更多操作</value>
-  </data>
-  <data name="PluginStorePrivatePlugin" xml:space="preserve">
-    <value>私密插件</value>
-  </data>
-  <data name="PluginStorePrivatePluginTooltip" xml:space="preserve">
-    <value>添加私密插件（需要插件 ID 和访问密钥）</value>
-  </data>
-  <data name="PluginStorePrivateBadge" xml:space="preserve">
-    <value>私密</value>
-  </data>
-  <data name="PluginStoreLuaTestTooltip" xml:space="preserve">
-    <value>测试执行 Lua 安装脚本并查看日志</value>
-  </data>
-  <data name="PluginStoreCancelInstall" xml:space="preserve">
-    <value>取消安装</value>
-  </data>
-  <data name="PluginStoreEmptyHint" xml:space="preserve">
-    <value>换个分类，或调整一下搜索关键词试试</value>
-  </data>
-  <data name="PluginStoreResetFilters" xml:space="preserve">
-    <value>重置筛选</value>
-  </data>
-  <data name="PluginStoreErrorTitle" xml:space="preserve">
-    <value>无法连接插件商城</value>
-  </data>
-  <data name="PluginStoreCategoryLabel" xml:space="preserve">
-    <value>分类</value>
-  </data>
-  <data name="PluginStoreUpdateType" xml:space="preserve">
-    <value>更新方式</value>
-  </data>
-  <data name="PluginStoreMinAppVersion" xml:space="preserve">
-    <value>最低启动器版本</value>
-  </data>
-  <data name="PluginStoreVersionTooLow" xml:space="preserve">
-    <value>v{0}（当前 {1}，版本过低）</value>
-  </data>
-  <data name="PluginStoreVisibility" xml:space="preserve">
-    <value>可见性</value>
-  </data>
-  <data name="PluginStoreDependencies" xml:space="preserve">
-    <value>依赖</value>
-  </data>
-  <data name="PluginStoreLongDescription" xml:space="preserve">
-    <value>详细介绍</value>
-  </data>
-  <data name="PluginStoreDownloadingLua" xml:space="preserve">
-    <value>正在下载安装脚本...</value>
   </data>
   <data name="DataPage_Title" xml:space="preserve">
     <value>数据中心</value>
@@ -5843,169 +5314,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="RemoveCloudCredentialConfirmContent" xml:space="preserve">
     <value>确定要移除该账户的云游戏签到凭证吗？</value>
   </data>
-  <data name="AboutPage_GetBuildFromActions" xml:space="preserve">
-    <value>从 GitHub Actions 获取构建</value>
-  </data>
-  <data name="AboutPage_GitHubToken" xml:space="preserve">
-    <value>GitHub Token</value>
-  </data>
-  <data name="AboutPage_FetchSuccess" xml:space="preserve">
-    <value>获取成功！已生成下载脚本。</value>
-  </data>
-  <data name="AboutPage_EnterToken" xml:space="preserve">
-    <value>请输入您的 Token！</value>
-  </data>
-  <data name="AboutPage_FetchFailedArtifact" xml:space="preserve">
-    <value>获取失败（未找到 artifact）</value>
-  </data>
-  <data name="AboutPage_FetchFailedRun" xml:space="preserve">
-    <value>获取失败（未找到成功的运行）</value>
-  </data>
-  <data name="AboutPage_FetchFailedWorkflow" xml:space="preserve">
-    <value>获取失败（未找到 workflow）</value>
-  </data>
-  <data name="AboutPage_Exception" xml:space="preserve">
-    <value>发生异常</value>
-  </data>
-  <data name="AboutPage_GitHubTokenPlaceholder" xml:space="preserve">
-    <value>请输入您的 GitHub Token</value>
-  </data>
-  <data name="AboutPage_Loading" xml:space="preserve">
-    <value>加载中...</value>
-  </data>
-  <data name="PluginMirrorAccelerationTitle" xml:space="preserve">
-    <value>插件商城镜像站加速</value>
-  </data>
-  <data name="PluginMirrorAccelerationCaption" xml:space="preserve">
-    <value>商城插件的 GitHub 下载链接将通过镜像站加速下载</value>
-  </data>
-  <data name="PluginMirrorAccelerationShort" xml:space="preserve">
-    <value>镜像加速</value>
-  </data>
-  <data name="PluginMirrorWindowTitle" xml:space="preserve">
-    <value>插件下载加速</value>
-  </data>
-  <data name="PluginMirrorWindowDesc" xml:space="preserve">
-    <value>选择下载线路，开始镜像站加速下载</value>
-  </data>
-  <data name="PluginMirrorTesting" xml:space="preserve">
-    <value>正在测速中...</value>
-  </data>
-  <data name="PluginMirrorTestingCount" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
-  <data name="PluginMirrorSelectSourceHint" xml:space="preserve">
-    <value>请选择下载线路</value>
-  </data>
-  <data name="PluginMirrorSelectSourceFirst" xml:space="preserve">
-    <value>请先在列表中选择一个下载节点</value>
-  </data>
-  <data name="PluginMirrorStartDownload" xml:space="preserve">
-    <value>开始下载</value>
-  </data>
-  <data name="PluginMirrorDirectOfficial" xml:space="preserve">
-    <value>直连官方源</value>
-  </data>
-  <data name="PluginMirrorRetest" xml:space="preserve">
-    <value>重新测速</value>
-  </data>
-  <data name="PluginMirrorStopDownload" xml:space="preserve">
-    <value>停止下载</value>
-  </data>
-  <data name="PluginMirrorSwitchSource" xml:space="preserve">
-    <value>换源</value>
-  </data>
-  <data name="PluginMirrorRetrySwitch" xml:space="preserve">
-    <value>换源重试</value>
-  </data>
-  <data name="PluginMirrorCancelInstall" xml:space="preserve">
-    <value>取消安装</value>
-  </data>
-  <data name="PluginMirrorDownloading" xml:space="preserve">
-    <value>正在下载...</value>
-  </data>
-  <data name="PluginMirrorDownloadComplete" xml:space="preserve">
-    <value>下载完成</value>
-  </data>
-  <data name="PluginMirrorAllFailedTitle" xml:space="preserve">
-    <value>镜像节点不可用</value>
-  </data>
-  <data name="PluginMirrorAllFailedMessage" xml:space="preserve">
-    <value>所有镜像节点均未通过完整性校验或网络超时。
-
-可以尝试直连官方源下载，或取消本次安装。</value>
-  </data>
-  <data name="PluginMirrorHashFailedTitle" xml:space="preserve">
-    <value>文件校验失败</value>
-  </data>
-  <data name="PluginMirrorHashFailedMessage" xml:space="preserve">
-    <value>下载的文件 SHA-256 校验未通过，文件可能在传输中被损坏或篡改，已自动删除。
-
-建议更换其他节点或使用官方源重新下载。</value>
-  </data>
-  <data name="PluginMirrorStuckTitle" xml:space="preserve">
-    <value>下载缓慢</value>
-  </data>
-  <data name="PluginMirrorStuckMessage" xml:space="preserve">
-    <value>下载进度长期未更新，可能是网络不佳。
-
-是否停止当前下载并换源重试？</value>
-  </data>
-  <data name="PluginMirrorStuckSwitch" xml:space="preserve">
-    <value>停止并换源</value>
-  </data>
-  <data name="PluginMirrorStuckContinue" xml:space="preserve">
-    <value>继续等待</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedTitle" xml:space="preserve">
-    <value>下载失败</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedMessage" xml:space="preserve">
-    <value>下载失败：{0}
-
-可以更换其他节点重试，或使用官方源直连下载。</value>
-  </data>
-  <data name="PluginMirrorAbortedMessage" xml:space="preserve">
-    <value>插件安装已中止</value>
-  </data>
-  <data name="PluginMirrorStatusExcellent" xml:space="preserve">
-    <value>极佳</value>
-  </data>
-  <data name="PluginMirrorStatusNormal" xml:space="preserve">
-    <value>正常</value>
-  </data>
-  <data name="PreviewUpdateTitle" xml:space="preserve">
-    <value>预览版更新</value>
-  </data>
-  <data name="PreviewUpdateCaption" xml:space="preserve">
-    <value>下载预览版（测试版）</value>
-  </data>
-  <data name="UpdateNotification_PreviewTitle" xml:space="preserve">
-    <value>预览版更新公告</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementTitle" xml:space="preserve">
-    <value>预览版更新公告</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementCaption" xml:space="preserve">
-    <value>开启后，检测到新预览版时自动弹出更新公告窗口</value>
-  </data>
-  <data name="SuppressAnnouncementInGameTitle" xml:space="preserve">
-    <value>游戏中暂停启动器公告</value>
-  </data>
-  <data name="SuppressAnnouncementInGameCaption" xml:space="preserve">
-    <value>开启后，游戏运行期间不会自动弹出启动器公告。退出游戏或重启启动器后将恢复正常弹出</value>
-  </data>
-  <data name="UpdateNotification_PreviewBanner" xml:space="preserve">
-    <value>这是预览版（Pre-release）更新，可能存在不稳定问题，请谨慎更新</value>
-  </data>
   <data name="PreviewVersionBadgeFormat" xml:space="preserve">
     <value>v{0} 预览版</value>
-  </data>
-  <data name="RollbackToStableTitle" xml:space="preserve">
-    <value>回退正式版</value>
-  </data>
-  <data name="RollbackToStableCaption" xml:space="preserve">
-    <value>仅预览版可用。下载并安装最新正式版，覆盖当前预览版</value>
   </data>
   <data name="DevVersionBadgeFormat" xml:space="preserve">
     <value>v{0} 开发版</value>
@@ -6362,83 +5672,17 @@ UIGF v4.x/3.0/2.x</value>
   <data name="BrowseOfficialBgCaption" xml:space="preserve">
     <value>浏览游戏官方下发的全部背景资源，支持预览与保存到本地，静态背景可直接设为启动器背景。</value>
   </data>
-  <data name="LightweightMode_StandardTooltip" xml:space="preserve">
-    <value>标准模式（主插件）</value>
-  </data>
-  <data name="LightweightMode_LiteTooltip" xml:space="preserve">
-    <value>轻量模式（YuanShen-UnlockerLite）</value>
-  </data>
   <data name="LightweightMode_PluginComboLabel" xml:space="preserve">
     <value>UnlockerLite (轻量插件)</value>
   </data>
   <data name="LightweightMode_LiteEnabledLabel" xml:space="preserve">
     <value>轻量插件启用</value>
   </data>
-  <data name="LightweightMode_ReinstallBtn" xml:space="preserve">
-    <value>重新安装轻量插件</value>
-  </data>
-  <data name="LightweightMode_EnterTitle" xml:space="preserve">
-    <value>切换到轻量模式</value>
-  </data>
-  <data name="LightweightMode_EnterContent" xml:space="preserve">
-    <value>切换后将自动禁用主插件，并下载安装最新的 YuanShen-UnlockerLite 轻量插件，本页配置将改为轻量插件的配置。</value>
-  </data>
-  <data name="LightweightMode_EnterConfirm" xml:space="preserve">
-    <value>切换</value>
-  </data>
-  <data name="LightweightMode_ExitTitle" xml:space="preserve">
-    <value>切换回标准模式</value>
-  </data>
-  <data name="LightweightMode_ExitContent" xml:space="preserve">
-    <value>切换后将删除轻量插件并重新启用主插件。</value>
-  </data>
-  <data name="LightweightMode_ExitConfirm" xml:space="preserve">
-    <value>切换</value>
-  </data>
-  <data name="LightweightMode_EnterSuccess" xml:space="preserve">
-    <value>已切换到轻量模式</value>
-  </data>
-  <data name="LightweightMode_ExitSuccess" xml:space="preserve">
-    <value>已切换回标准模式</value>
-  </data>
-  <data name="LightweightMode_ExitSuccessNoMain" xml:space="preserve">
-    <value>已切换回标准模式，但未检测到主插件，请先下载安装主插件</value>
-  </data>
-  <data name="LightweightMode_InstallTitle" xml:space="preserve">
-    <value>正在安装轻量插件</value>
-  </data>
-  <data name="LightweightMode_ReinstallTitle" xml:space="preserve">
-    <value>正在重新安装轻量插件</value>
-  </data>
-  <data name="LightweightMode_StatusResolving" xml:space="preserve">
-    <value>正在获取最新版本...</value>
-  </data>
-  <data name="LightweightMode_StatusDownloading" xml:space="preserve">
-    <value>正在下载...</value>
-  </data>
-  <data name="LightweightMode_StatusInstalling" xml:space="preserve">
-    <value>正在安装...</value>
-  </data>
-  <data name="LightweightMode_DownloadFailed" xml:space="preserve">
-    <value>下载轻量插件失败：{0}</value>
-  </data>
-  <data name="LightweightMode_InvalidPackage" xml:space="preserve">
-    <value>插件包内容不正确，未找到 YuanShen-UnlockerLite.dll</value>
-  </data>
-  <data name="LightweightMode_InstallFailed" xml:space="preserve">
-    <value>安装轻量插件失败：{0} 请检查网络后重试。</value>
-  </data>
-  <data name="LightweightMode_ReinstallSuccess" xml:space="preserve">
-    <value>轻量插件已覆盖安装</value>
-  </data>
   <data name="LightweightMode_BlockMainInstall" xml:space="preserve">
     <value>轻量模式下已禁用主插件的安装与启用，如需恢复请切换回标准模式。</value>
   </data>
   <data name="LightweightMode_BlockLiteInstall" xml:space="preserve">
     <value>未切换到轻量模式，无法安装或启用轻量插件。</value>
-  </data>
-  <data name="LightweightMode_LiteDisabledOverlay" xml:space="preserve">
-    <value>轻量插件已被禁用或未安装，请在功能菜单中重新安装轻量插件</value>
   </data>
   <data name="LightweightMode_LiteNotInstalled" xml:space="preserve">
     <value>未安装 YuanShen-UnlockerLite</value>
@@ -6447,7 +5691,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>轻量插件缺失</value>
   </data>
   <data name="LightweightMode_LiteMissing_Content" xml:space="preserve">
-    <value>未找到轻量插件DLL文件，插件可能未安装、被误删或被杀毒软件拦截。请在功能菜单中重新安装轻量插件。</value>
+    <value>轻量插件未启用或文件不完整。请在「插件管理」检查，或切回标准模式。</value>
   </data>
   <data name="Constraint_BlockedTitle" xml:space="preserve">
     <value>操作已受限</value>
@@ -6456,7 +5700,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>当前状态下无法启用主插件，请使用轻量模式。</value>
   </data>
   <data name="Constraint_AutoApplied" xml:space="preserve">
-    <value>已根据服务端策略自动禁用主插件并切换到轻量模式。</value>
+    <value>已根据本地设置切换到轻量模式。</value>
   </data>
   <data name="Settings_IgnoreConstraint_Title" xml:space="preserve">
     <value>忽略使用限制</value>
@@ -6465,7 +5709,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>取消此项限制会对软件更新时的使用限制策略产生影响，请谨慎操作。</value>
   </data>
   <data name="Constraint_ModeSwitchExplanation" xml:space="preserve">
-    <value>为什么要这样做：游戏更新时旧的主插件可能会遇到各类奇怪的问题，甚至是存在安全风险，轻量级插件全版本通用，因此在游戏更新时我们将暂时将你切换到轻量级模式保障最基础的使用，待主插件适配完成后将会自动切换回去。</value>
+    <value>游戏更新后，主插件可能需要适配。请先检查轻量插件是否兼容当前游戏版本，主插件适配后再切回标准模式。</value>
   </data>
   <data name="PinSettingTooltip" xml:space="preserve">
     <value>收藏该项并置顶显示</value>
@@ -6515,82 +5759,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>忽略</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>获取插件</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>列表视图</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>网格视图</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>下载/更新插件</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>自定义插件链接</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>请输入下载直链</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>注意：游戏已内置手柄热切换</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>请选择要下载并安装的插件包：</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>默认使用代理加速，若失败将自动切换至GitHub直连</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>下载并安装</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>输入错误</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>请输入有效的插件下载链接。</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>正在获取 {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>正在连接...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>连接失败，正在尝试备用线路...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>下载失败 (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>备用线路</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>主线路</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>{0}下载中... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>正在解压...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>正在安装...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>下载/安装错误</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>自动下载失败：{0}
-
-建议点击下方按钮打开浏览器手动下载。</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>手动下载</value>
-  </data>
-  <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
-    <value>安全软件会阻塞该程序的正常注入运行，如无法使用或者插件消失，请关闭你电脑的安全中心！</value>
   </data>
   <data name="PluginPage_RenameFolderTitle" xml:space="preserve">
     <value>重命名插件文件夹</value>
@@ -6711,45 +5884,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="OfficialBgApiTitle" xml:space="preserve">
     <value>官方背景 API</value>
-  </data>
-  <data name="PluginStoreAccessDenied" xml:space="preserve">
-    <value>访问被拒绝</value>
-  </data>
-  <data name="PluginStoreCancelling" xml:space="preserve">
-    <value>正在取消...</value>
-  </data>
-  <data name="PluginStoreCaptchaCancelled" xml:space="preserve">
-    <value>已取消验证码校验</value>
-  </data>
-  <data name="PluginStoreCaptchaFailed" xml:space="preserve">
-    <value>验证码校验失败</value>
-  </data>
-  <data name="PluginStoreCaptchaRequired" xml:space="preserve">
-    <value>需要完成验证码校验</value>
-  </data>
-  <data name="PluginStoreCaptchaRetryExhausted" xml:space="preserve">
-    <value>验证码校验重试次数已用尽，请稍后再试</value>
-  </data>
-  <data name="PluginStoreExtracting" xml:space="preserve">
-    <value>正在解压...</value>
-  </data>
-  <data name="PluginStoreHttpError" xml:space="preserve">
-    <value>请求失败（HTTP {0}）：{1}</value>
-  </data>
-  <data name="PluginStorePrivateAccessCancelled" xml:space="preserve">
-    <value>已取消私密插件访问验证</value>
-  </data>
-  <data name="PluginStorePrivateAccessDenied" xml:space="preserve">
-    <value>私密插件访问被拒绝</value>
-  </data>
-  <data name="PluginStorePrivateAccessRequired" xml:space="preserve">
-    <value>需要私密插件访问授权</value>
-  </data>
-  <data name="PluginStoreRetrying" xml:space="preserve">
-    <value>正在重试...</value>
-  </data>
-  <data name="PluginStoreWritingConfig" xml:space="preserve">
-    <value>正在写入配置...</value>
   </data>
   <data name="EnableCaptchaNotice" xml:space="preserve">
     <value>显示验证码弹窗说明</value>
@@ -7352,191 +6486,11 @@ UIGF v4.x/3.0/2.x</value>
     <value>以下配置项未经关闭警告确认，已自动恢复为开启状态：
 {0}</value>
   </data>
-  <data name="PluginStoreArchivePasswordTitle" xml:space="preserve">
-    <value>压缩包解压密码</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPlaceholder" xml:space="preserve">
-    <value>请输入压缩包密码</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPrompt" xml:space="preserve">
-    <value>“{0}”需要解压密码。</value>
-  </data>
-  <data name="PluginStoreArchivePasswordRetry" xml:space="preserve">
-    <value>“{0}”的密码不正确，或压缩包已损坏。请重新输入密码后重试解压。</value>
-  </data>
-  <data name="PluginStoreArchivePasswordExtract" xml:space="preserve">
-    <value>解压</value>
-  </data>
-  <data name="PluginStoreArchivePasswordCancel" xml:space="preserve">
-    <value>取消</value>
-  </data>
-  <data name="PluginStoreArchivePasswordUnavailable" xml:space="preserve">
-    <value>压缩包需要密码，但无法打开密码输入窗口。</value>
-  </data>
   <data name="SectionServiceStatus" xml:space="preserve">
-    <value>服务状态</value>
+    <value>本地状态</value>
   </data>
-  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
-    <value>服务状态</value>
-  </data>
-  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
-    <value>可用性监控</value>
-  </data>
-  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
-    <value>查看各服务的可用性记录</value>
-  </data>
-  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+  <data name="LocalStatus_OpenButton" xml:space="preserve">
     <value>查看</value>
-  </data>
-  <data name="ServiceStatus_AllOperational" xml:space="preserve">
-    <value>所有服务运行正常</value>
-  </data>
-  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
-    <value>部分服务异常</value>
-  </data>
-  <data name="ServiceStatus_Operational" xml:space="preserve">
-    <value>正常</value>
-  </data>
-  <data name="ServiceStatus_Degraded" xml:space="preserve">
-    <value>降级</value>
-  </data>
-  <data name="ServiceStatus_Outage" xml:space="preserve">
-    <value>中断</value>
-  </data>
-  <data name="ServiceStatus_Paused" xml:space="preserve">
-    <value>暂停</value>
-  </data>
-  <data name="ServiceStatus_Unknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
-  <data name="ServiceStatus_Uptime90" xml:space="preserve">
-    <value>90 天可用率</value>
-  </data>
-  <data name="ServiceStatus_Updated" xml:space="preserve">
-    <value>更新于 {0}</value>
-  </data>
-  <data name="ServiceStatus_Refresh" xml:space="preserve">
-    <value>刷新</value>
-  </data>
-  <data name="ServiceStatus_LoadMore" xml:space="preserve">
-    <value>加载更多</value>
-  </data>
-  <data name="ServiceStatus_Loading" xml:space="preserve">
-    <value>正在获取服务状态</value>
-  </data>
-  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
-    <value>无法获取服务状态</value>
-  </data>
-  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
-    <value>请稍后重试</value>
-  </data>
-  <data name="ServiceStatus_Retry" xml:space="preserve">
-    <value>重试</value>
-  </data>
-  <data name="ServiceStatus_Services" xml:space="preserve">
-    <value>服务</value>
-  </data>
-  <data name="ServiceStatus_Last90Days" xml:space="preserve">
-    <value>最近 90 天</value>
-  </data>
-  <data name="ServiceStatus_Days90Short" xml:space="preserve">
-    <value>90 天</value>
-  </data>
-  <data name="ServiceStatus_LastIncident" xml:space="preserve">
-    <value>上次中断 {0}</value>
-  </data>
-  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
-    <value>90 天内无中断</value>
-  </data>
-  <data name="ServiceStatus_CountFormat" xml:space="preserve">
-    <value>{0} 个服务</value>
-  </data>
-  <data name="ServiceStatus_CountOperational" xml:space="preserve">
-    <value>正常 {0}</value>
-  </data>
-  <data name="ServiceStatus_CountOutage" xml:space="preserve">
-    <value>中断 {0}</value>
-  </data>
-  <data name="ServiceStatus_CountPaused" xml:space="preserve">
-    <value>暂停 {0}</value>
-  </data>
-  <data name="ServiceStatus_NoData" xml:space="preserve">
-    <value>无数据</value>
-  </data>
-  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
-    <value>查看详情</value>
-  </data>
-  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
-    <value>返回服务状态</value>
-  </data>
-  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
-    <value>无法获取监控详情</value>
-  </data>
-  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
-    <value>请稍后重试</value>
-  </data>
-  <data name="ServiceDetail_Loading" xml:space="preserve">
-    <value>正在获取监控详情</value>
-  </data>
-  <data name="ServiceDetail_Uptime" xml:space="preserve">
-    <value>可用率</value>
-  </data>
-  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
-    <value>总体可用率</value>
-  </data>
-  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
-    <value>最近 24 小时</value>
-  </data>
-  <data name="ServiceDetail_Last7Days" xml:space="preserve">
-    <value>最近 7 天</value>
-  </data>
-  <data name="ServiceDetail_Last30Days" xml:space="preserve">
-    <value>最近 30 天</value>
-  </data>
-  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
-    <value>响应时间</value>
-  </data>
-  <data name="ServiceDetail_Last2Days" xml:space="preserve">
-    <value>最近 2 天</value>
-  </data>
-  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
-    <value>平均响应时间</value>
-  </data>
-  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
-    <value>最大响应时间</value>
-  </data>
-  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
-    <value>最小响应时间</value>
-  </data>
-  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
-    <value>检测次数</value>
-  </data>
-  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
-    <value>最近事件</value>
-  </data>
-  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
-    <value>显示更多</value>
-  </data>
-  <data name="ServiceDetail_NoEvents" xml:space="preserve">
-    <value>暂无事件</value>
-  </data>
-  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
-    <value>暂无响应时间数据</value>
-  </data>
-  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
-    <value>持续 {0} 秒</value>
-  </data>
-  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
-    <value>持续 {0} 分钟</value>
-  </data>
-  <data name="ServiceDetail_DurationHours" xml:space="preserve">
-    <value>持续 {0} 小时</value>
-  </data>
-  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
-    <value>持续 {0} 小时 {1} 分钟</value>
-  </data>
-  <data name="ServiceDetail_DurationDays" xml:space="preserve">
-    <value>持续 {0} 天 {1} 小时</value>
   </data>
   <data name="Gacha_Kpi_FourStarPulls" xml:space="preserve">
     <value>四星出货</value>
@@ -7564,9 +6518,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Common_Disabled" xml:space="preserve">
     <value>禁用</value>
-  </data>
-  <data name="PluginStore_AccessKey" xml:space="preserve">
-    <value>访问密钥</value>
   </data>
   <data name="Account_LoggedInNoRole" xml:space="preserve">
     <value>账户已登录（未绑定角色）</value>
@@ -7600,9 +6551,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Help_InitFailed" xml:space="preserve">
     <value>初始化失败</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
-    <value>安装私密插件失败: {0}</value>
   </data>
   <data name="Account_LoggedIn" xml:space="preserve">
     <value>账户已登录</value>
@@ -7674,9 +6622,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Common_UnknownSize" xml:space="preserve">
     <value>未知大小</value>
   </data>
-  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
-    <value>请输入私密插件 ID 和访问密钥：</value>
-  </data>
   <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
     <value>未找到 CaptureApp.exe</value>
   </data>
@@ -7715,17 +6660,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
     <value>按每抽 160 原石</value>
   </data>
-  <data name="Help_DocDownloadException_Format" xml:space="preserve">
-    <value>文档下载异常: {0}</value>
-  </data>
   <data name="Gacha_Bucket_Pity" xml:space="preserve">
     <value>保底区间</value>
   </data>
   <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
     <value>当前最深垫数</value>
-  </data>
-  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
-    <value>安装私密插件: {0}</value>
   </data>
   <data name="Account_DataReadFailed" xml:space="preserve">
     <value>账户数据读取失败</value>
@@ -7735,11 +6674,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
     <value>角色活动祈愿</value>
-  </data>
-  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
-    <value>插件 "{0}" 需要启动器版本 ≥ {1}，当前版本为 {2}
-
-请先更新启动器后再安装此插件。</value>
   </data>
   <data name="Common_Error_Format" xml:space="preserve">
     <value>错误: {0}</value>
@@ -7827,9 +6761,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
     <value>账户_{0}_{1}</value>
   </data>
-  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
-    <value>强制执行（不推荐）</value>
-  </data>
   <data name="Gacha_CapturingReadingData" xml:space="preserve">
     <value>抓取程序正在读取数据...</value>
   </data>
@@ -7838,9 +6769,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>当前登录账户</value>
-  </data>
-  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
-    <value>人机验证</value>
   </data>
   <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
     <value>新手祈愿</value>
@@ -7856,9 +6784,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Main_GenshinCheckinDone" xml:space="preserve">
     <value>原神日常签到已完成</value>
-  </data>
-  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
-    <value>Lua 脚本测试失败: {0}</value>
   </data>
   <data name="Main_LiveWallpaper" xml:space="preserve">
     <value>动态壁纸</value>
@@ -7882,12 +6807,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
     <value>五星出货</value>
   </data>
-  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
-    <value>日志写入失败: {0}</value>
-  </data>
-  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
-    <value>版本过低</value>
-  </data>
   <data name="AutoClicker_MissingAdminError" xml:space="preserve">
     <value>错误: 缺少管理员权限，无法启动连点器</value>
   </data>
@@ -7899,9 +6818,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
     <value>默认 (未指定)</value>
-  </data>
-  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
-    <value>Lua 安全检查未通过: {0}。</value>
   </data>
   <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
     <value>未安装 FuFuPlugin</value>
@@ -7921,9 +6837,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
     <value>请设置停止快捷键</value>
   </data>
-  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
-    <value>未预期的错误: {0}</value>
-  </data>
   <data name="Account_RefreshingCookie" xml:space="preserve">
     <value>正在刷新 Cookie...</value>
   </data>
@@ -7942,9 +6855,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_StartCapture" xml:space="preserve">
     <value>开始抓取</value>
   </data>
-  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
-    <value>私密插件</value>
-  </data>
   <data name="Account_NoAccount" xml:space="preserve">
     <value>没有账户</value>
   </data>
@@ -7959,9 +6869,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Account_DeleteFailed_Format" xml:space="preserve">
     <value>删除失败: {0}</value>
-  </data>
-  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
-    <value>脚本执行超时（超过 5 秒）</value>
   </data>
   <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
     <value>应用失败: {0}</value>
@@ -8155,23 +7062,14 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Common_DeleteFailed" xml:space="preserve">
     <value>删除失败</value>
   </data>
-  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
-    <value>无法获取文档 (HTTP {0})</value>
-  </data>
   <data name="AdditionalProgram_PathApplied" xml:space="preserve">
     <value>路径已应用</value>
   </data>
-  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
-    <value>插件 "{0}"（ID: {1}）为私密插件，请输入访问密钥以继续安装：</value>
-  </data>
-  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
-    <value>无法加载目录树: {0}</value>
+  <data name="Help_LocalReadFailed" xml:space="preserve">
+    <value>暂时无法读取本地帮助。请重试。若仍无法打开，请用完整安装包修复。</value>
   </data>
   <data name="Common_OpenFailed_Format" xml:space="preserve">
     <value>打开失败: {0}</value>
-  </data>
-  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
-    <value>Lua 脚本测试成功</value>
   </data>
   <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
     <value>切换状态失败: {0}</value>
@@ -8200,9 +7098,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
     <value>正在获取卡池元数据...</value>
   </data>
-  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
-    <value>Lua 执行出错: {0}</value>
-  </data>
   <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
     <value>预设删除失败</value>
   </data>
@@ -8211,9 +7106,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
     <value>无法识别此 UIGF 版本，请确认文件格式正确</value>
-  </data>
-  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
-    <value>正在验证私密插件...</value>
   </data>
   <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
     <value>暂无五星记录</value>
@@ -8226,9 +7118,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
     <value>常驻祈愿</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
-    <value>安装私密插件</value>
   </data>
   <data name="Gacha_Rarity_5Star" xml:space="preserve">
     <value>五星</value>
@@ -8250,9 +7139,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
     <value>抓取已被手动停止</value>
-  </data>
-  <data name="PluginStore_CaptchaDone" xml:space="preserve">
-    <value>完成验证</value>
   </data>
   <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
     <value>该预设记录的插件 Hash 与当前插件 Hash 不一致，可能来自旧版本或不同版本的插件</value>
@@ -8313,12 +7199,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Help_SelectTopicHint" xml:space="preserve">
     <value>从目录选择一个项目以查看详细内容</value>
-  </data>
-  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
-    <value>安全策略违规: {0}</value>
-  </data>
-  <data name="PluginStore_PluginId" xml:space="preserve">
-    <value>插件ID</value>
   </data>
   <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
     <value>关闭启动器</value>
@@ -8460,9 +7340,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Plugin_RenameFailedExists" xml:space="preserve">
     <value>重命名失败：文件夹名已存在</value>
-  </data>
-  <data name="PluginStore_DownloadVerification" xml:space="preserve">
-    <value>下载验证</value>
   </data>
   <data name="Plugin_RenameFailed_Format" xml:space="preserve">
     <value>重命名失败: {0}</value>
@@ -9207,10 +8084,10 @@ UIGF v4.x/3.0/2.x</value>
     <value>查看 CrashLog.txt 的末尾内容。</value>
   </data>
   <data name="McpTool_CheckUpdate" xml:space="preserve">
-    <value>检查更新</value>
+    <value>核对本地版本</value>
   </data>
   <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
-    <value>仅查询更新服务器，不会启动更新程序。</value>
+    <value>只核对随启动器提供的版本信息，不联网检查更新。</value>
   </data>
   <data name="Mcp_AccessSection" xml:space="preserve">
     <value>访问控制</value>
@@ -9397,12 +8274,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
     <value>版本声明无效</value>
-  </data>
-  <data name="PluginInstallWindowTitle" xml:space="preserve">
-    <value>插件安装</value>
-  </data>
-  <data name="PluginInstallWindowUninstallTitle" xml:space="preserve">
-    <value>插件卸载</value>
   </data>
   <data name="TrayCheckin" xml:space="preserve">
     <value>签到</value>
@@ -11896,12 +10767,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Agreement_WelcomeTitle" xml:space="preserve">
     <value>欢迎使用芙卡洛斯启动器</value>
   </data>
-  <data name="App_UpdateNoticeTitle_Format" xml:space="preserve">
-    <value>版本更新公告 - v{0}</value>
-  </data>
-  <data name="App_UpdatePreviewNoticeTitle_Format" xml:space="preserve">
-    <value>预览版更新公告 - v{0}</value>
-  </data>
   <data name="AuthTicket_ApiError_Format" xml:space="preserve">
     <value>API 错误: [{0}] {1}</value>
   </data>
@@ -11976,18 +10841,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Common_Warning" xml:space="preserve">
     <value>警告</value>
-  </data>
-  <data name="CommunityPage_AccountNickname_Format" xml:space="preserve">
-    <value>账户昵称: {0}</value>
-  </data>
-  <data name="CommunityPage_WelcomeDesc" xml:space="preserve">
-    <value>该论坛由 CodeCubist 和 Vanilla 联合策划，FufuLauncher 作为平台发布。
-
-它不同于 QQ 频道和米游社，不是为了替代它们而生，它的目的是为了更方便玩家的分享和更快的解答疑问。你可以在这里发布你的游戏内容，也可以询问一切关于软件的问题，或者是分享你的生活。只要遵守社区规定，我们都欢迎进行发帖交流。
-
-对于软件更新我们也会在这里发布通知，同时你也可以直接与我们的开发者交流。
-
-目前网站仅在试运行，如实际表现效果较好，我们会进行正式的人工重构上线。</value>
   </data>
   <data name="ControlPanel_SecurityTipTitle" xml:space="preserve">
     <value>安全提示</value>
@@ -12666,26 +11519,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Passport_ParseResponseFailedDetail_Format" xml:space="preserve">
     <value>响应解析失败: {0}</value>
   </data>
-  <data name="Plugin_Download_HttpFailed_Format" xml:space="preserve">
-    <value>下载失败 (HTTP {0})</value>
-  </data>
-  <data name="Plugin_Download_MainLineFailed" xml:space="preserve">
-    <value>主线路下载失败</value>
-  </data>
-  <data name="PluginInstaller_ExecutingScript" xml:space="preserve">
-    <value>正在执行脚本...</value>
-  </data>
-  <data name="PluginInstaller_ScriptCompleted" xml:space="preserve">
-    <value>执行完成</value>
-  </data>
-  <data name="PluginInstaller_ScriptFailed" xml:space="preserve">
-    <value>执行失败</value>
-  </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>无法打开说明图: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} 安装成功！</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>最多只能固定 5 个预设</value>
@@ -12702,12 +11537,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Screenshot_SourceLauncher" xml:space="preserve">
     <value>启动器截图</value>
   </data>
-  <data name="ServiceOverview_Loading" xml:space="preserve">
-    <value>正在加载服务状态...</value>
-  </data>
-  <data name="ServiceOverview_Title" xml:space="preserve">
-    <value>服务状态总览</value>
-  </data>
   <data name="Settings_CloudCheckinNoteDesc" xml:space="preserve">
     <value>开启云游戏签到需要为对应账号添加云游戏登录凭证，否则将跳过云游戏签到</value>
   </data>
@@ -12722,12 +11551,6 @@ UIGF v4.x/3.0/2.x</value>
 
 是否继续访问该项目地址？</value>
   </data>
-  <data name="Settings_ServiceOverview" xml:space="preserve">
-    <value>服务状态总览</value>
-  </data>
-  <data name="Settings_ServiceOverviewDesc" xml:space="preserve">
-    <value>打开本地随机图库</value>
-  </data>
   <data name="StarPrompt_Title" xml:space="preserve">
     <value>支持 FocalorsLauncher</value>
   </data>
@@ -12740,17 +11563,14 @@ UIGF v4.x/3.0/2.x</value>
   <data name="UpdateService_CancelledOrTimeout" xml:space="preserve">
     <value>检查更新已取消或超时。</value>
   </data>
-  <data name="UpdateService_CheckFailed_Format" xml:space="preserve">
-    <value>检查更新失败：{0}</value>
+  <data name="UpdateService_LocalManifestNewer" xml:space="preserve">
+    <value>本地版本清单中记录的版本较新。</value>
   </data>
-  <data name="UpdateService_NewVersionFound" xml:space="preserve">
-    <value>发现启动器新版本。</value>
+  <data name="UpdateService_LocalManifestMissing" xml:space="preserve">
+    <value>无法读取本地版本信息。请检查安装文件是否完整。</value>
   </data>
-  <data name="UpdateService_Unreachable" xml:space="preserve">
-    <value>暂时无法连接更新服务器，未执行更新检查。</value>
-  </data>
-  <data name="UpdateService_UpToDate" xml:space="preserve">
-    <value>当前启动器已是最新版本。</value>
+  <data name="UpdateService_LocalManifestChecked" xml:space="preserve">
+    <value>已核对本地版本，未检查在线更新。</value>
   </data>
   <data name="Yae_ErrConfigNotFound_Format" xml:space="preserve">
     <value>未找到该游戏版本对应的 Yae 配置（哈希 0x{0:X8}），请更新游戏或等待元数据更新。</value>

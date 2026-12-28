@@ -246,7 +246,7 @@ public partial class GameLauncherService
                             $"[LaunchFlow] Warning: plugin DLL may be corrupted (size: {fileInfo.Length} bytes)");
                         WeakReferenceMessenger.Default.Send(new NotificationMessage(
                             "LaunchErr_PluginDamagedTitle".GetLocalized(),
-                            "LaunchErr_PluginDamagedMsg".GetLocalized(),
+                            "Plugin_Corrupted_Content".GetLocalized(),
                             NotificationType.Warning,
                             6000));
                     }

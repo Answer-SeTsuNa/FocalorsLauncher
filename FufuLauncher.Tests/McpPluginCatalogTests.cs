@@ -7,6 +7,17 @@ namespace FufuLauncher.Tests;
 public sealed class McpPluginCatalogTests
 {
     [Fact]
+    public void ToolboxKeepsMiyousheWithoutRetiredForum()
+    {
+        using var schema = JsonDocument.Parse(McpToolCatalog.Find("open_tool_window")!.InputSchemaJson);
+        var tools = schema.RootElement.GetProperty("properties").GetProperty("tool").GetProperty("enum")
+            .EnumerateArray().Select(tool => tool.GetString()).ToArray();
+        Assert.Contains("bbs", tools);
+        Assert.Contains("miyoushe", tools);
+        Assert.DoesNotContain("community", tools);
+    }
+
+    [Fact]
     public void LocalPluginToolsRemainAvailableWithoutStore()
     {
         Assert.Null(McpToolCatalog.Find("search_plugin_store"));

@@ -409,12 +409,36 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="12">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="12" Margin="0,0,12,0">
                     <TextBlock Text="{helpers:Loc Key=ConfigTargetLabel}" VerticalAlignment="Center"
                                FontWeight="SemiBold" />
-                    <TextBlock Text="{x:Bind ViewModel.SelectedPluginComboLabel, Mode=OneWay}"
-                               VerticalAlignment="Center" />
-                </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.SelectedPluginComboLabel, Mode=OneWay}"
+                               MaxWidth="180" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <DropDownButton Grid.Column="2" x:Name="PluginModeButton"
+                                    Content="{x:Bind ModeName(ViewModel.IsLightweightMode), Mode=OneWay}"
+                                    VerticalAlignment="Center">
+                        <DropDownButton.Flyout>
+                            <Flyout x:Name="PluginModeFlyout" Placement="BottomEdgeAlignedLeft"
+                                    Opening="OnPluginModeOpening">
+                                <StackPanel Width="306" Spacing="10">
+                                    <TextBlock x:Name="ModeTitle" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="ModeDescription" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                    <TextBlock x:Name="ModeAvailability" TextWrapping="Wrap"
+                                               AutomationProperties.LiveSetting="Polite" />
+                                    <Button x:Name="ModeSwitchButton" Click="OnPluginModeClick"
+                                            Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" />
+                                </StackPanel>
+                            </Flyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                    <TextBlock x:Name="ModeHint" Grid.Column="3" VerticalAlignment="Center"
+                               FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Text="{x:Bind ModeAdvice(ViewModel.IsLightweightMode), Mode=OneWay}"
+                               ToolTipService.ToolTip="{x:Bind ModeAdvice(ViewModel.IsLightweightMode), Mode=OneWay}"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
                 <Button x:Name="SettingsFunctionsButton" Grid.Column="1"
                         Content="{helpers:Loc Key=FunctionsMenuBtn}" VerticalAlignment="Center"
                         HorizontalAlignment="Right">
@@ -804,7 +828,7 @@
                          Severity="Error" IsClosable="False"
                          AutomationProperties.LiveSetting="Assertive">
                     <InfoBar.ActionButton>
-                        <Button Content="{helpers:Loc Key=PluginStoreRetry}" Click="OnRetryConfigurationClick" />
+                        <Button Content="{helpers:Loc Key=Common_Retry}" Click="OnRetryConfigurationClick" />
                     </InfoBar.ActionButton>
                 </InfoBar>
                 <InfoBar FontFamily="{StaticResource AppGlobalFont}"

@@ -8,11 +8,11 @@ $localVersion = & (Join-Path $out 'ReleaseVersion.ps1')
 $installer = Join-Path $out "芙卡洛斯启动器-离线本地版V$localVersion-$variant-安装包.exe"
 $shortcut = Join-Path $env:USERPROFILE 'DeskBox\自制工具\芙卡洛斯启动器.lnk'
 $shortcutHash = if (Test-Path -LiteralPath $shortcut) { (Get-FileHash -LiteralPath $shortcut).Hash } else { '' }
-function Invoke-ValidationInstall([string]$LogName) {
+function Invoke-ValidationInstall([string]$LogName, [int]$ExpectedExit = 0) {
     $arguments = @('/VERYSILENT','/SUPPRESSMSGBOXES','/SP-','/NORESTART','/VALIDATE=1',
         ('/DIR="' + $target + '"'), ('/LOG="' + (Join-Path $work $LogName) + '"'))
     $process = Start-Process -FilePath $installer -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
-    if ($process.ExitCode -ne 0) { throw "Installation returned $($process.ExitCode)" }
+    if ($process.ExitCode -ne $ExpectedExit) { throw "$LogName returned $($process.ExitCode), expected $ExpectedExit." }
 }
 Invoke-ValidationInstall 'install-first.log'
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'payload-manifest.json') -Raw | ConvertFrom-Json
@@ -31,6 +31,28 @@ $oldRoot = Join-Path $retired 'ModsRootCA.cer'
 $untouched = Join-Path $retired 'local-marker.txt'
 [IO.File]::WriteAllText($oldRoot, 'Synthetic old certificate resource')
 [IO.File]::WriteAllText($untouched, 'Preserve')
+# Reproduce the V1.2.0 upgrade failure before any InstallDelete or payload changes.
+$dll = Join-Path $target 'CommunityToolkit.Mvvm.dll'
+$marker = Join-Path $target 'App.xbf'
+[IO.File]::WriteAllText($marker, 'Synthetic previous release')
+$markerHash = (Get-FileHash -LiteralPath $marker).Hash
+$held = [IO.File]::Open($dll, 'Open', 'Read', 'Read')
+try {
+    Invoke-ValidationInstall 'install-locked.log' 7
+} finally {
+    $held.Dispose()
+}
+$attributes = [IO.File]::GetAttributes($dll)
+try {
+    [IO.File]::SetAttributes($dll, $attributes -bor [IO.FileAttributes]::ReadOnly)
+    Invoke-ValidationInstall 'install-readonly.log' 7
+} finally {
+    [IO.File]::SetAttributes($dll, $attributes)
+}
+if (!(Test-Path -LiteralPath $oldRoot) -or (Get-FileHash -LiteralPath $marker).Hash -ne $markerHash) {
+    throw 'Blocked upgrade changed files before the lock was resolved.'
+}
+
 if ($WithPlugins) {
     $mainDll = Join-Path $target 'Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland.dll'
     $disabled = "$mainDll.disabled"
@@ -41,6 +63,9 @@ if ($WithPlugins) {
     [IO.File]::WriteAllText("$mainDll.sig", 'Synthetic previous signature')
 }
 Invoke-ValidationInstall 'install-upgrade.log'
+if ((Get-FileHash -LiteralPath $marker).Hash -ne ($manifest | Where-Object path -eq 'App.xbf').sha256) {
+    throw 'Upgrade did not replace the marker after releasing the lock.'
+}
 if ((Get-FileHash -LiteralPath $config).Hash -ne $configHash) { throw 'Upgrade overwrote existing plugin settings.' }
 if ((Test-Path -LiteralPath $oldRoot) -or [IO.File]::ReadAllText($untouched) -ne 'Preserve') {
     throw 'Upgrade did not selectively remove retired certificate resources.'
@@ -55,6 +80,7 @@ $arp = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B103D233-7C9C
 if (Test-Path -LiteralPath $arp) { throw 'Validation unexpectedly registered a production installation.' }
 $report = [ordered]@{
     fresh_install = 'passed'
+    locked_and_readonly_files_blocked_before_upgrade = $true
     verified_payload_files = $manifest.Count
     upgrade_preserved_plugin_configuration = $true
     obsolete_trust_assets_cleaned = $true

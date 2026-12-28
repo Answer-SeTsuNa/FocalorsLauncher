@@ -35,40 +35,27 @@ public sealed class PluginConfigGuardService
         await FetchGate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("FufuLauncher");
-
-            foreach (var url in new[] { ApiEndpoints.PluginConfigIniUrl, ApiEndpoints.PluginConfigIniFallbackUrl })
+            var bytes = await File.ReadAllBytesAsync(LocalFiles.Resolve("config.ini"), cancellationToken)
+                .ConfigureAwait(false);
+            var baseline = CreateBaseline(Decode(bytes));
+            if (baseline == null)
             {
-                cancellationToken.ThrowIfCancellationRequested();
-
-                try
-                {
-                    var bytes = await File.ReadAllBytesAsync(LocalFiles.Resolve("config.ini"), cancellationToken).ConfigureAwait(false);
-                    var baseline = CreateBaseline(url, Decode(bytes));
-                    if (baseline == null)
-                    {
-                        DebugLog.Info("PluginConfigGuardService",
-                            $"[PluginConfigGuard] Rejected baseline from {url}: unexpected content");
-                        continue;
-                    }
-
-                    PluginConfigBaseline.Write(AppPaths.MainPluginConfigBaselineFile, baseline);
-                    DebugLog.Info("PluginConfigGuardService",
-                        $"[PluginConfigGuard] Baseline saved from {url} ({baseline.BuildDateText}, {baseline.Content.Length} chars)");
-                    return true;
-                }
-                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-                {
-                    throw;
-                }
-                catch (Exception ex)
-                {
-                    DebugLog.Info("PluginConfigGuardService",
-                        $"[PluginConfigGuard] Failed to fetch {url}: {ex.Message}");
-                }
+                DebugLog.Info("PluginConfigGuardService", "[PluginConfigGuard] Invalid local config.ini");
+                return false;
             }
 
+            PluginConfigBaseline.Write(AppPaths.MainPluginConfigBaselineFile, baseline);
+            DebugLog.Info("PluginConfigGuardService",
+                $"[PluginConfigGuard] Local baseline saved ({baseline.BuildDateText}, {baseline.Content.Length} chars)");
+            return true;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginConfigGuardService", $"[PluginConfigGuard] Local baseline unavailable: {ex.GetType().Name}");
             return false;
         }
         finally
@@ -77,7 +64,7 @@ public sealed class PluginConfigGuardService
         }
     }
 
-    private static PluginConfigBaseline? CreateBaseline(string url, string text)
+    private static PluginConfigBaseline? CreateBaseline(string text)
     {
         if (string.IsNullOrWhiteSpace(text))
         {
@@ -102,7 +89,7 @@ public sealed class PluginConfigGuardService
 
         return new PluginConfigBaseline
         {
-            SourceUrl = url,
+            SourceUrl = "LocalFiles/config.ini",
             FetchedAtUtc = DateTimeOffset.UtcNow,
             Description = description,
             BuildMonth = month,

@@ -331,7 +331,7 @@
             <InfoBar FontFamily="{StaticResource AppGlobalFont}" x:Name="ConfigMessageBar" Grid.Row="1" IsOpen="False"
                      Severity="Error" Margin="0,0,0,16">
                 <InfoBar.ActionButton>
-                    <Button Content="{helpers:Loc Key=PluginStoreRetry}" Click="OnRetryClick" />
+                    <Button Content="{helpers:Loc Key=Common_Retry}" Click="OnRetryClick" />
                 </InfoBar.ActionButton>
             </InfoBar>
 
@@ -372,7 +372,7 @@
                 <StackPanel x:Name="LoadingPanel" Visibility="Collapsed" Spacing="12"
                             HorizontalAlignment="Center" VerticalAlignment="Center">
                     <ProgressRing x:Name="LoadingRing" Width="32" Height="32" IsActive="False" />
-                    <TextBlock Text="{helpers:Loc Key=PluginStoreLoading}" FontSize="12"
+                    <TextBlock Text="{helpers:Loc Key=PluginConfigLoading}" FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </Grid>
@@ -386,7 +386,7 @@
                          Title="{helpers:Loc Key=PluginConfigPage_LoadFailed}"
                          AutomationProperties.LiveSetting="Assertive">
                     <InfoBar.ActionButton>
-                        <Button Content="{helpers:Loc Key=PluginStoreRetry}" Click="OnRetryClick" />
+                        <Button Content="{helpers:Loc Key=Common_Retry}" Click="OnRetryClick" />
                     </InfoBar.ActionButton>
                 </InfoBar>
                 <InfoBar FontFamily="{StaticResource AppGlobalFont}" x:Name="ConfigLockInfoBar" IsOpen="False"

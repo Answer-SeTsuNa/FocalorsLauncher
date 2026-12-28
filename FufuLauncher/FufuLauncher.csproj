@@ -33,7 +33,7 @@
 
         <PublishReadyToRun>false</PublishReadyToRun>
 
-        <Version>1.2.9</Version>
+        <Version>1.2.10</Version>
         <InformationalVersion>$(Version)</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
         <AssemblyVersion>$(Version).0</AssemblyVersion>
@@ -73,8 +73,6 @@
         <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44"/>
         <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.2.0"/>
         <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1"/>
-        <PackageReference Include="MoonSharp" Version="2.0.0"/>
-        <PackageReference Include="MoonSharp.Interpreter.netcore" Version="3.0.2"/>
         <PackageReference Include="PuppeteerSharp" Version="25.3.1"/>
         <PackageReference Include="QRCoder" Version="1.8.0"/>
         <PackageReference Include="QuestPDF" Version="2026.7.1"/>
@@ -190,10 +188,6 @@
 
     <ItemGroup>
         <Page Remove="Plugins\Avatar\**"/>
-        <!-- Keep the upstream store sources for reference, outside local builds. -->
-        <Page Remove="Views\Pages\PluginStorePage.xaml;Views\Windows\PluginInstallWindow.xaml" />
-        <Compile Remove="Views\Pages\PluginStorePage.xaml.cs;Views\Windows\PluginInstallWindow.xaml.cs;ViewModels\Plugins\PluginStoreViewModel*.cs" />
-        <Compile Remove="Views\Pages\PluginPage.Download.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -221,7 +215,7 @@
         <Message Text="已复制 YaeAchievementLib.dll 到输出根目录" Importance="high"/>
     </Target>
     <ItemGroup>
-        <Compile Remove="Services/UID/**/*.cs;Contracts/Services/IUidLookupService.cs;Services/Plugins/PluginAuditReporter.cs" />
+        <Compile Remove="Services/UID/**/*.cs;Contracts/Services/IUidLookupService.cs" />
         <None Remove="CaptureApp.exe" />
         <Content Include="CaptureApp.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
         <Content Include="LocalFiles/**/*" Exclude="LocalFiles/Unlock.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

@@ -16,7 +16,7 @@ namespace FufuLauncher.ViewModels;
 
 public partial class HelpViewModel : ObservableObject
 {
-    private static string NormalizeMarkdownForWinUi(string text)
+    private static string NormalizeMarkdownForWinUi(string text, string title)
     {
         if (string.IsNullOrEmpty(text))
             return text;
@@ -24,7 +24,12 @@ public partial class HelpViewModel : ObservableObject
         if (text.Length > 0 && text[0] == '\uFEFF')
             text = text[1..];
 
-        return text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
+        text = text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
+        // The help viewer already displays the topic title above the document.
+        var heading = $"# {title}\n";
+        return text.StartsWith(heading, StringComparison.Ordinal)
+            ? text[heading.Length..].TrimStart('\n')
+            : text;
     }
 
     private static readonly string ContentBaseUrl = new Uri(LocalFiles.Resolve("Help") + Path.DirectorySeparatorChar).AbsoluteUri.TrimEnd('/');
@@ -145,6 +150,23 @@ public partial class HelpViewModel : ObservableObject
 
     [ObservableProperty] private bool _isLoading;
 
+    [ObservableProperty] private bool _helpLoadFailed;
+
+    private DocItem? _failedDocument;
+
+    public Task RetryLoadAsync() =>
+        _failedDocument is { } item ? LoadDocumentAsync(item) : InitializeAsync();
+
+    private void ShowReadFailure(Exception error, DocItem? item = null)
+    {
+        DebugLog.Info("Help", $"Local document unavailable: {error.GetType().Name}");
+        _failedDocument = item;
+        HelpLoadFailed = true;
+        CurrentDate = string.Empty;
+        MarkdownContent = _originalContent = string.Empty;
+        ShowTranslateButton = false;
+    }
+
     [ObservableProperty] private string _markdownUriPrefix = $"{ContentBaseUrl}/";
 
     private static string GetMarkdownDirectoryPrefix(string relativeFilePath)
@@ -181,32 +203,39 @@ public partial class HelpViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         IsLoading = true;
+        HelpLoadFailed = false;
+        _failedDocument = null;
+        PreloadedContents.Clear();
+        AllCategories.Clear();
+        CurrentTitle = "Help_NoDocumentSelected".GetLocalized();
+        CurrentCategory = CurrentAuthor = CurrentDate = string.Empty;
+        MarkdownContent = "Help_SelectTopicHint".GetLocalized();
         UpdateTranslateButtonState();
         try
         {
             var json = await LocalFiles.ReadAsync("Help/docs.json");
             var categories = JsonSerializer.Deserialize<List<DocCategory>>(json);
 
-            AllCategories.Clear();
-            if (categories != null)
-            {
-                foreach (var category in categories)
-                {
-                    foreach (var item in category.Items)
-                    {
-                        item.Category = category.CategoryName;
-                    }
+            if (categories == null || !categories.Any(c => c.Items.Count > 0))
+                throw new InvalidDataException("Empty local help index");
 
-                    AllCategories.Add(category);
+            foreach (var category in categories)
+            {
+                foreach (var item in category.Items)
+                {
+                    item.Category = category.CategoryName;
                 }
+
+                AllCategories.Add(category);
             }
 
             await PreloadAllDocumentsAsync();
         }
         catch (Exception ex)
         {
+            AllCategories.Clear();
             CurrentTitle = "Help_InitFailed".GetLocalized();
-            MarkdownContent = string.Format("Help_LoadTreeFailed_Format".GetLocalized(), ex.Message);
+            ShowReadFailure(ex);
         }
         finally
         {
@@ -223,7 +252,7 @@ public partial class HelpViewModel : ObservableObject
                 try
                 {
                     var raw = await File.ReadAllTextAsync(DocFile(item.File));
-                    PreloadedContents[item] = NormalizeMarkdownForWinUi(raw);
+                    PreloadedContents[item] = NormalizeMarkdownForWinUi(raw, item.Title);
                 }
                 catch
                 {
@@ -240,7 +269,8 @@ public partial class HelpViewModel : ObservableObject
         TranslationProgress = string.Empty;
 
         IsLoading = true;
-        MarkdownUriPrefix = GetMarkdownDirectoryPrefix(item.File);
+        HelpLoadFailed = false;
+        _failedDocument = null;
         CurrentTitle = item.Title;
         CurrentCategory = item.Category;
         CurrentAuthor = item.Author;
@@ -250,16 +280,18 @@ public partial class HelpViewModel : ObservableObject
         try
         {
             var path = DocFile(item.File);
-            var content = NormalizeMarkdownForWinUi(await File.ReadAllTextAsync(path));
+            MarkdownUriPrefix = GetMarkdownDirectoryPrefix(item.File);
+            var content = NormalizeMarkdownForWinUi(await File.ReadAllTextAsync(path), item.Title);
+            if (string.IsNullOrWhiteSpace(content))
+                throw new InvalidDataException("Empty local help document");
+
             MarkdownContent = _originalContent = PreloadedContents[item] = content;
             CurrentDate = File.GetLastWriteTime(path).ToString("yyyy-MM-dd HH:mm");
             UpdateTranslateButtonState();
         }
         catch (Exception ex)
         {
-            MarkdownContent = string.Format("Help_DocDownloadException_Format".GetLocalized(), ex.Message);
-            CurrentDate = string.Empty;
-            _originalContent = string.Empty;
+            ShowReadFailure(ex, item);
         }
         finally
         {

@@ -3265,7 +3265,7 @@
                                                    Text="启动器从本地发布包更新。游戏更新仍由游戏官方提供。" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Style="{StaticResource RowButtonStyle}"
-                                            x:Name="CheckUpdateButton" Content="查看版本说明" Click="OnOpenUpdateAnnouncementClick" />
+                                            x:Name="ReleaseNotesButton" Content="查看版本说明" Click="OnOpenUpdateAnnouncementClick" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -3394,8 +3394,8 @@
                                     </StackPanel>
                                     <Button Grid.Column="2"
                                             Style="{StaticResource RowButtonStyle}"
-                                            Content="{helpers:Loc Key=ServiceStatus_OpenButton}"
-                                            Click="OnOpenServiceStatusWindowClick" />
+                                            Content="{helpers:Loc Key=LocalStatus_OpenButton}"
+                                            Click="OnOpenLocalStatusClick" />
                                 </Grid>
 
                                 <Rectangle Style="{StaticResource RowDividerStyle}" />
@@ -3415,7 +3415,7 @@
                                     <Button Grid.Column="2"
                                             Style="{StaticResource RowButtonStyle}"
                                             Content="{helpers:Loc Key=Common_Open}"
-                                            Click="OnOpenServiceOverviewClick" />
+                                            Click="OnOpenLocalGalleryClick" />
                                 </Grid>
                             </StackPanel>
                         </Border>

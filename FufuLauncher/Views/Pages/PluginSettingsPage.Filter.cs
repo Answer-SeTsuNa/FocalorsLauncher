@@ -80,6 +80,12 @@ public sealed partial class PluginSettingsPage
 
     private void OnClearFiltersClick(object sender, RoutedEventArgs e)
     {
+        ClearSettingsFilter();
+        SettingsSearchBox.Focus(FocusState.Keyboard);
+    }
+
+    private void ClearSettingsFilter()
+    {
         _updatingFilters = true;
         try
         {
@@ -88,7 +94,6 @@ public sealed partial class PluginSettingsPage
         }
         finally { _updatingFilters = false; }
         ApplyFilters(0);
-        SettingsSearchBox.Focus(FocusState.Keyboard);
     }
 
     private void OnFindSetting(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
@@ -120,6 +125,7 @@ public sealed partial class PluginSettingsPage
         CategoryTabs.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         CompactCategory.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         SettingsSearchBox.Width = Math.Clamp(width - 300, 140, 280);
+        ModeHint.Visibility = width < 720 ? Visibility.Collapsed : Visibility.Visible;
         PluginMetadata.Visibility = width < 1040 ? Visibility.Collapsed : Visibility.Visible;
         LaunchModeHint.Visibility = width < 820 ? Visibility.Collapsed : Visibility.Visible;
         PluginDescriptionText.Visibility = width < 680 ? Visibility.Collapsed : Visibility.Visible;

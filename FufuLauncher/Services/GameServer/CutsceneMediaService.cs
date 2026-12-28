@@ -10,7 +10,6 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using FufuLauncher.Constants;
 using FufuLauncher.Helpers;
-using FufuLauncher.Services.PluginMirror;
 
 namespace FufuLauncher.Services.GameServer;
 
@@ -286,7 +285,7 @@ internal static partial class CutsceneMediaService
         {
             string ghProxyHost = new Uri(ApiEndpoints.GhProxyBase).Host;
             list.Add(ApiEndpoints.BuildMirrorUrl(ghProxyHost, originalUrl));
-            var config = new MirrorSiteProvider().LoadConfig();
+            var config = MirrorSiteProvider.LoadConfig();
             foreach (string domain in config.Mirrors.Take(6))
             {
                 if (!string.IsNullOrWhiteSpace(domain))

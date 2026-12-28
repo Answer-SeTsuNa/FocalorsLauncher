@@ -19,6 +19,8 @@
         <Compile Include="..\FufuLauncher\Services\PluginTrust\PluginTrustService.cs" Link="Services\PluginTrust\PluginTrustService.cs" />
         <EmbeddedResource Include="..\FufuLauncher\Services\PluginTrust\OfficialPluginPublicKey.txt" LogicalName="FocalorsLauncher.OfficialPluginPublicKey" />
         <Compile Include="..\FufuLauncher\LocalProfile.cs" Link="LocalProfile.cs" />
+        <Compile Include="..\FufuLauncher\LocalNetworkPolicy.cs" Link="LocalNetworkPolicy.cs" />
+        <Compile Include="..\FufuLauncher\Services\Plugins\PluginConfigEntry.cs" Link="PluginConfigEntry.cs" />
         <Compile Include="..\FufuLauncher\MigrationRecovery.cs" Link="MigrationRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\ProfileBackup.cs" Link="ProfileBackup.cs" />
         <Compile Include="..\FufuLauncher\Helpers\MigrationSource.cs" Link="MigrationSource.cs" />

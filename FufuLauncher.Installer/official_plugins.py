@@ -6,9 +6,18 @@ MAIN_PLUGIN = 'Plugins/FuFuPlugin/FufuLauncher.UnlockerIsland.dll'
 MODULES = ('Launcher.dll', 'Launcher_2.exe', MAIN_PLUGIN)
 SIGNATURES = {name + '.sig' for name in MODULES}
 PLUGIN_FILES = {*MODULES, *SIGNATURES, 'LICENSE-NativePlugin.txt'}
-RETIRED_VIEWS = {
+RETIRED_FILES = {
     'views/pages/pluginstorepage.xbf',
     'views/windows/plugininstallwindow.xbf',
+    'views/windows/communitywindow.xbf',
+    'views/windows/pluginmirrordownloadwindow.xbf',
+    'views/windows/serviceoverviewwebwindow.xbf',
+    'moonsharp.interpreter.dll',
+    'controls/serviceresponsetimegraph.xbf',
+    'controls/serviceuptimegraph.xbf',
+    'views/windows/servicemonitordetailwindow.xbf',
+    'views/windows/servicestatuswindow.xbf',
+    'views/windows/updatenotificationwindow.xbf',
     'views/windows/deviceinfowindow.xbf',
 }
 
@@ -19,12 +28,23 @@ def verify_official_signatures(*, payload=False):
                     '-VerifyPayload' if payload else '-Verify'], check=True)
 
 
+def preserve_config(rel):
+    return rel.parts[0] == 'Plugins' and rel.suffix.lower() == '.ini'
+
+
+def replacement_targets(manifest):
+    for item in manifest:
+        rel = Path(item['path'])
+        if not preserve_config(rel):
+            yield str(rel)
+
+
 def installer_entries(relative_path):
     """Preserve a disabled main plugin on upgrade; its detached signature keeps the canonical name."""
     rel = Path(relative_path)
     directory = '{app}' if str(rel.parent) == '.' else '{app}\\' + str(rel.parent)
     flags = ('onlyifdoesntexist uninsneveruninstall'
-             if rel.parts[0] == 'Plugins' and rel.suffix.lower() == '.ini' else 'ignoreversion')
+             if preserve_config(rel) else 'ignoreversion')
     entry = f'Source: "{{#PayloadDir}}\\{rel}"; DestDir: "{directory}"; Flags: {flags}'
     if rel.as_posix() == MAIN_PLUGIN:
         yield entry + '; Check: not KeepMainPluginDisabled'

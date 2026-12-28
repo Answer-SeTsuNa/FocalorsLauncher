@@ -42,32 +42,11 @@
   <data name="Avatar_SaveFail_Title" xml:space="preserve">
     <value>Ошибка сохранения</value>
   </data>
-  <data name="Fps_CompatWarning_Content" xml:space="preserve">
-    <value>Если включена генерация кадров с ИИ на видеокартах NVIDIA RTX 40-й серии и новее, или используются программы отображения FPS (например, RTSS, MSI Afterburner), игра может зависнуть или не запуститься.</value>
-  </data>
-  <data name="Fps_CompatWarning_DontShow" xml:space="preserve">
-    <value>Больше не показывать это предупреждение</value>
-  </data>
-  <data name="Fps_CompatWarning_Title" xml:space="preserve">
-    <value>Предупреждение о совместимости</value>
-  </data>
-  <data name="Fps_HashMismatch_Content" xml:space="preserve">
-    <value>Хэш плагина отображения FPS не совпадает. Возможно, он был изменён или повреждён. Переустановите лаунчер.</value>
-  </data>
   <data name="Fps_Missing_Content" xml:space="preserve">
-    <value>DLL-файл плагина отображения FPS не найден. Возможно, он не установлен, был случайно удалён или заблокирован антивирусом. Воспользуйтесь пунктом «Восстановить FPS плагин» в меню функций и повторите попытку.</value>
+    <value>Отдельный плагин FPS не найден. Проверьте файлы в менеджере плагинов.</value>
   </data>
   <data name="Fps_Missing_Title" xml:space="preserve">
     <value>Плагин FPS не найден</value>
-  </data>
-  <data name="Fps_Repair_Fail_Title" xml:space="preserve">
-    <value>Ошибка восстановления</value>
-  </data>
-  <data name="Fps_Repair_Success" xml:space="preserve">
-    <value>Плагин отображения FPS успешно восстановлен и установлен</value>
-  </data>
-  <data name="Fps_Repair_Title" xml:space="preserve">
-    <value>Восстановление FPS плагина…</value>
   </data>
   <data name="LanguageChangedTitle" xml:space="preserve">
     <value>Язык изменён</value>
@@ -109,51 +88,16 @@
     <value>Предупреждение о совместимости архитектуры</value>
   </data>
   <data name="Plugin_Corrupted_Content" xml:space="preserve">
-    <value>Файлы плагина повреждены.
-Обычно это происходит из-за ложного срабатывания антивируса (например, Windows Defender) или повреждения файлов.
-
-Рекомендации:
-1. Добавьте папку программы в исключения антивируса
-2. Скачайте и установите плагин заново на этой странице</value>
+    <value>Файлы плагина могут отсутствовать или быть повреждены. Проверьте их в менеджере плагинов и переустановите плагин из надёжного источника.</value>
   </data>
   <data name="Plugin_Corrupted_Title" xml:space="preserve">
     <value>Плагин может быть повреждён</value>
-  </data>
-  <data name="Plugin_Download_BackupLine" xml:space="preserve">
-    <value>Резервная линия</value>
-  </data>
-  <data name="Plugin_Download_Connecting" xml:space="preserve">
-    <value>Подключение...</value>
-  </data>
-  <data name="Plugin_Download_Extracting" xml:space="preserve">
-    <value>Распаковка и установка...</value>
-  </data>
-  <data name="Plugin_Download_Fail_Content_Format" xml:space="preserve">
-    <value>Ошибка установки: {0}</value>
-  </data>
-  <data name="Plugin_Download_Fallback" xml:space="preserve">
-    <value>Не удалось подключиться, пробуем резервный канал...</value>
-  </data>
-  <data name="Plugin_Download_MainLine" xml:space="preserve">
-    <value>Основная линия</value>
-  </data>
-  <data name="Plugin_Download_Manual" xml:space="preserve">
-    <value>Скачать вручную</value>
-  </data>
-  <data name="Plugin_Download_Progress_Format" xml:space="preserve">
-    <value>Загрузка через {0} канал... {1}%</value>
-  </data>
-  <data name="Plugin_Download_Success" xml:space="preserve">
-    <value>Плагин установлен, список обновлён</value>
-  </data>
-  <data name="Plugin_Download_Title" xml:space="preserve">
-    <value>Получение плагина</value>
   </data>
   <data name="Plugin_FileNotFound" xml:space="preserve">
     <value>Файл не найден. Убедитесь, что файлы лаунчера не повреждены</value>
   </data>
   <data name="Plugin_MainMissing_Content" xml:space="preserve">
-    <value>Файл DLL основного плагина не найден. Возможно, плагин не установлен, был случайно удалён или заблокирован антивирусом. Скачайте плагин заново или добавьте папку лаунчера в исключения антивируса и повторите попытку.</value>
+    <value>Основной плагин не найден. Проверьте файлы в менеджере плагинов. Восстановите недостающие файлы полным установщиком.</value>
   </data>
   <data name="Plugin_MainMissing_Title" xml:space="preserve">
     <value>Основной плагин отсутствует</value>
@@ -181,15 +125,6 @@
   <data name="Preset_Locked_Title" xml:space="preserve">
     <value>Пресет конфигурации заблокирован</value>
   </data>
-  <data name="Preset_ResetAll_ConfirmBtn" xml:space="preserve">
-    <value>Подтвердить сброс</value>
-  </data>
-  <data name="Preset_ResetAll_Content" xml:space="preserve">
-    <value>Удалить все пресеты текущего плагина и заново скачать стандартные? Это действие нельзя отменить!</value>
-  </data>
-  <data name="Preset_ResetAll_Title" xml:space="preserve">
-    <value>Сброс всех пресетов</value>
-  </data>
   <data name="RestartNowBtn" xml:space="preserve">
     <value>Перезапустить сейчас</value>
   </data>
@@ -209,7 +144,7 @@
     <value>Запуск и внедрение через внешнюю программу</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Показать</value>
@@ -320,7 +255,7 @@
     <value>Настройки скриншотов</value>
   </data>
   <data name="SectionUpdate" xml:space="preserve">
-    <value>Проверка обновлений</value>
+    <value>Примечания к выпуску</value>
   </data>
   <data name="SectionAbout" xml:space="preserve">
     <value>О программе</value>
@@ -892,21 +827,6 @@
   <data name="OpenScreenshotFolder" xml:space="preserve">
     <value>Открыть папку скриншотов</value>
   </data>
-  <data name="VersionUpdateTitle" xml:space="preserve">
-    <value>Обновление</value>
-  </data>
-  <data name="VersionUpdateCaption" xml:space="preserve">
-    <value>Проверить и загрузить последнюю версию с помощью программы обновления</value>
-  </data>
-  <data name="UpdateAnnouncementTitle" xml:space="preserve">
-    <value>Объявление об обновлении</value>
-  </data>
-  <data name="UpdateAnnouncementCaption" xml:space="preserve">
-    <value>Повторно просмотреть текущее объявление об обновлении</value>
-  </data>
-  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
-    <value>Просмотр</value>
-  </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>О нас</value>
   </data>
@@ -918,9 +838,6 @@
   </data>
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Загружать плагины при запуске игры</value>
-  </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Получить плагины</value>
   </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Как использовать свободную камеру</value>
@@ -1006,17 +923,8 @@
   <data name="FunctionsMenuBtn" xml:space="preserve">
     <value>Функции (Скачать/Восстановить)</value>
   </data>
-  <data name="DownloadPluginBtn" xml:space="preserve">
-    <value>Скачать плагин</value>
-  </data>
-  <data name="RepairFpsPluginBtn" xml:space="preserve">
-    <value>Восстановить FPS плагин</value>
-  </data>
   <data name="MainPluginEnabledLabel" xml:space="preserve">
     <value>Основной плагин включён</value>
-  </data>
-  <data name="FpsPluginEnabledLabel" xml:space="preserve">
-    <value>FPS плагин включён</value>
   </data>
   <data name="AvatarPluginEnabledLabel" xml:space="preserve">
     <value>Аватар плагин включён</value>
@@ -1635,7 +1543,7 @@
     <value>Игнорировать</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.10（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>Недоступно</value>
@@ -2123,15 +2031,6 @@
   <data name="Panel_Resources" xml:space="preserve">
     <value>Управление ресурсами</value>
   </data>
-  <data name="Panel_CommunityDesc" xml:space="preserve">
-    <value>Форум игроков, общение и обратная связь</value>
-  </data>
-  <data name="Panel_CommunityTooltip" xml:space="preserve">
-    <value>Заходите на форум игроков за советами и помощью</value>
-  </data>
-  <data name="CommunityWindow_Title" xml:space="preserve">
-    <value>VanillaBBS</value>
-  </data>
   <data name="Panel_ResourcesDesc" xml:space="preserve">
     <value>Управление и получение ресурсов</value>
   </data>
@@ -2180,38 +2079,14 @@
   <data name="Announcement_OpenInEdge" xml:space="preserve">
     <value>Открыть в Edge</value>
   </data>
-  <data name="CommunityPage_Back" xml:space="preserve">
-    <value>Назад</value>
-  </data>
-  <data name="CommunityPage_Forward" xml:space="preserve">
-    <value>Вперёд</value>
-  </data>
-  <data name="CommunityPage_Refresh" xml:space="preserve">
-    <value>Обновить</value>
-  </data>
   <data name="HelpPage_SearchPlaceholder" xml:space="preserve">
     <value>Поиск по названию или содержимому...</value>
-  </data>
-  <data name="AboutPage_GetBuildFromActions" xml:space="preserve">
-    <value>Сборка из GitHub Actions</value>
   </data>
   <data name="AboutPage_Contributors" xml:space="preserve">
     <value>Участники</value>
   </data>
-  <data name="AboutPage_LoadFailed" xml:space="preserve">
-    <value>Ошибка загрузки</value>
-  </data>
   <data name="AboutPage_ReportIssue" xml:space="preserve">
     <value>Сообщить о проблеме</value>
-  </data>
-  <data name="AboutPage_OfficialWebsite" xml:space="preserve">
-    <value>Официальный сайт</value>
-  </data>
-  <data name="AboutPage_ContactAuthor" xml:space="preserve">
-    <value>Связаться с автором</value>
-  </data>
-  <data name="AboutPage_ContactEmailOption" xml:space="preserve">
-    <value>Эл. почта ({0})</value>
   </data>
   <data name="SponsorWindow_Title" xml:space="preserve">
     <value>Поддержать автора</value>
@@ -2443,12 +2318,6 @@
   </data>
   <data name="PluginConfigPage_PluginInfo" xml:space="preserve">
     <value>Информация о плагине</value>
-  </data>
-  <data name="UpdateNotification_Title" xml:space="preserve">
-    <value>Уведомление об обновлении</value>
-  </data>
-  <data name="UpdateNotification_UpdateNow" xml:space="preserve">
-    <value>Обновить сейчас</value>
   </data>
   <data name="VideoResources_Title" xml:space="preserve">
     <value>Видеотека</value>
@@ -2923,13 +2792,13 @@
     <value>Прокрутите для прочтения соглашения перед подтверждением</value>
   </data>
   <data name="AgreementPage_LoadFailed" xml:space="preserve">
-    <value>Не удалось загрузить соглашение. Проверьте подключение к сети и повторите попытку.</value>
+    <value>Не удалось прочитать локальное соглашение. Повторите попытку. Если ошибка сохранится, восстановите файлы с помощью полного установщика.</value>
   </data>
   <data name="AgreementPage_Retry" xml:space="preserve">
     <value>Обновить</value>
   </data>
-  <data name="AgreementPage_SkipHint" xml:space="preserve">
-    <value>Если соглашение не удаётся загрузить, можно пропустить чтение и продолжить, установив флажок.</value>
+  <data name="AgreementPage_IconHelp" xml:space="preserve">
+    <value>Если значки пустые или выглядят как квадраты, проверьте Segoe Fluent Icons или Segoe MDL2 Assets в разделе «Параметры Windows → Персонализация → Шрифты». Восстановите шрифты и перезапустите лаунчер.</value>
   </data>
   <data name="AgreementPage_IconCheckHint" xml:space="preserve">
     <value>Для обеспечения качества проверьте корректность иконок ниже</value>
@@ -3385,78 +3254,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DownloadWindow_InitTask" xml:space="preserve">
     <value>Инициализация задачи...</value>
   </data>
-  <data name="CommunityPage_WelcomeTitle" xml:space="preserve">
-    <value>Добро пожаловать в VanillaBBS, прочтите следующее</value>
-  </data>
-  <data name="CommunityPage_AuthTitle" xml:space="preserve">
-    <value>Запрос авторизации</value>
-  </data>
-  <data name="CommunityPage_Agree" xml:space="preserve">
-    <value>Согласен</value>
-  </data>
-  <data name="CommunityPage_Deny" xml:space="preserve">
-    <value>Отказать</value>
-  </data>
-  <data name="CommunityPage_Unknown" xml:space="preserve">
-    <value>Неизвестно</value>
-  </data>
-  <data name="CommunityPage_DataRequest" xml:space="preserve">
-    <value>Страница запрашивает доступ к вашим данным:</value>
-  </data>
-  <data name="CommunityPage_ConsentPrompt" xml:space="preserve">
-    <value>Вы согласны предоставить?</value>
-  </data>
-  <data name="AboutPage_FetchFailed" xml:space="preserve">
-    <value>Ошибка получения</value>
-  </data>
-  <data name="AboutPage_LoadingBio" xml:space="preserve">
-    <value>Загрузка информации о пользователе...</value>
-  </data>
-  <data name="AboutPage_OpenInBrowser" xml:space="preserve">
-    <value>Открыть во внешнем браузере</value>
-  </data>
-  <data name="AboutPage_NoBio" xml:space="preserve">
-    <value>У пользователя нет описания.</value>
-  </data>
-  <data name="AboutPage_ConfirmNav" xml:space="preserve">
-    <value>Подтвердить навигацию / Копировать</value>
-  </data>
-  <data name="AboutPage_GitHubToken" xml:space="preserve">
-    <value>Токен GitHub</value>
-  </data>
-  <data name="AboutPage_FetchSuccess" xml:space="preserve">
-    <value>Успешно! Скрипт загрузки создан.</value>
-  </data>
-  <data name="AboutPage_EnterToken" xml:space="preserve">
-    <value>Введите ваш токен!</value>
-  </data>
-  <data name="AboutPage_FetchFailedArtifact" xml:space="preserve">
-    <value>Ошибка получения (артефакт не найден)</value>
-  </data>
-  <data name="AboutPage_FetchFailedRun" xml:space="preserve">
-    <value>Ошибка получения (успешный запуск не найден)</value>
-  </data>
-  <data name="AboutPage_FetchFailedWorkflow" xml:space="preserve">
-    <value>Ошибка получения (workflow не найден)</value>
-  </data>
-  <data name="AboutPage_Exception" xml:space="preserve">
-    <value>Произошло исключение</value>
-  </data>
-  <data name="AboutPage_GitHubTokenPlaceholder" xml:space="preserve">
-    <value>Введите ваш токен GitHub</value>
-  </data>
-  <data name="AboutPage_SelectContact" xml:space="preserve">
-    <value>Выберите способ связи</value>
-  </data>
-  <data name="AboutPage_DiscordCopied" xml:space="preserve">
-    <value>Discord ID скопирован!</value>
-  </data>
-  <data name="AboutPage_EmailCopied" xml:space="preserve">
-    <value>Адрес эл. почты скопирован!</value>
-  </data>
-  <data name="AboutPage_Loading" xml:space="preserve">
-    <value>Загрузка...</value>
-  </data>
   <data name="AchievementWindow_DefaultProfile" xml:space="preserve">
     <value>Профиль по умолчанию</value>
   </data>
@@ -3617,9 +3414,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="LaunchErr_PluginDamagedTitle" xml:space="preserve">
     <value>Плагин может быть повреждён</value>
-  </data>
-  <data name="LaunchErr_PluginDamagedMsg" xml:space="preserve">
-    <value>Файлы плагина повреждены или заблокированы антивирусом. Переустановите плагин.</value>
   </data>
   <data name="Status_Success" xml:space="preserve">
     <value>Успешно</value>
@@ -4392,69 +4186,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DisableCaptchaPopupCaption" xml:space="preserve">
     <value>Если включено, окно капчи контроля рисков аккаунта не будет появляться. Пропуск проверки в некоторых случаях может временно нарушить работу таких функций, как заметки.</value>
   </data>
-  <data name="UseThirdPartyCDNTitle" xml:space="preserve">
-    <value>Использовать сторонний CDN для обновлений</value>
-  </data>
-  <data name="UseThirdPartyCDNCaption" xml:space="preserve">
-    <value>Ускоряет загрузку через сторонние CDN-узлы. Отключите, чтобы загружать напрямую с GitHub.</value>
-  </data>
-  <data name="PluginStoreSubtitle" xml:space="preserve">
-    <value>Находите и устанавливайте плагины сообщества, расширяя возможности лаунчера</value>
-  </data>
-  <data name="PluginStorePluginsSection" xml:space="preserve">
-    <value>Плагины</value>
-  </data>
-  <data name="PluginStoreMoreActions" xml:space="preserve">
-    <value>Другие действия</value>
-  </data>
-  <data name="PluginStorePrivatePlugin" xml:space="preserve">
-    <value>Приватный плагин</value>
-  </data>
-  <data name="PluginStorePrivatePluginTooltip" xml:space="preserve">
-    <value>Добавить приватный плагин (нужны ID плагина и ключ доступа)</value>
-  </data>
-  <data name="PluginStorePrivateBadge" xml:space="preserve">
-    <value>Приватный</value>
-  </data>
-  <data name="PluginStoreLuaTestTooltip" xml:space="preserve">
-    <value>Тестовый запуск Lua-скрипта установки с просмотром журнала</value>
-  </data>
-  <data name="PluginStoreCancelInstall" xml:space="preserve">
-    <value>Отменить установку</value>
-  </data>
-  <data name="PluginStoreEmptyHint" xml:space="preserve">
-    <value>Попробуйте другую категорию или измените поисковый запрос</value>
-  </data>
-  <data name="PluginStoreResetFilters" xml:space="preserve">
-    <value>Сбросить фильтры</value>
-  </data>
-  <data name="PluginStoreErrorTitle" xml:space="preserve">
-    <value>Не удалось подключиться к магазину плагинов</value>
-  </data>
-  <data name="PluginStoreCategoryLabel" xml:space="preserve">
-    <value>Категория</value>
-  </data>
-  <data name="PluginStoreUpdateType" xml:space="preserve">
-    <value>Тип обновления</value>
-  </data>
-  <data name="PluginStoreMinAppVersion" xml:space="preserve">
-    <value>Минимальная версия лаунчера</value>
-  </data>
-  <data name="PluginStoreVersionTooLow" xml:space="preserve">
-    <value>v{0} (текущая {1} слишком старая)</value>
-  </data>
-  <data name="PluginStoreVisibility" xml:space="preserve">
-    <value>Видимость</value>
-  </data>
-  <data name="PluginStoreDependencies" xml:space="preserve">
-    <value>Зависимости</value>
-  </data>
-  <data name="PluginStoreLongDescription" xml:space="preserve">
-    <value>Подробное описание</value>
-  </data>
-  <data name="PluginStoreDownloadingLua" xml:space="preserve">
-    <value>Загрузка скрипта установки...</value>
-  </data>
   <data name="DataPage_Title" xml:space="preserve">
     <value>Центр данных</value>
   </data>
@@ -5103,292 +4834,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="HelpPage_TranslateComplete" xml:space="preserve">
     <value>Перевод завершён</value>
   </data>
-  <data name="PluginStoreTitle" xml:space="preserve">
-    <value>Магазин плагинов</value>
-  </data>
-  <data name="PluginStoreSearch" xml:space="preserve">
-    <value>Поиск плагинов...</value>
-  </data>
-  <data name="PluginStoreInstall" xml:space="preserve">
-    <value>Установить</value>
-  </data>
-  <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>Удалить</value>
-  </data>
-  <data name="PluginStoreUpdate" xml:space="preserve">
-    <value>Обновить</value>
-  </data>
-  <data name="PluginStoreUninstall" xml:space="preserve">
-    <value>Удалить</value>
-  </data>
-  <data name="PluginStoreInstalling" xml:space="preserve">
-    <value>Установка...</value>
-  </data>
-  <data name="PluginStoreRating" xml:space="preserve">
-    <value>Рейтинг</value>
-  </data>
-  <data name="PluginStoreDownloads" xml:space="preserve">
-    <value>Загрузки</value>
-  </data>
-  <data name="PluginStoreSize" xml:space="preserve">
-    <value>Размер</value>
-  </data>
-  <data name="PluginStoreVersion" xml:space="preserve">
-    <value>Версия</value>
-  </data>
-  <data name="PluginStoreNoResults" xml:space="preserve">
-    <value>Плагины не найдены</value>
-  </data>
-  <data name="PluginStoreError" xml:space="preserve">
-    <value>Ошибка загрузки</value>
-  </data>
-  <data name="PluginStoreLoading" xml:space="preserve">
+  <data name="PluginConfigLoading" xml:space="preserve">
     <value>Загрузка...</value>
   </data>
-  <data name="PluginStoreRetry" xml:space="preserve">
+  <data name="Common_Retry" xml:space="preserve">
     <value>Повторить</value>
-  </data>
-  <data name="PluginStorePrevious" xml:space="preserve">
-    <value>Назад</value>
-  </data>
-  <data name="PluginStoreNext" xml:space="preserve">
-    <value>Вперёд</value>
-  </data>
-  <data name="PluginStoreAll" xml:space="preserve">
-    <value>Все</value>
-  </data>
-  <data name="PluginStoreSortPopular" xml:space="preserve">
-    <value>Популярные</value>
-  </data>
-  <data name="PluginStoreSortNewest" xml:space="preserve">
-    <value>Новые</value>
-  </data>
-  <data name="PluginStoreSortRating" xml:space="preserve">
-    <value>С лучшим рейтингом</value>
-  </data>
-  <data name="PluginStoreInstallSuccess" xml:space="preserve">
-    <value>Установлено: {0}</value>
-  </data>
-  <data name="PluginStoreInstallFailed" xml:space="preserve">
-    <value>Не удалось установить: {0}</value>
-  </data>
-  <data name="PluginStoreUninstallSuccess" xml:space="preserve">
-    <value>Удалено: {0}</value>
-  </data>
-  <data name="PluginStoreVerifying" xml:space="preserve">
-    <value>Проверка...</value>
-  </data>
-  <data name="PluginStoreHashMismatch" xml:space="preserve">
-    <value>Сбой проверки целостности файла. Загрузка могла быть повреждена или изменена</value>
-  </data>
-  <data name="PluginStoreLuaHashMismatch" xml:space="preserve">
-    <value>Сбой проверки целостности скрипта установки</value>
-  </data>
-  <data name="PluginStoreSecurityBlocked" xml:space="preserve">
-    <value>Установка заблокирована: {0}</value>
-  </data>
-  <data name="PluginStoreSecurityBlockedShort" xml:space="preserve">
-    <value>Блокировка безопасности</value>
-  </data>
-  <data name="PluginStorePathTraversal" xml:space="preserve">
-    <value>Безопасность: попытка обхода пути заблокирована</value>
-  </data>
-  <data name="PluginStoreHashVerified" xml:space="preserve">
-    <value>Проверка целостности пройдена</value>
-  </data>
-  <data name="PluginStoreDiscover" xml:space="preserve">
-    <value>Исследуйте и открывайте</value>
-  </data>
-  <data name="PluginStoreSearchPlaceholder" xml:space="preserve">
-    <value>Поиск по названию или ключевому слову...</value>
-  </data>
-  <data name="PluginStoreRefresh" xml:space="preserve">
-    <value>Обновить</value>
-  </data>
-  <data name="PluginStoreSyncing" xml:space="preserve">
-    <value>Синхронизация списка плагинов...</value>
-  </data>
-  <data name="PluginStoreDeveloper" xml:space="preserve">
-    <value>Разработка</value>
-  </data>
-  <data name="PluginStoreDetails" xml:space="preserve">
-    <value>Подробности</value>
-  </data>
-  <data name="PluginStoreUpdateNow" xml:space="preserve">
-    <value>Обновить сейчас</value>
-  </data>
-  <data name="PluginStoreInstallPlugin" xml:space="preserve">
-    <value>Установить этот плагин</value>
-  </data>
-  <data name="PluginStoreCancel" xml:space="preserve">
-    <value>Отмена и возврат</value>
-  </data>
-  <data name="PluginStoreNoMatch" xml:space="preserve">
-    <value>Подходящие плагины не найдены</value>
-  </data>
-  <data name="PluginStoreNoAvailable" xml:space="preserve">
-    <value>Нет доступных плагинов</value>
-  </data>
-  <data name="PluginStoreTotalPlugins" xml:space="preserve">
-    <value>Всего плагинов: {0}</value>
-  </data>
-  <data name="PluginStoreConnectionFailed" xml:space="preserve">
-    <value>Ошибка подключения</value>
-  </data>
-  <data name="PluginStoreLoadFailed" xml:space="preserve">
-    <value>Не удалось загрузить список плагинов. Повторите попытку позже</value>
-  </data>
-  <data name="PluginStoreInstallComplete" xml:space="preserve">
-    <value>Установка завершена</value>
-  </data>
-  <data name="PluginStoreHashFailed" xml:space="preserve">
-    <value>Ошибка проверки</value>
-  </data>
-  <data name="PluginStoreCancelled" xml:space="preserve">
-    <value>Отменено</value>
-  </data>
-  <data name="PluginStoreInstallFailedShort" xml:space="preserve">
-    <value>Не удалось установить</value>
-  </data>
-  <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
-    <value>Файлы плагина не найдены после установки; возможно, плагин не был установлен</value>
-  </data>
-  <data name="PluginStoreUninstalling" xml:space="preserve">
-    <value>Удаление...</value>
-  </data>
-  <data name="PluginStoreUninstallComplete" xml:space="preserve">
-    <value>Удалено</value>
-  </data>
-  <data name="PluginStoreUninstallFailed" xml:space="preserve">
-    <value>Не удалось удалить</value>
-  </data>
-  <data name="PluginStoreServerUnreachable" xml:space="preserve">
-    <value>Не удалось подключиться к серверу магазина плагинов. Проверьте сеть или состояние сервера</value>
-  </data>
-  <data name="PluginStoreServerTimeout" xml:space="preserve">
-    <value>Время ожидания подключения к магазину истекло. Повторите попытку позже</value>
-  </data>
-  <data name="PluginStoreLoadListFailed" xml:space="preserve">
-    <value>Не удалось загрузить список плагинов: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadLuaFailed" xml:space="preserve">
-    <value>Не удалось загрузить скрипт установки: сервер недоступен</value>
-  </data>
-  <data name="PluginStoreDownloadLuaError" xml:space="preserve">
-    <value>Не удалось загрузить скрипт установки: {0}</value>
-  </data>
-  <data name="PluginStoreDownloading" xml:space="preserve">
-    <value>Загрузка {0}%</value>
-  </data>
-  <data name="PluginStoreDownloadFileFailed" xml:space="preserve">
-    <value>Не удалось загрузить файл плагина: сервер недоступен</value>
-  </data>
-  <data name="PluginStoreDownloadFileError" xml:space="preserve">
-    <value>Не удалось загрузить файл плагина: {0}</value>
-  </data>
-  <data name="PluginStoreDownloadCountWan" xml:space="preserve">
-    <value>{0:F1}M</value>
-  </data>
-  <data name="PluginStoreDownloadCountK" xml:space="preserve">
-    <value>{0:F1} тыс.</value>
-  </data>
-  <data name="PluginStoreScriptDownloading" xml:space="preserve">
-    <value>Загрузка скрипта установки...</value>
-  </data>
-  <data name="PluginStoreScriptScanning" xml:space="preserve">
-    <value>Сканирование...</value>
-  </data>
-  <data name="PluginStoreScriptExecuting" xml:space="preserve">
-    <value>Выполнение скрипта установки...</value>
-  </data>
-  <data name="PluginStoreLuaSecurityFailed" xml:space="preserve">
-    <value>Lua-скрипт не прошёл проверку безопасности.</value>
-  </data>
-  <data name="PluginStoreLuaScriptError" xml:space="preserve">
-    <value>Ошибка Lua-скрипта: {0}</value>
-  </data>
-  <data name="PluginStoreLuaScriptFailed" xml:space="preserve">
-    <value>Не удалось выполнить Lua-скрипт: {0}</value>
-  </data>
-  <data name="PluginStoreDialogClose" xml:space="preserve">
-    <value>Закрыть</value>
-  </data>
-  <data name="PluginStoreSecurityEmptyPath" xml:space="preserve">
-    <value>Безопасность: операция {0} получила пустой путь.</value>
-  </data>
-  <data name="PluginStoreSecurityInvalidPath" xml:space="preserve">
-    <value>Безопасность: недопустимый путь ({0}): {1}</value>
-  </data>
-  <data name="PluginStoreSecurityOutsideDir" xml:space="preserve">
-    <value>Безопасность: путь должен находиться внутри каталога плагинов ({0}).</value>
-  </data>
-  <data name="PluginStoreSecurityBannedOp" xml:space="preserve">
-    <value>Скрипт содержит запрещённую операцию ({0}).</value>
-  </data>
-  <data name="PluginStoreSecurityPathTraversalShort" xml:space="preserve">
-    <value>Попытка обхода пути</value>
-  </data>
-  <data name="PluginStoreSecurityScriptTooLarge" xml:space="preserve">
-    <value>Скрипт слишком большой</value>
-  </data>
-  <data name="PluginStoreUpload" xml:space="preserve">
-    <value>Загрузить плагин</value>
-  </data>
-  <data name="PluginStoreUploadTooltip" xml:space="preserve">
-    <value>Отправить свой плагин на GitHub</value>
-  </data>
-  <data name="PluginStoreLuaTestButton" xml:space="preserve">
-    <value>Тест Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestTitle" xml:space="preserve">
-    <value>Тест скрипта установки плагина Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestDescription" xml:space="preserve">
-    <value>Введите скрипт установки плагина Lua ниже и нажмите «Выполнить», чтобы проверить его. Скрипт запускается в изолированной среде, все операции с файлами ограничены каталогом Plugins.</value>
-  </data>
-  <data name="PluginStoreLuaTestInputHint" xml:space="preserve">
-    <value>-- Введите скрипт установки плагина Lua ниже
--- Доступные API: install.download(), install.extract(), install.download_plugin(id) и др.
--- Подробности см. в руководстве разработчика плагинов Lua</value>
-  </data>
-  <data name="PluginStoreLuaTestRun" xml:space="preserve">
-    <value>Выполнить</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityWarning" xml:space="preserve">
-    <value>Предупреждение безопасности</value>
-  </data>
-  <data name="PluginStoreLuaTestSecurityBlocked" xml:space="preserve">
-    <value>Скрипт не прошёл проверку безопасности: {0}
-
-Всё равно выполнить? (Не рекомендуется)</value>
-  </data>
-  <data name="PluginStoreLuaTestExecuting" xml:space="preserve">
-    <value>Выполнение Lua-скрипта...</value>
-  </data>
-  <data name="PluginStoreLuaTestSuccess" xml:space="preserve">
-    <value>Lua-скрипт выполнен успешно</value>
-  </data>
-  <data name="PluginStoreLuaTestFailed" xml:space="preserve">
-    <value>Не удалось выполнить Lua-скрипт</value>
-  </data>
-  <data name="PluginStoreLuaTestLogSaved" xml:space="preserve">
-    <value>Журнал сохранён в:
-{0}</value>
-  </data>
-  <data name="PluginStoreLuaTestOpenLog" xml:space="preserve">
-    <value>Открыть файл журнала</value>
-  </data>
-  <data name="PluginStoreLuaTestClose" xml:space="preserve">
-    <value>Закрыть</value>
-  </data>
-  <data name="PluginStoreCategoryUtility" xml:space="preserve">
-    <value>Утилиты</value>
-  </data>
-  <data name="PluginStoreCategoryGameplay" xml:space="preserve">
-    <value>Геймплей</value>
-  </data>
-  <data name="PluginStoreCategoryVisuals" xml:space="preserve">
-    <value>Визуальные эффекты</value>
   </data>
   <data name="RemoveCloudCredentialTooltip" xml:space="preserve">
     <value>Удалить учётные данные облачной игры</value>
@@ -5399,139 +4849,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="RemoveCloudCredentialConfirmContent" xml:space="preserve">
     <value>Удалить учётные данные облачной игры для этого аккаунта?</value>
   </data>
-  <data name="PluginMirrorAccelerationTitle" xml:space="preserve">
-    <value>Ускорение через зеркала в магазине плагинов</value>
-  </data>
-  <data name="PluginMirrorAccelerationCaption" xml:space="preserve">
-    <value>Ссылки GitHub для плагинов будут загружаться через зеркальные сайты</value>
-  </data>
-  <data name="PluginMirrorAccelerationShort" xml:space="preserve">
-    <value>Зеркала</value>
-  </data>
-  <data name="PluginMirrorWindowTitle" xml:space="preserve">
-    <value>Ускоренная загрузка плагина</value>
-  </data>
-  <data name="PluginMirrorWindowDesc" xml:space="preserve">
-    <value>Выберите маршрут загрузки, чтобы начать ускоренную загрузку</value>
-  </data>
-  <data name="PluginMirrorTesting" xml:space="preserve">
-    <value>Проверка зеркал...</value>
-  </data>
-  <data name="PluginMirrorTestingCount" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
-  <data name="PluginMirrorSelectSourceHint" xml:space="preserve">
-    <value>Выберите маршрут загрузки</value>
-  </data>
-  <data name="PluginMirrorSelectSourceFirst" xml:space="preserve">
-    <value>Сначала выберите узел из списка</value>
-  </data>
-  <data name="PluginMirrorStartDownload" xml:space="preserve">
-    <value>Начать загрузку</value>
-  </data>
-  <data name="PluginMirrorDirectOfficial" xml:space="preserve">
-    <value>Прямой официальный источник</value>
-  </data>
-  <data name="PluginMirrorRetest" xml:space="preserve">
-    <value>Проверить снова</value>
-  </data>
-  <data name="PluginMirrorStopDownload" xml:space="preserve">
-    <value>Остановить</value>
-  </data>
-  <data name="PluginMirrorSwitchSource" xml:space="preserve">
-    <value>Сменить источник</value>
-  </data>
-  <data name="PluginMirrorRetrySwitch" xml:space="preserve">
-    <value>Повторить с другим источником</value>
-  </data>
-  <data name="PluginMirrorCancelInstall" xml:space="preserve">
-    <value>Отменить установку</value>
-  </data>
-  <data name="PluginMirrorDownloading" xml:space="preserve">
-    <value>Загрузка...</value>
-  </data>
-  <data name="PluginMirrorDownloadComplete" xml:space="preserve">
-    <value>Загрузка завершена</value>
-  </data>
-  <data name="PluginMirrorAllFailedTitle" xml:space="preserve">
-    <value>Зеркала недоступны</value>
-  </data>
-  <data name="PluginMirrorAllFailedMessage" xml:space="preserve">
-    <value>Все зеркальные узлы не прошли проверку целостности или истекли по времени.
-
-Можно попробовать прямой официальный источник или отменить установку.</value>
-  </data>
-  <data name="PluginMirrorHashFailedTitle" xml:space="preserve">
-    <value>Ошибка проверки файла</value>
-  </data>
-  <data name="PluginMirrorHashFailedMessage" xml:space="preserve">
-    <value>Файл не прошёл проверку SHA-256; возможно, он был повреждён и удалён.
-
-Повторите с другим узлом или официальным источником.</value>
-  </data>
-  <data name="PluginMirrorStuckTitle" xml:space="preserve">
-    <value>Медленная загрузка</value>
-  </data>
-  <data name="PluginMirrorStuckMessage" xml:space="preserve">
-    <value>Прогресс загрузки долго не меняется, возможно, проблема с сетью.
-
-Остановить загрузку и сменить источник?</value>
-  </data>
-  <data name="PluginMirrorStuckSwitch" xml:space="preserve">
-    <value>Остановить и сменить</value>
-  </data>
-  <data name="PluginMirrorStuckContinue" xml:space="preserve">
-    <value>Продолжить ожидание</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedTitle" xml:space="preserve">
-    <value>Ошибка загрузки</value>
-  </data>
-  <data name="PluginMirrorDownloadFailedMessage" xml:space="preserve">
-    <value>Ошибка загрузки: {0}
-
-Повторите с другим узлом или используйте прямой официальный источник.</value>
-  </data>
-  <data name="PluginMirrorAbortedMessage" xml:space="preserve">
-    <value>Установка плагина прервана</value>
-  </data>
-  <data name="PluginMirrorStatusExcellent" xml:space="preserve">
-    <value>Отлично</value>
-  </data>
-  <data name="PluginMirrorStatusNormal" xml:space="preserve">
-    <value>Нормально</value>
-  </data>
-  <data name="PreviewUpdateTitle" xml:space="preserve">
-    <value>Предварительные обновления</value>
-  </data>
-  <data name="PreviewUpdateCaption" xml:space="preserve">
-    <value>Загрузить предварительную (бета-) версию</value>
-  </data>
-  <data name="UpdateNotification_PreviewTitle" xml:space="preserve">
-    <value>Примечания к предварительной версии</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementTitle" xml:space="preserve">
-    <value>Объявления о предварительных версиях</value>
-  </data>
-  <data name="PreviewUpdateAnnouncementCaption" xml:space="preserve">
-    <value>При включении автоматически открывается окно с объявлением об обновлении при обнаружении новой предварительной сборки.</value>
-  </data>
-  <data name="SuppressAnnouncementInGameTitle" xml:space="preserve">
-    <value>Приостанавливать объявления лаунчера во время игры</value>
-  </data>
-  <data name="SuppressAnnouncementInGameCaption" xml:space="preserve">
-    <value>Если включено, объявления лаунчера не будут автоматически появляться во время игры. Они снова появятся после выхода из игры или перезапуска лаунчера.</value>
-  </data>
-  <data name="UpdateNotification_PreviewBanner" xml:space="preserve">
-    <value>Это предварительная версия (Pre-release), она может быть нестабильной. Обновляйтесь с осторожностью.</value>
-  </data>
   <data name="PreviewVersionBadgeFormat" xml:space="preserve">
     <value>v{0} Предрелиз</value>
-  </data>
-  <data name="RollbackToStableTitle" xml:space="preserve">
-    <value>Откат к стабильной версии</value>
-  </data>
-  <data name="RollbackToStableCaption" xml:space="preserve">
-    <value>Доступно только в предварительных сборках. Загружает и устанавливает последний стабильный выпуск, заменяя текущую предварительную версию.</value>
   </data>
   <data name="DevVersionBadgeFormat" xml:space="preserve">
     <value>v{0} Dev-сборка</value>
@@ -5626,83 +4945,17 @@ UIGF v4.x/3.0/2.x</value>
   <data name="BrowseOfficialBgCaption" xml:space="preserve">
     <value>Просматривайте все официальные фоны игры, смотрите предпросмотр и сохраняйте их локально; статичные изображения можно сразу сделать фоном лаунчера.</value>
   </data>
-  <data name="LightweightMode_StandardTooltip" xml:space="preserve">
-    <value>Стандартный режим (основной плагин)</value>
-  </data>
-  <data name="LightweightMode_LiteTooltip" xml:space="preserve">
-    <value>Облегчённый режим (YuanShen-UnlockerLite)</value>
-  </data>
   <data name="LightweightMode_PluginComboLabel" xml:space="preserve">
     <value>YuanShen-UnlockerLite (облегчённый плагин)</value>
   </data>
   <data name="LightweightMode_LiteEnabledLabel" xml:space="preserve">
     <value>Облегчённый плагин включён</value>
   </data>
-  <data name="LightweightMode_ReinstallBtn" xml:space="preserve">
-    <value>Переустановить облегчённый плагин</value>
-  </data>
-  <data name="LightweightMode_EnterTitle" xml:space="preserve">
-    <value>Переключиться в облегчённый режим</value>
-  </data>
-  <data name="LightweightMode_EnterContent" xml:space="preserve">
-    <value>Основной плагин будет отключён, будет загружен и установлен новейший YuanShen-UnlockerLite, а на этой странице отобразятся параметры облегчённого плагина.</value>
-  </data>
-  <data name="LightweightMode_EnterConfirm" xml:space="preserve">
-    <value>Переключиться</value>
-  </data>
-  <data name="LightweightMode_ExitTitle" xml:space="preserve">
-    <value>Вернуться в стандартный режим</value>
-  </data>
-  <data name="LightweightMode_ExitContent" xml:space="preserve">
-    <value>Облегчённый плагин будет удалён, а основной плагин — снова включён.</value>
-  </data>
-  <data name="LightweightMode_ExitConfirm" xml:space="preserve">
-    <value>Переключиться</value>
-  </data>
-  <data name="LightweightMode_EnterSuccess" xml:space="preserve">
-    <value>Выполнено переключение в облегчённый режим</value>
-  </data>
-  <data name="LightweightMode_ExitSuccess" xml:space="preserve">
-    <value>Выполнено переключение обратно в стандартный режим</value>
-  </data>
-  <data name="LightweightMode_ExitSuccessNoMain" xml:space="preserve">
-    <value>Выполнено переключение обратно в стандартный режим, но основной плагин не найден. Сначала загрузите его.</value>
-  </data>
-  <data name="LightweightMode_InstallTitle" xml:space="preserve">
-    <value>Установка облегчённого плагина</value>
-  </data>
-  <data name="LightweightMode_ReinstallTitle" xml:space="preserve">
-    <value>Переустановка облегчённого плагина</value>
-  </data>
-  <data name="LightweightMode_StatusResolving" xml:space="preserve">
-    <value>Получение последней версии...</value>
-  </data>
-  <data name="LightweightMode_StatusDownloading" xml:space="preserve">
-    <value>Загрузка...</value>
-  </data>
-  <data name="LightweightMode_StatusInstalling" xml:space="preserve">
-    <value>Установка...</value>
-  </data>
-  <data name="LightweightMode_DownloadFailed" xml:space="preserve">
-    <value>Не удалось загрузить облегчённый плагин: {0}</value>
-  </data>
-  <data name="LightweightMode_InvalidPackage" xml:space="preserve">
-    <value>Некорректное содержимое пакета: файл YuanShen-UnlockerLite.dll не найден.</value>
-  </data>
-  <data name="LightweightMode_InstallFailed" xml:space="preserve">
-    <value>Не удалось установить облегчённый плагин: {0} Проверьте сетевое подключение и повторите попытку.</value>
-  </data>
-  <data name="LightweightMode_ReinstallSuccess" xml:space="preserve">
-    <value>Облегчённый плагин переустановлен.</value>
-  </data>
   <data name="LightweightMode_BlockMainInstall" xml:space="preserve">
     <value>Установка или включение основного плагина отключены в облегчённом режиме. Чтобы восстановить их, переключитесь обратно в стандартный режим.</value>
   </data>
   <data name="LightweightMode_BlockLiteInstall" xml:space="preserve">
     <value>Облегчённый плагин можно установить или включить только в облегчённом режиме.</value>
-  </data>
-  <data name="LightweightMode_LiteDisabledOverlay" xml:space="preserve">
-    <value>Облегчённый плагин отключён или не установлен. Переустановите его через меню функций.</value>
   </data>
   <data name="LightweightMode_LiteNotInstalled" xml:space="preserve">
     <value>YuanShen-UnlockerLite не установлен</value>
@@ -5711,7 +4964,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>Облегчённый плагин отсутствует</value>
   </data>
   <data name="LightweightMode_LiteMissing_Content" xml:space="preserve">
-    <value>Файл DLL облегчённого плагина не найден. Возможно, он не установлен, был случайно удалён или заблокирован антивирусом. Переустановите его через меню функций.</value>
+    <value>Облегчённый плагин отключён или установлен не полностью. Проверьте менеджер плагинов или вернитесь в стандартный режим.</value>
   </data>
   <data name="Constraint_BlockedTitle" xml:space="preserve">
     <value>Действие ограничено</value>
@@ -5720,7 +4973,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>В текущем состоянии невозможно включить основной плагин. Используйте облегчённый режим.</value>
   </data>
   <data name="Constraint_AutoApplied" xml:space="preserve">
-    <value>В соответствии с политикой сервера основной плагин был автоматически отключён и включён облегчённый режим.</value>
+    <value>Облегчённый режим включён согласно локальным настройкам.</value>
   </data>
   <data name="Settings_IgnoreConstraint_Title" xml:space="preserve">
     <value>Игнорировать ограничения использования</value>
@@ -5729,7 +4982,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>Отключение этого ограничения влияет на политику ограничений использования при обновлении программы. Действуйте осторожно.</value>
   </data>
   <data name="Constraint_ModeSwitchExplanation" xml:space="preserve">
-    <value>Зачем мы это делаем: при обновлении игры старый основной плагин может сталкиваться с различными непредвиденными сбоями и даже угрозами безопасности. Облегчённый плагин работает на всех версиях игры, поэтому во время обновления игры мы временно переключаем вас в облегчённый режим для сохранения базовых функций и автоматически вернём обратно, когда основной плагин будет адаптирован.</value>
+    <value>После обновления игры основной плагин может потребовать обновления. Проверьте совместимость облегчённого плагина. Когда основной плагин станет совместимым, вернитесь в стандартный режим.</value>
   </data>
   <data name="PinSettingTooltip" xml:space="preserve">
     <value>Закрепить этот элемент вверху</value>
@@ -5779,82 +5032,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Игнорировать</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Получить плагины</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Список</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Сетка</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Скачать / обновить плагин</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Своя ссылка на плагин</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Введите прямую ссылку для скачивания</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Примечание: в игре уже есть встроенное горячее переключение геймпада.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Выберите пакет плагина для загрузки и установки:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>По умолчанию используется прокси; при сбое лаунчер автоматически переключится на прямое подключение к GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Скачать и установить</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Некорректный ввод</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Введите корректную ссылку для загрузки плагина.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Получение {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Подключение...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Сбой подключения, пробуем резервный маршрут...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Ошибка загрузки (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>резервному маршруту</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>основному маршруту</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Загрузка по {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Распаковка...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Установка...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Ошибка загрузки / установки</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Автоматическая загрузка не удалась: {0}
-
-Нажмите кнопку ниже, чтобы открыть браузер и скачать вручную.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Скачать вручную</value>
-  </data>
-  <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
-    <value>Защитное ПО может заблокировать инжект этой программы. Если программа перестала работать или плагины исчезают, отключите центр безопасности!</value>
   </data>
   <data name="PluginPage_RenameFolderTitle" xml:space="preserve">
     <value>Переименовать папку плагина</value>
@@ -5972,45 +5154,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="DailyNote_NoIdentityService" xml:space="preserve">
     <value>Служба идентификации аккаунта недоступна, поэтому прочитать данные заметок невозможно.</value>
-  </data>
-  <data name="PluginStoreAccessDenied" xml:space="preserve">
-    <value>Доступ запрещён.</value>
-  </data>
-  <data name="PluginStoreCancelling" xml:space="preserve">
-    <value>Отмена...</value>
-  </data>
-  <data name="PluginStoreCaptchaCancelled" xml:space="preserve">
-    <value>Проверка капчи отменена.</value>
-  </data>
-  <data name="PluginStoreCaptchaFailed" xml:space="preserve">
-    <value>Проверка капчи не пройдена.</value>
-  </data>
-  <data name="PluginStoreCaptchaRequired" xml:space="preserve">
-    <value>Требуется пройти проверку капчи.</value>
-  </data>
-  <data name="PluginStoreCaptchaRetryExhausted" xml:space="preserve">
-    <value>Превышен лимит попыток проверки капчи. Повторите попытку позже.</value>
-  </data>
-  <data name="PluginStoreExtracting" xml:space="preserve">
-    <value>Распаковка...</value>
-  </data>
-  <data name="PluginStoreHttpError" xml:space="preserve">
-    <value>Ошибка запроса (HTTP {0}): {1}</value>
-  </data>
-  <data name="PluginStorePrivateAccessCancelled" xml:space="preserve">
-    <value>Проверка доступа к приватному плагину отменена.</value>
-  </data>
-  <data name="PluginStorePrivateAccessDenied" xml:space="preserve">
-    <value>Доступ к приватному плагину отклонён.</value>
-  </data>
-  <data name="PluginStorePrivateAccessRequired" xml:space="preserve">
-    <value>Требуется авторизация доступа к приватному плагину.</value>
-  </data>
-  <data name="PluginStoreRetrying" xml:space="preserve">
-    <value>Повторная попытка...</value>
-  </data>
-  <data name="PluginStoreWritingConfig" xml:space="preserve">
-    <value>Запись конфигурации...</value>
   </data>
   <data name="EnableCaptchaNotice" xml:space="preserve">
     <value>Показывать пояснение в окне капчи</value>
@@ -6166,169 +5309,10 @@ UIGF v4.x/3.0/2.x</value>
     <value>Профили и база данных</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
-    <value>Статус сервисов</value>
+    <value>Локальное состояние</value>
   </data>
-  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
-    <value>Статус сервисов</value>
-  </data>
-  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
-    <value>Доступность</value>
-  </data>
-  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
-    <value>Доступность всех сервисов</value>
-  </data>
-  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+  <data name="LocalStatus_OpenButton" xml:space="preserve">
     <value>Открыть</value>
-  </data>
-  <data name="ServiceStatus_AllOperational" xml:space="preserve">
-    <value>Все системы работают</value>
-  </data>
-  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
-    <value>Некоторые сервисы испытывают проблемы</value>
-  </data>
-  <data name="ServiceStatus_Operational" xml:space="preserve">
-    <value>Работает</value>
-  </data>
-  <data name="ServiceStatus_Degraded" xml:space="preserve">
-    <value>Снижена доступность</value>
-  </data>
-  <data name="ServiceStatus_Outage" xml:space="preserve">
-    <value>Сбой</value>
-  </data>
-  <data name="ServiceStatus_Paused" xml:space="preserve">
-    <value>На паузе</value>
-  </data>
-  <data name="ServiceStatus_Unknown" xml:space="preserve">
-    <value>Неизвестно</value>
-  </data>
-  <data name="ServiceStatus_Uptime90" xml:space="preserve">
-    <value>Доступность за 90 дней</value>
-  </data>
-  <data name="ServiceStatus_Updated" xml:space="preserve">
-    <value>Обновлено в {0}</value>
-  </data>
-  <data name="ServiceStatus_Refresh" xml:space="preserve">
-    <value>Обновить</value>
-  </data>
-  <data name="ServiceStatus_LoadMore" xml:space="preserve">
-    <value>Загрузить ещё</value>
-  </data>
-  <data name="ServiceStatus_Loading" xml:space="preserve">
-    <value>Загрузка статуса сервисов</value>
-  </data>
-  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
-    <value>Не удалось загрузить статус сервисов</value>
-  </data>
-  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
-    <value>Повторите попытку позже.</value>
-  </data>
-  <data name="ServiceStatus_Retry" xml:space="preserve">
-    <value>Повторить</value>
-  </data>
-  <data name="ServiceStatus_Services" xml:space="preserve">
-    <value>Сервисы</value>
-  </data>
-  <data name="ServiceStatus_Last90Days" xml:space="preserve">
-    <value>Последние 90 дней</value>
-  </data>
-  <data name="ServiceStatus_Days90Short" xml:space="preserve">
-    <value>90 дней</value>
-  </data>
-  <data name="ServiceStatus_LastIncident" xml:space="preserve">
-    <value>Последний сбой {0}</value>
-  </data>
-  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
-    <value>Сбоев за 90 дней нет</value>
-  </data>
-  <data name="ServiceStatus_CountFormat" xml:space="preserve">
-    <value>Сервисов: {0}</value>
-  </data>
-  <data name="ServiceStatus_CountOperational" xml:space="preserve">
-    <value>Работают {0}</value>
-  </data>
-  <data name="ServiceStatus_CountOutage" xml:space="preserve">
-    <value>Сбои {0}</value>
-  </data>
-  <data name="ServiceStatus_CountPaused" xml:space="preserve">
-    <value>На паузе {0}</value>
-  </data>
-  <data name="ServiceStatus_NoData" xml:space="preserve">
-    <value>Нет данных</value>
-  </data>
-  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
-    <value>Подробнее</value>
-  </data>
-  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
-    <value>Назад к статусу сервисов</value>
-  </data>
-  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
-    <value>Не удалось загрузить сведения о сервисе</value>
-  </data>
-  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
-    <value>Повторите попытку позже.</value>
-  </data>
-  <data name="ServiceDetail_Loading" xml:space="preserve">
-    <value>Загрузка сведений о сервисе</value>
-  </data>
-  <data name="ServiceDetail_Uptime" xml:space="preserve">
-    <value>Доступность</value>
-  </data>
-  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
-    <value>Общая доступность</value>
-  </data>
-  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
-    <value>Последние 24 часа</value>
-  </data>
-  <data name="ServiceDetail_Last7Days" xml:space="preserve">
-    <value>Последние 7 дней</value>
-  </data>
-  <data name="ServiceDetail_Last30Days" xml:space="preserve">
-    <value>Последние 30 дней</value>
-  </data>
-  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
-    <value>Время отклика</value>
-  </data>
-  <data name="ServiceDetail_Last2Days" xml:space="preserve">
-    <value>Последние 2 дня</value>
-  </data>
-  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
-    <value>Среднее время отклика</value>
-  </data>
-  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
-    <value>Максимальное время отклика</value>
-  </data>
-  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
-    <value>Минимальное время отклика</value>
-  </data>
-  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
-    <value>Проверок</value>
-  </data>
-  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
-    <value>Последние события</value>
-  </data>
-  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
-    <value>Показать больше</value>
-  </data>
-  <data name="ServiceDetail_NoEvents" xml:space="preserve">
-    <value>Нет недавних событий</value>
-  </data>
-  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
-    <value>Нет данных о времени отклика</value>
-  </data>
-  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
-    <value>Длительность: {0} с</value>
-  </data>
-  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
-    <value>Длительность: {0} мин</value>
-  </data>
-  <data name="ServiceDetail_DurationHours" xml:space="preserve">
-    <value>Длительность: {0} ч</value>
-  </data>
-  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
-    <value>Длительность: {0} ч {1} мин</value>
-  </data>
-  <data name="ServiceDetail_DurationDays" xml:space="preserve">
-    <value>Длительность: {0} д {1} ч</value>
   </data>
   <data name="Restart_FailedTitle" xml:space="preserve">
     <value>Не удалось перезапустить</value>
@@ -7427,9 +6411,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Common_Disabled" xml:space="preserve">
     <value>Отключено</value>
   </data>
-  <data name="PluginStore_AccessKey" xml:space="preserve">
-    <value>Ключ доступа</value>
-  </data>
   <data name="Account_LoggedInNoRole" xml:space="preserve">
     <value>Вход выполнен (персонаж не привязан)</value>
   </data>
@@ -7462,9 +6443,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Help_InitFailed" xml:space="preserve">
     <value>Ошибка инициализации</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
-    <value>Не удалось установить приватный плагин: {0}</value>
   </data>
   <data name="Account_LoggedIn" xml:space="preserve">
     <value>Вход в аккаунт выполнен</value>
@@ -7536,9 +6514,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Common_UnknownSize" xml:space="preserve">
     <value>Неизвестный размер</value>
   </data>
-  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
-    <value>Пожалуйста, введите ID приватного плагина и ключ доступа:</value>
-  </data>
   <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
     <value>CaptureApp.exe не найден</value>
   </data>
@@ -7577,17 +6552,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
     <value>Из расчёта 160 Камней Истока за молитву</value>
   </data>
-  <data name="Help_DocDownloadException_Format" xml:space="preserve">
-    <value>Ошибка загрузки документа: {0}</value>
-  </data>
   <data name="Gacha_Bucket_Pity" xml:space="preserve">
     <value>Зона гаранта</value>
   </data>
   <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
     <value>Текущий макс. гарант</value>
-  </data>
-  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
-    <value>Установка приватного плагина: {0}</value>
   </data>
   <data name="Account_DataReadFailed" xml:space="preserve">
     <value>Не удалось прочитать данные аккаунта</value>
@@ -7597,11 +6566,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
     <value>Молитва события персонажа</value>
-  </data>
-  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
-    <value>Для плагина «{0}» требуется версия лаунчера ≥ {1}, текущая версия {2}
-
-Пожалуйста, обновите лаунчер перед установкой этого плагина.</value>
   </data>
   <data name="Common_Error_Format" xml:space="preserve">
     <value>Ошибка: {0}</value>
@@ -7689,9 +6653,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
     <value>Аккаунт_{0}_{1}</value>
   </data>
-  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
-    <value>Принудительно выполнить (не рекомендуется)</value>
-  </data>
   <data name="Gacha_CapturingReadingData" xml:space="preserve">
     <value>Программа захвата считывает данные...</value>
   </data>
@@ -7700,9 +6661,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>Текущий авторизованный аккаунт</value>
-  </data>
-  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
-    <value>Капча</value>
   </data>
   <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
     <value>Молитва новичка</value>
@@ -7718,9 +6676,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Main_GenshinCheckinDone" xml:space="preserve">
     <value>Ежедневная отметка Genshin Impact выполнена</value>
-  </data>
-  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
-    <value>Ошибка теста скрипта Lua: {0}</value>
   </data>
   <data name="Main_LiveWallpaper" xml:space="preserve">
     <value>Живые обои</value>
@@ -7744,12 +6699,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
     <value>5★ получено</value>
   </data>
-  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
-    <value>Не удалось записать журнал: {0}</value>
-  </data>
-  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
-    <value>Версия устарела</value>
-  </data>
   <data name="AutoClicker_MissingAdminError" xml:space="preserve">
     <value>Ошибка: отсутствуют права администратора, невозможно запустить автокликер</value>
   </data>
@@ -7761,9 +6710,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
     <value>По умолчанию (не указано)</value>
-  </data>
-  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
-    <value>Проверка безопасности Lua не пройдена: {0}.</value>
   </data>
   <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
     <value>FuFuPlugin не установлен</value>
@@ -7783,9 +6729,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
     <value>Укажите горячую клавишу остановки</value>
   </data>
-  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
-    <value>Непредвиденная ошибка: {0}</value>
-  </data>
   <data name="Account_RefreshingCookie" xml:space="preserve">
     <value>Обновление Cookie...</value>
   </data>
@@ -7804,9 +6747,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_StartCapture" xml:space="preserve">
     <value>Начать захват</value>
   </data>
-  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
-    <value>Приватный плагин</value>
-  </data>
   <data name="Account_NoAccount" xml:space="preserve">
     <value>Нет аккаунтов</value>
   </data>
@@ -7821,9 +6761,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Account_DeleteFailed_Format" xml:space="preserve">
     <value>Не удалось удалить: {0}</value>
-  </data>
-  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
-    <value>Время выполнения скрипта истекло (&gt;5 сек)</value>
   </data>
   <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
     <value>Ошибка применения: {0}</value>
@@ -8017,23 +6954,14 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Common_DeleteFailed" xml:space="preserve">
     <value>Ошибка удаления</value>
   </data>
-  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
-    <value>Не удалось получить документ (HTTP {0})</value>
-  </data>
   <data name="AdditionalProgram_PathApplied" xml:space="preserve">
     <value>Путь применен</value>
   </data>
-  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
-    <value>Плагин «{0}» (ID: {1}) приватный. Введите ключ доступа для продолжения установки:</value>
-  </data>
-  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
-    <value>Не удалось загрузить дерево каталогов: {0}</value>
+  <data name="Help_LocalReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать локальную справку. Повторите попытку. Если проблема сохранится, восстановите файлы с помощью полного установщика.</value>
   </data>
   <data name="Common_OpenFailed_Format" xml:space="preserve">
     <value>Не удалось открыть: {0}</value>
-  </data>
-  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
-    <value>Тест скрипта Lua успешно пройден</value>
   </data>
   <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
     <value>Не удалось переключить состояние: {0}</value>
@@ -8062,9 +6990,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
     <value>Получение метаданных баннеров...</value>
   </data>
-  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
-    <value>Ошибка выполнения Lua: {0}</value>
-  </data>
   <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
     <value>Не удалось удалить пресет</value>
   </data>
@@ -8073,9 +6998,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
     <value>Версия UIGF не распознана, проверьте формат файла</value>
-  </data>
-  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
-    <value>Проверка приватного плагина...</value>
   </data>
   <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
     <value>Нет записей 5★</value>
@@ -8088,9 +7010,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
     <value>Стандартная молитва</value>
-  </data>
-  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
-    <value>Установить приватный плагин</value>
   </data>
   <data name="Gacha_Rarity_5Star" xml:space="preserve">
     <value>5★</value>
@@ -8112,9 +7031,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
     <value>Захват остановлен вручную</value>
-  </data>
-  <data name="PluginStore_CaptchaDone" xml:space="preserve">
-    <value>Проверка пройдена</value>
   </data>
   <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
     <value>Хеш плагина в пресете не совпадает с текущим; возможно, он от другой версии</value>
@@ -8175,12 +7091,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Help_SelectTopicHint" xml:space="preserve">
     <value>Выберите элемент из меню для просмотра подробностей</value>
-  </data>
-  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
-    <value>Нарушение политики безопасности: {0}</value>
-  </data>
-  <data name="PluginStore_PluginId" xml:space="preserve">
-    <value>ID плагина</value>
   </data>
   <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
     <value>Закрыть лаунчер</value>
@@ -8322,9 +7232,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Plugin_RenameFailedExists" xml:space="preserve">
     <value>Ошибка переименования: имя папки уже существует</value>
-  </data>
-  <data name="PluginStore_DownloadVerification" xml:space="preserve">
-    <value>Проверка загрузки</value>
   </data>
   <data name="Plugin_RenameFailed_Format" xml:space="preserve">
     <value>Ошибка переименования: {0}</value>
@@ -8733,10 +7640,10 @@ UIGF v4.x/3.0/2.x</value>
     <value>Показывает конец файла CrashLog.txt.</value>
   </data>
   <data name="McpTool_CheckUpdate" xml:space="preserve">
-    <value>Проверить обновления</value>
+    <value>Сверить локальную версию</value>
   </data>
   <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
-    <value>Только запрашивает сервер; программа обновления не запускается.</value>
+    <value>Сверить версию с данными из комплекта без проверки в интернете.</value>
   </data>
   <data name="Mcp_AccessSection" xml:space="preserve">
     <value>Контроль доступа</value>
@@ -10777,15 +9684,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>Автоматически подбирать цвет темы из фонового изображения.</value>
   </data>
-  <data name="Fps_Repair_Cancelled" xml:space="preserve">
-    <value>Восстановление плагина FPS отменено.</value>
-  </data>
-  <data name="Fps_Repair_Fetching" xml:space="preserve">
-    <value>Загрузка плагина FPS из магазина плагинов...</value>
-  </data>
-  <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
-    <value>Плагин FPS не найден в магазине плагинов. Повторите попытку позже</value>
-  </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>Проверка кэшированных фрагментов...</value>
   </data>
@@ -10797,27 +9695,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="GameUpdate_RepairFailed" xml:space="preserve">
     <value>После восстановления {0} файл(-ов) всё ещё не прошли проверку. Версия игры не изменена, загруженные данные сохранены для повторной попытки.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordTitle" xml:space="preserve">
-    <value>Пароль архива</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPlaceholder" xml:space="preserve">
-    <value>Введите пароль архива</value>
-  </data>
-  <data name="PluginStoreArchivePasswordPrompt" xml:space="preserve">
-    <value>Для распаковки «{0}» требуется пароль.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordRetry" xml:space="preserve">
-    <value>Неверный пароль для «{0}», либо архив повреждён. Введите пароль ещё раз и повторите распаковку.</value>
-  </data>
-  <data name="PluginStoreArchivePasswordExtract" xml:space="preserve">
-    <value>Распаковать</value>
-  </data>
-  <data name="PluginStoreArchivePasswordCancel" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
-  <data name="PluginStoreArchivePasswordUnavailable" xml:space="preserve">
-    <value>Архив защищён паролем, но не удалось открыть окно ввода пароля.</value>
   </data>
   <data name="NavCycleChallenge" xml:space="preserve">
     <value>Периодические испытания</value>
@@ -11184,12 +10061,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Checkin_MoveFailedMessage" xml:space="preserve">
     <value>Не удалось сохранить новый порядок отметок. Восстановлен прежний порядок.</value>
-  </data>
-  <data name="PluginInstallWindowTitle" xml:space="preserve">
-    <value>Установка плагина</value>
-  </data>
-  <data name="PluginInstallWindowUninstallTitle" xml:space="preserve">
-    <value>Удаление плагина</value>
   </data>
   <data name="MiyousheShop_Title" xml:space="preserve">
     <value>Центр обмена</value>
@@ -11871,12 +10742,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Agreement_WelcomeTitle" xml:space="preserve">
     <value>Добро пожаловать в FufuLauncher</value>
   </data>
-  <data name="App_UpdateNoticeTitle_Format" xml:space="preserve">
-    <value>Заметки об обновлении — v{0}</value>
-  </data>
-  <data name="App_UpdatePreviewNoticeTitle_Format" xml:space="preserve">
-    <value>Заметки к предварительной версии — v{0}</value>
-  </data>
   <data name="AuthTicket_ApiError_Format" xml:space="preserve">
     <value>Ошибка API: [{0}] {1}</value>
   </data>
@@ -11945,18 +10810,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Common_Warning" xml:space="preserve">
     <value>Предупреждение</value>
-  </data>
-  <data name="CommunityPage_AccountNickname_Format" xml:space="preserve">
-    <value>Никнейм аккаунта: {0}</value>
-  </data>
-  <data name="CommunityPage_WelcomeDesc" xml:space="preserve">
-    <value>Этот форум создан совместно CodeCubist и Vanilla и размещён на платформе FufuLauncher.
-
-В отличие от QQ-каналов или Miyoushe, он не призван заменить их — его цель в том, чтобы игрокам было проще делиться контентом и быстрее получать ответы. Здесь можно публиковать материалы по играм, задавать вопросы о лаунчере или делиться повседневной жизнью, соблюдая правила сообщества.
-
-Мы также публикуем здесь уведомления об обновлениях программы, а вы можете напрямую общаться с разработчиками.
-
-Сейчас сайт работает в тестовом режиме; если он покажет себя хорошо, мы планируем переработать его и запустить официально.</value>
   </data>
   <data name="ControlPanel_SecurityTipTitle" xml:space="preserve">
     <value>Совет по безопасности</value>
@@ -12635,26 +11488,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Passport_ParseResponseFailedDetail_Format" xml:space="preserve">
     <value>Не удалось разобрать ответ: {0}</value>
   </data>
-  <data name="Plugin_Download_HttpFailed_Format" xml:space="preserve">
-    <value>Ошибка загрузки (HTTP {0})</value>
-  </data>
-  <data name="Plugin_Download_MainLineFailed" xml:space="preserve">
-    <value>Сбой загрузки по основному маршруту</value>
-  </data>
-  <data name="PluginInstaller_ExecutingScript" xml:space="preserve">
-    <value>Выполнение скрипта...</value>
-  </data>
-  <data name="PluginInstaller_ScriptCompleted" xml:space="preserve">
-    <value>Выполнение завершено</value>
-  </data>
-  <data name="PluginInstaller_ScriptFailed" xml:space="preserve">
-    <value>Ошибка выполнения</value>
-  </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Не удалось открыть изображение инструкции: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} успешно установлен!</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>Можно закрепить не более 5 пресетов</value>
@@ -12667,12 +11502,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Screenshot_SourceLauncher" xml:space="preserve">
     <value>Скриншоты лаунчера</value>
-  </data>
-  <data name="ServiceOverview_Loading" xml:space="preserve">
-    <value>Загрузка состояния сервисов...</value>
-  </data>
-  <data name="ServiceOverview_Title" xml:space="preserve">
-    <value>Обзор состояния сервисов</value>
   </data>
   <data name="Settings_CloudCheckinNoteDesc" xml:space="preserve">
     <value>Для отметки в облачной игре требуются учётные данные облачной игры для этого аккаунта; иначе она будет пропущена.</value>
@@ -12688,12 +11517,6 @@ UIGF v4.x/3.0/2.x</value>
 
 Перейти на страницу проекта?</value>
   </data>
-  <data name="Settings_ServiceOverview" xml:space="preserve">
-    <value>Обзор состояния сервисов</value>
-  </data>
-  <data name="Settings_ServiceOverviewDesc" xml:space="preserve">
-    <value>Просмотр рабочего состояния всех сервисов на status.fu1.fun</value>
-  </data>
   <data name="StarPrompt_Title" xml:space="preserve">
     <value>Поддержать FocalorsLauncher</value>
   </data>
@@ -12706,17 +11529,14 @@ UIGF v4.x/3.0/2.x</value>
   <data name="UpdateService_CancelledOrTimeout" xml:space="preserve">
     <value>Проверка обновлений отменена или превышено время ожидания.</value>
   </data>
-  <data name="UpdateService_CheckFailed_Format" xml:space="preserve">
-    <value>Не удалось проверить обновления: {0}</value>
+  <data name="UpdateService_LocalManifestNewer" xml:space="preserve">
+    <value>В локальном манифесте указана более новая версия.</value>
   </data>
-  <data name="UpdateService_NewVersionFound" xml:space="preserve">
-    <value>Доступна новая версия лаунчера.</value>
+  <data name="UpdateService_LocalManifestMissing" xml:space="preserve">
+    <value>Не удалось прочитать локальную версию. Проверьте файлы установки.</value>
   </data>
-  <data name="UpdateService_Unreachable" xml:space="preserve">
-    <value>Сервер обновлений сейчас недоступен; проверка обновлений пропущена.</value>
-  </data>
-  <data name="UpdateService_UpToDate" xml:space="preserve">
-    <value>У вас установлена последняя версия FufuLauncher.</value>
+  <data name="UpdateService_LocalManifestChecked" xml:space="preserve">
+    <value>Локальная версия проверена. Поиск обновлений в сети не выполнялся.</value>
   </data>
   <data name="Yae_ErrConfigNotFound_Format" xml:space="preserve">
     <value>Конфигурация Yae для этой версии игры не найдена (хэш 0x{0:X8}). Обновите игру или дождитесь обновления метаданных.</value>

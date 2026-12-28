@@ -33,6 +33,8 @@ UninstallDisplayIcon={app}\FufuLauncher.exe
 UninstallDisplayName={#AppTitle}
 CreateUninstallRegKey=not IsValidationMode
 Uninstallable=yes
+; UpgradeGuard requests a normal shutdown of this installation only, with consent.
+; Never auto-close unrelated programs (including a running game) in silent mode.
 CloseApplications=no
 RestartApplications=no
 Compression=lzma2/normal
@@ -46,6 +48,7 @@ InfoBeforeFile=InstallerReadme.txt
 Name: "zhcn"; MessagesFile: "ChineseSimplified.isl"
 
 [Files]
+Source: "{#WorkDir}\replace-targets.txt"; Flags: dontcopy noencryption
 #include WorkDir + "\payload-files.iss"
 Source: "{#PrereqDir}\windowsdesktop-runtime-win-x64.exe"; Flags: dontcopy noencryption
 Source: "{#PrereqDir}\vc_redist.x64.exe"; Flags: dontcopy noencryption
@@ -56,6 +59,15 @@ Source: "{#PrereqDir}\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dont
 Type: files; Name: "{app}\Views\Pages\PluginStorePage.xbf"
 Type: files; Name: "{app}\Views\Windows\PluginInstallWindow.xbf"
 Type: files; Name: "{app}\Views\Windows\DeviceInfoWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\CommunityWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\PluginMirrorDownloadWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\ServiceOverviewWebWindow.xbf"
+Type: files; Name: "{app}\MoonSharp.Interpreter.dll"
+Type: files; Name: "{app}\Controls\ServiceResponseTimeGraph.xbf"
+Type: files; Name: "{app}\Controls\ServiceUptimeGraph.xbf"
+Type: files; Name: "{app}\Views\Windows\ServiceMonitorDetailWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\ServiceStatusWindow.xbf"
+Type: files; Name: "{app}\Views\Windows\UpdateNotificationWindow.xbf"
 Type: files; Name: "{app}\Assets\Trust\ModsIntermediateCA.cer"
 Type: files; Name: "{app}\Assets\Trust\ModsManifestSigner.cer"
 Type: files; Name: "{app}\Assets\Trust\ModsRootCA.cer"
@@ -85,9 +97,14 @@ begin
   Result := MainPluginWasDisabled;
 end;
 
-#ifdef WithPlugins
+#include "UpgradeGuard.iss"
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
+  { Recheck after prerequisite installers, before InstallDelete or any file copy. }
+  if CurStep = ssInstall then
+    if CheckUpgradeReady <> '' then Abort;
+#ifdef WithPlugins
   if CurStep = ssPostInstall then
   begin
     { Only retire older copies after installing the signed replacement successfully. }
@@ -95,8 +112,8 @@ begin
     if not MainPluginWasDisabled then
       DeleteFile(ExpandConstant(MainPluginBase + '.dll.disabled'));
   end;
-end;
 #endif
+end;
 
 function IsValidationMode: Boolean;
 begin
@@ -152,11 +169,8 @@ end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
-  Result := '';
-#ifdef WithPlugins
-  MainPluginWasDisabled := not FileExists(ExpandConstant(MainPluginBase + '.dll')) and
-    (FileExists(ExpandConstant(MainPluginBase + '.dll.disabled')) or FileExists(ExpandConstant(MainPluginBase + '.disabled')));
-#endif
+  Result := CheckUpgradeReady;
+  if Result <> '' then Exit;
   Log('Prerequisites: DotNet8=' + IntToStr(Ord(HasDotNet8)) + '; VC=' + IntToStr(Ord(HasVC)) + '; WebView2=' + IntToStr(Ord(HasWebView2)));
   if not HasDotNet8 then
     Result := InstallPrerequisite('windowsdesktop-runtime-win-x64.exe', '/install /quiet /norestart', '.NET 8 桌面运行时', True);
