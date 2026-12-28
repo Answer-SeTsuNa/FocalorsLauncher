@@ -42,23 +42,18 @@ internal static class McpToolCatalog
             "Change one existing option value of a plugin configuration. Only options that already exist in the config file can be modified; raw file editing and adding new sections are not supported. The launcher rewrites only the value line, keeping the rest of the file untouched.",
             """{"type":"object","properties":{"plugin":{"type":"string","description":"Plugin folder name, display name or dll file name."},"section":{"type":"string","description":"Existing section name as reported by get_plugin_config."},"value":{"type":["string","boolean","number"],"description":"New value. Booleans, integers, numbers or text, depending on the option type."}},"required":["plugin","section","value"],"additionalProperties":false}"""),
 
-        new("search_plugin_store", McpToolCategories.Plugins, "McpTool_SearchPluginStore",
-            "McpTool_SearchPluginStoreCaption",
-            "Search the official plugin store. Returns plugin ids, names, versions, descriptions, download counts and whether the plugin is already installed.",
-            """{"type":"object","properties":{"query":{"type":"string","description":"Optional search text."},"category":{"type":"string","description":"Optional store category id."},"page":{"type":"integer","minimum":1,"default":1},"pageSize":{"type":"integer","minimum":1,"maximum":50,"default":20}},"additionalProperties":false}"""),
-
         new("install_plugin", McpToolCategories.Plugins, "McpTool_InstallPlugin", "McpTool_InstallPluginCaption",
-            "Start a background plugin installation and return a job id. Provide exactly one source: pluginId (official plugin store), path (a local .dll or archive on the launcher machine), or url (an http(s) archive download). When the store requires human verification, a verification window is opened for the user; use get_install_status to check progress and cancel_install to stop the installation.",
-            """{"type":"object","properties":{"pluginId":{"type":"string","description":"Plugin store id."},"accessKey":{"type":"string","description":"Access key for private store plugins."},"path":{"type":"string","description":"Local .dll, .zip, .7z or .rar path on the launcher machine."},"url":{"type":"string","description":"http(s) URL of an archive to download and install."},"overwrite":{"type":"boolean","default":false,"description":"Replace an existing plugin folder when installing from path or url."}},"additionalProperties":false}"""),
+            "Start a background plugin installation from exactly one local path or archive URL and return a job id. Use get_install_status to check progress and cancel_install to stop the installation.",
+            """{"type":"object","properties":{"path":{"type":"string","description":"Local .dll, .zip, .7z or .rar path on the launcher machine."},"url":{"type":"string","description":"http(s) URL of an archive to download and install."},"overwrite":{"type":"boolean","default":false,"description":"Replace an existing plugin folder when installing from path or url."}},"additionalProperties":false}"""),
 
         new("get_install_status", McpToolCategories.Plugins, "McpTool_GetInstallStatus",
             "McpTool_GetInstallStatusCaption",
-            "Return the progress of a plugin installation started by install_plugin, including whether the user still has to complete verification. Without jobId, the most recent installation jobs are returned.",
+            "Return the progress of a plugin installation started by install_plugin. Without jobId, the most recent installation jobs are returned.",
             """{"type":"object","properties":{"jobId":{"type":"string","description":"Installation job id. Omit to list recent jobs."}},"additionalProperties":false}"""),
 
         new("cancel_install", McpToolCategories.Plugins, "McpTool_CancelInstall",
             "McpTool_CancelInstallCaption",
-            "Cancel a running or waiting plugin installation started by install_plugin. A verification window that is still open is closed.",
+            "Cancel a plugin installation started by install_plugin.",
             """{"type":"object","properties":{"jobId":{"type":"string","description":"Installation job id."}},"required":["jobId"],"additionalProperties":false}"""),
 
         new("get_game_status", McpToolCategories.Game, "McpTool_GetGameStatus", "McpTool_GetGameStatusCaption",
@@ -83,7 +78,7 @@ internal static class McpToolCatalog
 
         new("open_page", McpToolCategories.Interface, "McpTool_OpenPage", "McpTool_OpenPageCaption",
             "Navigate the launcher main window to a page.",
-            """{"type":"object","properties":{"page":{"type":"string","enum":["home","control_panel","game_settings","account","other","plugins","plugin_store","plugin_settings","help","settings"],"description":"Page id."}},"required":["page"],"additionalProperties":false}"""),
+            """{"type":"object","properties":{"page":{"type":"string","enum":["home","control_panel","game_settings","account","other","plugins","plugin_settings","help","settings"],"description":"Page id."}},"required":["page"],"additionalProperties":false}"""),
 
         new("open_tool_window", McpToolCategories.Interface, "McpTool_OpenToolWindow",
             "McpTool_OpenToolWindowCaption",

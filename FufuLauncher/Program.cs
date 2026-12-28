@@ -6,7 +6,6 @@ Licensed under the MIT License.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using FufuLauncher.Services;
-using FufuLauncher.Services.CodeSigning;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
@@ -34,19 +33,6 @@ namespace FufuLauncher
 
             if (args.Any(x => x.StartsWith("--", StringComparison.Ordinal) &&
                 x.Contains("inject", StringComparison.OrdinalIgnoreCase))) return;
-            if (TrustCertCli.IsTrustCertCommand(args))
-            {
-                InitializeSubprocessLanguage(args);
-                Environment.Exit(TrustCertCli.Run(StripLanguageArgs(args)));
-                return;
-            }
-
-            if (TrustCertCli.IsTrustDiagCommand(args))
-            {
-                InitializeSubprocessLanguage(args);
-                Environment.Exit(TrustCertCli.RunDiagnostics(StripLanguageArgs(args)));
-                return;
-            }
 
             HttpClient.DefaultProxy = new LocalNetworkPolicy(HttpClient.DefaultProxy);
 
@@ -160,24 +146,10 @@ namespace FufuLauncher
                         .Select(argument => GameLauncherService.QuoteArgument(argument)));
                 }
 
-                try
+                using var trust = PluginTrustService.Current.CheckActive(dllPath);
+                if (trust.Blocked is { } blocked)
                 {
-                    var trustGate = new ModTrustGate(new CodeSigningTrustService());
-                    var decision = trustGate.EvaluateForLoading(dllPath);
-                    if (!decision.Allowed)
-                    {
-                        MessageBox(IntPtr.Zero,
-                            string.Format("ModTrust_BlockedMsg".GetLocalized(), decision.Reason),
-                            "ModTrust_BlockedTitle".GetLocalized(), 0x30);
-                        exitCode = 3;
-                        return;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    DebugLog.Info("Program",
-                        $"[Program] Pre-injection trust check failed: {ex.Message}");
-                    ElevatedInjectionResultFile.Write("插件信任检查失败：" + ex.Message);
+                    ElevatedInjectionResultFile.Write(blocked.Message);
                     exitCode = 3;
                     return;
                 }
@@ -338,21 +310,6 @@ namespace FufuLauncher
             catch
             {
             }
-        }
-
-        private static string[] StripLanguageArgs(string[] args)
-        {
-            var filtered = new List<string>(args.Length);
-            for (var i = 0; i < args.Length; i++)
-            {
-                if (string.Equals(args[i], "--lang", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (i + 1 < args.Length) i++;
-                    continue;
-                }
-                filtered.Add(args[i]);
-            }
-            return filtered.ToArray();
         }
     }
 }

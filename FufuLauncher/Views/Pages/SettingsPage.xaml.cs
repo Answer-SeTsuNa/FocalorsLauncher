@@ -78,8 +78,6 @@ public sealed partial class SettingsPage : Page
     {
         DebugLog.Info("SettingsPage", "SettingsPage.PageLoaded");
         EntranceStoryboard.Begin();
-        UpdateTemporaryDeveloperAuthUi();
-        UpdatePluginConfigGuardUi();
         RefreshQuickFpsSettingsUi();
 
         _isNavigatingFromMenu = true;
@@ -92,35 +90,21 @@ public sealed partial class SettingsPage : Page
         _isNavigatingFromMenu = false;
     }
 
-    private async Task OnSettingsSectionLoadCompletedAsync(string sectionId)
+    private Task OnSettingsSectionLoadCompletedAsync(string sectionId)
     {
-        try
+        if (sectionId == SettingsSectionIds.QuickFps)
         {
-            switch (sectionId)
+            try
             {
-                case SettingsSectionIds.AdvancedOptions:
-                    await UpdateDeviceInfoRowVisibilityAsync();
-                    break;
-
-                case SettingsSectionIds.QuickFps:
-                    RefreshQuickFpsSettingsUi();
-                    break;
-
-                case SettingsSectionIds.Updates:
-                    await UpdatePredownloadDevVisibilityAsync();
-                    break;
-
-                case SettingsSectionIds.SecurityAuth:
-                    await RefreshModTrustUiAsync();
-                    UpdateTemporaryDeveloperAuthUi();
-                    UpdatePluginConfigGuardUi();
-                    break;
+                RefreshQuickFpsSettingsUi();
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Info("SettingsPage", $"[SettingsPage] Failed to refresh section {sectionId}: {ex.Message}");
             }
         }
-        catch (Exception ex)
-        {
-            DebugLog.Info("SettingsPage", $"[SettingsPage] Failed to refresh section {sectionId}: {ex.Message}");
-        }
+
+        return Task.CompletedTask;
     }
 
     #endregion

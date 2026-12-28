@@ -13,13 +13,10 @@ namespace FufuLauncher.Services;
 
 public static class PluginConfigGuard
 {
-    public static readonly TimeSpan TemporaryBypassDuration = TimeSpan.FromMinutes(10);
-
     private const string MainPluginConfigName = "config.ini";
 
     private static readonly object StateLock = new();
 
-    private static DateTimeOffset? _temporaryBypassUntilUtc;
     private static Func<bool>? _exemptBuildProvider;
     private static PluginConfigBaseline? _cachedBaseline;
     private static DateTime _cachedBaselineStampUtc;
@@ -49,59 +46,6 @@ public static class PluginConfigGuard
             {
                 return true;
             }
-        }
-    }
-
-    public static bool IsTemporaryBypassActive
-    {
-        get
-        {
-            lock (StateLock)
-            {
-                if (_temporaryBypassUntilUtc is not { } until)
-                {
-                    return false;
-                }
-
-                if (DateTimeOffset.UtcNow < until)
-                {
-                    return true;
-                }
-
-                _temporaryBypassUntilUtc = null;
-                return false;
-            }
-        }
-    }
-
-    public static TimeSpan TemporaryBypassRemaining
-    {
-        get
-        {
-            lock (StateLock)
-            {
-                return _temporaryBypassUntilUtc is { } until && until > DateTimeOffset.UtcNow
-                    ? until - DateTimeOffset.UtcNow
-                    : TimeSpan.Zero;
-            }
-        }
-    }
-
-    public static bool IsValidationActive => !IsExemptBuild && !IsTemporaryBypassActive;
-
-    public static void StartTemporaryBypass()
-    {
-        lock (StateLock)
-        {
-            _temporaryBypassUntilUtc = DateTimeOffset.UtcNow + TemporaryBypassDuration;
-        }
-    }
-
-    public static void StopTemporaryBypass()
-    {
-        lock (StateLock)
-        {
-            _temporaryBypassUntilUtc = null;
         }
     }
 
@@ -166,7 +110,7 @@ public static class PluginConfigGuard
 
     public static bool TryRepairFileInPlace(string configPath)
     {
-        if (!IsValidationActive || !IsMainPluginConfigPath(configPath) || !File.Exists(configPath))
+        if (IsExemptBuild || !IsMainPluginConfigPath(configPath) || !File.Exists(configPath))
         {
             return false;
         }
@@ -224,7 +168,7 @@ public static class PluginConfigGuard
     {
         baseline = null!;
 
-        if (!IsValidationActive || !IsMainPluginConfigPath(configPath))
+        if (IsExemptBuild || !IsMainPluginConfigPath(configPath))
         {
             return false;
         }
@@ -261,7 +205,7 @@ public static class PluginConfigGuard
         return true;
     }
 
-    private static bool IsMainPluginConfigPath(string configPath)
+    internal static bool IsMainPluginConfigPath(string configPath)
     {
         if (string.IsNullOrWhiteSpace(configPath))
         {

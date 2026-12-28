@@ -77,10 +77,8 @@ public sealed partial class PluginSettingsPage
             _prWindow.SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
             _prWindow.ExtendsContentIntoTitleBar = true;
 
-            IntPtr hWnd = WinRT.Interop.WindowNative.GetWindowHandle(_prWindow);
-            Microsoft.UI.WindowId windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hWnd);
-            Microsoft.UI.Windowing.AppWindow appWindow = Microsoft.UI.Windowing.AppWindow.GetFromWindowId(windowId);
-            appWindow.Resize(new Windows.Graphics.SizeInt32(600, 450));
+            _prWindow.AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets/WindowIcon.ico"));
+            WindowManagerHelper.PlaceOnOwnerDisplay(_prWindow.AppWindow, App.MainWindow, 540, 300);
 
             var titleBarGrid = new Grid { Height = 32 };
             var titleText = new TextBlock

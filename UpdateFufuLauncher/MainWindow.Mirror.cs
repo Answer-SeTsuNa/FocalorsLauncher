@@ -7,7 +7,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Net.Http;
 using System.Security.Cryptography;
-using System.Text;
 
 namespace Updater;
 
@@ -81,8 +80,8 @@ public partial class MainWindow
             byte[] fileData = await response.Content.ReadAsByteArrayAsync();
             stopwatch.Stop();
 
-            string hash = CalculateMD5(fileData);
-            if (hash.Equals(ExpectedTestFileMD5, StringComparison.OrdinalIgnoreCase))
+            string hash = Convert.ToHexString(SHA256.HashData(fileData));
+            if (hash.Equals(ApiEndpoints.TestFileSha256, StringComparison.OrdinalIgnoreCase))
             {
                 info.IsSuccess = true;
                 info.ResponseTimeMs = stopwatch.ElapsedMilliseconds;
@@ -97,20 +96,6 @@ public partial class MainWindow
             info.ResponseTimeMs = long.MaxValue;
         }
         return info;
-    }
-
-    private string CalculateMD5(byte[] data)
-    {
-        using (MD5 md5 = MD5.Create())
-        {
-            byte[] hashBytes = md5.ComputeHash(data);
-            StringBuilder sb = new();
-            for (int i = 0; i < hashBytes.Length; i++)
-            {
-                sb.Append(hashBytes[i].ToString("x2"));
-            }
-            return sb.ToString();
-        }
     }
 
     #endregion

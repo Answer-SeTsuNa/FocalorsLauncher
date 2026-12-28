@@ -52,7 +52,7 @@
     <value>使用外部程序启动并注入</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>显示</value>
@@ -253,7 +253,7 @@
     <value>关于</value>
   </data>
   <data name="SectionSecurityAuth" xml:space="preserve">
-    <value>开发者许可认证</value>
+    <value>安全检查</value>
   </data>
   <data name="ThemeTitle" xml:space="preserve">
     <value>应用主题</value>
@@ -927,18 +927,6 @@
   <data name="AboutUsBtn" xml:space="preserve">
     <value>关于我们</value>
   </data>
-  <data name="SecurityAuthCaption" xml:space="preserve">
-    <value>通过开发者许可认证获取部分特殊功能的使用权限</value>
-  </data>
-  <data name="SecurityAuthBtn" xml:space="preserve">
-    <value>进行开发者许可认证</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Title" xml:space="preserve">
-    <value>临时获得许可</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Caption" xml:space="preserve">
-    <value>本次运行期间默认拥有开发者认证，跳过校验，重启后自动关闭</value>
-  </data>
   <data name="PluginMgmtTitle" xml:space="preserve">
     <value>插件管理</value>
   </data>
@@ -1097,9 +1085,6 @@
   </data>
   <data name="AutoCreatePresetLabel" xml:space="preserve">
     <value>自动创建预设</value>
-  </data>
-  <data name="ShowDevFeaturesLabel" xml:space="preserve">
-    <value>显示开发者功能</value>
   </data>
   <data name="FeedbackBtn" xml:space="preserve">
     <value>有想法或遇到问题？点此反馈</value>
@@ -1798,7 +1783,7 @@
     <value>忽略警告</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>无法访问</value>
@@ -2512,7 +2497,7 @@
     <value>支持</value>
   </data>
   <data name="StarPrompt_Message" xml:space="preserve">
-    <value>如果您觉得FufuLauncher帮助到了您，不妨前往GitHub为项目点亮一个免费的Star，您的支持是开发的最大动力</value>
+    <value>如果您觉得FocalorsLauncher帮助到了您，不妨前往GitHub为项目点亮一个免费的Star，您的支持是开发的最大动力</value>
   </data>
   <data name="StarPrompt_GoToGitHub" xml:space="preserve">
     <value>点击前往GitHub</value>
@@ -2580,32 +2565,11 @@
   <data name="GameUpdate_PredownloadCaption" xml:space="preserve">
     <value>提前下载更新资源</value>
   </data>
-  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
-    <value>预下载目标服务器</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
-    <value>指定预下载与合并使用的服务器（开发者）</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
-    <value>自动</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
-    <value>国际服</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
-    <value>国服</value>
-  </data>
   <data name="GameUpdate_UpdateBtnTitle" xml:space="preserve">
     <value>更新</value>
   </data>
   <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
     <value>合并更新资源到游戏</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
-    <value>合并预下载</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
-    <value>立即合并已预下载资源（开发者）</value>
   </data>
   <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
     <value>已预下载</value>
@@ -2623,7 +2587,7 @@
     <value>合并预下载</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
-    <value>立即把已预下载的资源合并进游戏，游戏版本将提前到预下载版本。开发者专属功能。</value>
+    <value>立即把已预下载的资源合并进游戏，游戏版本将提前到预下载版本。</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
     <value>开始合并</value>
@@ -2691,9 +2655,6 @@
   <data name="GameUpdate_RepairFailed" xml:space="preserve">
     <value>修复后仍有 {0} 个文件未通过校验。未修改游戏版本号，已保留下载数据供重试。</value>
   </data>
-  <data name="GameUpdate_DevOnly" xml:space="preserve">
-    <value>该功能仅对开发者认证用户开放。</value>
-  </data>
   <data name="Patch_ReadHeaderFailed" xml:space="preserve">
     <value>补丁头解析失败：补丁文件已损坏或被截断。</value>
   </data>
@@ -2737,7 +2698,7 @@
     <value>重置全部预设</value>
   </data>
   <data name="PR_Description" xml:space="preserve">
-    <value>本项目目前由个人开发者(CodeCubist)独立维护\n我们坚持并积极落实以玩家痛点为核心的开发方向，开放透明和高效的推动更新\n提交Pull Requests是让拥有代码开发编写能力的用户可以协助推进开发进度、优化结构及分摊项目维护压力的核心途径\n如可提供帮助，请通过下方按钮前往代码仓库提交你的贡献</value>
+    <value>欢迎为芙卡洛斯启动器提交修改。请在主仓库说明改动、原因和测试结果，不要附上个人数据或私有插件源码。</value>
   </data>
   <data name="PR_GitHubButton" xml:space="preserve">
     <value>访问GitHub仓库提交Pull Request</value>
@@ -2746,7 +2707,7 @@
     <value>Pull Request</value>
   </data>
   <data name="SecurityWeb_Title" xml:space="preserve">
-    <value>开发者许可认证</value>
+    <value>账号安全</value>
   </data>
   <data name="VerifyGame_Title" xml:space="preserve">
     <value>游戏文件完整性校验</value>
@@ -4411,6 +4372,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Checkin_GameCaptcha" xml:space="preserve">
     <value>签到需要安全验证，请在米游社官方页面完成验证</value>
   </data>
+  <data name="Checkin_PendingTitle" xml:space="preserve">
+    <value>签到待确认</value>
+  </data>
+  <data name="Checkin_Pending" xml:space="preserve">
+    <value>待确认</value>
+  </data>
   <data name="Checkin_SignNotConfirmed" xml:space="preserve">
     <value>签到状态尚未确认，请稍后重试</value>
   </data>
@@ -4436,7 +4403,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>连续{0}天 | 获得{1}</value>
   </data>
   <data name="Checkin_SuccessFailCount" xml:space="preserve">
-    <value>{0}成功，{1}失败</value>
+    <value>完成 {0} 项，失败 {1} 项</value>
   </data>
   <data name="Checkin_GetStatusFailed" xml:space="preserve">
     <value>获取状态失败</value>
@@ -6644,16 +6611,16 @@ UIGF v4.x/3.0/2.x</value>
     <value>建议手动删除旧版本插件</value>
   </data>
   <data name="Settings_PluginSignature_Title" xml:space="preserve">
-    <value>校验插件签名</value>
+    <value>Windows 插件签名</value>
   </data>
   <data name="Settings_PluginSignature_Caption" xml:space="preserve">
-    <value>检测已安装插件DLL的数字签名，并查看签名详情</value>
+    <value>仅检查 DLL 的 Windows 数字签名。插件的本地信任状态请在「插件管理」查看。</value>
   </data>
   <data name="Settings_PluginSignature_Btn" xml:space="preserve">
     <value>开始校验</value>
   </data>
   <data name="PluginSignature_DialogTitle" xml:space="preserve">
-    <value>插件签名校验结果</value>
+    <value>Windows 签名检查结果</value>
   </data>
   <data name="PluginSignature_Checking" xml:space="preserve">
     <value>正在校验插件签名...</value>
@@ -6698,7 +6665,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>公钥算法</value>
   </data>
   <data name="PluginSignature_TrustStatus" xml:space="preserve">
-    <value>信任状态</value>
+    <value>Windows 信任状态</value>
   </data>
   <data name="PluginSignature_TrustValid" xml:space="preserve">
     <value>签名有效且受信任</value>
@@ -6802,86 +6769,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="CaptchaNoticeLine2" xml:space="preserve">
     <value>完成验证后即可查看便签。不想看到此提示，可在「设置 → 高级选项」中关闭。</value>
   </data>
-  <data name="DeviceInfo_Title" xml:space="preserve">
-    <value>米游社设备信息</value>
-  </data>
-  <data name="DeviceInfo_Caption" xml:space="preserve">
-    <value>查看并修改当前账号的设备指纹、设备标识与设备画像数据</value>
-  </data>
-  <data name="DeviceInfo_Account" xml:space="preserve">
-    <value>账号</value>
-  </data>
-  <data name="DeviceInfo_Device" xml:space="preserve">
-    <value>设备</value>
-  </data>
-  <data name="DeviceInfo_FingerprintSection" xml:space="preserve">
-    <value>设备指纹</value>
-  </data>
-  <data name="DeviceInfo_FingerprintCaption" xml:space="preserve">
-    <value>用于米游社接口鉴权的设备标识，保存后立即对该账号生效</value>
-  </data>
-  <data name="DeviceInfo_ExtSection" xml:space="preserve">
-    <value>设备画像（ext_fields）</value>
-  </data>
-  <data name="DeviceInfo_ExtCaption" xml:space="preserve">
-    <value>随设备指纹上报的设备特征参数，可按需逐项修改</value>
-  </data>
-  <data name="DeviceInfo_Randomize" xml:space="preserve">
-    <value>随机生成标识</value>
-  </data>
   <data name="DeviceInfo_Reload" xml:space="preserve">
     <value>重新载入</value>
   </data>
-  <data name="DeviceInfo_RestoreDefaults" xml:space="preserve">
-    <value>恢复默认</value>
-  </data>
-  <data name="DeviceInfo_Save" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="DeviceInfo_FilterPlaceholder" xml:space="preserve">
-    <value>筛选字段</value>
-  </data>
-  <data name="DeviceInfo_NoAccount" xml:space="preserve">
-    <value>当前没有可用账号</value>
-  </data>
-  <data name="DeviceInfo_NoFingerprint" xml:space="preserve">
-    <value>该账号尚未生成设备指纹，登录并加载一次数据后即可编辑</value>
-  </data>
   <data name="DeviceInfo_Saved" xml:space="preserve">
     <value>保存成功</value>
-  </data>
-  <data name="DeviceInfo_SaveFailed" xml:space="preserve">
-    <value>保存失败</value>
-  </data>
-  <data name="DeviceInfo_InvalidJson" xml:space="preserve">
-    <value>ext_fields 不是有效的 JSON</value>
-  </data>
-  <data name="DeviceInfo_Randomized" xml:space="preserve">
-    <value>已生成随机设备标识，保存后生效</value>
-  </data>
-  <data name="DeviceInfo_DefaultsRestored" xml:space="preserve">
-    <value>已恢复默认设备画像，保存后生效</value>
-  </data>
-  <data name="DeviceInfo_DeviceIdRequired" xml:space="preserve">
-    <value>device_id 不能为空</value>
-  </data>
-  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
-    <value>seed_id 必须是有效的 GUID</value>
-  </data>
-  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
-    <value>seed_time 必须是有效的 Unix 毫秒时间戳</value>
-  </data>
-  <data name="DeviceInfo_ResetToDefaults" xml:space="preserve">
-    <value>一键重置</value>
-  </data>
-  <data name="DeviceInfo_Resetting" xml:space="preserve">
-    <value>正在重置为默认配置…</value>
-  </data>
-  <data name="DeviceInfo_ResetDone" xml:space="preserve">
-    <value>已重置为默认配置</value>
-  </data>
-  <data name="DeviceInfo_ResetFailed" xml:space="preserve">
-    <value>重置失败，请检查网络后重试</value>
   </data>
   <data name="Miyoushe_Title" xml:space="preserve">
     <value>米游社</value>
@@ -7108,101 +7000,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
     <value>米游社要求安全验证。点击“验证并发布”完成官方验证码后提交本次评论。</value>
   </data>
-  <data name="ModTrust_Title" xml:space="preserve">
-    <value>代码签名信任（FufuLauncherCA）</value>
-  </data>
-  <data name="ModTrust_Loading" xml:space="preserve">
-    <value>正在读取信任状态…</value>
-  </data>
-  <data name="ModTrust_RefreshBtn" xml:space="preserve">
-    <value>刷新</value>
-  </data>
-  <data name="ModTrust_PackageMissing" xml:space="preserve">
-    <value>尚未部署信任包：请在 Assets\Trust 放置证书与清单文件，或点击「立即更新」从官方端点同步。</value>
-  </data>
-  <data name="ModTrust_StatusFormat" xml:space="preserve">
-    <value>当前状态：{0}</value>
-    <value>同步端点：{1}</value>
-  </data>
-  <data name="ModTrust_InstalledUser" xml:space="preserve">
-    <value>已安装（当前用户）</value>
-  </data>
-  <data name="ModTrust_InstalledMachine" xml:space="preserve">
-    <value>已安装（本机）</value>
-  </data>
-  <data name="ModTrust_NotInstalled" xml:space="preserve">
-    <value>未安装</value>
-  </data>
-  <data name="ModTrust_InstallTitle" xml:space="preserve">
-    <value>证书安装 / 卸载</value>
-  </data>
-  <data name="ModTrust_InstallCaption" xml:space="preserve">
-    <value>安装后，我们签发的代码签名会被系统与本启动器识别。可随时卸载，不影响其它证书。</value>
-  </data>
-  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
-    <value>安装（当前用户）</value>
-  </data>
-  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
-    <value>卸载（当前用户）</value>
-  </data>
-  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
-    <value>安装（本机，需管理员）</value>
-  </data>
-  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
-    <value>卸载（本机，需管理员）</value>
-  </data>
-  <data name="ModTrust_ScopeUser" xml:space="preserve">
-    <value>当前用户</value>
-  </data>
-  <data name="ModTrust_ScopeMachine" xml:space="preserve">
-    <value>本机</value>
-  </data>
-  <data name="ModTrust_InstallConfirm" xml:space="preserve">
-    <value>即将为「{0}」安装平台证书，安装后可识别我们签发的代码签名。是否继续？</value>
-  </data>
-  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
-    <value>即将为「{0}」卸载平台证书，卸载后将不再信任我们签发的代码签名。是否继续？</value>
-  </data>
-  <data name="ModTrust_SyncTitle" xml:space="preserve">
-    <value>信任信息更新</value>
-  </data>
-  <data name="ModTrust_SyncCaption" xml:space="preserve">
-    <value>从官方端点更新代码签名信任信息。</value>
-  </data>
-  <data name="ModTrust_SyncBtn" xml:space="preserve">
-    <value>立即更新</value>
-  </data>
-  <data name="ModTrust_SyncConfirm" xml:space="preserve">
-    <value>将从官方端点下载并校验信任信息，校验不通过不会应用。是否继续？</value>
-  </data>
-  <data name="ModTrust_StrictTitle" xml:space="preserve">
-    <value>启用拦截</value>
-  </data>
-  <data name="ModTrust_StrictConfirm" xml:space="preserve">
-    <value>启用后，未通过签名校验的文件将停止加载，可能影响你正在使用的第三方插件。是否继续？</value>
-  </data>
-  <data name="ModTrust_BlockedTitle" xml:space="preserve">
-    <value>代码签名校验未通过</value>
-  </data>
-  <data name="ModTrust_BlockedMsg" xml:space="preserve">
-    <value>该文件未通过签名校验，已阻止加载：</value>
-    <value></value>
-    <value>{0}</value>
-    <value></value>
-    <value>可在「设置 → 安全认证 → 代码签名信任」中查看详情。</value>
-  </data>
-  <data name="ModTrust_WarnTitle" xml:space="preserve">
-    <value>代码签名提示</value>
-  </data>
-  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
-    <value>已安装（本机，对所有用户生效）</value>
-  </data>
-  <data name="ModTrust_InstalledBoth" xml:space="preserve">
-    <value>已安装（当前用户 + 本机）</value>
-  </data>
-  <data name="ModTrust_MachineHint" xml:space="preserve">
-    <value>当前用户范围由本机安装提供。安装与卸载请在本机范围操作。</value>
-  </data>
   <data name="SectionStartup" xml:space="preserve">
     <value>启动设置</value>
   </data>
@@ -7250,21 +7047,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginConflictMainOnlyCaption" xml:space="preserve">
     <value>只检查FufuLauncher.UnlockerIsland.dll。关闭后检查所有插件 DLL</value>
-  </data>
-  <data name="ModTrust_ModeTitle" xml:space="preserve">
-    <value>签名无效时的处理</value>
-  </data>
-  <data name="ModTrust_ModeCaption" xml:space="preserve">
-    <value>关闭校验：跳过签名校验。仅提示：校验并提醒，但允许加载。拦截：阻止未通过校验的插件加载。</value>
-  </data>
-  <data name="ModTrust_ModeOff" xml:space="preserve">
-    <value>关闭校验</value>
-  </data>
-  <data name="ModTrust_ModeWarn" xml:space="preserve">
-    <value>仅提示</value>
-  </data>
-  <data name="ModTrust_ModeEnforce" xml:space="preserve">
-    <value>拦截</value>
   </data>
   <data name="PluginDllConflict_DeleteBtn" xml:space="preserve">
     <value>删除</value>
@@ -7547,12 +7329,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="AchievementWindow_SaveManagement" xml:space="preserve">
     <value>存档与数据库</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
-    <value>启动时校验插件签名</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
-    <value>默认关闭。开启后按下方策略校验插件签名，关闭时跳过校验。</value>
   </data>
   <data name="Plugin_ResinRewardDisable_Title" xml:space="preserve">
     <value>关闭奖励领取方式</value>
@@ -7877,9 +7653,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="FilePicker_COMFailure" xml:space="preserve">
     <value>文件选择器调用失败，若以管理员权限运行请尝试切换为普通用户模式</value>
   </data>
-  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
-    <value>当前未具备开发者权限，无法使用此功能</value>
-  </data>
   <data name="Plugin_AddPlugin_Format" xml:space="preserve">
     <value>添加插件: {0}</value>
   </data>
@@ -8062,9 +7835,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
     <value>请求失败（{0}）：{1}</value>
-  </data>
-  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
-    <value>权限验证失败</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>当前登录账户</value>
@@ -9376,17 +9146,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
     <value>只修改配置文件中已存在的选项值，不支持直接编辑文件。</value>
   </data>
-  <data name="McpTool_SearchPluginStore" xml:space="preserve">
-    <value>搜索插件商城</value>
-  </data>
-  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
-    <value>按关键词或分类查询插件商城中的插件。</value>
-  </data>
   <data name="McpTool_InstallPlugin" xml:space="preserve">
     <value>安装插件</value>
   </data>
   <data name="McpTool_InstallPluginCaption" xml:space="preserve">
-    <value>从插件商城、本地文件或下载地址安装插件，可查询进度并取消。</value>
+    <value>从本地文件或下载地址安装插件，可查询进度并取消。</value>
   </data>
   <data name="McpTool_GetGameStatus" xml:space="preserve">
     <value>查询游戏状态</value>
@@ -9578,7 +9342,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>取消安装</value>
   </data>
   <data name="McpTool_CancelInstallCaption" xml:space="preserve">
-    <value>取消正在运行或等待验证的安装任务，并关闭验证窗口。</value>
+    <value>取消正在进行的插件安装任务。</value>
   </data>
   <data name="GameServer_OperationInProgress" xml:space="preserve">
     <value>此游戏目录正在切换服务器或修复，请等待当前操作完成。</value>
@@ -9696,27 +9460,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="TranslatePluginContentCaption" xml:space="preserve">
     <value>使用在线翻译服务将插件简介与配置项名称翻译为当前界面语言（需要联网）。</value>
-  </data>
-  <data name="PluginConfigGuard_Title" xml:space="preserve">
-    <value>插件配置校验</value>
-  </data>
-  <data name="PluginConfigGuard_Caption" xml:space="preserve">
-    <value>修改主插件配置时，按官方 config.ini 自动校正多余或缺失的配置项</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
-    <value>已临时关闭校验，{0} 后自动恢复</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
-    <value>开发版与预览版不启用配置校验</value>
-  </data>
-  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
-    <value>只有已通过开发者认证的用户才能临时关闭配置校验</value>
-  </data>
-  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
-    <value>本次运行内 10 分钟内不再校验配置，到期后自动恢复</value>
-  </data>
-  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
-    <value>临时关闭已到期，修改配置时会重新校验</value>
   </data>
   <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
     <value>插件配置已自动校正</value>
@@ -10169,7 +9912,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>确认解锁</value>
   </data>
   <data name="CloudSync_ContactTip" xml:space="preserve">
-    <value>如有问题，可联系dev@fufu.skin</value>
+    <value>如有问题，可联系https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues</value>
   </data>
   <data name="CloudSync_CycleChallengeBtn" xml:space="preserve">
     <value>云同步</value>
@@ -11860,68 +11603,8 @@ UIGF v4.x/3.0/2.x</value>
   <data name="HutaoSync_StatsUidRankLastPeriodHint" xml:space="preserve">
     <value>个人挑战全服排行仅支持查询当期数据，请将统计周期切换为「当期」后查看</value>
   </data>
-  <data name="DevAuth_CaptchaCancelled" xml:space="preserve">
-    <value>人机验证已取消，申请尚未提交。</value>
-  </data>
-  <data name="DevAuth_DialogHint" xml:space="preserve">
-    <value>填写以下信息并完成人机验证后提交开发者认证申请</value>
-  </data>
-  <data name="DevAuth_DialogTitle" xml:space="preserve">
-    <value>开发者认证申请</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyApproved" xml:space="preserve">
-    <value>该设备已通过开发者认证，请勿重复提交。</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyPending" xml:space="preserve">
-    <value>审核已提交，请勿重复提交申请。</value>
-  </data>
-  <data name="DevAuth_ErrCaptchaNotConfigured" xml:space="preserve">
-    <value>验证服务暂不可用，请稍后再试。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidGithub" xml:space="preserve">
-    <value>请输入有效的GitHub链接。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidHwid" xml:space="preserve">
-    <value>无法获取设备信息，请稍后重试。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUid" xml:space="preserve">
-    <value>请输入有效的游戏UID。</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUsername" xml:space="preserve">
-    <value>请输入有效的用户名。</value>
-  </data>
-  <data name="DevAuth_ErrRejected" xml:space="preserve">
-    <value>该设备的开发者认证申请未通过审核。</value>
-  </data>
-  <data name="DevAuth_ErrSecurityRejected" xml:space="preserve">
-    <value>提交失败，请检查输入信息后重试。</value>
-  </data>
-  <data name="DevAuth_ErrUidDeviceLimit" xml:space="preserve">
-    <value>暂时无法提交该申请，请稍后重试。</value>
-  </data>
-  <data name="DevAuth_GithubPlaceholder" xml:space="preserve">
-    <value>GitHub链接（可选）</value>
-  </data>
-  <data name="DevAuth_NoticeAlreadyApproved" xml:space="preserve">
-    <value>您的开发者认证已通过，请勿重复提交申请。</value>
-  </data>
   
   
-  <data name="DevAuth_UidPlaceholder" xml:space="preserve">
-    <value>游戏UID</value>
-  </data>
-  <data name="DevAuth_UidRequired" xml:space="preserve">
-    <value>UID和用户名不能为空。</value>
-  </data>
-  <data name="DevAuth_UsernamePlaceholder" xml:space="preserve">
-    <value>用户名</value>
-  </data>
-  <data name="DevAuth_NoticePending" xml:space="preserve">
-    <value>审核已提交，请耐心等待。</value>
-  </data>
-  <data name="DevAuth_SubmitSuccess" xml:space="preserve">
-    <value>审核已提交，请耐心等待。</value>
-  </data>
   <data name="About_ApiRateLimitOrInvalid" xml:space="preserve">
     <value>API 限制或返回结构异常</value>
   </data>
@@ -12195,12 +11878,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Agreement_CompleteBadge" xml:space="preserve">
     <value>配置完成</value>
   </data>
-  <data name="Agreement_InstallCert" xml:space="preserve">
-    <value>安装证书</value>
-  </data>
-  <data name="Agreement_InstallFailed_Format" xml:space="preserve">
-    <value>安装失败：{0}</value>
-  </data>
   <data name="Agreement_RestartBtn" xml:space="preserve">
     <value>重启并进入主界面</value>
   </data>
@@ -12212,15 +11889,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Agreement_SaveFailed" xml:space="preserve">
     <value>保存配置失败，请重试。</value>
-  </data>
-  <data name="Agreement_SkipCert" xml:space="preserve">
-    <value>暂不安装</value>
-  </data>
-  <data name="Agreement_TrustDesc" xml:space="preserve">
-    <value>安装后，本启动器与系统将信任我们签发的代码签名，提升使用便利性，并减少插件被 Windows Defender 误报拦截。</value>
-  </data>
-  <data name="Agreement_TrustTitle" xml:space="preserve">
-    <value>安装平台证书（可选）</value>
   </data>
   <data name="Agreement_WelcomeDesc" xml:space="preserve">
     <value>重启后即可使用</value>
@@ -12992,282 +12660,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Miyoushe_VoteInteractiveFallback" xml:space="preserve">
     <value>[投票：请在原帖参与]</value>
   </data>
-  <data name="ModTrust_AdminRequiredInstall" xml:space="preserve">
-    <value>需要管理员权限才能完成证书安装</value>
-  </data>
-  <data name="ModTrust_AdminRequiredInstallDetail_Format" xml:space="preserve">
-    <value>需要管理员权限才能完成证书安装（{0}）</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstall" xml:space="preserve">
-    <value>需要管理员权限才能完成证书卸载</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstallDetail_Format" xml:space="preserve">
-    <value>需要管理员权限才能完成证书卸载（{0}）</value>
-  </data>
-  <data name="ModTrust_CertAlreadyInstalled" xml:space="preserve">
-    <value>平台证书已存在，无需重复安装</value>
-  </data>
-  <data name="ModTrust_CertInstalledScope_Format" xml:space="preserve">
-    <value>已安装平台证书（{0}）</value>
-  </data>
-  <data name="ModTrust_CertNotInstalled" xml:space="preserve">
-    <value>平台证书未安装，无需卸载</value>
-  </data>
-  <data name="ModTrust_CertPurposeNote" xml:space="preserve">
-    <value>证书用途：验证我们签发的代码签名。安装后可在设置中随时卸载。</value>
-  </data>
-  <data name="ModTrust_CertUnavailable" xml:space="preserve">
-    <value>平台证书不可用，请稍后在设置中更新信任信息。</value>
-  </data>
-  <data name="ModTrust_CertUninstalledScope_Format" xml:space="preserve">
-    <value>已卸载平台证书（{0}）</value>
-  </data>
-  <data name="ModTrust_ConfirmAndInstall" xml:space="preserve">
-    <value>核对无误，安装</value>
-  </data>
-  <data name="ModTrust_ElevatedExitCode_Format" xml:space="preserve">
-    <value>提权操作退出码 {0}</value>
-  </data>
-  <data name="ModTrust_ElevatedStartFailed" xml:space="preserve">
-    <value>提权进程启动失败</value>
-  </data>
-  <data name="ModTrust_ElevationCancelled" xml:space="preserve">
-    <value>已取消管理员授权，操作未执行</value>
-  </data>
-  <data name="ModTrust_ExePathUnavailable" xml:space="preserve">
-    <value>无法定位当前程序路径</value>
-  </data>
-  <data name="ModTrust_InstallFailedMsg_Format" xml:space="preserve">
-    <value>安装失败：{0}</value>
-  </data>
-  <data name="ModTrust_InstallFailedTitle" xml:space="preserve">
-    <value>安装失败</value>
-  </data>
-  <data name="ModTrust_InstallPkgUnavailable" xml:space="preserve">
-    <value>信任包不可用，拒绝安装证书</value>
-  </data>
-  <data name="ModTrust_InstallReviewLead_Format" xml:space="preserve">
-    <value>即将为「{0}」安装以下平台证书，请核对无误后继续：</value>
-  </data>
-  <data name="ModTrust_IssuerCertLabel" xml:space="preserve">
-    <value>平台中间证书</value>
-  </data>
-  <data name="ModTrust_IssuerLabel" xml:space="preserve">
-    <value>颁发者</value>
-  </data>
-  <data name="ModTrust_MachineAlreadyCoversUser" xml:space="preserve">
-    <value>本机信任已安装并覆盖当前用户，无需在当前用户范围重复安装</value>
-  </data>
-  <data name="ModTrust_Manifest_HashMismatch" xml:space="preserve">
-    <value>清单内容哈希与签名信封不一致</value>
-  </data>
-  <data name="ModTrust_Manifest_InvalidEnvelope" xml:space="preserve">
-    <value>签名信封解析失败</value>
-  </data>
-  <data name="ModTrust_Manifest_NotRsa" xml:space="preserve">
-    <value>签名证书不是 RSA 公钥</value>
-  </data>
-  <data name="ModTrust_Manifest_SigVerifyFailed" xml:space="preserve">
-    <value>清单签名校验失败</value>
-  </data>
-  <data name="ModTrust_Manifest_ThumbprintMismatch" xml:space="preserve">
-    <value>签名者指纹与清单声明不一致</value>
-  </data>
-  <data name="ModTrust_Manifest_UnsupportedAlg_Format" xml:space="preserve">
-    <value>不支持的签名算法：{0}</value>
-  </data>
-  <data name="ModTrust_Manifest_VerifyException_Format" xml:space="preserve">
-    <value>清单签名校验异常：{0}</value>
-  </data>
-  <data name="ModTrust_NoMachineCertToUninstall" xml:space="preserve">
-    <value>本机范围没有由本应用安装的证书，无需卸载</value>
-  </data>
-  <data name="ModTrust_NoPinnedRoot" xml:space="preserve">
-    <value>应用未内置固定根证书（Assets/Trust/ModsRootCA.cer），无法验证信任包</value>
-  </data>
-  <data name="ModTrust_NoUserCertToUninstall" xml:space="preserve">
-    <value>当前用户范围没有由本应用安装的证书，无需卸载</value>
-  </data>
-  <data name="ModTrust_NoVerifiedPkg" xml:space="preserve">
-    <value>没有通过校验的信任包</value>
-  </data>
-  <data name="ModTrust_OpCompleted" xml:space="preserve">
-    <value>操作已完成</value>
-  </data>
-  <data name="ModTrust_Pkg_IssuingThumbprintMismatch" xml:space="preserve">
-    <value>签发证书指纹与清单声明不一致</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestEmpty" xml:space="preserve">
-    <value>信任清单为空</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestInvalidJson_Format" xml:space="preserve">
-    <value>信任清单不是有效的 JSON：{0}</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestSigInvalid_Format" xml:space="preserve">
-    <value>清单签名无效：{0}</value>
-  </data>
-  <data name="ModTrust_Pkg_NoSignerCert" xml:space="preserve">
-    <value>未提供清单签名者证书</value>
-  </data>
-  <data name="ModTrust_Pkg_RootHasPrivateKey" xml:space="preserve">
-    <value>信任包中的根证书包含私钥，已拒绝</value>
-  </data>
-  <data name="ModTrust_Pkg_RootNotSelfSigned" xml:space="preserve">
-    <value>根证书不是自签名证书</value>
-  </data>
-  <data name="ModTrust_Pkg_RootThumbprintMismatch" xml:space="preserve">
-    <value>根证书指纹与清单声明不一致</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerNotChained" xml:space="preserve">
-    <value>清单签名者证书未链接到此信任包的根证书</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerThumbprintMismatch" xml:space="preserve">
-    <value>清单签名者证书指纹与清单声明不一致</value>
-  </data>
-  <data name="ModTrust_PkgRootMismatch_Format" xml:space="preserve">
-    <value>信任包根证书与内置固定根证书不匹配（{0}），已拒绝</value>
-  </data>
-  <data name="ModTrust_PkgVerifyFailed_Format" xml:space="preserve">
-    <value>信任包校验失败（{0}）：{1}</value>
-  </data>
-  <data name="ModTrust_Policy_AnyEku" xml:space="preserve">
-    <value>证书包含宽泛用途 OID (anyExtendedKeyUsage)</value>
-  </data>
-  <data name="ModTrust_Policy_CabForumOid_Format" xml:space="preserve">
-    <value>证书包含 CA/Browser Forum 策略 OID（{0}，含 EV 策略）</value>
-  </data>
-  <data name="ModTrust_Policy_IsCa" xml:space="preserve">
-    <value>签名证书为 CA 证书</value>
-  </data>
-  <data name="ModTrust_Policy_KeyCertSign" xml:space="preserve">
-    <value>证书包含 keyCertSign 密钥用法</value>
-  </data>
-  <data name="ModTrust_Policy_NoDigitalSig" xml:space="preserve">
-    <value>证书缺少 digitalSignature 密钥用法</value>
-  </data>
-  <data name="ModTrust_Policy_NoEku" xml:space="preserve">
-    <value>证书缺少增强型密钥用法 (EKU) 扩展</value>
-  </data>
-  <data name="ModTrust_Policy_NonCodeEku_Format" xml:space="preserve">
-    <value>证书包含非代码签名 EKU（{0}）</value>
-  </data>
-  <data name="ModTrust_Policy_ValidityExceeded_Format" xml:space="preserve">
-    <value>证书有效期 {0:F0} 天超出策略上限 {1} 天</value>
-  </data>
-  <data name="ModTrust_ReasonFailed_Format" xml:space="preserve">
-    <value>签名未通过平台信任校验：{0}</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableEnforce" xml:space="preserve">
-    <value>信任包不可用，拦截模式拒绝加载未验证文件</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableWarn" xml:space="preserve">
-    <value>信任包不可用，已提示放行</value>
-  </data>
-  <data name="ModTrust_ReasonPolicyViolation_Format" xml:space="preserve">
-    <value>签名证书不符合平台策略（仅允许基础代码签名证书）：{0}</value>
-  </data>
-  <data name="ModTrust_ReasonRevoked_Format" xml:space="preserve">
-    <value>签名证书已被平台吊销：{0}</value>
-  </data>
-  <data name="ModTrust_ReasonSkipped" xml:space="preserve">
-    <value>未启用签名信任校验</value>
-  </data>
-  <data name="ModTrust_ReasonTampered" xml:space="preserve">
-    <value>签名与文件内容不匹配，文件可能已被篡改</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedAllowlisted_Format" xml:space="preserve">
-    <value>已列入平台信任允许清单：{0}</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedPlatform_Format" xml:space="preserve">
-    <value>由 FufuLauncher 代码签名 CA 签发：{0}</value>
-  </data>
-  <data name="ModTrust_ReasonUnsigned" xml:space="preserve">
-    <value>未签名：无法验证发布者身份</value>
-  </data>
-  <data name="ModTrust_ReviewTitle" xml:space="preserve">
-    <value>核对平台证书</value>
-  </data>
-  <data name="ModTrust_RootCertLabel" xml:space="preserve">
-    <value>平台根证书</value>
-  </data>
-  <data name="ModTrust_SignerIdSuffix_Format" xml:space="preserve">
-    <value> (签名者 ID {0})</value>
-  </data>
-  <data name="ModTrust_SubjectLabel" xml:space="preserve">
-    <value>颁发给</value>
-  </data>
-  <data name="ModTrust_SyncFailed_Format" xml:space="preserve">
-    <value>同步失败：{0}</value>
-  </data>
-  <data name="ModTrust_SyncHashMismatch_Format" xml:space="preserve">
-    <value>文件 {0} 哈希校验失败（期望 {1}，实际 {2}），已拒绝本次同步</value>
-  </data>
-  <data name="ModTrust_SyncIllegalFilename" xml:space="preserve">
-    <value>同步端点返回了非法文件名，已终止</value>
-  </data>
-  <data name="ModTrust_SyncInvalidIndex" xml:space="preserve">
-    <value>同步端点未返回有效的文件清单</value>
-  </data>
-  <data name="ModTrust_SyncNoPinnedRoot" xml:space="preserve">
-    <value>应用未内置根证书（Assets/Trust/ModsRootCA.cer），拒绝从网络接受任何信任包</value>
-  </data>
-  <data name="ModTrust_SyncRootMismatch" xml:space="preserve">
-    <value>同步到的信任包根证书与应用内置根证书不一致，已拒绝（可能需要更新客户端）</value>
-  </data>
-  <data name="ModTrust_SyncUpdated_Format" xml:space="preserve">
-    <value>信任包已更新（版本 {0}，吊销 {1} 条）</value>
-  </data>
-  <data name="ModTrust_ThumbprintSha256" xml:space="preserve">
-    <value>SHA-256 指纹</value>
-  </data>
-  <data name="ModTrust_UninstallAction" xml:space="preserve">
-    <value>卸载</value>
-  </data>
-  <data name="ModTrust_UninstallCertTitle" xml:space="preserve">
-    <value>卸载平台证书</value>
-  </data>
-  <data name="ModTrust_UninstallFailedMsg_Format" xml:space="preserve">
-    <value>卸载失败：{0}</value>
-  </data>
-  <data name="ModTrust_UninstallFromMachine" xml:space="preserve">
-    <value>当前用户的信任由本机安装提供，请在本机范围卸载</value>
-  </data>
-  <data name="ModTrust_UninstallPkgUnavailable" xml:space="preserve">
-    <value>信任包不可用，无法定位需要卸载的证书</value>
-  </data>
-  <data name="ModTrust_UnknownAction_Format" xml:space="preserve">
-    <value>未知操作：{0}</value>
-  </data>
-  <data name="ModTrust_UnsignedMarker" xml:space="preserve">
-    <value>(未签名)</value>
-  </data>
-  <data name="ModTrust_ValidUntil" xml:space="preserve">
-    <value>有效期至</value>
-  </data>
-  <data name="ModTrust_Verify_Allowlisted" xml:space="preserve">
-    <value>证书指纹匹配信任清单附加允许列表</value>
-  </data>
-  <data name="ModTrust_Verify_BadDigest" xml:space="preserve">
-    <value>签名与文件内容不匹配（文件可能已被篡改）</value>
-  </data>
-  <data name="ModTrust_Verify_ChainIncomplete_Format" xml:space="preserve">
-    <value>证书链未能链接至平台根证书：{0}</value>
-  </data>
-  <data name="ModTrust_Verify_Compliant" xml:space="preserve">
-    <value>由平台代码签名 CA 签发且符合策略</value>
-  </data>
-  <data name="ModTrust_Verify_NoOsChain" xml:space="preserve">
-    <value>未在系统中建立信任链（根证书未安装）；改为使用平台内置根证书校验</value>
-  </data>
-  <data name="ModTrust_Verify_Revoked" xml:space="preserve">
-    <value>证书已被平台吊销</value>
-  </data>
-  <data name="ModTrust_Verify_SignerId_Format" xml:space="preserve">
-    <value>签名者 ID: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_WinTrustFailed_Format" xml:space="preserve">
-    <value>签名验证失败 (WinVerifyTrust=0x{0:X8})</value>
-  </data>
   <data name="Passport_ParseResponseFailed" xml:space="preserve">
     <value>响应解析失败</value>
   </data>
@@ -13294,12 +12686,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
     <value>{0} 安装成功！</value>
-  </data>
-  <data name="PluginSettings_InstallSig" xml:space="preserve">
-    <value>安装签名</value>
-  </data>
-  <data name="PluginSettings_InstallSigTooltip" xml:space="preserve">
-    <value>安装平台代码签名证书（可随时在设置中卸载）</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>最多只能固定 5 个预设</value>
@@ -13343,7 +12729,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>打开本地随机图库</value>
   </data>
   <data name="StarPrompt_Title" xml:space="preserve">
-    <value>支持 FufuLauncher</value>
+    <value>支持 FocalorsLauncher</value>
   </data>
   <data name="Startup_ErrOpenRegistryKey" xml:space="preserve">
     <value>无法打开启动项注册表键</value>

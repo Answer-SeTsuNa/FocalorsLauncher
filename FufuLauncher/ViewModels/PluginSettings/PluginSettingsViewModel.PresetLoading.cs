@@ -60,12 +60,12 @@ public partial class PluginSettingsViewModel
             }
         }
 
-        var stateFile = Path.Combine(directory, "active_state.json");
         var activeId = PluginPresetStorage.ReadActivePresetId(directory, includeLegacyMain);
         var loadedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         PresetModel? active = null;
-        foreach (var file in PluginPresetStorage.EnumerateFiles(directory, includeLegacyMain))
+        foreach (var file in PluginPresetStorage.EnumerateFiles(directory, includeLegacyMain)
+                     .OrderBy(file => file, StringComparer.OrdinalIgnoreCase))
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (Path.GetFileName(file).Equals("active_state.json", StringComparison.OrdinalIgnoreCase))
@@ -96,11 +96,16 @@ public partial class PluginSettingsViewModel
                         continue;
                     }
 
+                    var stored = new Dictionary<string, string>(preset.ConfigData[sectionKey],
+                        StringComparer.OrdinalIgnoreCase);
+                    preset.ConfigData[sectionKey] = stored;
                     if (currentData.TryGetValue(sectionKey, out var section) &&
-                        preset.ConfigData[sectionKey].GetValueOrDefault("Name") != section.GetValueOrDefault("Name"))
+                        stored.GetValueOrDefault("Name") != section.GetValueOrDefault("Name"))
                     {
-                        preset.ConfigData[sectionKey] =
-                            new Dictionary<string, string>(section, StringComparer.OrdinalIgnoreCase);
+                        // A renamed label must not replace this preset's value with the active preset's value.
+                        var refreshed = new Dictionary<string, string>(section, StringComparer.OrdinalIgnoreCase);
+                        if (stored.TryGetValue("Value", out var savedValue)) refreshed["Value"] = savedValue;
+                        preset.ConfigData[sectionKey] = refreshed;
                         modified = true;
                     }
                 }
@@ -164,42 +169,23 @@ public partial class PluginSettingsViewModel
                 ConfigData = data
             };
             active.FilePath = Path.Combine(directory, $"{active.Id}.json");
-            WritePreparedPreset(active, notifications, cancellationToken);
+            PluginPresetFile.WriteJson(active.FilePath, active);
             presets.Add(active);
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        try
+        PluginPresetStorage.DisambiguateNames(presets);
+        var updates = PluginPresetFile.ValuesForIni(active.ConfigData, currentData);
+        if (!string.Equals(activeId, active.Id, StringComparison.OrdinalIgnoreCase))
         {
-            File.WriteAllText(stateFile,
-                JsonSerializer.Serialize(new Dictionary<string, string> { ["ActiveId"] = active.Id }));
+            PluginPresetFile.ApplyAndRecord(request.IniPath, directory, active.Id, () =>
+            {
+                if (updates.Count > 0) request.IniFile.UpdateMultiple(updates, cancellationToken);
+            });
         }
-        catch (Exception ex)
+        else if (updates.Count > 0)
         {
-            notifications.Add(new NotificationMessage(
-                "PluginSettings_StateSaveFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_StateSaveFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error, 6000));
-        }
-
-        cancellationToken.ThrowIfCancellationRequested();
-        try
-        {
-            var updates =
-                new Dictionary<string, Dictionary<string, string>>(active.ConfigData, StringComparer.OrdinalIgnoreCase);
-            updates.Remove("General");
             request.IniFile.UpdateMultiple(updates, cancellationToken);
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            notifications.Add(new NotificationMessage(
-                "PluginSettings_ConfigApplyFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_ConfigApplyFailedDetail_Format".GetLocalized(), ex.Message),
-                NotificationType.Error, 6000));
         }
 
         return new PresetLoadResult(directory, presets, active, notifications);
@@ -211,9 +197,7 @@ public partial class PluginSettingsViewModel
         cancellationToken.ThrowIfCancellationRequested();
         try
         {
-            var content = JsonSerializer.Serialize(preset, new JsonSerializerOptions { WriteIndented = true });
-            cancellationToken.ThrowIfCancellationRequested();
-            File.WriteAllText(preset.FilePath, content);
+            PluginPresetFile.WriteJson(preset.FilePath, preset);
         }
         catch (OperationCanceledException)
         {
@@ -221,9 +205,10 @@ public partial class PluginSettingsViewModel
         }
         catch (Exception ex)
         {
+            DebugLog.Info("PluginSettings", $"Preset update failed: {ex.GetType().Name}");
             notifications.Add(new NotificationMessage(
                 "PluginSettings_PresetSaveFailedTitle".GetLocalized(),
-                string.Format("PluginSettings_PresetSaveFailedDetail_Format".GetLocalized(), ex.Message),
+                "请检查预设目录是否可写，关闭占用文件的程序后重试。",
                 NotificationType.Error, 6000));
         }
     }

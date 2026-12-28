@@ -85,6 +85,29 @@
                 </Setter>
             </Style>
 
+            <DataTemplate x:Key="PluginTrustTemplate" x:DataType="models:PluginItem">
+                <Grid ColumnSpacing="6" MinHeight="28" HorizontalAlignment="Left">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="{x:Bind TrustGlyph, Mode=OneWay}" FontFamily="Segoe MDL2 Assets"
+                              FontSize="13" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind TrustLabel, Mode=OneWay}"
+                               VerticalAlignment="Center" TextWrapping="Wrap"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource SafeSecondaryTextBrush}"
+                               FontFamily="{StaticResource AppGlobalFont}" />
+                    <Button Grid.Column="2" Click="OnPluginTrustClick" Tag="{x:Bind}"
+                            Visibility="{x:Bind TrustActionVisibility, Mode=OneWay}"
+                            Content="{x:Bind TrustAction, Mode=OneWay}"
+                            FontFamily="{StaticResource AppGlobalFont}" FontSize="12"
+                            Background="Transparent" BorderThickness="0"
+                            Padding="8,3" MinHeight="28" MinWidth="0" />
+                </Grid>
+            </DataTemplate>
+
             <DataTemplate x:Key="PluginGridCardTemplate" x:DataType="models:PluginItem">
                 <Grid Margin="12,12,12,16">
                     <Border Width="300" MinHeight="190"
@@ -159,6 +182,8 @@
                             </Grid>
 
                             <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                                <ContentPresenter Content="{x:Bind}" ContentTemplate="{StaticResource PluginTrustTemplate}"
+                                                  Margin="0,8,0,0" HorizontalContentAlignment="Stretch" />
                                 <TextBlock Text="{x:Bind Description, Mode=OneWay}"
                                            Visibility="{x:Bind DescriptionVisibility, Mode=OneWay}"
                                            FontSize="12"
@@ -225,6 +250,7 @@
                                 </Button>
 
                                 <ToggleSwitch Grid.Column="2"
+                                              IsEnabled="{x:Bind CanManagePlugin, Mode=OneWay}"
                                               IsOn="{x:Bind IsEnabled, Mode=OneWay}"
                                               Toggled="OnPluginToggled"
                                               Tag="{x:Bind}"
@@ -298,7 +324,7 @@
                     <TextBlock Text="{helpers:Loc Key=EnableInjectionTitle}" FontWeight="SemiBold"
                                Foreground="{ThemeResource SafeTextBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
-                    <TextBlock Text="开启后启动游戏时加载本地插件；关闭后普通启动" FontSize="11"
+                    <TextBlock Text="只加载已验证的主插件和你信任的第三方插件" FontSize="11"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
                 </StackPanel>
@@ -344,11 +370,6 @@
                     </StackPanel>
                 </Border>
             </AppBarElementContainer>
-
-            <AppBarButton x:Name="GetPluginsBtn" IsEnabled="False"
-                          Icon="Download"
-                          Label="{helpers:Loc Key=GetPluginsLabel}"
-                          Click="OnGetPluginsClick" />
 
             <AppBarButton Label="{helpers:Loc Key=FreeCamHelpLabel}"
                           Click="OnFreeCamHelpClick">
@@ -488,18 +509,21 @@
                                                    FontFamily="{StaticResource AppGlobalFont}" />
                                     </StackPanel>
 
-                                    <TextBlock Grid.Column="2"
-                                               Text="{x:Bind GameVersionText, Mode=OneWay}"
-                                               Visibility="{x:Bind GameVersionVisibility, Mode=OneWay}"
-                                               Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource SafeSecondaryTextBrush}"
-                                               MaxWidth="200"
-                                               MaxLines="1"
-                                               TextTrimming="CharacterEllipsis"
-                                               Margin="0,0,12,0"
-                                               VerticalAlignment="Center"
-                                               ToolTipService.ToolTip="{x:Bind GameVersionText, Mode=OneWay}"
-                                               FontFamily="{StaticResource AppGlobalFont}" />
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,12,0" MaxWidth="200">
+                                        <ContentPresenter Content="{x:Bind}" ContentTemplate="{StaticResource PluginTrustTemplate}"
+                                                          HorizontalContentAlignment="Stretch" />
+                                        <TextBlock Text="{x:Bind GameVersionText, Mode=OneWay}"
+                                                   Visibility="{x:Bind GameVersionVisibility, Mode=OneWay}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource SafeSecondaryTextBrush}"
+                                                   MaxWidth="200"
+                                                   MaxLines="1"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   HorizontalAlignment="Left"
+                                                   VerticalAlignment="Center"
+                                                   ToolTipService.ToolTip="{x:Bind GameVersionText, Mode=OneWay}"
+                                                   FontFamily="{StaticResource AppGlobalFont}" />
+                                    </StackPanel>
 
                                     <Button Grid.Column="3"
                                             Click="OnConfigClick"
@@ -519,6 +543,7 @@
                                     </Button>
 
                                     <ToggleSwitch Grid.Column="4"
+                                                  IsEnabled="{x:Bind CanManagePlugin, Mode=OneWay}"
                                                   IsOn="{x:Bind IsEnabled, Mode=OneWay}"
                                                   Toggled="OnPluginToggled"
                                                   Tag="{x:Bind}"
@@ -558,34 +583,42 @@
 
                 </StackPanel>
 
-                <Grid Grid.Row="1" Margin="0,20,0,8">
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Bottom"
-                                Spacing="8">
+                <Grid Grid.Row="1" Margin="0,20,0,8" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE7BA;" FontFamily="Segoe MDL2 Assets"
                                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                   FontSize="14" />
-                        <TextBlock Text="{helpers:Loc Key=PluginSafetyDisclaimer}"
+                        <TextBlock Grid.Column="1" Text="{helpers:Loc Key=PluginSafetyDisclaimer}"
+                                   TextWrapping="Wrap"
                                    Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource AppGlobalFont}" />
-                    </StackPanel>
+                    </Grid>
 
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Bottom"
-                                Spacing="8">
-                        <TextBlock Text="{helpers:Loc Key=DiagnosticsHint}"
+                    <Grid Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{helpers:Loc Key=DiagnosticsHint}" TextWrapping="Wrap"
                                    VerticalAlignment="Center"
                                    Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
                                    FontFamily="{StaticResource AppGlobalFont}" />
-                        <Button Content="{helpers:Loc Key=DiagnosticsBtn}"
+                        <Button Grid.Column="1" Content="{helpers:Loc Key=DiagnosticsBtn}"
                                 Click="OnOpenDiagnosticsClick"
                                 VerticalAlignment="Center" />
-                    </StackPanel>
+                    </Grid>
                 </Grid>
             </Grid>
         </ScrollViewer>

@@ -185,7 +185,7 @@ public sealed partial class SettingsPage
         window.ExtendsContentIntoTitleBar = true;
         window.SetTitleBar(page.AppTitleBar);
 
-        window.Title = "About_WindowTitle".GetLocalized();
+        window.Title = "关于芙卡洛斯启动器";
 
         try
         {
@@ -201,18 +201,8 @@ public sealed partial class SettingsPage
 
         if (appWindow != null)
         {
-            appWindow.SetIcon("Assets/WindowIcon.ico");
-
-            var size = new Windows.Graphics.SizeInt32(1350, 850);
-            appWindow.Resize(size);
-
-            var displayArea = DisplayArea.GetFromWindowId(windowId, DisplayAreaFallback.Primary);
-            if (displayArea != null)
-            {
-                var centeredX = (displayArea.WorkArea.Width - size.Width) / 2;
-                var centeredY = (displayArea.WorkArea.Height - size.Height) / 2;
-                appWindow.Move(new Windows.Graphics.PointInt32(centeredX, centeredY));
-            }
+            appWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets/WindowIcon.ico"));
+            WindowManagerHelper.PlaceOnOwnerDisplay(appWindow, App.MainWindow, 800, 480);
 
             var presenter = appWindow.Presenter as OverlappedPresenter;
             if (presenter != null)
@@ -228,7 +218,7 @@ public sealed partial class SettingsPage
     private async void OnOpenServiceStatusWindowClick(object sender, RoutedEventArgs e)
     {
         var required = new[] { "CN-UserAgreement.txt", "EN-UserAgreement.txt", "Update.json",
-            "config.ini", "constraint.json", "Help/docs.json",
+            "config.ini", "constraint.json", "CutsceneNames.json", "Help/docs.json",
             "Help/desktop.md", "Help/signin.md", "Help/profile.md", "Help/display.md" };
         var missing = required.Where(x => !File.Exists(LocalFiles.Resolve(x))).ToArray();
         var summary = missing.Length == 0 ? $"本地资源已就绪（{required.Length} 项）" :

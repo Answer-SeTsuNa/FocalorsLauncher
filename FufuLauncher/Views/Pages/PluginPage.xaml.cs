@@ -35,6 +35,7 @@ public sealed partial class PluginPage : Page
 
         InitializeComponent();
 
+        ViewModel.ConfirmImportAsync = item => ReviewTrustAsync(item, enable: true);
         ViewModel.DuplicateDetected += ViewModel_DuplicateDetected;
 
         WeakReferenceMessenger.Default.Register<ConstraintStateChangedMessage>(this, (_, _) =>

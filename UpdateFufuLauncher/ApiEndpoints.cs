@@ -3,31 +3,36 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
+using FufuLauncher.Constants;
+
 namespace Updater;
 
 public static class ApiEndpoints
 {
-    public const string UpdateJsonUrl = "https://fufu.skin/Update.json";
-    public const string UpdateJsonFallbackUrl = "https://fu1.fun/Update.json";
+    // The standalone updater is not invoked or shipped by the local launcher.
+    private const string RawProject = ProjectRepositories.Raw + "/main";
+    public const string UpdateJsonUrl = RawProject + "/FufuLauncher/Update.json";
+    public const string UpdateJsonFallbackUrl = RawProject + "/FufuLauncher/LocalFiles/Update.json";
 
-    public const string GithubApiBase = "https://api.github.com";
-    public const string GithubWebBase = "https://github.com";
-    public const string GithubRepository = "FufuLauncher/FufuLauncher";
+    public const string GithubApiBase = ProjectRepositories.Api;
+    public const string GithubWebBase = ProjectRepositories.Web;
+    public const string GithubRepository = ProjectRepositories.Launcher;
     public const string GithubTagsUrl = GithubApiBase + "/repos/" + GithubRepository + "/tags?per_page=100";
 
-    public const string NodeBaseUrl = "https://fufu.668851.xyz";
+    public const string NodeBaseUrl = "offline://nodes";
     public const string NodeStatusUrl = NodeBaseUrl + "/api/status";
-    public const string NodeSwitchUrl = "https://fufu.skin/DownloadNode.json";
-    public const string R2BaseUrl = "https://cdn.fufu.skin";
+    public const string NodeSwitchUrl = "offline://nodes/DownloadNode.json";
+    public const string R2BaseUrl = "offline://cdn";
 
-    public const string TestFileUrl = "https://raw.githubusercontent.com/moodlehq/moodle-exttests/master/test.html";
-    public const string DownloadPageUrl = "https://wwaoi.lanzn.com/b00wnb99ef";
-    public const string DownloadPagePassword = "6hnh";
+    public const string TestFileUrl = ProjectRepositories.ProbeUrl;
+    public const string TestFileSha256 = ProjectRepositories.ProbeSha256;
+    public const string DownloadPageUrl = ProjectRepositories.Home + "/releases";
 
-    public static string GetInstallerFileName(string version) => $"FufuLauncher_Setup_v{version}.exe";
+    // Keep the release asset name aligned with BuildInstaller.ps1 -WithPlugins.
+    public static string GetInstallerFileName(string version) => $"芙卡洛斯启动器-离线本地版V{version}-完整-安装包.exe";
 
     public static string GetLatestReleaseDownloadUrl(string fileName) =>
-        $"{GithubWebBase}/{GithubRepository}/releases/latest/download/{fileName}";
+        $"{GithubWebBase}/{GithubRepository}/releases/latest/download/{Uri.EscapeDataString(fileName)}";
 
     public static string GetReleaseByTagUrl(string tagName) =>
         $"{GithubApiBase}/repos/{GithubRepository}/releases/tags/{Uri.EscapeDataString(tagName)}";

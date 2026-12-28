@@ -410,7 +410,7 @@ public partial class PluginSettingsViewModel
 
         if (!string.IsNullOrEmpty(_iniPath))
         {
-            _iniFile = new IniFile(_iniPath);
+            _iniFile = new IniFile(_iniPath, atomicWrites: true);
         }
         else
         {

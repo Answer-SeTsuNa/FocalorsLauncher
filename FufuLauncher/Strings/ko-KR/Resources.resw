@@ -91,10 +91,7 @@
     <value>선택됨</value>
   </data>
   <data name="PR_Description" xml:space="preserve">
-    <value>이 프로젝트는 현재 개인 개발자(CodeCubist)가 단독으로 유지 관리하고 있습니다.
-우리는 플레이어의 불편을 핵심으로 한 개발 방향을 고수하며, 개방적이고 투명하며 효율적인 업데이트를 추진하고 있습니다.
-Pull Request 제출은 코딩 능력이 있는 사용자가 개발 진행을 돕고, 구조를 개선하며, 프로젝트 유지 관리 부담을 분담할 수 있는 핵심 경로입니다.
-도움을 주실 수 있다면 아래 버튼을 통해 코드 저장소를 방문해 기여를 제출해 주세요</value>
+    <value>FocalorsLauncher 메인 저장소에 변경 내용, 이유와 테스트 결과를 적어 주세요. 개인 정보와 비공개 플러그인 소스 코드는 포함하지 마세요.</value>
   </data>
   <data name="PR_GitHubButton" xml:space="preserve">
     <value>GitHub 저장소를 방문하여 Pull Request 제출</value>
@@ -212,7 +209,7 @@ Pull Request 제출은 코딩 능력이 있는 사용자가 개발 진행을 돕
     <value>외부 프로그램으로 실행 및 인젝션</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>표시</value>
@@ -329,7 +326,7 @@ Pull Request 제출은 코딩 능력이 있는 사용자가 개발 진행을 돕
     <value>정보</value>
   </data>
   <data name="SectionSecurityAuth" xml:space="preserve">
-    <value>개발자 라이선스 인증</value>
+    <value>보안 검사</value>
   </data>
   <data name="ThemeTitle" xml:space="preserve">
     <value>앱 테마</value>
@@ -913,12 +910,6 @@ Pull Request 제출은 코딩 능력이 있는 사용자가 개발 진행을 돕
   <data name="AboutUsBtn" xml:space="preserve">
     <value>소개</value>
   </data>
-  <data name="SecurityAuthCaption" xml:space="preserve">
-    <value>개발자 라이선스 인증을 완료하여 특정 기능을 잠금 해제하세요</value>
-  </data>
-  <data name="SecurityAuthBtn" xml:space="preserve">
-    <value>개발자 라이선스 인증 시작</value>
-  </data>
   <data name="PluginMgmtTitle" xml:space="preserve">
     <value>플러그인 관리</value>
   </data>
@@ -1041,9 +1032,6 @@ Pull Request 제출은 코딩 능력이 있는 사용자가 개발 진행을 돕
   </data>
   <data name="AutoCreatePresetLabel" xml:space="preserve">
     <value>프리셋 자동 생성</value>
-  </data>
-  <data name="ShowDevFeaturesLabel" xml:space="preserve">
-    <value>개발자 기능 표시</value>
   </data>
   <data name="FeedbackBtn" xml:space="preserve">
     <value>피드백이나 문제가 있으신가요? 여기를 클릭하세요</value>
@@ -1647,7 +1635,7 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
     <value>경고 무시</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.2（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.9（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>접근 불가</value>
@@ -2241,7 +2229,7 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
     <value>후원하기</value>
   </data>
   <data name="StarPrompt_Message" xml:space="preserve">
-    <value>FufuLauncher가 마음에 드시나요? GitHub에서 ⭐를 남겨주세요 — 큰 힘이 됩니다!</value>
+    <value>FocalorsLauncher가 마음에 드시나요? GitHub에서 ⭐를 남겨주세요 — 큰 힘이 됩니다!</value>
   </data>
   <data name="StarPrompt_GoToGitHub" xml:space="preserve">
     <value>GitHub에서 Star</value>
@@ -2310,7 +2298,7 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
     <value>홈 페이지에 고정할 프리셋 선택 (최대 5개)</value>
   </data>
   <data name="SecurityWeb_Title" xml:space="preserve">
-    <value>개발자 라이선스 인증</value>
+    <value>계정 보안</value>
   </data>
   <data name="VerifyGame_Title" xml:space="preserve">
     <value>게임 파일 무결성 검사</value>
@@ -5883,16 +5871,16 @@ UIGF v4.x/3.0/2.x</value>
     <value>이전 버전의 플러그인을 수동으로 삭제하는 것을 권장합니다.</value>
   </data>
   <data name="Settings_PluginSignature_Title" xml:space="preserve">
-    <value>플러그인 서명 검증</value>
+    <value>플러그인의 Windows 서명</value>
   </data>
   <data name="Settings_PluginSignature_Caption" xml:space="preserve">
-    <value>설치된 플러그인 DLL의 디지털 서명을 검사하고 서명 세부 정보를 확인합니다.</value>
+    <value>DLL의 Windows 디지털 서명만 검사합니다. 로컬 신뢰 상태는 ‘플러그인 관리’에서 확인하세요.</value>
   </data>
   <data name="Settings_PluginSignature_Btn" xml:space="preserve">
     <value>검증 시작</value>
   </data>
   <data name="PluginSignature_DialogTitle" xml:space="preserve">
-    <value>플러그인 서명 검증 결과</value>
+    <value>Windows 서명 검사 결과</value>
   </data>
   <data name="PluginSignature_Checking" xml:space="preserve">
     <value>플러그인 서명 검증 중...</value>
@@ -5937,7 +5925,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>공개 키 알고리즘</value>
   </data>
   <data name="PluginSignature_TrustStatus" xml:space="preserve">
-    <value>신뢰 상태</value>
+    <value>Windows 신뢰 상태</value>
   </data>
   <data name="PluginSignature_TrustValid" xml:space="preserve">
     <value>서명이 유효하며 신뢰할 수 있습니다.</value>
@@ -6038,77 +6026,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="CaptchaNoticeLine2" xml:space="preserve">
     <value>인증을 완료하면 실시간 노트를 볼 수 있습니다. 이 안내가 필요 없다면 「설정 → 고급 옵션」에서 끌 수 있습니다.</value>
   </data>
-  <data name="DeviceInfo_Title" xml:space="preserve">
-    <value>Miyoushe 기기 정보</value>
-  </data>
-  <data name="DeviceInfo_Caption" xml:space="preserve">
-    <value>선택한 계정의 기기 지문, 기기 식별자, 기기 프로필 데이터를 확인하고 수정합니다</value>
-  </data>
-  <data name="DeviceInfo_Account" xml:space="preserve">
-    <value>계정</value>
-  </data>
-  <data name="DeviceInfo_FingerprintSection" xml:space="preserve">
-    <value>기기 지문</value>
-  </data>
-  <data name="DeviceInfo_FingerprintCaption" xml:space="preserve">
-    <value>Miyoushe API 인증에 사용되는 기기 식별자입니다. 저장하면 해당 계정에 즉시 적용됩니다.</value>
-  </data>
-  <data name="DeviceInfo_ExtSection" xml:space="preserve">
-    <value>기기 프로필(ext_fields)</value>
-  </data>
-  <data name="DeviceInfo_ExtCaption" xml:space="preserve">
-    <value>지문과 함께 전송되는 기기 특성 값입니다. 항목별로 수정할 수 있습니다.</value>
-  </data>
-  <data name="DeviceInfo_Randomize" xml:space="preserve">
-    <value>식별자 무작위 생성</value>
-  </data>
   <data name="DeviceInfo_Reload" xml:space="preserve">
     <value>다시 불러오기</value>
   </data>
-  <data name="DeviceInfo_RestoreDefaults" xml:space="preserve">
-    <value>기본값 복원</value>
-  </data>
-  <data name="DeviceInfo_Save" xml:space="preserve">
-    <value>저장</value>
-  </data>
-  <data name="DeviceInfo_FilterPlaceholder" xml:space="preserve">
-    <value>항목 필터</value>
-  </data>
-  <data name="DeviceInfo_NoAccount" xml:space="preserve">
-    <value>사용 가능한 계정이 없습니다</value>
-  </data>
-  <data name="DeviceInfo_NoFingerprint" xml:space="preserve">
-    <value>이 계정에는 아직 기기 지문이 없습니다. 로그인 후 데이터를 한 번 불러오면 편집할 수 있습니다.</value>
-  </data>
   <data name="DeviceInfo_Saved" xml:space="preserve">
     <value>저장됨</value>
-  </data>
-  <data name="DeviceInfo_SaveFailed" xml:space="preserve">
-    <value>저장 실패</value>
-  </data>
-  <data name="DeviceInfo_InvalidJson" xml:space="preserve">
-    <value>ext_fields가 올바른 JSON이 아닙니다</value>
-  </data>
-  <data name="DeviceInfo_Randomized" xml:space="preserve">
-    <value>무작위 기기 식별자를 생성했습니다. 저장하면 적용됩니다.</value>
-  </data>
-  <data name="DeviceInfo_DefaultsRestored" xml:space="preserve">
-    <value>기본 기기 프로필을 복원했습니다. 저장하면 적용됩니다.</value>
-  </data>
-  <data name="DeviceInfo_DeviceIdRequired" xml:space="preserve">
-    <value>device_id는 비워 둘 수 없습니다</value>
-  </data>
-  <data name="DeviceInfo_ResetToDefaults" xml:space="preserve">
-    <value>한 번에 초기화</value>
-  </data>
-  <data name="DeviceInfo_Resetting" xml:space="preserve">
-    <value>기본 구성으로 초기화하는 중…</value>
-  </data>
-  <data name="DeviceInfo_ResetDone" xml:space="preserve">
-    <value>기본 구성으로 초기화되었습니다</value>
-  </data>
-  <data name="DeviceInfo_ResetFailed" xml:space="preserve">
-    <value>초기화에 실패했습니다. 네트워크를 확인한 후 다시 시도하세요.</value>
   </data>
   <data name="SectionStartup" xml:space="preserve">
     <value>시작 프로그램</value>
@@ -6238,18 +6160,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="AchievementWindow_SaveManagement" xml:space="preserve">
     <value>프로필 및 데이터베이스</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
-    <value>시작 시 플러그인 서명 확인</value>
-  </data>
-  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
-    <value>기본적으로 꺼져 있습니다. 켜면 아래 정책에 따라 플러그인 서명을 검증하며, 끄면 검증을 건너뜁니다.</value>
-  </data>
-  <data name="ModTrust_ModeOff" xml:space="preserve">
-    <value>확인 끄기</value>
-  </data>
-  <data name="ModTrust_ModeCaption" xml:space="preserve">
-    <value>끄기는 서명 확인을 건너뛰고, 경고는 차단 없이 확인합니다. 엄격은 확인에 실패한 플러그인을 차단합니다.</value>
   </data>
   <data name="SectionServiceStatus" xml:space="preserve">
     <value>서비스 상태</value>
@@ -6575,12 +6485,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
     <value>업데이트 리소스를 게임에 병합</value>
   </data>
-  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
-    <value>사전 다운로드 병합</value>
-  </data>
-  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
-    <value>사전 다운로드된 리소스 즉시 병합 (개발자용)</value>
-  </data>
   <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
     <value>사전 다운로드 완료</value>
   </data>
@@ -6597,7 +6501,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>사전 다운로드 병합</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
-    <value>사전 다운로드된 리소스를 즉시 게임에 병합하여 게임 버전을 사전 다운로드 버전으로 올립니다. 개발자 전용 기능입니다.</value>
+    <value>사전 다운로드된 리소스를 즉시 게임에 병합하여 게임 버전을 사전 다운로드 버전으로 올립니다.</value>
   </data>
   <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
     <value>병합 시작</value>
@@ -6652,9 +6556,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
     <value>디스크 공간 부족: 필요 용량 {0}, 사용 가능 {1}.</value>
-  </data>
-  <data name="GameUpdate_DevOnly" xml:space="preserve">
-    <value>이 기능은 개발자 인증 사용자에게만 제공됩니다.</value>
   </data>
   <data name="Patch_ReadHeaderFailed" xml:space="preserve">
     <value>패치 헤더 분석 실패: 패치 파일이 손상되었거나 잘렸습니다.</value>
@@ -6772,6 +6673,12 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="Checkin_GameCaptcha" xml:space="preserve">
     <value>출석 체크에 보안 인증이 필요합니다. Miyoushe 공식 웹페이지에서 인증을 완료해 주세요</value>
+  </data>
+  <data name="Checkin_PendingTitle" xml:space="preserve">
+    <value>출석 확인 대기 중</value>
+  </data>
+  <data name="Checkin_Pending" xml:space="preserve">
+    <value>확인 대기</value>
   </data>
   <data name="Checkin_SignNotConfirmed" xml:space="preserve">
     <value>출석 체크 상태가 아직 확인되지 않았습니다. 잠시 후 다시 시도해 주세요</value>
@@ -7044,15 +6951,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
     <value>{0}일 후에 종료됩니다</value>
   </data>
-  <data name="DeviceInfo_Device" xml:space="preserve">
-    <value>기기</value>
-  </data>
-  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
-    <value>seed_id는 올바른 GUID여야 합니다</value>
-  </data>
-  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
-    <value>seed_time은 올바른 Unix 밀리초 타임스탬프여야 합니다</value>
-  </data>
   <data name="Miyoushe_Title" xml:space="preserve">
     <value>Miyoushe</value>
   </data>
@@ -7274,109 +7172,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
     <value>Miyoushe 보안 인증이 필요합니다. '인증 및 등록'을 클릭하여 공식 인증을 완료한 후 댓글을 제출하세요.</value>
-  </data>
-  <data name="ModTrust_Title" xml:space="preserve">
-    <value>코드 서명 신뢰 (FufuLauncher CA)</value>
-  </data>
-  <data name="ModTrust_Loading" xml:space="preserve">
-    <value>신뢰 상태를 읽는 중…</value>
-  </data>
-  <data name="ModTrust_RefreshBtn" xml:space="preserve">
-    <value>새로고침</value>
-  </data>
-  <data name="ModTrust_PackageMissing" xml:space="preserve">
-    <value>신뢰 패키지가 아직 배포되지 않았습니다: Assets\Trust 폴더에 인증서와 매니페스트 파일을 넣거나 「지금 업데이트」를 클릭하여 공식 엔드포인트에서 동기화하세요.</value>
-  </data>
-  <data name="ModTrust_StatusFormat" xml:space="preserve">
-    <value>현재 상태: {0}  동기화 엔드포인트: {1}</value>
-  </data>
-  <data name="ModTrust_InstalledUser" xml:space="preserve">
-    <value>설치됨 (현재 사용자)</value>
-  </data>
-  <data name="ModTrust_InstalledMachine" xml:space="preserve">
-    <value>설치됨 (로컬 컴퓨터)</value>
-  </data>
-  <data name="ModTrust_NotInstalled" xml:space="preserve">
-    <value>설치되지 않음</value>
-  </data>
-  <data name="ModTrust_InstallTitle" xml:space="preserve">
-    <value>인증서 설치 / 제거</value>
-  </data>
-  <data name="ModTrust_InstallCaption" xml:space="preserve">
-    <value>설치하면 본 런처에서 발급한 코드 서명이 시스템 및 런처에서 신뢰할 수 있는 서명으로 인식됩니다. 언제든지 제거할 수 있으며 다른 인증서에 영향을 주지 않습니다.</value>
-  </data>
-  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
-    <value>설치 (현재 사용자)</value>
-  </data>
-  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
-    <value>제거 (현재 사용자)</value>
-  </data>
-  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
-    <value>설치 (로컬 컴퓨터, 관리자 권한 필요)</value>
-  </data>
-  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
-    <value>제거 (로컬 컴퓨터, 관리자 권한 필요)</value>
-  </data>
-  <data name="ModTrust_ScopeUser" xml:space="preserve">
-    <value>현재 사용자</value>
-  </data>
-  <data name="ModTrust_ScopeMachine" xml:space="preserve">
-    <value>로컬 PC</value>
-  </data>
-  <data name="ModTrust_InstallConfirm" xml:space="preserve">
-    <value>「{0}」에 플랫폼 인증서를 설치합니다. 설치 후에는 당사에서 발급한 코드 서명을 신뢰하게 됩니다. 계속하시겠습니까?</value>
-  </data>
-  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
-    <value>「{0}」에서 플랫폼 인증서를 제거합니다. 제거 후에는 당사에서 발급한 코드 서명을 더 이상 신뢰하지 않게 됩니다. 계속하시겠습니까?</value>
-  </data>
-  <data name="ModTrust_SyncTitle" xml:space="preserve">
-    <value>신뢰 정보 업데이트</value>
-  </data>
-  <data name="ModTrust_SyncCaption" xml:space="preserve">
-    <value>공식 엔드포인트에서 코드 서명 신뢰 정보를 업데이트합니다.</value>
-  </data>
-  <data name="ModTrust_SyncBtn" xml:space="preserve">
-    <value>지금 업데이트</value>
-  </data>
-  <data name="ModTrust_SyncConfirm" xml:space="preserve">
-    <value>공식 엔드포인트에서 신뢰 정보를 다운로드하고 검증합니다. 검증에 실패하면 적용되지 않습니다. 계속하시겠습니까?</value>
-  </data>
-  <data name="ModTrust_StrictTitle" xml:space="preserve">
-    <value>차단 활성화</value>
-  </data>
-  <data name="ModTrust_StrictConfirm" xml:space="preserve">
-    <value>활성화하면 서명 검증을 통과하지 못한 파일의 로드가 차단되며, 사용 중인 타사 플러그인에 영향을 줄 수 있습니다. 계속하시겠습니까?</value>
-  </data>
-  <data name="ModTrust_BlockedTitle" xml:space="preserve">
-    <value>코드 서명 검증 실패</value>
-  </data>
-  <data name="ModTrust_BlockedMsg" xml:space="preserve">
-    <value>이 파일은 서명 검증을 통과하지 못하여 로드가 차단되었습니다:
-
-{0}
-
-「설정 → 개발자 라이선스 인증 → 코드 서명 신뢰」에서 자세한 내용을 확인할 수 있습니다.</value>
-  </data>
-  <data name="ModTrust_WarnTitle" xml:space="preserve">
-    <value>코드 서명 알림</value>
-  </data>
-  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
-    <value>설치됨(로컬 PC, 모든 사용자에게 적용)</value>
-  </data>
-  <data name="ModTrust_InstalledBoth" xml:space="preserve">
-    <value>설치됨(현재 사용자 + 로컬 PC)</value>
-  </data>
-  <data name="ModTrust_MachineHint" xml:space="preserve">
-    <value>현재 사용자 범위는 로컬 PC 설치에 의해 제공됩니다. 설치 및 제거는 로컬 PC 범위에서 진행하세요.</value>
-  </data>
-  <data name="ModTrust_ModeTitle" xml:space="preserve">
-    <value>서명이 유효하지 않을 때의 동작</value>
-  </data>
-  <data name="ModTrust_ModeWarn" xml:space="preserve">
-    <value>알림만 표시</value>
-  </data>
-  <data name="ModTrust_ModeEnforce" xml:space="preserve">
-    <value>차단</value>
   </data>
   <data name="BanCheck_KilledTitle" xml:space="preserve">
     <value>액세스 거부됨</value>
@@ -7716,9 +7511,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="FilePicker_COMFailure" xml:space="preserve">
     <value>파일 선택기 호출 실패. 관리자 권한으로 실행 중인 경우 일반 사용자 모드로 전환해 보세요</value>
   </data>
-  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
-    <value>이 기능을 사용하려면 개발자 권한이 필요합니다</value>
-  </data>
   <data name="Plugin_AddPlugin_Format" xml:space="preserve">
     <value>플러그인 추가: {0}</value>
   </data>
@@ -7901,9 +7693,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
     <value>요청 실패({0}): {1}</value>
-  </data>
-  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
-    <value>권한 인증 실패</value>
   </data>
   <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
     <value>현재 로그인된 계정</value>
@@ -8879,17 +8668,11 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
     <value>기존 항목만 변경하며 파일을 직접 편집하지 않습니다.</value>
   </data>
-  <data name="McpTool_SearchPluginStore" xml:space="preserve">
-    <value>플러그인 스토어 검색</value>
-  </data>
-  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
-    <value>키워드 또는 카테고리로 스토어 플러그인을 검색합니다.</value>
-  </data>
   <data name="McpTool_InstallPlugin" xml:space="preserve">
     <value>플러그인 설치</value>
   </data>
   <data name="McpTool_InstallPluginCaption" xml:space="preserve">
-    <value>스토어, 로컬 파일 또는 URL에서 설치합니다. 진행 상황 확인과 취소가 가능합니다.</value>
+    <value>로컬 파일 또는 다운로드 URL에서 설치합니다. 진행 상황을 확인하거나 설치를 취소할 수 있습니다.</value>
   </data>
   <data name="McpTool_GetGameStatus" xml:space="preserve">
     <value>게임 상태</value>
@@ -9081,7 +8864,7 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
     <value>설치 취소</value>
   </data>
   <data name="McpTool_CancelInstallCaption" xml:space="preserve">
-    <value>실행 중이거나 검증을 기다리는 설치를 취소하고 검증 창을 닫습니다.</value>
+    <value>진행 중인 플러그인 설치를 취소합니다.</value>
   </data>
   <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
     <value>게임 버전 {0}은(는) 플러그인 지원 범위에 없습니다. 선언: {1}</value>
@@ -9163,27 +8946,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="TranslatePluginContentCaption" xml:space="preserve">
     <value>온라인 번역 서비스를 사용하여 플러그인 설명과 설정 항목 이름을 앱 언어로 번역합니다(인터넷 연결 필요).</value>
-  </data>
-  <data name="PluginConfigGuard_Title" xml:space="preserve">
-    <value>플러그인 설정 검사</value>
-  </data>
-  <data name="PluginConfigGuard_Caption" xml:space="preserve">
-    <value>메인 플러그인 설정을 수정할 때마다 공식 config.ini와 비교하여 불필요하거나 누락된 항목을 자동으로 수정합니다</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
-    <value>일시 중지됨, {0} 후에 자동으로 다시 시작됩니다</value>
-  </data>
-  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
-    <value>개발 버전과 미리보기 버전에서는 설정 검사를 사용하지 않습니다</value>
-  </data>
-  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
-    <value>개발자 인증을 받은 사용자만 설정 검사를 일시적으로 끌 수 있습니다</value>
-  </data>
-  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
-    <value>이번 실행에서는 10분 동안 설정 검사를 중지하며 이후 자동으로 다시 시작됩니다</value>
-  </data>
-  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
-    <value>일시 중지가 만료되었습니다. 설정을 수정하면 다시 검사합니다</value>
   </data>
   <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
     <value>플러그인 설정이 자동으로 수정되었습니다</value>
@@ -9393,7 +9155,7 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
     <value>해제 확인</value>
   </data>
   <data name="CloudSync_ContactTip" xml:space="preserve">
-    <value>문제가 있을 경우 dev@fufu.skin으로 문의해 주세요</value>
+    <value>문제가 있을 경우 https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues으로 문의해 주세요</value>
   </data>
   <data name="CloudSync_CycleChallengeBtn" xml:space="preserve">
     <value>클라우드 동기화</value>
@@ -10919,68 +10681,8 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="HutaoSync_StatsUidRankLastPeriodHint" xml:space="preserve">
     <value>개인 순위는 이번 회차 데이터만 지원합니다. 기간을 이번 회차로 전환해 주세요</value>
   </data>
-  <data name="DevAuth_CaptchaCancelled" xml:space="preserve">
-    <value>사람 인증이 취소되어 신청이 제출되지 않았습니다.</value>
-  </data>
-  <data name="DevAuth_DialogHint" xml:space="preserve">
-    <value>아래 정보를 입력하고 사람 인증을 완료하여 심사 신청을 제출하세요.</value>
-  </data>
-  <data name="DevAuth_DialogTitle" xml:space="preserve">
-    <value>개발자 인증 신청</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyApproved" xml:space="preserve">
-    <value>이 장치는 이미 개발자로 인증되었습니다.</value>
-  </data>
-  <data name="DevAuth_ErrAlreadyPending" xml:space="preserve">
-    <value>이 장치의 심사 신청이 이미 제출되었습니다.</value>
-  </data>
-  <data name="DevAuth_ErrCaptchaNotConfigured" xml:space="preserve">
-    <value>인증 서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidGithub" xml:space="preserve">
-    <value>올바른 GitHub 링크를 입력하세요.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidHwid" xml:space="preserve">
-    <value>장치 정보를 가져올 수 없습니다. 나중에 다시 시도하세요.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUid" xml:space="preserve">
-    <value>올바른 게임 UID를 입력하세요.</value>
-  </data>
-  <data name="DevAuth_ErrInvalidUsername" xml:space="preserve">
-    <value>올바른 사용자 이름을 입력하세요.</value>
-  </data>
-  <data name="DevAuth_ErrRejected" xml:space="preserve">
-    <value>이 장치의 개발자 인증 신청이 승인되지 않았습니다.</value>
-  </data>
-  <data name="DevAuth_ErrSecurityRejected" xml:space="preserve">
-    <value>제출에 실패했습니다. 입력 내용을 확인하고 다시 시도하세요.</value>
-  </data>
-  <data name="DevAuth_ErrUidDeviceLimit" xml:space="preserve">
-    <value>지금은 이 신청을 제출할 수 없습니다. 나중에 다시 시도하세요.</value>
-  </data>
-  <data name="DevAuth_GithubPlaceholder" xml:space="preserve">
-    <value>GitHub 링크 (선택 사항)</value>
-  </data>
-  <data name="DevAuth_NoticeAlreadyApproved" xml:space="preserve">
-    <value>개발자 인증이 이미 승인되었습니다. 다시 신청할 필요가 없습니다.</value>
-  </data>
   
   
-  <data name="DevAuth_UidPlaceholder" xml:space="preserve">
-    <value>게임 UID</value>
-  </data>
-  <data name="DevAuth_UidRequired" xml:space="preserve">
-    <value>UID와 사용자 이름은 비워 둘 수 없습니다.</value>
-  </data>
-  <data name="DevAuth_UsernamePlaceholder" xml:space="preserve">
-    <value>사용자 이름</value>
-  </data>
-  <data name="DevAuth_NoticePending" xml:space="preserve">
-    <value>심사 신청이 제출되었습니다. 잠시 기다려 주세요.</value>
-  </data>
-  <data name="DevAuth_SubmitSuccess" xml:space="preserve">
-    <value>심사 신청이 제출되었습니다. 잠시 기다려 주세요.</value>
-  </data>
   <data name="AccountStorage_UnavailableTitle" xml:space="preserve">
     <value>계정 데이터에 접근할 수 없음</value>
   </data>
@@ -11056,12 +10758,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="AutoThemeColorCaption" xml:space="preserve">
     <value>배경 이미지에서 테마 색상을 자동으로 추출합니다.</value>
   </data>
-  <data name="Settings_TemporaryDevAuth_Title" xml:space="preserve">
-    <value>임시 개발자 인증</value>
-  </data>
-  <data name="Settings_TemporaryDevAuth_Caption" xml:space="preserve">
-    <value>이번 실행 동안 기본적으로 개발자 인증을 보유하고 검증을 건너뛰며, 재시작 시 자동으로 해제됩니다</value>
-  </data>
   <data name="Fps_Repair_Cancelled" xml:space="preserve">
     <value>FPS 플러그인 복구가 취소되었습니다.</value>
   </data>
@@ -11070,21 +10766,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
     <value>플러그인 스토어에서 FPS 플러그인을 찾을 수 없습니다. 잠시 후 다시 시도해 주세요.</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
-    <value>사전 다운로드 대상 서버</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
-    <value>사전 다운로드 및 병합에 사용할 서버를 지정합니다 (개발자용)</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
-    <value>자동</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
-    <value>글로벌 서버</value>
-  </data>
-  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
-    <value>중국 서버</value>
   </data>
   <data name="GameUpdate_ScanChunks" xml:space="preserve">
     <value>다운로드된 청크를 검증하는 중...</value>
@@ -12159,12 +11840,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   <data name="Agreement_CompleteBadge" xml:space="preserve">
     <value>설정 완료</value>
   </data>
-  <data name="Agreement_InstallCert" xml:space="preserve">
-    <value>인증서 설치</value>
-  </data>
-  <data name="Agreement_InstallFailed_Format" xml:space="preserve">
-    <value>설치 실패: {0}</value>
-  </data>
   <data name="Agreement_RestartBtn" xml:space="preserve">
     <value>다시 시작하고 메인 화면으로 이동</value>
   </data>
@@ -12176,15 +11851,6 @@ Bilibili 서버 지원, Miyoushe 로그인 불필요</value>
   </data>
   <data name="Agreement_SaveFailed" xml:space="preserve">
     <value>설정을 저장하지 못했습니다. 다시 시도해 주세요.</value>
-  </data>
-  <data name="Agreement_SkipCert" xml:space="preserve">
-    <value>지금은 건너뛰기</value>
-  </data>
-  <data name="Agreement_TrustDesc" xml:space="preserve">
-    <value>설치하면 본 런처와 Windows 시스템이 당사가 발급한 코드 서명을 신뢰하게 되어 사용 편의성이 향상되고 Windows Defender의 오탐 차단을 줄일 수 있습니다.</value>
-  </data>
-  <data name="Agreement_TrustTitle" xml:space="preserve">
-    <value>플랫폼 인증서 설치 (선택 사항)</value>
   </data>
   <data name="Agreement_WelcomeDesc" xml:space="preserve">
     <value>재시작 후 바로 사용할 수 있습니다</value>
@@ -12956,282 +12622,6 @@ UID {1}용 새 데이터 아카이브를 만드시겠습니까?</value>
   <data name="Miyoushe_VoteInteractiveFallback" xml:space="preserve">
     <value>[투표: 원본 게시글에서 참여하세요]</value>
   </data>
-  <data name="ModTrust_AdminRequiredInstall" xml:space="preserve">
-    <value>인증서를 설치하려면 관리자 권한이 필요합니다</value>
-  </data>
-  <data name="ModTrust_AdminRequiredInstallDetail_Format" xml:space="preserve">
-    <value>인증서를 설치하려면 관리자 권한이 필요합니다({0})</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstall" xml:space="preserve">
-    <value>인증서를 제거하려면 관리자 권한이 필요합니다</value>
-  </data>
-  <data name="ModTrust_AdminRequiredUninstallDetail_Format" xml:space="preserve">
-    <value>인증서를 제거하려면 관리자 권한이 필요합니다({0})</value>
-  </data>
-  <data name="ModTrust_CertAlreadyInstalled" xml:space="preserve">
-    <value>플랫폼 인증서가 이미 설치되어 있으므로 다시 설치할 필요가 없습니다</value>
-  </data>
-  <data name="ModTrust_CertInstalledScope_Format" xml:space="preserve">
-    <value>플랫폼 인증서가 설치되었습니다({0})</value>
-  </data>
-  <data name="ModTrust_CertNotInstalled" xml:space="preserve">
-    <value>플랫폼 인증서가 설치되어 있지 않습니다</value>
-  </data>
-  <data name="ModTrust_CertPurposeNote" xml:space="preserve">
-    <value>인증서 용도: 당사가 발급한 코드 서명을 검증합니다. 설치 후 설정에서 언제든 제거할 수 있습니다.</value>
-  </data>
-  <data name="ModTrust_CertUnavailable" xml:space="preserve">
-    <value>플랫폼 인증서를 사용할 수 없습니다. 나중에 설정에서 신뢰 정보를 업데이트해 주세요.</value>
-  </data>
-  <data name="ModTrust_CertUninstalledScope_Format" xml:space="preserve">
-    <value>플랫폼 인증서가 제거되었습니다({0})</value>
-  </data>
-  <data name="ModTrust_ConfirmAndInstall" xml:space="preserve">
-    <value>확인 완료, 설치</value>
-  </data>
-  <data name="ModTrust_ElevatedExitCode_Format" xml:space="preserve">
-    <value>관리자 권한 작업 종료 코드 {0}</value>
-  </data>
-  <data name="ModTrust_ElevatedStartFailed" xml:space="preserve">
-    <value>관리자 권한 프로세스 시작에 실패했습니다</value>
-  </data>
-  <data name="ModTrust_ElevationCancelled" xml:space="preserve">
-    <value>관리자 권한 승인이 취소되어 작업을 실행하지 않았습니다</value>
-  </data>
-  <data name="ModTrust_ExePathUnavailable" xml:space="preserve">
-    <value>현재 실행 파일 경로를 찾을 수 없습니다</value>
-  </data>
-  <data name="ModTrust_InstallFailedMsg_Format" xml:space="preserve">
-    <value>설치 실패: {0}</value>
-  </data>
-  <data name="ModTrust_InstallFailedTitle" xml:space="preserve">
-    <value>설치 실패</value>
-  </data>
-  <data name="ModTrust_InstallPkgUnavailable" xml:space="preserve">
-    <value>신뢰 패키지를 사용할 수 없어 인증서 설치를 거부했습니다</value>
-  </data>
-  <data name="ModTrust_InstallReviewLead_Format" xml:space="preserve">
-    <value>「{0}」에 다음 플랫폼 인증서를 설치합니다. 내용을 확인한 뒤 계속해 주세요:</value>
-  </data>
-  <data name="ModTrust_IssuerCertLabel" xml:space="preserve">
-    <value>플랫폼 중간 인증서</value>
-  </data>
-  <data name="ModTrust_IssuerLabel" xml:space="preserve">
-    <value>발급자</value>
-  </data>
-  <data name="ModTrust_MachineAlreadyCoversUser" xml:space="preserve">
-    <value>로컬 컴퓨터 수준 신뢰가 이미 설치되어 현재 사용자를 포함하므로 사용자 단위로 중복 설치할 필요가 없습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_HashMismatch" xml:space="preserve">
-    <value>매니페스트 콘텐츠 해시가 서명 봉투와 일치하지 않습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_InvalidEnvelope" xml:space="preserve">
-    <value>서명 봉투 구문 분석에 실패했습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_NotRsa" xml:space="preserve">
-    <value>서명 인증서가 RSA 공개 키를 사용하지 않습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_SigVerifyFailed" xml:space="preserve">
-    <value>매니페스트 서명 검증에 실패했습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_ThumbprintMismatch" xml:space="preserve">
-    <value>서명자 지문이 매니페스트 선언과 일치하지 않습니다</value>
-  </data>
-  <data name="ModTrust_Manifest_UnsupportedAlg_Format" xml:space="preserve">
-    <value>지원하지 않는 서명 알고리즘: {0}</value>
-  </data>
-  <data name="ModTrust_Manifest_VerifyException_Format" xml:space="preserve">
-    <value>매니페스트 서명 검증 오류: {0}</value>
-  </data>
-  <data name="ModTrust_NoMachineCertToUninstall" xml:space="preserve">
-    <value>로컬 컴퓨터 저장소에 이 앱이 설치한 인증서가 없습니다</value>
-  </data>
-  <data name="ModTrust_NoPinnedRoot" xml:space="preserve">
-    <value>앱에 고정 루트 인증서(Assets/Trust/ModsRootCA.cer)가 내장되어 있지 않아 신뢰 패키지를 검증할 수 없습니다</value>
-  </data>
-  <data name="ModTrust_NoUserCertToUninstall" xml:space="preserve">
-    <value>현재 사용자 저장소에 이 앱이 설치한 인증서가 없습니다</value>
-  </data>
-  <data name="ModTrust_NoVerifiedPkg" xml:space="preserve">
-    <value>검증을 통과한 신뢰 패키지가 없습니다</value>
-  </data>
-  <data name="ModTrust_OpCompleted" xml:space="preserve">
-    <value>작업이 완료되었습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_IssuingThumbprintMismatch" xml:space="preserve">
-    <value>발급 인증서 지문이 매니페스트 선언과 일치하지 않습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestEmpty" xml:space="preserve">
-    <value>신뢰 매니페스트가 비어 있습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestInvalidJson_Format" xml:space="preserve">
-    <value>신뢰 매니페스트가 올바른 JSON이 아닙니다: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_ManifestSigInvalid_Format" xml:space="preserve">
-    <value>매니페스트 서명이 유효하지 않습니다: {0}</value>
-  </data>
-  <data name="ModTrust_Pkg_NoSignerCert" xml:space="preserve">
-    <value>매니페스트 서명자 인증서가 제공되지 않았습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_RootHasPrivateKey" xml:space="preserve">
-    <value>신뢰 패키지의 루트 인증서에 개인 키가 포함되어 거부되었습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_RootNotSelfSigned" xml:space="preserve">
-    <value>루트 인증서가 자체 서명 인증서가 아닙니다</value>
-  </data>
-  <data name="ModTrust_Pkg_RootThumbprintMismatch" xml:space="preserve">
-    <value>루트 인증서 지문이 매니페스트 선언과 일치하지 않습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerNotChained" xml:space="preserve">
-    <value>매니페스트 서명자 인증서가 이 신뢰 패키지의 루트 인증서로 체인 연결되지 않습니다</value>
-  </data>
-  <data name="ModTrust_Pkg_SignerThumbprintMismatch" xml:space="preserve">
-    <value>매니페스트 서명자 인증서 지문이 매니페스트 선언과 일치하지 않습니다</value>
-  </data>
-  <data name="ModTrust_PkgRootMismatch_Format" xml:space="preserve">
-    <value>신뢰 패키지 루트 인증서가 내장된 고정 루트 인증서와 일치하지 않아({0}) 거부되었습니다</value>
-  </data>
-  <data name="ModTrust_PkgVerifyFailed_Format" xml:space="preserve">
-    <value>신뢰 패키지 검증 실패({0}): {1}</value>
-  </data>
-  <data name="ModTrust_Policy_AnyEku" xml:space="preserve">
-    <value>인증서에 포괄적 용도 OID(anyExtendedKeyUsage)가 포함되어 있습니다</value>
-  </data>
-  <data name="ModTrust_Policy_CabForumOid_Format" xml:space="preserve">
-    <value>인증서에 CA/Browser Forum 정책 OID({0}, EV 정책 포함)가 포함되어 있습니다</value>
-  </data>
-  <data name="ModTrust_Policy_IsCa" xml:space="preserve">
-    <value>서명 인증서가 CA 인증서입니다</value>
-  </data>
-  <data name="ModTrust_Policy_KeyCertSign" xml:space="preserve">
-    <value>인증서에 keyCertSign 키 사용 권한이 포함되어 있습니다</value>
-  </data>
-  <data name="ModTrust_Policy_NoDigitalSig" xml:space="preserve">
-    <value>인증서에 digitalSignature 키 사용 권한이 없습니다</value>
-  </data>
-  <data name="ModTrust_Policy_NoEku" xml:space="preserve">
-    <value>인증서에 확장 키 사용(EKU) 확장이 없습니다</value>
-  </data>
-  <data name="ModTrust_Policy_NonCodeEku_Format" xml:space="preserve">
-    <value>인증서에 코드 서명 외 EKU({0})가 포함되어 있습니다</value>
-  </data>
-  <data name="ModTrust_Policy_ValidityExceeded_Format" xml:space="preserve">
-    <value>인증서 유효 기간 {0:F0}일이 정책 상한 {1}일을 초과했습니다</value>
-  </data>
-  <data name="ModTrust_ReasonFailed_Format" xml:space="preserve">
-    <value>서명이 플랫폼 신뢰 검증을 통과하지 못했습니다: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableEnforce" xml:space="preserve">
-    <value>신뢰 패키지를 사용할 수 없어 차단 모드에서 미검증 파일 로드를 거부합니다</value>
-  </data>
-  <data name="ModTrust_ReasonPkgUnavailableWarn" xml:space="preserve">
-    <value>신뢰 패키지를 사용할 수 없어 경고 표시 후 실행을 허용했습니다</value>
-  </data>
-  <data name="ModTrust_ReasonPolicyViolation_Format" xml:space="preserve">
-    <value>서명 인증서가 플랫폼 정책을 위반했습니다(기본 코드 서명 인증서만 허용): {0}</value>
-  </data>
-  <data name="ModTrust_ReasonRevoked_Format" xml:space="preserve">
-    <value>서명 인증서가 플랫폼에 의해 해지되었습니다: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonSkipped" xml:space="preserve">
-    <value>서명 신뢰 검증 비활성화됨</value>
-  </data>
-  <data name="ModTrust_ReasonTampered" xml:space="preserve">
-    <value>서명이 파일 내용과 일치하지 않습니다. 파일이 변조되었을 수 있습니다</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedAllowlisted_Format" xml:space="preserve">
-    <value>플랫폼 신뢰 허용 목록에 포함됨: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonTrustedPlatform_Format" xml:space="preserve">
-    <value>FufuLauncher 코드 서명 CA에서 발급함: {0}</value>
-  </data>
-  <data name="ModTrust_ReasonUnsigned" xml:space="preserve">
-    <value>서명되지 않음: 게시자 신원을 확인할 수 없습니다</value>
-  </data>
-  <data name="ModTrust_ReviewTitle" xml:space="preserve">
-    <value>플랫폼 인증서 확인</value>
-  </data>
-  <data name="ModTrust_RootCertLabel" xml:space="preserve">
-    <value>플랫폼 루트 인증서</value>
-  </data>
-  <data name="ModTrust_SignerIdSuffix_Format" xml:space="preserve">
-    <value> (서명자 ID {0})</value>
-  </data>
-  <data name="ModTrust_SubjectLabel" xml:space="preserve">
-    <value>발급 대상</value>
-  </data>
-  <data name="ModTrust_SyncFailed_Format" xml:space="preserve">
-    <value>동기화 실패: {0}</value>
-  </data>
-  <data name="ModTrust_SyncHashMismatch_Format" xml:space="preserve">
-    <value>파일 {0} 해시 검증 실패(예상 {1}, 실제 {2})로 이번 동기화가 거부되었습니다</value>
-  </data>
-  <data name="ModTrust_SyncIllegalFilename" xml:space="preserve">
-    <value>동기화 엔드포인트가 잘못된 파일 이름을 반환하여 중단되었습니다</value>
-  </data>
-  <data name="ModTrust_SyncInvalidIndex" xml:space="preserve">
-    <value>동기화 엔드포인트가 유효한 파일 목록을 반환하지 않았습니다</value>
-  </data>
-  <data name="ModTrust_SyncNoPinnedRoot" xml:space="preserve">
-    <value>앱에 고정 루트 인증서(Assets/Trust/ModsRootCA.cer)가 내장되어 있지 않아 네트워크 신뢰 패키지를 받지 않습니다</value>
-  </data>
-  <data name="ModTrust_SyncRootMismatch" xml:space="preserve">
-    <value>동기화된 신뢰 패키지 루트 인증서가 앱 내장 루트 인증서와 일치하지 않아 거부되었습니다(클라이언트 업데이트가 필요할 수 있습니다)</value>
-  </data>
-  <data name="ModTrust_SyncUpdated_Format" xml:space="preserve">
-    <value>신뢰 패키지가 업데이트되었습니다(버전 {0}, 해지 {1}건)</value>
-  </data>
-  <data name="ModTrust_ThumbprintSha256" xml:space="preserve">
-    <value>SHA-256 지문</value>
-  </data>
-  <data name="ModTrust_UninstallAction" xml:space="preserve">
-    <value>제거</value>
-  </data>
-  <data name="ModTrust_UninstallCertTitle" xml:space="preserve">
-    <value>플랫폼 인증서 제거</value>
-  </data>
-  <data name="ModTrust_UninstallFailedMsg_Format" xml:space="preserve">
-    <value>제거 실패: {0}</value>
-  </data>
-  <data name="ModTrust_UninstallFromMachine" xml:space="preserve">
-    <value>현재 사용자의 신뢰는 로컬 컴퓨터 설치를 통해 제공되므로 컴퓨터 범위에서 제거해 주세요</value>
-  </data>
-  <data name="ModTrust_UninstallPkgUnavailable" xml:space="preserve">
-    <value>신뢰 패키지를 사용할 수 없어 제거할 인증서를 찾을 수 없습니다</value>
-  </data>
-  <data name="ModTrust_UnknownAction_Format" xml:space="preserve">
-    <value>알 수 없는 작업: {0}</value>
-  </data>
-  <data name="ModTrust_UnsignedMarker" xml:space="preserve">
-    <value>(서명 없음)</value>
-  </data>
-  <data name="ModTrust_ValidUntil" xml:space="preserve">
-    <value>만료일</value>
-  </data>
-  <data name="ModTrust_Verify_Allowlisted" xml:space="preserve">
-    <value>인증서 지문이 신뢰 매니페스트의 추가 허용 목록과 일치합니다</value>
-  </data>
-  <data name="ModTrust_Verify_BadDigest" xml:space="preserve">
-    <value>서명이 파일 내용과 일치하지 않습니다(파일이 변조되었을 수 있음)</value>
-  </data>
-  <data name="ModTrust_Verify_ChainIncomplete_Format" xml:space="preserve">
-    <value>인증서 체인이 플랫폼 루트 인증서까지 연결되지 않습니다: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_Compliant" xml:space="preserve">
-    <value>플랫폼 코드 서명 CA에서 발급되었으며 정책을 준수합니다</value>
-  </data>
-  <data name="ModTrust_Verify_NoOsChain" xml:space="preserve">
-    <value>OS에 신뢰 체인이 구성되어 있지 않아(루트 인증서 미설치) 플랫폼 내장 루트 인증서로 대신 검증했습니다</value>
-  </data>
-  <data name="ModTrust_Verify_Revoked" xml:space="preserve">
-    <value>인증서가 플랫폼에 의해 해지되었습니다</value>
-  </data>
-  <data name="ModTrust_Verify_SignerId_Format" xml:space="preserve">
-    <value>서명자 ID: {0}</value>
-  </data>
-  <data name="ModTrust_Verify_WinTrustFailed_Format" xml:space="preserve">
-    <value>서명 검증 실패 (WinVerifyTrust=0x{0:X8})</value>
-  </data>
   <data name="Passport_ParseResponseFailed" xml:space="preserve">
     <value>응답 구문 분석에 실패했습니다</value>
   </data>
@@ -13258,12 +12648,6 @@ UID {1}용 새 데이터 아카이브를 만드시겠습니까?</value>
   </data>
   <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
     <value>{0} 설치가 완료되었습니다!</value>
-  </data>
-  <data name="PluginSettings_InstallSig" xml:space="preserve">
-    <value>인증서 설치</value>
-  </data>
-  <data name="PluginSettings_InstallSigTooltip" xml:space="preserve">
-    <value>플랫폼 코드 서명 인증서를 설치합니다(설정에서 언제든 제거 가능)</value>
   </data>
   <data name="PresetManager_MaxPinnedHint" xml:space="preserve">
     <value>프리셋은 최대 5개까지 고정할 수 있습니다</value>
@@ -13307,7 +12691,7 @@ UID {1}용 새 데이터 아카이브를 만드시겠습니까?</value>
     <value>status.fu1.fun의 모든 서비스 운영 상태 보기</value>
   </data>
   <data name="StarPrompt_Title" xml:space="preserve">
-    <value>FufuLauncher 응원하기</value>
+    <value>FocalorsLauncher 응원하기</value>
   </data>
   <data name="Startup_ErrOpenRegistryKey" xml:space="preserve">
     <value>시작 프로그램 레지스트리 키를 열 수 없습니다</value>

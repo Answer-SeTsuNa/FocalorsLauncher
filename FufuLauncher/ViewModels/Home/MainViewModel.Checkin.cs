@@ -35,27 +35,18 @@ public partial class MainViewModel
         get;
     }
 
-    private void UpdateCheckinIconState(string statusText)
+    private void ShowCheckinStatus(string title, string summary, bool completed)
     {
-        bool isSigned = !string.IsNullOrEmpty(statusText) &&
-                        (statusText.Contains("成功") || statusText.Contains("已") ||
-                         statusText == "Success" || statusText == "Checkin_Signed".GetLocalized());
-
-        if (isSigned)
-        {
-            CheckinStateGlyph = "";
-            CheckinStateBrush = new SolidColorBrush(Microsoft.UI.Colors.LightGreen);
-            CheckinStateTooltip = "Checkin_Signed".GetLocalized();
-        }
-        else
-        {
-            CheckinStateGlyph = "";
-            CheckinStateBrush = new SolidColorBrush(Microsoft.UI.Colors.Gray) { Opacity = 0.8 };
-            CheckinStateTooltip = "Checkin_Unsigned".GetLocalized();
-        }
-
+        CheckinStatusText = title;
+        CheckinSummary = summary;
+        CheckinStateGlyph = completed ? "\uE73E" : "\uE8D0";
+        CheckinStateBrush = completed
+            ? new SolidColorBrush(Microsoft.UI.Colors.LightGreen)
+            : new SolidColorBrush(Microsoft.UI.Colors.Gray) { Opacity = 0.8 };
+        CheckinStateTooltip = title;
         IsCheckinButtonEnabled = true;
         CheckinButtonText = "Checkin_SignNow".GetLocalized();
+        IsCheckinLoaded = true;
     }
 
     private async Task LoadCheckinStatusAsync()
@@ -66,114 +57,87 @@ public partial class MainViewModel
         CheckinStatusText = "Checkin_LoadingStatus".GetLocalized();
         CheckinSummary = "";
         CheckinStateGlyph = "\uE730";
+        CheckinStateTooltip = CheckinStatusText;
         CheckinStateBrush = new SolidColorBrush(Microsoft.UI.Colors.Gray);
-
-        var isIntlRaw = await _localSettingsService.ReadSettingAsync("IsInternationalAccount");
-        _isInternationalAccount = isIntlRaw != null && isIntlRaw.ToString().ToLower() == "true";
 
         try
         {
             var roleService = App.GetService<GameRoleService>();
             var accountId = App.GetService<AccountManager>().ActiveAccountId;
+            if (!_hasAttemptedAutoCheckin && accountId != null)
+            {
+                var enabled = await _localSettingsService.ReadSettingAsync("IsAutoCheckinEnabled");
+                if (version != _checkinStatusVersion ||
+                    App.GetService<AccountManager>().ActiveAccountId != accountId) return;
+                if (bool.TryParse(enabled?.ToString(), out var isEnabled) && isEnabled)
+                {
+                    _hasAttemptedAutoCheckin = true;
+                    await ExecuteCheckinAsync(automatic: true);
+                    // The role query below knows nothing about the community or other accounts.
+                    return;
+                }
+            }
 
-            await TryAutoCheckinAsync(version, accountId);
-            if (version != _checkinStatusVersion) return;
             var selected = await roleService.GetCurrentAsync();
             if (version != _checkinStatusVersion) return;
             if (selected == null)
             {
-                CheckinStatusText = "Checkin_NotLoggedIn".GetLocalized();
-                CheckinSummary = "Checkin_PleaseLogin".GetLocalized();
-                UpdateCheckinIconState("Fail");
-                IsCheckinLoaded = true;
+                ShowCheckinStatus("Checkin_NotLoggedIn".GetLocalized(), "Checkin_PleaseLogin".GetLocalized(), false);
                 return;
             }
 
-            var (status, summary) = await _checkinService.GetCheckinStatusAsync(
+            var (status, summary, signed) = await _checkinService.GetCheckinStatusAsync(
                 selected.Role.game_uid, selected.Cookies, selected.ServerType);
             if (version != _checkinStatusVersion || !roleService.IsCurrent(selected)) return;
-
-            CheckinStatusText = status;
-            CheckinSummary = summary;
-            UpdateCheckinIconState(status);
-            IsCheckinLoaded = true;
+            ShowCheckinStatus(status, summary, signed == true);
         }
         catch (Exception ex)
         {
             if (version != _checkinStatusVersion) return;
-            CheckinStatusText = "Checkin_LoadFailed".GetLocalized();
-            CheckinSummary = ex.Message;
-            UpdateCheckinIconState("Fail");
-            IsCheckinLoaded = true;
+            DebugLog.Info(nameof(MainViewModel), $"Check-in status unavailable ({ex.GetType().Name})");
+            ShowCheckinStatus("Checkin_LoadFailed".GetLocalized(), "Checkin_GetStatusFailed".GetLocalized(), false);
         }
-    }
-
-    private async Task TryAutoCheckinAsync(int version, string? accountId)
-    {
-        if (_hasAttemptedAutoCheckin || accountId == null) return;
-        var enabled = await _localSettingsService.ReadSettingAsync("IsAutoCheckinEnabled");
-        if (_hasAttemptedAutoCheckin || version != _checkinStatusVersion ||
-            App.GetService<AccountManager>().ActiveAccountId != accountId ||
-            !bool.TryParse(enabled?.ToString(), out bool isEnabled) || !isEnabled) return;
-
-        _hasAttemptedAutoCheckin = true;
-        await ExecuteCheckinAsync(automatic: true);
     }
 
     private Task ExecuteCheckinAsync() => ExecuteCheckinAsync(automatic: false);
 
     private async Task ExecuteCheckinAsync(bool automatic)
     {
+        var version = ++_checkinStatusVersion;
+        var accounts = App.GetService<AccountManager>();
+        var accountId = accounts.ActiveAccountId;
+        bool IsCurrent() => version == _checkinStatusVersion && accountId == accounts.ActiveAccountId;
+
         IsCheckinButtonEnabled = false;
         CheckinButtonText = "Checkin_CheckingIn".GetLocalized();
-        CheckinStatusText = "Checkin_CheckingIn".GetLocalized();
+        CheckinStatusText = CheckinButtonText;
+        CheckinStateTooltip = CheckinButtonText;
+        CheckinStateGlyph = "\uE730";
         CheckinSummary = "Checkin_Executing".GetLocalized();
-
-
+        var reporting = true;
         try
         {
-            var progress = new Progress<string>(msg =>
+            var progress = new Progress<string>(message => _dispatcherQueue.TryEnqueue(() =>
             {
-                _dispatcherQueue.TryEnqueue(() =>
-                {
-                    CheckinButtonText = "Checkin_CheckingIn".GetLocalized();
-                    CheckinSummary = msg;
-                });
-            });
+                if (reporting && IsCurrent()) CheckinSummary = message;
+            }));
+            var result = await _unifiedCheckinService.ExecuteAllCheckinsAsync(progress);
+            if (!IsCurrent()) return;
 
-            var unifiedResult = await _unifiedCheckinService.ExecuteAllCheckinsAsync(progress);
-            if (automatic && !unifiedResult.HasNewCheckinResults) return;
-
-            CheckinStatusText = unifiedResult.OverallSuccess
-                ? "Checkin_Complete".GetLocalized()
-                : "Checkin_PartialFailed".GetLocalized();
-            CheckinSummary = unifiedResult.SummaryMessage;
-            UpdateCheckinIconState(unifiedResult.OverallSuccess ? "Success" : "Fail");
-
-            var notificationTitle = unifiedResult.NotificationType switch
-            {
-                NotificationType.Success => "Checkin_Complete".GetLocalized(),
-                NotificationType.Warning => "Checkin_PartialFailed".GetLocalized(),
-                _ => "Account_CheckinFailed".GetLocalized()
-            };
-            _notificationService.Show(notificationTitle, unifiedResult.GetDetailedSummary(),
-                unifiedResult.NotificationType, 5000);
+            ShowCheckinStatus(result.Title, result.CardSummary, result.OverallSuccess);
+            if (!automatic || result.HasNewCheckinResults)
+                _notificationService.Show(result.Title, result.GetDetailedSummary(), result.NotificationType, 5000);
         }
         catch (Exception ex)
         {
-            CheckinStatusText = "Checkin_ExecuteFailed".GetLocalized();
-            CheckinSummary = ex.Message;
-            UpdateCheckinIconState("Fail");
-            _notificationService.Show("Account_CheckinException".GetLocalized(), ex.Message, NotificationType.Error,
-                3000);
+            if (!IsCurrent()) return;
+            DebugLog.Info(nameof(MainViewModel), $"Check-in failed ({ex.GetType().Name})");
+            ShowCheckinStatus("Checkin_ExecuteFailed".GetLocalized(), "Status_RequestFailed".GetLocalized(), false);
+            _notificationService.Show(CheckinStatusText, CheckinSummary, NotificationType.Error, 3000);
         }
         finally
         {
-            if (!automatic)
-            {
-                await Task.Delay(2000);
-                await LoadCheckinStatusAsync();
-            }
+            reporting = false;
         }
     }
 

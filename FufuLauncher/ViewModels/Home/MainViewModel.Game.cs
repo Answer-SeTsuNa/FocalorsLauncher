@@ -12,7 +12,9 @@ using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 using FufuLauncher.Messages;
 using FufuLauncher.Models;
+using FufuLauncher.Services;
 using FufuLauncher.Views;
+using FufuLauncher.Views.Dialogs;
 using Microsoft.UI.Xaml;
 
 namespace FufuLauncher.ViewModels;
@@ -99,6 +101,16 @@ public partial class MainViewModel
         IsLaunchButtonEnabled = true;
     }
 
+    private static Task<bool> ConfirmPluginTrustAsync(PluginTrustInfo plugin)
+    {
+        if (App.MainWindow is not MainWindow window || !window.DispatcherQueue.HasThreadAccess ||
+            window.Content?.XamlRoot is not { } root) return Task.FromResult(false);
+
+        var folder = Path.GetRelativePath(Path.Combine(AppContext.BaseDirectory, "Plugins"), plugin.FilePath)
+            .Split(Path.DirectorySeparatorChar)[0];
+        return PluginTrustDialog.ConfirmAsync(root, plugin, folder, string.Empty);
+    }
+
     private async Task LaunchGameAsync(bool fromHome)
     {
         var now = DateTime.UtcNow;
@@ -158,7 +170,7 @@ public partial class MainViewModel
 
         try
         {
-            var result = await _gameLauncherService.LaunchGameAsync(_launchCts.Token);
+            var result = await _gameLauncherService.LaunchGameAsync(_launchCts.Token, ConfirmPluginTrustAsync);
 
             if (result.Cancelled)
             {

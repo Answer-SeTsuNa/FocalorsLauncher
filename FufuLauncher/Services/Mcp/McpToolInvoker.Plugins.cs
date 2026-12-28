@@ -110,6 +110,10 @@ public sealed partial class McpToolInvoker
         }
 
         var currentPath = plugin.FullPath;
+        if (enabled && !PluginTrustService.Current.Inspect(currentPath).Allowed)
+        {
+            throw new McpToolException("无法启用未验证的插件。请在启动器的「插件管理」中检查本地信任状态。");
+        }
         if (!enabled && !currentPath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
         {
             throw new McpToolException("This file is not a toggleable plugin assembly.");
@@ -131,7 +135,7 @@ public sealed partial class McpToolInvoker
 
         try
         {
-            File.Move(currentPath, targetPath);
+            PluginTrustService.Current.SetEnabled(currentPath, enabled);
         }
         catch (Exception ex)
         {
@@ -238,75 +242,28 @@ public sealed partial class McpToolInvoker
         }
     }
 
-    private async Task<McpToolResult> SearchPluginStoreAsync(JsonElement arguments,
-        CancellationToken cancellationToken)
-    {
-        var query = OptionalString(arguments, "query");
-        var category = OptionalString(arguments, "category");
-        var page = OptionalInt(arguments, "page", 1, 1, 1000);
-        var pageSize = OptionalInt(arguments, "pageSize", 20, 1, 50);
-
-        PluginListData data;
-        try
-        {
-            data = await _pluginStore
-                .GetPluginListAsync(category, query, "popular", page, pageSize)
-                .WaitAsync(TimeSpan.FromSeconds(45), cancellationToken)
-                .ConfigureAwait(false);
-        }
-        catch (McpToolException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            throw new McpToolException($"Plugin store request failed: {ex.Message}");
-        }
-
-        var installedIds = ScanPlugins().Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        return McpToolResult.Success(new
-        {
-            total = data.Total,
-            page = data.Page,
-            plugins = data.Plugins.Select(item => new
-            {
-                id = item.Id,
-                name = item.Name,
-                developer = item.Developer,
-                version = item.Version,
-                description = item.Description,
-                category = item.Category,
-                downloads = item.Downloads,
-                sizeBytes = item.SizeBytes,
-                minAppVersion = item.MinAppVersion,
-                isPrivate = item.IsPrivate,
-                installed = installedIds.Contains(item.Id)
-            })
-        });
-    }
-
     private Task<McpToolResult> InstallPluginAsync(JsonElement arguments, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        var pluginId = OptionalString(arguments, "pluginId");
-        var localPath = OptionalString(arguments, "path");
-        var url = OptionalString(arguments, "url");
-        var accessKey = OptionalString(arguments, "accessKey");
-        var overwrite = OptionalBool(arguments, "overwrite", false);
-
-        var sources = new[] { pluginId, localPath, url }.Count(value => !string.IsNullOrWhiteSpace(value));
-        if (sources != 1)
+        if (arguments.ValueKind != JsonValueKind.Object ||
+            arguments.EnumerateObject().Any(p => p.Name is not ("path" or "url" or "overwrite")))
         {
-            throw new McpToolException("Provide exactly one install source: pluginId, path or url.");
+            throw new McpToolException("Only path, url and overwrite are supported.");
         }
 
-        var snapshot = !string.IsNullOrWhiteSpace(pluginId)
-            ? _installJobs.StartStoreInstall(pluginId.Trim(), accessKey)
-            : !string.IsNullOrWhiteSpace(localPath)
-                ? _installJobs.StartPathInstall(localPath.Trim(), overwrite)
-                : _installJobs.StartUrlInstall(url!.Trim(), overwrite);
+        var localPath = OptionalString(arguments, "path");
+        var url = OptionalString(arguments, "url");
+        var overwrite = OptionalBool(arguments, "overwrite", false);
+
+        if (string.IsNullOrWhiteSpace(localPath) == string.IsNullOrWhiteSpace(url))
+        {
+            throw new McpToolException("Provide exactly one install source: path or url.");
+        }
+
+        var snapshot = !string.IsNullOrWhiteSpace(localPath)
+            ? _installJobs.StartPathInstall(localPath.Trim(), overwrite)
+            : _installJobs.StartUrlInstall(url!.Trim(), overwrite);
 
         return Task.FromResult(McpToolResult.Success(DescribeInstallJob(snapshot)));
     }

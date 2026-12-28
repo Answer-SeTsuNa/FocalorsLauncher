@@ -34,12 +34,10 @@ public sealed partial class PluginPage
         try
         {
             var folderName = new DirectoryInfo(item.DirectoryPath).Name;
-            var isOfficialPlugin = folderName.Contains("FuFuPlugin", StringComparison.OrdinalIgnoreCase) ||
-                                   folderName.Contains("FPS", StringComparison.OrdinalIgnoreCase) ||
-                                   folderName.Contains(LightweightPluginService.LitePluginFolderName,
-                                       StringComparison.OrdinalIgnoreCase);
-            var navView = isOfficialPlugin ? FindParentNavigationView(this) : null;
-            var pageType = isOfficialPlugin ? typeof(PluginSettingsPage) : typeof(PluginConfigPage);
+            var hasDedicatedSettings = folderName.Equals(LightweightPluginService.MainPluginFolderName,
+                                           StringComparison.OrdinalIgnoreCase);
+            var navView = hasDedicatedSettings ? FindParentNavigationView(this) : null;
+            var pageType = hasDedicatedSettings ? typeof(PluginSettingsPage) : typeof(PluginConfigPage);
 
             ExitStoryboard.Begin();
             await Task.Delay(300);

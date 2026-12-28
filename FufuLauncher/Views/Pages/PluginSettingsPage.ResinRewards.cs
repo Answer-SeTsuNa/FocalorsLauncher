@@ -42,12 +42,9 @@ public sealed partial class PluginSettingsPage
 
         if (IsLoaded && ViewModel.IsSettingsInteractable && IsCurrentSetting(item))
         {
+            // The enabled-only filter can remove this switch synchronously.
+            // The one-way binding reflects both successful changes and save rollbacks.
             item.BoolValue = requestedValue;
-        }
-
-        if (ReferenceEquals(toggleSwitch.DataContext, item))
-        {
-            toggleSwitch.IsOn = item.BoolValue;
         }
     }
 

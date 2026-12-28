@@ -56,7 +56,9 @@ public partial class PluginSettingsViewModel : ObservableObject
 
     [ObservableProperty] private ObservableCollection<PresetModel> availablePresets = new();
 
-    [ObservableProperty] private PresetModel currentPreset;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanManagePresets))]
+    private PresetModel currentPreset;
 
     private bool _isAutoCreatePresetEnabled = false;
 
@@ -124,9 +126,11 @@ public partial class PluginSettingsViewModel : ObservableObject
         _deferConfigurationLoading = deferConfigurationLoading;
         SettingGroups = new()
         {
-            new PluginSettingsGroup(PinnedSettings),
-            new PluginSettingsGroup(Settings, PinnedSettings)
+            new PluginSettingsGroup(_shownPinned),
+            new PluginSettingsGroup(_shownRegular, _shownPinned)
         };
+        Settings.CollectionChanged += OnSourceSettingsChanged;
+        PinnedSettings.CollectionChanged += OnSourceSettingsChanged;
         _lightweightPlugin = App.GetService<LightweightPluginService>();
         PinnedSettings.CollectionChanged += (_, _) => OnPropertyChanged(nameof(PinnedSettingsVisibility));
         CheckPluginStates();
@@ -175,10 +179,6 @@ public partial class PluginSettingsViewModel : ObservableObject
             autoCreateTask.Wait();
             _isAutoCreatePresetEnabled = autoCreateTask.Result != null && Convert.ToBoolean(autoCreateTask.Result);
 
-            var devFeaturesTask = localSettings.ReadSettingAsync("IsDevFeaturesEnabled");
-            devFeaturesTask.Wait();
-            bool savedDevFeatures = devFeaturesTask.Result != null && Convert.ToBoolean(devFeaturesTask.Result);
-
             var pinnedSectionsTask = localSettings.ReadSettingAsync(PinnedSettingsKey);
             pinnedSectionsTask.Wait();
             _pinnedSections = DeserializePinnedSections(pinnedSectionsTask.Result);
@@ -186,16 +186,6 @@ public partial class PluginSettingsViewModel : ObservableObject
             var confirmedDisablesTask = localSettings.ReadSettingAsync(ConfirmedSettingDisablesKey);
             confirmedDisablesTask.Wait();
             _confirmedSettingDisables = DeserializeConfirmedSettingDisables(confirmedDisablesTask.Result);
-
-            if (savedDevFeatures)
-            {
-                _isDevFeaturesEnabled = true;
-                _ = VerifyAndApplyDevFeaturesOnStartupAsync();
-            }
-            else
-            {
-                _isDevFeaturesEnabled = false;
-            }
         }
 
         LoadConfiguration();
@@ -219,32 +209,6 @@ public partial class PluginSettingsViewModel : ObservableObject
                 if (localSettings != null)
                 {
                     _ = localSettings.SaveSettingAsync("UseKeyListInput", value);
-                }
-            }
-        }
-    }
-
-
-    private bool _isDevFeaturesEnabled;
-
-    public bool IsDevFeaturesEnabled
-    {
-        get => _isDevFeaturesEnabled;
-        set
-        {
-            if (_isDevFeaturesEnabled != value)
-            {
-                _isDevFeaturesEnabled = value;
-                OnPropertyChanged();
-
-                if (value)
-                {
-                    _ = VerifyAndApplyDevFeaturesAsync();
-                }
-                else
-                {
-                    SaveDevFeaturesSetting(false);
-                    LoadConfiguration();
                 }
             }
         }

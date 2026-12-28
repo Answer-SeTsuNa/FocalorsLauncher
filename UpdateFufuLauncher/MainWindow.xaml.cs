@@ -43,15 +43,13 @@ public partial class MainWindow : Window
     private bool _isDownloading = false;
     private bool _isNodeDownload = false;
     private bool _isR2Download = false;
-    private bool _useThirdPartyCDN = true;
+    private bool _useThirdPartyCDN;
     private bool _isPreviewMode = false;
     private bool _isRollbackMode = false;
     private bool _isTestForceUpdate = false;
     private string _installedVersion = AppVersion;
     private bool _isInstalledPreviewBuild = false;
     private string _officialVersion = string.Empty;
-
-    private const string ExpectedTestFileMD5 = "47250a973d1b88d9445f94db4ef2c97a";
 
     #endregion
 
@@ -74,7 +72,7 @@ public partial class MainWindow : Window
             if (arg.StartsWith("--use-third-party-cdn=", StringComparison.OrdinalIgnoreCase))
             {
                 var value = arg.Substring("--use-third-party-cdn=".Length);
-                _useThirdPartyCDN = !value.Equals("false", StringComparison.OrdinalIgnoreCase);
+                _useThirdPartyCDN = bool.TryParse(value, out var enabled) && enabled;
             }
             else if (arg.Equals("--preview", StringComparison.OrdinalIgnoreCase))
             {

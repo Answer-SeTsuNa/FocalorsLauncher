@@ -86,6 +86,7 @@ public sealed partial class PluginSettingsPage
             var previousLayout = CaptureSettingPinLayout();
             commit();
             committed = true;
+            ArrangeSettings();
             SettingsGrid.UpdateLayout();
             token.ThrowIfCancellationRequested();
             _settingPinRevealStarted = true;
@@ -185,9 +186,9 @@ public sealed partial class PluginSettingsPage
         }
     }
 
-    private Dictionary<PluginSettingItem, (GridViewItem Container, Vector3 Position)> CaptureSettingPinLayout()
+    private Dictionary<PluginSettingItem, (ContentControl Container, Vector3 Position)> CaptureSettingPinLayout()
     {
-        var result = new Dictionary<PluginSettingItem, (GridViewItem Container, Vector3 Position)>();
+        var result = new Dictionary<PluginSettingItem, (ContentControl Container, Vector3 Position)>();
         foreach (var container in EnumerateRealizedSettingContainers())
         {
             if (container.Content is not PluginSettingItem item || container.ActualWidth <= 0 ||
@@ -206,16 +207,25 @@ public sealed partial class PluginSettingsPage
         return result;
     }
 
-    private IEnumerable<GridViewItem> EnumerateRealizedSettingContainers()
+    private IEnumerable<ContentControl> EnumerateRealizedSettingContainers()
     {
-        if (SettingsGrid.ItemsPanelRoot is not DependencyObject root) yield break;
+        if (SettingsGrid.Content is not DependencyObject root) yield break;
 
         var elements = new Stack<DependencyObject>();
         elements.Push(root);
         while (elements.Count > 0)
         {
             var element = elements.Pop();
-            if (element is GridViewItem container)
+            // ItemsRepeater can retain recycled children in the visual tree. Those children still
+            // have their old Content but must never be animated or included in a marquee selection.
+            if (element is ItemsRepeater repeater)
+            {
+                var count = repeater.ItemsSourceView?.Count ?? 0;
+                for (var index = 0; index < count; index++)
+                    if (repeater.TryGetElement(index) is { } child) elements.Push(child);
+                continue;
+            }
+            if (element is ContentControl { Content: PluginSettingItem } container)
             {
                 yield return container;
                 continue;

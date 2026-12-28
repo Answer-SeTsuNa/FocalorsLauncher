@@ -58,7 +58,6 @@ namespace FufuLauncher.Services
 
         public const string LastAnnouncedPreviewVersionKey = "LastAnnouncedPreviewVersion";
 
-        public const string HasShownSecurityWarningKey = "HasShownSecurityWarning";
 
         public const string IsTelemetryEnabledKey = "IsTelemetryEnabled";
 

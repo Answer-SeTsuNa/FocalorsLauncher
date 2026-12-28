@@ -158,10 +158,7 @@ public static class PluginVerifier
         {
             var url = match.Value;
             if (url.StartsWith(ApiEndpoints.HttpLocalhostPrefix) ||
-                url.StartsWith(ApiEndpoints.HttpsLocalhostPrefix) ||
-                url.Contains(ApiEndpoints.TrustedFufuDomain) ||
-                url.Contains(ApiEndpoints.TrustedFufuSkinDomain) ||
-                url.Contains(ApiEndpoints.TrustedPluginGithubPrefix))
+                url.StartsWith(ApiEndpoints.HttpsLocalhostPrefix))
             {
                 continue;
             }

@@ -67,7 +67,7 @@ public partial class App
                     {
                         await SetDefaultThemeAsync();
                         await RefreshPluginConfigBaselineAsync();
-                        _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+                        if (!LocalProfile.Preview) _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
                         // Imported redemption orders must not run automatically.
                     });
                 });
@@ -106,7 +106,7 @@ public partial class App
                                            !(MainWindow is MainWindow mw && mw.IsAgreementShowing);
             if (shouldRunBackgroundTasks)
             {
-                _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+                if (!LocalProfile.Preview) _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
 
                 // Imported redemption orders must not run automatically.
 

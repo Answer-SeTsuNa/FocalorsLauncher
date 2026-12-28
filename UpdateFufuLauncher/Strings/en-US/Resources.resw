@@ -257,11 +257,8 @@ Error: {0}</value>
 Error: {0}</value>
   </data>
   <data name="DownloadError" xml:space="preserve">
-    <value>Error: {0}
-
-Select another mirror to continue, or download from:
-{1}
-Password: {2}</value>
+    <value>Download failed. Check the project releases page for available versions.
+{1}</value>
   </data>
   <data name="DownloadFailedTitle" xml:space="preserve">
     <value>Download Failed</value>

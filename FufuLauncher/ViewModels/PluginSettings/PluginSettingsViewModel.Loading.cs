@@ -25,11 +25,15 @@ public partial class PluginSettingsViewModel
     [NotifyPropertyChangedFor(nameof(ConfigurationLoadingVisibility))]
     [NotifyPropertyChangedFor(nameof(CanUseConfigurationFunctions))]
     [NotifyPropertyChangedFor(nameof(ConfigurationLoadingText))]
+    [NotifyPropertyChangedFor(nameof(CanManagePresets))]
+    [NotifyPropertyChangedFor(nameof(NoMatchesVisibility))]
     private bool isLoadingConfiguration;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsSettingsInteractable))]
     [NotifyPropertyChangedFor(nameof(CanUseConfigurationFunctions))]
+    [NotifyPropertyChangedFor(nameof(CanManagePresets))]
+    [NotifyPropertyChangedFor(nameof(NoMatchesVisibility))]
     private bool isConfigurationReady;
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(CanUseConfigurationFunctions))]
@@ -191,16 +195,14 @@ public partial class PluginSettingsViewModel
                 _isAutoCreatePresetEnabled = preferences.AutoCreatePresets;
                 _pinnedSections = preferences.PinnedSections;
                 _confirmedSettingDisables = preferences.ConfirmedSettingDisables;
-                _isDevFeaturesEnabled = preferences.DeveloperFeatures;
                 _preferencesApplied = true;
                 AreConfigurationPreferencesReady = true;
                 OnPropertyChanged(nameof(UseKeyListInput));
                 OnPropertyChanged(nameof(IsAutoCreatePresetEnabled));
-                OnPropertyChanged(nameof(IsDevFeaturesEnabled));
             }
 
             var request = new ConfigurationLoadRequest(_iniFile, _iniPath, _dllPath, _presetsDir,
-                SelectedPluginIndex, IsLightweightMode, _isDevFeaturesEnabled, IsAutoCreatePresetEnabled);
+                SelectedPluginIndex, IsLightweightMode, IsAutoCreatePresetEnabled);
             var snapshot = await Task.Run(() =>
             {
                 ConfigurationPreparationGate.Wait(token);
@@ -356,21 +358,11 @@ public partial class PluginSettingsViewModel
         var service = App.GetService<ILocalSettingsService>();
         var keyInput = await service.ReadSettingAsync("UseKeyListInput");
         var autoPresets = await service.ReadSettingAsync("IsAutoCreatePresetEnabled");
-        var devFeatures = await service.ReadSettingAsync("IsDevFeaturesEnabled");
         var pinned = await service.ReadSettingAsync(PinnedSettingsKey);
         var confirmedDisables = await service.ReadSettingAsync(ConfirmedSettingDisablesKey);
-        var developerFeatures = devFeatures != null && Convert.ToBoolean(devFeatures);
-        if (developerFeatures)
-        {
-            developerFeatures = await CheckHwidAuthorizationAsync();
-            if (!developerFeatures)
-            {
-                SaveDevFeaturesSetting(false);
-            }
-        }
 
         return new ConfigurationPreferences(keyInput == null || Convert.ToBoolean(keyInput),
-            autoPresets != null && Convert.ToBoolean(autoPresets), developerFeatures, DeserializePinnedSections(pinned),
+            autoPresets != null && Convert.ToBoolean(autoPresets), DeserializePinnedSections(pinned),
             DeserializeConfirmedSettingDisables(confirmedDisables));
     }
 
@@ -391,10 +383,9 @@ public partial class PluginSettingsViewModel
 
     private void ReportConfigurationLoadError(Exception exception)
     {
-        var details = string.IsNullOrWhiteSpace(exception.Message)
-            ? exception.GetType().Name
-            : exception.Message;
-        var message = string.Format("PluginSettings_ReadConfigFailedDetail_Format".GetLocalized(), details);
+        var message = exception is IOException or UnauthorizedAccessException
+            ? "暂时无法读写本地配置。请关闭占用配置的程序，确认文件夹可写后重试。"
+            : "插件配置可能不完整。请检查本地配置文件，或用完整安装包修复后重试。";
 
         Settings.Clear();
         PinnedSettings.Clear();
@@ -450,7 +441,6 @@ public partial class PluginSettingsViewModel
         var data = request.IniFile.ReadAll(token);
         var general = data.GetValueOrDefault("General", new Dictionary<string, string>());
         var settings = new List<ConfigurationSetting>();
-        var developerZone = false;
         foreach (var section in data)
         {
             token.ThrowIfCancellationRequested();
@@ -461,13 +451,7 @@ public partial class PluginSettingsViewModel
 
             if (section.Key.Equals("DEV", StringComparison.OrdinalIgnoreCase))
             {
-                developerZone = true;
-                continue;
-            }
-
-            if (developerZone && !request.DeveloperFeatures)
-            {
-                continue;
+                break;
             }
 
             var rawName = section.Value.GetValueOrDefault("Name", section.Key);
@@ -499,7 +483,6 @@ public partial class PluginSettingsViewModel
     private sealed record ConfigurationPreferences(
         bool UseKeyListInput,
         bool AutoCreatePresets,
-        bool DeveloperFeatures,
         Dictionary<string, List<string>> PinnedSections,
         Dictionary<string, List<string>> ConfirmedSettingDisables);
 
@@ -510,7 +493,6 @@ public partial class PluginSettingsViewModel
         string PresetsDirectory,
         int PluginIndex,
         bool LightweightMode,
-        bool DeveloperFeatures,
         bool AutoCreatePresets);
 
     private sealed record ConfigurationSetting(

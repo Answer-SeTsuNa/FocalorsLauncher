@@ -257,11 +257,8 @@
 错误详情: {0}</value>
   </data>
   <data name="DownloadError" xml:space="preserve">
-    <value>错误: {0}
-
-请选择其他节点继续下载
-或者去这里下载：{1}
-密码:{2}</value>
+    <value>下载遇到问题，请在项目发布页查看可用版本。
+{1}</value>
   </data>
   <data name="DownloadFailedTitle" xml:space="preserve">
     <value>下载失败</value>

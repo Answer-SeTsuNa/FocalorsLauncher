@@ -23,7 +23,8 @@ namespace FufuLauncher.Contracts.Services
         Task<bool> GetUsingHoyolabAccountAsync();
         Task SetUsingHoyolabAccountAsync(bool value);
 
-        Task<LaunchResult> LaunchGameAsync(CancellationToken cancellationToken = default);
+        Task<LaunchResult> LaunchGameAsync(CancellationToken cancellationToken = default,
+            Func<PluginTrustInfo, Task<bool>>? requestTrust = null);
         Task StopBetterGIAsync();
     }
 }

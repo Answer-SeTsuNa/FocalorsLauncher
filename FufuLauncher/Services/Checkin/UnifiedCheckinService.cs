@@ -144,18 +144,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 await Task.Delay(Random.Shared.Next(2000, 5000));
         }
 
-        int successAccounts = result.AccountResults.Count(a => a.Items.Any(i => i.Success == true) &&
-                                                               a.Items.All(i => i.Success != false));
-        int failAccounts = result.AccountResults.Count(a => a.Items.Any(i => i.Success == false));
-        bool anyExecuted = result.GameResult.Executed || result.CommunityResult.Executed ||
-                           result.CloudGameResult.Executed;
-        result.SummaryMessage = !anyExecuted
-            ? "Checkin_NotEnabled".GetLocalized()
-            : failAccounts == 0
-                ? string.Format("Checkin_AllAccountsSuccess".GetLocalized(), successAccounts)
-                : successAccounts > 0
-                    ? string.Format("Checkin_PartialSuccess".GetLocalized(), successAccounts, failAccounts)
-                    : string.Format("Checkin_AllFailed".GetLocalized(), failAccounts);
+        result.SummaryMessage = result.BuildSummary();
         DebugLog.Info("UnifiedCheckinService", $"[UnifiedCheckin] {result.SummaryMessage}");
         return result;
     }
@@ -168,9 +157,10 @@ public class UnifiedCheckinService : IUnifiedCheckinService
         target.SuccessCount += source.SuccessCount;
         target.FailCount += source.FailCount;
         target.SkippedCount += source.SkippedCount;
+        target.PendingCount += source.PendingCount;
         target.Details.AddRange(source.Details);
-        target.Message =
-            string.Format("Checkin_SuccessFailCount".GetLocalized(), target.SuccessCount, target.FailCount);
+        target.Message = target.PendingCount > 0 ? "Checkin_SignNotConfirmed".GetLocalized()
+            : string.Format("Checkin_SuccessFailCount".GetLocalized(), target.SuccessCount, target.FailCount);
     }
 
     private async Task<UnifiedCheckinResult> ExecuteAccountCheckinsAsync(AccountCredentials credentials,
@@ -235,7 +225,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                                 Nickname = account.Nickname,
                                 Items =
                                 {
-                                    ("Checkin_GameCheckin".GetLocalized(),
+                                    new("Checkin_GameCheckin".GetLocalized(),
                                         success ? roleResults.Any(r => r.Success == true) ? true : null : false,
                                         MiyousheRoleCheckinResult.GetFailureSummary(roleResults))
                                 }
@@ -260,18 +250,19 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                             Nickname = account.Nickname,
                             Items =
                             {
-                                ("Checkin_GameCheckin".GetLocalized(), success,
+                                new("Checkin_GameCheckin".GetLocalized(), success,
                                     success ? "Status_Completed".GetLocalized() : signResult)
                             }
                         });
                     }
                     catch (Exception ex)
                     {
+                        DebugLog.Info(nameof(UnifiedCheckinService), $"Game check-in failed ({ex.GetType().Name})");
                         result.GameResult.FailCount++;
                         result.AccountResults.Add(new AccountCheckinDetail
                         {
                             Nickname = account.Nickname,
-                            Items = { ("Checkin_GameCheckin".GetLocalized(), false, ex.Message) }
+                            Items = { new("Checkin_GameCheckin".GetLocalized(), false, "Checkin_ExecuteFailed".GetLocalized()) }
                         });
                     }
                 }
@@ -283,7 +274,9 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             catch (Exception ex)
             {
                 result.GameResult.Success = false;
+                result.GameResult.FailCount++;
                 result.GameResult.Message = string.Format("CheckinGame_Exception".GetLocalized(), ex.Message);
+                AddAccountFailure(result, credentials, "Checkin_GameCheckin", "Checkin_ExecuteFailed".GetLocalized());
                 DebugLog.Info("UnifiedCheckinService", $"[UnifiedCheckin] Game check-in error: {ex.Message}");
             }
 
@@ -306,7 +299,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                         Report($"[{account.Nickname}] {"Checkin_OSAccountSkippedCommunity".GetLocalized()}");
                         var acct = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
                         if (acct != null)
-                            acct.Items.Add(("Checkin_CommunityCheckin".GetLocalized(), null,
+                            acct.Items.Add(new("Checkin_CommunityCheckin".GetLocalized(), null,
                                 "Checkin_OSAccountSkipped".GetLocalized()));
                         else
                             result.AccountResults.Add(new AccountCheckinDetail
@@ -314,7 +307,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                                 Nickname = account.Nickname,
                                 Items =
                                 {
-                                    ("Checkin_CommunityCheckin".GetLocalized(), null,
+                                    new("Checkin_CommunityCheckin".GetLocalized(), null,
                                         "Checkin_OSAccountSkipped".GetLocalized())
                                 }
                             });
@@ -327,12 +320,15 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                     result.CommunityResult.SuccessCount += communityResult.SuccessCount;
                     result.CommunityResult.FailCount += communityResult.FailCount;
                     result.CommunityResult.SkippedCount += communityResult.SkippedCount;
+                    result.CommunityResult.PendingCount += communityResult.PendingCount;
                     result.CommunityResult.Details.AddRange(communityResult.Details);
 
                     bool completed = communityResult.Success || communityResult.SkippedCount > 0;
-                    if (!completed && communityResult.FailCount == 0) result.CommunityResult.FailCount++;
+                    bool pending = communityResult.PendingCount > 0;
+                    if (!completed && !pending && communityResult.FailCount == 0) result.CommunityResult.FailCount++;
                     var detail = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
-                    var item = ("Checkin_CommunityCheckin".GetLocalized(), (bool?)completed, communityResult.Message);
+                    var item = new CheckinItem("Checkin_CommunityCheckin".GetLocalized(),
+                        pending ? null : completed, communityResult.Message, pending);
                     if (detail != null)
                         detail.Items.Add(item);
                     else
@@ -343,17 +339,19 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                         });
                 }
 
-                result.CommunityResult.Success = result.CommunityResult.FailCount == 0;
-                result.CommunityResult.Message = result.CommunityResult.Success
-                    ? "Checkin_AllDone".GetLocalized()
-                    : string.Format("Checkin_CountFailed".GetLocalized(), result.CommunityResult.FailCount);
+                result.CommunityResult.Success = result.CommunityResult.FailCount == 0 && result.CommunityResult.PendingCount == 0;
+                result.CommunityResult.Message = result.CommunityResult.PendingCount > 0
+                    ? "Checkin_SignNotConfirmed".GetLocalized()
+                    : result.CommunityResult.Success
+                        ? "Checkin_AllDone".GetLocalized()
+                        : string.Format("Checkin_CountFailed".GetLocalized(), result.CommunityResult.FailCount);
             }
             catch (Exception ex)
             {
                 result.CommunityResult.Success = false;
                 result.CommunityResult.FailCount++;
                 result.CommunityResult.Message = string.Format("CheckinCommunity_Exception".GetLocalized(), ex.Message);
-                AddAccountFailure(result, credentials, "Checkin_CommunityCheckin", ex.Message);
+                AddAccountFailure(result, credentials, "Checkin_CommunityCheckin", "Checkin_ExecuteFailed".GetLocalized());
                 DebugLog.Info("UnifiedCheckinService", $"[UnifiedCheckin] Community check-in error: {ex.Message}");
             }
 
@@ -393,7 +391,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                             result.CloudGameResult.SkippedCount++;
                             var cd = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
                             if (cd != null)
-                                cd.Items.Add(("Checkin_CloudGameCheckin".GetLocalized(), null,
+                                cd.Items.Add(new("Checkin_CloudGameCheckin".GetLocalized(), null,
                                     "Checkin_NotConfiguredCredential".GetLocalized()));
                             continue;
                         }
@@ -411,14 +409,14 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                         string itemMessage = success ? "Status_Completed".GetLocalized() : cloudResult.Message;
                         var cdd = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
                         if (cdd != null)
-                            cdd.Items.Add(("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage));
+                            cdd.Items.Add(new("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage));
                         else
                             result.AccountResults.Add(new AccountCheckinDetail
                             {
                                 Nickname = account.Nickname,
                                 Items =
                                 {
-                                    ("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage)
+                                    new("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage)
                                 }
                             });
                     }
@@ -434,7 +432,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 result.CloudGameResult.Success = false;
                 result.CloudGameResult.FailCount++;
                 result.CloudGameResult.Message = string.Format("CheckinCloud_Exception".GetLocalized(), ex.Message);
-                AddAccountFailure(result, credentials, "Checkin_CloudGameCheckin", ex.Message);
+                AddAccountFailure(result, credentials, "Checkin_CloudGameCheckin", "Checkin_ExecuteFailed".GetLocalized());
                 DebugLog.Info("UnifiedCheckinService", $"[UnifiedCheckin] Cloud game check-in error: {ex.Message}");
             }
 
@@ -456,7 +454,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             result.AccountResults.Add(detail);
         }
 
-        detail.Items.Add((typeKey.GetLocalized(), false, message));
+        detail.Items.Add(new(typeKey.GetLocalized(), false, message));
     }
 
     private async Task<string?> RefreshCheckinCookieAsync(AccountCredentials account)

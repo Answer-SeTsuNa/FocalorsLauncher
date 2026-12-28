@@ -98,8 +98,7 @@ public partial class MainViewModel
 
             if (fullPreset != null)
             {
-                pluginVM.SwitchPreset(fullPreset);
-                RefreshPresetsActiveStatus(targetPreset.Id);
+                if (pluginVM.SwitchPreset(fullPreset)) RefreshPresetsActiveStatus(targetPreset.Id);
             }
             else
             {

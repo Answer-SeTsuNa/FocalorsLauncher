@@ -3,9 +3,15 @@ param(
     [string]$RuntimeDirectory = '',
     [string]$Feed = '',
     [switch]$SkipRebuild,
-    [switch]$WithPlugins
+    [switch]$WithPlugins,
+    [string]$DesktopDirectory = (Join-Path $PSScriptRoot 'artifacts\desktop')
 )
 $ErrorActionPreference = 'Stop'
+if ($WithPlugins) {
+    # The installer only verifies. Creating signatures requires a separate explicit maintainer action.
+    & pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'SignOfficialPlugins.ps1') -Verify
+    if ($LASTEXITCODE) { throw 'Missing or invalid staged plugin signatures. Review pinned distribution before signing.' }
+}
 $localVersion = & (Join-Path $PSScriptRoot 'ReleaseVersion.ps1')
 $work = Join-Path $PSScriptRoot 'artifacts\installer'
 if (!$Compiler) {
@@ -21,9 +27,9 @@ if (!$Compiler -or !(Test-Path -LiteralPath $Compiler -PathType Leaf)) {
     throw 'Install Inno Setup 6 or specify -Compiler with the full path to ISCC.exe.'
 }
 if (!$SkipRebuild) {
-    & (Join-Path $PSScriptRoot 'build.ps1') -Feed $Feed
+    & (Join-Path $PSScriptRoot 'build.ps1') -Feed $Feed -Destination $DesktopDirectory
 }
-$builtVersion = (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'artifacts\desktop\FufuLauncher.exe')).VersionInfo.ProductVersion.Split('+')[0]
+$builtVersion = (Get-Item -LiteralPath (Join-Path $DesktopDirectory 'FufuLauncher.exe')).VersionInfo.ProductVersion.Split('+')[0]
 if ($builtVersion -ne $localVersion) { throw "Expected $localVersion but found $builtVersion. Rebuild first." }
 $modeArgs = @()
 $variant = '主程序'
@@ -31,7 +37,7 @@ if ($WithPlugins) {
     $modeArgs = @('--with-plugins')
     $variant = '完整'
 }
-python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\prepare.py') @modeArgs
+python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\prepare.py') --release $DesktopDirectory @modeArgs
 if ($LASTEXITCODE) { throw 'Preparing installer payload failed.' }
 python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\audit.py') @modeArgs
 if ($LASTEXITCODE) { throw 'Distribution privacy audit failed.' }
@@ -65,7 +71,9 @@ foreach ($name in $sources.Keys) {
     if ($candidate -ne $file) { Copy-Item -LiteralPath $candidate -Destination $file -Force }
 }
 $stem = "芙卡洛斯启动器-离线本地版V$localVersion-$variant-安装包"
-& $Compiler "/DWorkDir=$work" "/DLocalVersion=$localVersion" "/F$stem" (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
+$compilerArgs = @("/DWorkDir=$work", "/DLocalVersion=$localVersion", "/F$stem")
+if ($WithPlugins) { $compilerArgs += '/DWithPlugins=1' }
+& $Compiler @compilerArgs (Join-Path $PSScriptRoot 'FufuLauncher.Installer\setup.iss')
 if ($LASTEXITCODE) { throw 'Inno Setup compilation failed.' }
 $installer = Join-Path $PSScriptRoot "$stem.exe"
 $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()

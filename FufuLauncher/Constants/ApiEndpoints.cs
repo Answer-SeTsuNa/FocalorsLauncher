@@ -65,9 +65,6 @@ namespace FufuLauncher.Constants
         public const string PluginProxyUrl =
             "offline://cdn/dll/FuFuPlugin.zip";
 
-        public const string PluginRawUrl =
-            "https://github.com/CodeCubist/FufuLauncher--Plugins/blob/main/FuFuPlugin.zip?raw=true";
-
         public const string UpdateJsonUrl = "offline://desktop/Update.json";
         public const string UpdateJsonFallbackUrl = "offline://desktop/Update.json";
         public const string UpdateHtmlUrl = "offline://desktop/Update.html";
@@ -189,14 +186,11 @@ namespace FufuLauncher.Constants
         public const string BaikeActivitiesUrl =
             "https://baike.mihoyo.com/ys/obc/channel/position/48/53?bbs_presentation_style=no_header&visit_device=pc&no_page_view=1";
 
-        public const string GithubFeatureRequestUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=feature_request.yml";
+        public const string GithubFeatureRequestUrl = GithubIssuesUrl + "/new?template=feature_request.yml";
 
-        public const string GithubBugReportUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=bug_report.yml";
+        public const string GithubBugReportUrl = GithubIssuesUrl + "/new?template=bug_report.yml";
 
-        public const string GithubBanAppealUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=ban_appeal.yml";
+        public const string GithubBanAppealUrl = GithubBugReportUrl;
 
         public const string GachaCalculatorCharacterUrl =
             "https://act.mihoyo.com/ys/event/calculator/index.html#/character";
@@ -234,8 +228,6 @@ namespace FufuLauncher.Constants
 
         public const string MicrosoftNetworkCheckUrl = "https://www.microsoft.com";
         public const string VcRedistDownloadUrl = "https://aka.ms/vc14/vc_redist.x64.exe";
-        public const string TelegramContactUrl = "https://t.me/codecubist";
-        public const string ContactEmail = "dev@fufu.skin";
         public const string PaimonTimelineUrl = "https://paimon.moe/timeline";
         public const string PluginStoreBaseUrl = "offline://desktop";
         public const string PluginStoreApiPrefix = "/api/v1/plugins";
@@ -304,12 +296,9 @@ namespace FufuLauncher.Constants
         public const string WebstaticSchemePrefix = "https://webstatic.";
 
         public const string GithubHost = "github.com";
-        public const string GithubApiBase = "https://api.github.com";
-        public const string GithubWebBase = "https://github.com";
-        public const string GithubAvatarsBase = "https://avatars.githubusercontent.com";
+        public const string GithubApiBase = ProjectRepositories.Api;
+        public const string GithubWebBase = ProjectRepositories.Web;
         public const string GhProxyBase = "https://gh-proxy.org";
-        public const string DevServiceBase = "offline://developer-application";
-        public const string CertificateSyncUrl = "offline://certificate";
         public const string BingBase = "https://www.bing.com";
         public const string StatsUptimeRobotBase = "https://stats.uptimerobot.com";
         public const string MyMemoryTranslateUrl = "https://api.mymemory.translated.net/get";
@@ -344,22 +333,14 @@ namespace FufuLauncher.Constants
         public const string HoyolabGameRecordCardUrl =
             HoyolabBbsApiBase + "/game_record/card/wapi/getGameRecordCard";
 
-        public const string FufuLauncherContributorsUrl =
-            "https://api.github.com/repos/FufuLauncher/FufuLauncher/contributors";
-
-        public const string UnlockerIslandContributorsUrl =
-            "https://api.github.com/repos/FufuLauncher/FufuLauncher.UnlockerIsland/contributors";
+        public const string GithubContributorsUrl = GithubRepoUrl + "/graphs/contributors";
 
         public const string GenshinDataAchievementsUrl =
             "https://api.github.com/repos/dvaJi/genshin-data/contents/src/data/chinese-simplified/achievements";
 
-        public const string GithubPullsUrl = "https://github.com/FufuLauncher/FufuLauncher/pulls";
+        public const string GithubPullsUrl = GithubRepoUrl + "/pulls";
         public const string MiyoQianUrl = "https://github.com/Marchen-orz/MiyoQian";
         public const string DeveloperPortalUrl = PluginStoreBaseUrl + "/dev-add";
-        public const string DevVerifyHwidUrl = DevServiceBase + "/api/verify-hwid";
-        public const string DevApplyUrl = DevServiceBase + "/api/dev-apply";
-        public const string DevApplyChallengeStatusPath = "/api/dev-apply/challenge/status";
-        public const string DevApplyResultPath = "/api/dev-apply/result";
         public const string DocsConfigUrl = PluginStoreBaseUrl + "/api/docs-config";
         public const string DocsContentBaseUrl = PluginStoreBaseUrl + "/api/docs/zh-CN";
 
@@ -367,10 +348,10 @@ namespace FufuLauncher.Constants
             "offline://cdn/dll/YuanShen-UnlockerLite.zip";
 
         public const string UnlockerLiteReleaseApiUrl =
-            "https://api.github.com/repos/FufuLauncher/YuanShen-UnlockerLite/releases/latest";
+            GithubApiBase + "/repos/" + ProjectRepositories.LitePlugin + "/releases/latest";
 
         public const string UnlockerLiteReleaseZipUrl =
-            "https://github.com/FufuLauncher/YuanShen-UnlockerLite/releases/latest/download/YuanShen-UnlockerLite.zip";
+            GithubWebBase + "/" + ProjectRepositories.LitePlugin + "/releases/latest/download/YuanShen-UnlockerLite.zip";
 
         public const string YaeMetadataPrimaryUrl = "https://rin.holohat.work/schicksal/metadata";
         public const string YaeMetadataMirrorUrl = "https://ena-rin.holohat.work//schicksal/metadata";
@@ -410,20 +391,15 @@ namespace FufuLauncher.Constants
         public const string MihoyoWebSubdomainFilter = "*://*." + MihoyoDomain + "/*";
         public const string HoyolabWebSubdomainFilter = "*://*." + HoyolabDomain + "/*";
 
-        public const string OfficialWebsiteUrl = PluginStoreBaseUrl + "/";
-        public const string GithubRepoUrl = GithubWebBase + "/FufuLauncher/FufuLauncher";
+        public const string RepositoryOwner = ProjectRepositories.Owner;
+        public const string GithubRepoUrl = ProjectRepositories.Home;
         public const string GithubIssuesUrl = GithubRepoUrl + "/issues";
-        public const string AuthorGithubUrl = GithubWebBase + "/CodeCubist";
-        public const string AuthorAvatarUrl = GithubAvatarsBase + "/u/249788103?v=4";
         public const string ServiceStatusWebUrl = "offline://status/";
         public const string CommunityForumUrl = "https://bbs.xcnahida.cn/";
         public const string StatsMonitorListUrl = StatsUptimeRobotBase + "/api/getMonitorList/sPFa3CV3SA";
         public const string StatsMonitorDetailUrl = StatsUptimeRobotBase + "/api/getMonitor/sPFa3CV3SA";
         public const string IpCountryCodeUrl = "http://ip-api.com/line/?fields=countryCode";
 
-        public const string TrustedFufuDomain = "fu1.fun";
-        public const string TrustedFufuSkinDomain = "fufu.skin";
-        public const string TrustedPluginGithubPrefix = "github.com/codecubist";
 
         public const string ActUploadWidgetIconBase = "https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358";
 
@@ -525,8 +501,6 @@ namespace FufuLauncher.Constants
         public const string HutaoStatisticsHoldingRatePath = "/Statistics/Avatar/HoldingRate";
         public const string HutaoStatisticsTeamCombinationPath = "/Statistics/Team/Combination";
 
-        public const string CertificateSyncPublicPrefix = "/public/";
-        public const string CertificateSyncIndexPath = CertificateSyncPublicPrefix + "index.json";
 
         public const string GeetestCnApiServer = "api.geetest.com";
         public const string GeetestOverseaApiServer = "api-na.geetest.com";
@@ -703,12 +677,6 @@ namespace FufuLauncher.Constants
             string.IsNullOrWhiteSpace(typeFilter)
                 ? CloudSyncDataListPath
                 : $"{CloudSyncDataListPath}?type={Uri.EscapeDataString(typeFilter.ToLowerInvariant())}";
-
-        public static string GetCertificateSyncIndexUrl(string baseUrl) =>
-            $"{baseUrl}{CertificateSyncIndexPath}";
-
-        public static string GetCertificateSyncFileUrl(string baseUrl, string fileName) =>
-            $"{baseUrl}{CertificateSyncPublicPrefix}{fileName}";
 
         public static string GetGameRecordChallengePath(string apiName) =>
             $"{GameRecordApiPathPrefix}/{apiName}";

@@ -12,7 +12,7 @@ public interface IHoyoverseCheckinService
 {
     Task<List<string>> GetBoundUidsAsync(Dictionary<string, string> cookies, string serverType);
 
-    Task<(string status, string summary)> GetCheckinStatusAsync(string targetUid, Dictionary<string, string> cookies,
+    Task<(string status, string summary, bool? signed)> GetCheckinStatusAsync(string targetUid, Dictionary<string, string> cookies,
         string serverType);
 
     Task<(bool success, string message)> ExecuteCheckinAsync(string targetUid, Dictionary<string, string> cookies,
