@@ -101,11 +101,15 @@ public sealed partial class MainWindow
         _slideshowTimer?.Stop();
 
         _networkMonitorService.Stop();
+        _resumeLocalChecks = _constraintCheckTimer.IsEnabled;
+        _constraintCheckTimer.Stop();
         _messageDismissTimer.Stop();
 
         DebugLog.Info("MainWindow.Memory", "App suspended");
         ReleaseMemoryAfterSuspend();
     }
+
+    private bool _resumeLocalChecks;
 
     private void RestoreFromSuspension()
     {
@@ -136,6 +140,11 @@ public sealed partial class MainWindow
         }
 
         _slideshowTimer?.Start();
+        if (_resumeLocalChecks)
+        {
+            _constraintCheckTimer.Start();
+            _ = CheckPeriodicConstraintAsync();
+        }
 
         if (!_networkMonitorService.IsEnabled)
         {

@@ -26,6 +26,9 @@ public static class AppPaths
     private static string PathsConfigFile => Path.Combine(SettingsDir, "paths.json");
 
     public static string LocalSettingsDb => Path.Combine(DataDir, "LocalSettings.db");
+    internal static LocalSnapshots Snapshots => new(DataDir, Path.Combine(AppContext.BaseDirectory, "Plugins"),
+        Path.Combine(RootDir, "LocalBackups"));
+
     public static string GameAccountsFile => Path.Combine(DataDir, "game_accounts.json");
     public static string GachaDataFile => Path.Combine(DataDir, "gacha_data.json");
     public static string MetadataDb => Path.Combine(DataDir, "metadata.db");

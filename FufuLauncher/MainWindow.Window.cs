@@ -36,6 +36,11 @@ public sealed partial class MainWindow
 
     private void AppWindow_Changed(AppWindow sender, AppWindowChangedEventArgs args)
     {
+        if ((args.DidPresenterChange || args.DidVisibilityChange) && ContentFrame?.Content is Views.MainPage page)
+        {
+            page.SetPresentationVisible(sender.IsVisible &&
+                sender.Presenter is not OverlappedPresenter { State: OverlappedPresenterState.Minimized });
+        }
         if (args.DidPresenterChange)
         {
             UpdateTitleBarLayout();

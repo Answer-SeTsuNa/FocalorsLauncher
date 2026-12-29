@@ -44,6 +44,11 @@ public sealed class PluginConfigGuardService
                 return false;
             }
 
+            var existing = PluginConfigBaseline.Read(AppPaths.MainPluginConfigBaselineFile);
+            if (existing != null && existing.Content == baseline.Content && existing.SourceUrl == baseline.SourceUrl &&
+                existing.Description == baseline.Description && existing.BuildDateText == baseline.BuildDateText &&
+                existing.BuildMonth == baseline.BuildMonth && existing.BuildDay == baseline.BuildDay)
+                return true;
             PluginConfigBaseline.Write(AppPaths.MainPluginConfigBaselineFile, baseline);
             DebugLog.Info("PluginConfigGuardService",
                 $"[PluginConfigGuard] Local baseline saved ({baseline.BuildDateText}, {baseline.Content.Length} chars)");

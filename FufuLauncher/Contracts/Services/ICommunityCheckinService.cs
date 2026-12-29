@@ -9,5 +9,5 @@ namespace FufuLauncher.Contracts.Services;
 
 public interface ICommunityCheckinService
 {
-    Task<CheckinTypeResult> ExecuteCheckinAsync(AccountCredentials account);
+    Task<CheckinTypeResult> ExecuteCheckinAsync(AccountCredentials account, Func<Task<bool>>? refreshWebLogin = null);
 }

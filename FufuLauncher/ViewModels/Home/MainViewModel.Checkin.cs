@@ -121,7 +121,7 @@ public partial class MainViewModel
             {
                 if (reporting && IsCurrent()) CheckinSummary = message;
             }));
-            var result = await _unifiedCheckinService.ExecuteAllCheckinsAsync(progress);
+            var result = await _unifiedCheckinService.ExecuteAllCheckinsAsync(progress, automatic);
             if (!IsCurrent()) return;
 
             ShowCheckinStatus(result.Title, result.CardSummary, result.OverallSuccess);

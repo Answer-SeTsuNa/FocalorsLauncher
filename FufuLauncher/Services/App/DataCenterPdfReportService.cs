@@ -69,6 +69,7 @@ public sealed class DataCenterPdfReportService : IDataCenterPdfReportService
     public async Task GenerateAsync(DataCenterReportSnapshot snapshot, string path,
         CancellationToken cancellationToken = default)
     {
+        QuestPDF.Settings.License = LicenseType.Community;
         var images = await DownloadImagesAsync(snapshot, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 

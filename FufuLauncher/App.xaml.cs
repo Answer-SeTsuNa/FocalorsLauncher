@@ -10,7 +10,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
-using QuestPDF.Infrastructure;
 
 namespace FufuLauncher;
 
@@ -56,21 +55,25 @@ public partial class App : Application
 
     public App()
     {
+        LocalDiagnostics.Mark(Probe.旧数据导入);
         _migrationAdvice = MigrationRecovery.TryPrepare();
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         UnhandledException += App_UnhandledException;
 
         TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
 
+        LocalDiagnostics.Mark(Probe.界面初始化);
         InitializeComponent();
-        if (_migrationAdvice == null) InitializeProfile();
     }
 
     // Do not create the destination folder or open databases until the user decides.
-    private void InitializeProfile()
+    private async Task<SnapshotResult> InitializeProfileAsync()
     {
+        LocalDiagnostics.Mark(Probe.数据目录);
         Helpers.AppPaths.EnsureDirectories();
-        QuestPDF.Settings.License = LicenseType.Community;
+        LocalDiagnostics.Mark(Probe.数据备份恢复);
+        var snapshot = await Task.Run(() =>
+            AppPaths.Snapshots.Prepare(LocalDiagnostics.Version, AppPaths.MissingDataDir != null));
 
         string userDataFolder = Path.Combine(Helpers.AppPaths.CacheDir, "WebView2Data");
         Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER", userDataFolder);
@@ -91,20 +94,11 @@ public partial class App : Application
         var appInstance = AppInstance.GetCurrent();
         appInstance.Activated += App_Activated!;
 
-        try
-        {
-            Host = CreateHost();
-
-            CleanupOldSettings();
-
-            Services.GameServer.GameServerCacheMaintenance.CleanLegacyCaches();
-        }
-        catch (Exception ex)
-        {
-            LogException(ex, "App Constructor");
-            ShowCrashDialog("Crash_Source_CoreInit".GetLocalized(), ex);
-            Environment.Exit(-1);
-        }
+        LocalDiagnostics.Mark(Probe.服务初始化);
+        Host = CreateHost();
+        CleanupOldSettings();
+        Services.GameServer.GameServerCacheMaintenance.CleanLegacyCaches();
+        return snapshot;
     }
 
     private void App_Activated(object sender, AppActivationArguments e)

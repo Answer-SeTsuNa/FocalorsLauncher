@@ -3,9 +3,18 @@ from pathlib import Path
 import subprocess
 
 MAIN_PLUGIN = 'Plugins/FuFuPlugin/FufuLauncher.UnlockerIsland.dll'
+LITE_NAME = 'YuanShen-UnlockerLite'
+LITE_PLUGIN = f'Plugins/{LITE_NAME}/{LITE_NAME}.dll'
+LITE_DEFAULTS = {
+    f'Plugins/{LITE_NAME}/Config.ini': 'src/Config/Config.ini',
+    'LICENSE-UnlockerLite.txt': 'LICENSE',
+    'LICENSE-UnlockerLite-MinHook.txt': 'src/MinHook/LICENSE.txt',
+}
+# Only the three pinned binaries from the distributor have detached signatures.
 MODULES = ('Launcher.dll', 'Launcher_2.exe', MAIN_PLUGIN)
 SIGNATURES = {name + '.sig' for name in MODULES}
-PLUGIN_FILES = {*MODULES, *SIGNATURES, 'LICENSE-NativePlugin.txt'}
+PLUGIN_FILES = {*MODULES, *SIGNATURES, 'LICENSE-NativePlugin.txt', LITE_PLUGIN, *LITE_DEFAULTS}
+PLUGIN_SWITCHES = {MAIN_PLUGIN: 'KeepMainPluginDisabled', LITE_PLUGIN: 'KeepLitePluginDisabled'}
 RETIRED_FILES = {
     'views/pages/pluginstorepage.xbf',
     'views/windows/plugininstallwindow.xbf',
@@ -40,14 +49,15 @@ def replacement_targets(manifest):
 
 
 def installer_entries(relative_path):
-    """Preserve a disabled main plugin on upgrade; its detached signature keeps the canonical name."""
+    """Keep each plugin in its selected state. Signatures retain their canonical names."""
     rel = Path(relative_path)
     directory = '{app}' if str(rel.parent) == '.' else '{app}\\' + str(rel.parent)
     flags = ('onlyifdoesntexist uninsneveruninstall'
              if preserve_config(rel) else 'ignoreversion')
     entry = f'Source: "{{#PayloadDir}}\\{rel}"; DestDir: "{directory}"; Flags: {flags}'
-    if rel.as_posix() == MAIN_PLUGIN:
-        yield entry + '; Check: not KeepMainPluginDisabled'
-        yield entry + f'; DestName: "{rel.name}.disabled"; Check: KeepMainPluginDisabled'
+    check = PLUGIN_SWITCHES.get(rel.as_posix())
+    if check:
+        yield entry + f'; Check: not {check}'
+        yield entry + f'; DestName: "{rel.name}.disabled"; Check: {check}'
     else:
         yield entry

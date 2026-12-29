@@ -33,6 +33,8 @@ public sealed partial class PluginSettingsPage : Page
 
     public PluginSettingsPage()
     {
+        // Keep the populated controls, filter and preset selection for this frame.
+        NavigationCacheMode = Microsoft.UI.Xaml.Navigation.NavigationCacheMode.Required;
         ViewModel = new PluginSettingsViewModel(deferConfigurationLoading: true);
         MainVM = App.GetService<MainViewModel>();
         ControlPanelVM = App.GetService<ControlPanelViewModel>();
@@ -66,6 +68,7 @@ public sealed partial class PluginSettingsPage : Page
     private async void PluginSettingsPage_Loaded(object sender, RoutedEventArgs e)
     {
         _isInitializing = true;
+        ExitStoryboard.Stop();
         EntranceStoryboard.Begin();
         ResetSettingEntranceAnimations(true);
         InitializeConfigurationChrome();
@@ -87,11 +90,10 @@ public sealed partial class PluginSettingsPage : Page
             if (!IsLoaded) return;
         }
 
-        if (ViewModel.SettingsOverlayVisibility == Visibility.Visible)
-        {
-            SettingsOverlay.Visibility = Visibility.Visible;
-            SettingsOverlay.Opacity = 1;
-        }
+        OverlayFadeIn.Stop();
+        OverlayFadeOut.Stop();
+        SettingsOverlay.Visibility = ViewModel.SettingsOverlayVisibility;
+        SettingsOverlay.Opacity = SettingsOverlay.Visibility == Visibility.Visible ? 1 : 0;
 
         _isInitializing = false;
     }

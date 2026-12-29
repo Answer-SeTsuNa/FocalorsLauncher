@@ -20,19 +20,72 @@ internal sealed class ProfileBackup : Stream
     {
         Directory.CreateDirectory(backups);
         var path = Path.Combine(backups, $"data-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.dpapi");
+        CreateArchive(path, archive => ZipFile.CreateFromDirectory(data, archive, CompressionLevel.Fastest, false));
+    }
+
+    internal static void CreateArchive(string path, Action<Stream> write)
+    {
         var pending = path + ".partial";
         try
         {
             using (var file = new FileStream(pending, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
             using (var stream = new ProfileBackup(file))
             {
-                ZipFile.CreateFromDirectory(data, stream, CompressionLevel.Fastest, false);
+                write(stream);
                 stream.SaveBlock(last: true);
                 file.Flush(true);
             }
             File.Move(pending, path);
         }
         finally { File.Delete(pending); }
+    }
+
+    internal static void ReadArchive(string path, Stream destination)
+    {
+        const int blockSize = 8 * 1024 * 1024;
+        const int maxProtected = blockSize + 65536;
+        using var file = File.OpenRead(path);
+        Span<byte> magic = stackalloc byte[8];
+        file.ReadExactly(magic);
+        if (!magic.SequenceEqual("FLBK0002"u8))
+        {
+            if (file.Length > maxProtected) throw new InvalidDataException();
+            file.Position = 0;
+            CopyBlock((int)file.Length, null);
+            return;
+        }
+
+        var entropy = new byte[25];
+        file.ReadExactly(entropy.AsSpan(0, 16));
+        Span<byte> length = stackalloc byte[4];
+        for (long i = 0; ; i++)
+        {
+            file.ReadExactly(length);
+            int size = BinaryPrimitives.ReadInt32LittleEndian(length);
+            if (size is 0 or > maxProtected or < -maxProtected) throw new InvalidDataException();
+            BinaryPrimitives.WriteInt64LittleEndian(entropy.AsSpan(16), i);
+            entropy[24] = (byte)(size < 0 ? 1 : 0);
+            CopyBlock(Math.Abs(size), entropy);
+            if (size < 0)
+            {
+                if (file.Position != file.Length) throw new InvalidDataException();
+                return;
+            }
+        }
+
+        void CopyBlock(int count, byte[]? binding)
+        {
+            byte[] data = new byte[count];
+            file.ReadExactly(data);
+            byte[] plain = ProtectedData.Unprotect(data, binding, DataProtectionScope.CurrentUser);
+            try
+            {
+                if (plain.Length > blockSize || (binding is { } b && b[24] == 0 && plain.Length != blockSize))
+                    throw new InvalidDataException();
+                destination.Write(plain);
+            }
+            finally { CryptographicOperations.ZeroMemory(plain); }
+        }
     }
 
     public override void Write(byte[] data, int offset, int count) => Write(data.AsSpan(offset, count));

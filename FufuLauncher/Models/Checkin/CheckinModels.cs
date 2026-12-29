@@ -131,6 +131,12 @@ public class UnifiedCheckinResult
 
 public class CheckinTypeResult
 {
+    // Structured evidence only. Never persist Message, Details or any account data.
+    internal CheckinOutcome? Observation { get; set; }
+    internal CheckinRefresh Refresh { get; set; }
+    internal int? QueryCode { get; set; }
+    internal int? SubmitCode { get; set; }
+
     public string TypeName
     {
         get;
@@ -220,6 +226,8 @@ public class AccountCheckinDetail
 
 public class AccountCredentials
 {
+    internal Guid CheckinSeries { get; init; }
+
     public string Uid
     {
         get;

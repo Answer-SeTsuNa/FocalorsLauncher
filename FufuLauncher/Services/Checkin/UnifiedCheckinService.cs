@@ -42,12 +42,20 @@ public class UnifiedCheckinService : IUnifiedCheckinService
         _miyousheGameCheckinService = miyousheGameCheckinService;
     }
 
-    public async Task<UnifiedCheckinResult> ExecuteAllCheckinsAsync(IProgress<string>? progress = null)
+    public async Task<UnifiedCheckinResult> ExecuteAllCheckinsAsync(IProgress<string>? progress = null, bool automatic = false)
     {
         await _executionGate.WaitAsync();
         try
         {
-            return await ExecuteAllCoreAsync(progress);
+            LocalDiagnostics.Mark(Probe.签到开始);
+            var result = await ExecuteAllCoreAsync(progress, automatic);
+            LocalDiagnostics.RecordCheckin(result);
+            return result;
+        }
+        catch (Exception error)
+        {
+            LocalDiagnostics.Trace.Add(Probe.签到结束, error);
+            throw;
         }
         finally
         {
@@ -55,7 +63,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
         }
     }
 
-    private async Task<UnifiedCheckinResult> ExecuteAllCoreAsync(IProgress<string>? progress)
+    private async Task<UnifiedCheckinResult> ExecuteAllCoreAsync(IProgress<string>? progress, bool automatic)
     {
         var result = new UnifiedCheckinResult();
 
@@ -86,12 +94,14 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 Stuid = entry.Stuid,
                 Nickname = entry.Nickname ?? string.Format("Checkin_DefaultUser".GetLocalized(), entry.Stuid),
                 ConfigPath = entry.Id,
+                CheckinSeries = entry.CheckinSeries,
                 CloudComboToken = cloudComboToken
             });
         }
 
         if (credentialsList.Count == 0)
         {
+            LocalDiagnostics.Mark(Probe.无可用登录凭据);
             result.SummaryMessage = "Checkin_NoBoundAccount".GetLocalized();
             result.GameResult.Executed = true;
             return result;
@@ -113,6 +123,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
 
         if (activeAccounts.Count == 0)
         {
+            LocalDiagnostics.Mark(Probe.无选中账号);
             result.SummaryMessage = isBatchCheckinEnabled
                 ? "Checkin_AllDisabled".GetLocalized()
                 : "Checkin_AccountNotFound".GetLocalized();
@@ -127,7 +138,15 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             var options = isBatchCheckinEnabled
                 ? await store.LoadAccountAsync(account.ConfigPath) ?? defaults
                 : defaults;
+            LocalDiagnostics.Trace.Add(Probe.签到项, ordinal: i + 1);
             var accountResult = await ExecuteAccountCheckinsAsync(account, options, disabledUids, progress);
+            // Persist one typed result per login, before merging accounts. Never pass
+            // credentials, messages or role details to the history writer.
+            if (IsSameLogin(account) && (accountResult.GameResult.Executed || accountResult.CommunityResult.Executed))
+            {
+                var observation = CheckinHistory.Capture(account.CheckinSeries, automatic, accountResult, DateTimeOffset.UtcNow);
+                await CheckinHistory.RecordAsync(observation);
+            }
             MergeResult(result.GameResult, accountResult.GameResult);
             MergeResult(result.CommunityResult, accountResult.CommunityResult);
             MergeResult(result.CloudGameResult, accountResult.CloudGameResult);
@@ -174,6 +193,13 @@ public class UnifiedCheckinService : IUnifiedCheckinService
         var enabledGames = options.GetEnabledGames();
         void Report(string msg) => progress?.Report(msg);
 
+        async Task<string?> RefreshForGameAsync()
+        {
+            result.GameResult.Refresh = CheckinRefresh.Failed;
+            var updated = await RefreshCheckinCookieAsync(credentials);
+            if (!string.IsNullOrEmpty(updated)) result.GameResult.Refresh = CheckinRefresh.Updated;
+            return updated;
+        }
 
         if (gameEnabled)
         {
@@ -215,8 +241,12 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                         else
                         {
                             var roleResults = await _miyousheGameCheckinService.ExecuteAsync(account, disabledUids,
-                                () => RefreshCheckinCookieAsync(account), progress, enabledGames);
+                                RefreshForGameAsync, progress, enabledGames);
                             success = roleResults.All(r => r.Success != false);
+                            if (success && roleResults.Any(r => r.Success == true) && !roleResults.Any(r => r.NewlySigned))
+                                result.GameResult.Observation = CheckinOutcome.Already;
+                            if (!success && roleResults.Any(r => r.NewlySigned))
+                                result.GameResult.Observation = CheckinOutcome.Partial;
                             if (!success) result.GameResult.FailCount++;
                             else if (roleResults.Any(r => r.NewlySigned)) result.GameResult.SuccessCount++;
                             else result.GameResult.SkippedCount++;
@@ -257,6 +287,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                     }
                     catch (Exception ex)
                     {
+                        LocalDiagnostics.Trace.Add(Probe.游戏签到异常, ex);
                         DebugLog.Info(nameof(UnifiedCheckinService), $"Game check-in failed ({ex.GetType().Name})");
                         result.GameResult.FailCount++;
                         result.AccountResults.Add(new AccountCheckinDetail
@@ -273,6 +304,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             }
             catch (Exception ex)
             {
+                LocalDiagnostics.Trace.Add(Probe.游戏签到异常, ex);
                 result.GameResult.Success = false;
                 result.GameResult.FailCount++;
                 result.GameResult.Message = string.Format("CheckinGame_Exception".GetLocalized(), ex.Message);
@@ -296,6 +328,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 {
                     if (account.ConfigPath.StartsWith("os_"))
                     {
+                        result.CommunityResult.Observation = CheckinOutcome.Skipped;
                         Report($"[{account.Nickname}] {"Checkin_OSAccountSkippedCommunity".GetLocalized()}");
                         var acct = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
                         if (acct != null)
@@ -315,8 +348,17 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                     }
 
                     Report($"[{account.Nickname}] {"Checkin_CommunityCheckinProgress".GetLocalized()}");
-                    var communityResult = await _communityCheckinService.ExecuteCheckinAsync(account);
+                    // Game and community run in sequence. A game refresh already
+                    // used the one web login renewal allowed for this account.
+                    Func<Task<bool>>? refresh = result.GameResult.Refresh == CheckinRefresh.None
+                        ? async () => !string.IsNullOrEmpty(await RefreshCheckinCookieAsync(account))
+                        : null;
+                    var communityResult = await _communityCheckinService.ExecuteCheckinAsync(account, refresh);
 
+                    result.CommunityResult.Observation = communityResult.Observation;
+                    result.CommunityResult.Refresh = communityResult.Refresh;
+                    result.CommunityResult.QueryCode = communityResult.QueryCode;
+                    result.CommunityResult.SubmitCode = communityResult.SubmitCode;
                     result.CommunityResult.SuccessCount += communityResult.SuccessCount;
                     result.CommunityResult.FailCount += communityResult.FailCount;
                     result.CommunityResult.SkippedCount += communityResult.SkippedCount;
@@ -348,6 +390,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             }
             catch (Exception ex)
             {
+                LocalDiagnostics.Trace.Add(Probe.社区签到异常, ex);
                 result.CommunityResult.Success = false;
                 result.CommunityResult.FailCount++;
                 result.CommunityResult.Message = string.Format("CheckinCommunity_Exception".GetLocalized(), ex.Message);
@@ -370,6 +413,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 bool hasAnyCredential = activeAccounts.Any(a => !string.IsNullOrEmpty(a.CloudComboToken));
                 if (!hasAnyCredential)
                 {
+                    LocalDiagnostics.Mark(Probe.云游戏凭据不全);
                     result.CloudGameResult.Success = false;
                     result.CloudGameResult.FailCount++;
                     result.CloudGameResult.Message = "Checkin_NoCloudCredential".GetLocalized();
@@ -429,6 +473,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
             }
             catch (Exception ex)
             {
+                LocalDiagnostics.Trace.Add(Probe.云游戏签到, ex);
                 result.CloudGameResult.Success = false;
                 result.CloudGameResult.FailCount++;
                 result.CloudGameResult.Message = string.Format("CheckinCloud_Exception".GetLocalized(), ex.Message);
@@ -457,19 +502,26 @@ public class UnifiedCheckinService : IUnifiedCheckinService
         detail.Items.Add(new(typeKey.GetLocalized(), false, message));
     }
 
+    private bool IsSameLogin(AccountCredentials account) =>
+        account.CheckinSeries != Guid.Empty && _accountManager.GetAllAccounts().Any(
+            entry => entry.Id == account.ConfigPath && entry.CheckinSeries == account.CheckinSeries);
+
     private async Task<string?> RefreshCheckinCookieAsync(AccountCredentials account)
     {
+        if (!IsSameLogin(account)) return null;
         var cookies = await _accountManager.LoadCookiesAsync(account.ConfigPath);
-        if (cookies == null || cookies.Count == 0) return null;
+        if (cookies == null || MiHoYo.AccountCookieIdentity.GetUid(cookies) != account.Stuid) return null;
         using var refreshService = new TokenRefreshService();
 
         var refreshed = await refreshService.RefreshCookieAsync(cookies, AccountServerType.Cn, forceRefresh: true);
-        if (refreshed == null) return null;
+        if (refreshed == null || !IsSameLogin(account) || MiHoYo.AccountCookieIdentity.GetUid(refreshed) != account.Stuid)
+            return null;
         if (!await _accountManager.UpdateCookiesAsync(account.ConfigPath, cookies, refreshed))
         {
             refreshed = await _accountManager.LoadCookiesAsync(account.ConfigPath);
-            if (refreshed == null || refreshed.Count == 0) return null;
+            if (refreshed == null || MiHoYo.AccountCookieIdentity.GetUid(refreshed) != account.Stuid) return null;
         }
+        if (!IsSameLogin(account)) return null;
         account.Cookie = string.Join("; ", refreshed.Select(kv => $"{kv.Key}={kv.Value}"));
         return account.Cookie;
     }

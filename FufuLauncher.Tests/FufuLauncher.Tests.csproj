@@ -13,6 +13,7 @@
         <None Include="..\FufuLauncher\LocalFiles\config.ini" Link="PluginDefaults.ini" CopyToOutputDirectory="PreserveNewest" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingLayout.cs" Link="PluginSettingLayout.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingFilter.cs" Link="PluginSettingFilter.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\PluginSettingsFiles.cs" Link="PluginSettingsFiles.cs" />
         <Compile Include="..\FufuLauncher\Helpers\UiResourceRecovery.cs" Link="UiResourceRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\LocalAgreementConsent.cs" Link="LocalAgreementConsent.cs" />
         <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
@@ -22,6 +23,13 @@
         <Compile Include="..\FufuLauncher\LocalNetworkPolicy.cs" Link="LocalNetworkPolicy.cs" />
         <Compile Include="..\FufuLauncher\Services\Plugins\PluginConfigEntry.cs" Link="PluginConfigEntry.cs" />
         <Compile Include="..\FufuLauncher\MigrationRecovery.cs" Link="MigrationRecovery.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\SqlitePaths.cs" Link="Helpers\SqlitePaths.cs" />
+        <Compile Include="..\FufuLauncher\Data\Repositories\LocalSettingsTable.cs" Link="Data\LocalSettingsTable.cs" />
+        <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.28" />
+        <Compile Include="..\FufuLauncher\Helpers\LocalSnapshots*.cs" Link="Helpers\%(Filename).cs" />
+        <Compile Include="..\FufuLauncher\Helpers\LocalDiagnostics*.cs" Link="Helpers\%(Filename).cs" />
+        <Compile Include="..\FufuLauncher\Helpers\DiagnosticTrail.cs" Link="Helpers\DiagnosticTrail.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\CheckinHistory.cs" Link="Helpers\CheckinHistory.cs" />
         <Compile Include="..\FufuLauncher\Helpers\ProfileBackup.cs" Link="ProfileBackup.cs" />
         <Compile Include="..\FufuLauncher\Helpers\MigrationSource.cs" Link="MigrationSource.cs" />
         <Compile Include="..\FufuLauncher\Constants\ApiEndpoints.cs" Link="ApiEndpoints.cs" />
@@ -58,6 +66,7 @@
         <Compile Include="..\FufuLauncher\Contracts\Services\ILocalSettingsService.cs" Link="ILocalSettingsService.cs" />
         <Compile Include="..\FufuLauncher\Helpers\GameExeManager.cs" Link="GameExeManager.cs" />
         <Compile Include="..\FufuLauncher\Helpers\GameProcessHelper.cs" Link="GameProcessHelper.cs" />
+        <Compile Include="..\FufuLauncher\Services\Game\BetterGIStartup.cs" Link="BetterGIStartup.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginInjectionResolver.cs" Link="PluginInjectionResolver.cs" />
         <Compile Include="..\FufuLauncher\Helpers\QuickFpsKeyPressTracker.cs" Link="QuickFpsKeyPressTracker.cs" />
         <Compile Include="..\FufuLauncher\Services\App\MemoryOptimizationService.cs" Link="MemoryOptimizationService.cs" />

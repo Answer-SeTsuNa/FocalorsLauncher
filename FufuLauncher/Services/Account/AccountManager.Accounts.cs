@@ -27,6 +27,7 @@ public partial class AccountManager
             {
                 string existingCookiePath = ResolveCookiePath(existingEntry.CookieFilePath);
                 await WriteCookieFileAsync(existingCookiePath, cookies);
+                existingEntry.CheckinSeries = Guid.NewGuid();
                 existingEntry.LastLoginTime = DateTime.Now;
                 existingEntry.CookieVersion = CookieFileVersion;
                 existingEntry.UpdatedAt = DateTime.Now;
@@ -47,6 +48,7 @@ public partial class AccountManager
                 Nickname = nickname,
                 ServerType = serverType,
                 CookieFilePath = cookieFileName,
+                CheckinSeries = Guid.NewGuid(),
                 LastLoginTime = DateTime.Now,
                 CookieVersion = CookieFileVersion,
                 UpdatedAt = DateTime.Now

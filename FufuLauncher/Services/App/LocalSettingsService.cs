@@ -159,7 +159,7 @@ namespace FufuLauncher.Services
                     _dirErrorNotified = true;
                     WeakReferenceMessenger.Default.Send(new NotificationMessage(
                         "Settings_DirCreateFailed".GetLocalized(),
-                        string.Format("Settings_DirCreateFailedMsg".GetLocalized(), ex.Message),
+                        "请确认数据盘已连接，并检查文件夹写入权限后重试。",
                         NotificationType.Error,
                         4000
                     ));
@@ -392,9 +392,7 @@ namespace FufuLauncher.Services
                 // Local log only.
                 WeakReferenceMessenger.Default.Send(new NotificationMessage(
                     "Settings_ConfigSaveFailed".GetLocalized(),
-                    string.Format("Settings_ConfigSaveFailedMsg".GetLocalized(), ex.Message)
-                    + Environment.NewLine
-                    + string.Format("Settings_ConfigSaveFailedPathHint".GetLocalized(), AppPaths.LocalSettingsDb),
+                    LocalDiagnostics.Advice(LocalDiagnostics.Remember(ex, Probe.配置保存)).Action,
                     NotificationType.Error,
                     5000));
                 return false;

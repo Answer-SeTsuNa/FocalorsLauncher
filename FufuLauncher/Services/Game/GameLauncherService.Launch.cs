@@ -22,6 +22,7 @@ public partial class GameLauncherService
 
         try
         {
+            LocalDiagnostics.Mark(Probe.启动游戏);
             logBuilder.AppendLine("[LaunchFlow] Starting game");
 
             gamePath = GetGamePath();
@@ -29,6 +30,7 @@ public partial class GameLauncherService
 
             if (string.IsNullOrEmpty(gamePath) || !Directory.Exists(gamePath))
             {
+                LocalDiagnostics.Mark(Probe.游戏路径无效);
                 result.ErrorMessage = "LaunchErr_InvalidGamePath".GetLocalized();
                 logBuilder.AppendLine($"[LaunchFlow] Error: invalid game path '{gamePath}'");
                 result.DetailLog = logBuilder.ToString();
@@ -45,6 +47,7 @@ public partial class GameLauncherService
 
             if (foundExes.Count == 0)
             {
+                LocalDiagnostics.Mark(Probe.找不到游戏程序);
                 result.ErrorMessage =
                     string.Format("LaunchErr_ExeNotFound".GetLocalized(), string.Join("\n", exeNames));
                 logBuilder.AppendLine(
@@ -55,6 +58,7 @@ public partial class GameLauncherService
 
             if (foundExes.Count > 1 && exeNames.Count > 1)
             {
+                LocalDiagnostics.Mark(Probe.多个游戏程序);
                 result.ErrorMessage = "LaunchErr_MultipleExeFound".GetLocalized();
                 logBuilder.AppendLine(
                     $"[LaunchFlow] Error: multiple game executables found: {string.Join(", ", foundExes)}");
@@ -68,6 +72,7 @@ public partial class GameLauncherService
             var config = await _gameConfigService.LoadGameConfigAsync(gamePath);
             if (config == null)
             {
+                LocalDiagnostics.Mark(Probe.游戏配置读取失败);
                 result.ErrorMessage = "LaunchErr_CannotLoadConfig".GetLocalized();
                 logBuilder.AppendLine("[LaunchFlow] Error: failed to load game config");
                 result.DetailLog = logBuilder.ToString();
@@ -87,6 +92,7 @@ public partial class GameLauncherService
 
             if (!await GetUseInjectionAsync())
             {
+                LocalDiagnostics.Mark(Probe.插件开关关闭);
                 logBuilder.AppendLine("[LaunchFlow] Plugin injection disabled by user, using normal launch");
             }
             else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "Launcher.dll")))
@@ -104,6 +110,7 @@ public partial class GameLauncherService
                     var conflictResult = BlockInjectionForPluginDllConflicts(logBuilder);
                     if (conflictResult != null)
                     {
+                        LocalDiagnostics.Mark(Probe.插件冲突);
                         return conflictResult;
                     }
 
@@ -113,11 +120,13 @@ public partial class GameLauncherService
                 }
                 else
                 {
+                    LocalDiagnostics.Mark(Probe.未找到可用插件);
                     logBuilder.AppendLine("[LaunchFlow] No usable plugin DLL found, falling back to normal launch");
                 }
             }
             else
             {
+                LocalDiagnostics.Mark(Probe.缺少启动组件);
                 logBuilder.AppendLine("[LaunchFlow] Launcher.dll not found, falling back to normal launch");
             }
 
@@ -262,6 +271,7 @@ public partial class GameLauncherService
                 if (trust.Blocked is { } blocked) return BlockUnverifiedPlugin(blocked, logBuilder);
                 if (cancellationToken.IsCancellationRequested) return BuildCancelledResult(logBuilder);
 
+                LocalDiagnostics.Mark(Probe.带插件启动);
                 if (injectionModule == "EXE")
                 {
                     gameStarted = await LaunchViaExeModuleAsync(gameExePath, arguments, logBuilder);
@@ -279,9 +289,11 @@ public partial class GameLauncherService
             }
             else
             {
+                LocalDiagnostics.Mark(Probe.普通启动);
                 gameStarted = StartGameNormally(gameExePath, arguments, gamePath, logBuilder);
             }
 
+            if (!gameStarted) LocalDiagnostics.Mark(Probe.启动请求失败);
             if (gameStarted)
             {
                 if (cancellationToken.IsCancellationRequested)
@@ -292,6 +304,7 @@ public partial class GameLauncherService
                 }
 
                 logBuilder.AppendLine("[LaunchFlow] Game process started, waiting for target PID");
+                LocalDiagnostics.Mark(Probe.等待游戏进程);
                 int gamePid = await WaitGenshinStartAsync(cancellationToken);
 
                 if (cancellationToken.IsCancellationRequested)
@@ -303,7 +316,6 @@ public partial class GameLauncherService
 
                 if (gamePid > 0)
                 {
-                    // External companion apps are not auto-started by the local edition.
                     _quickFpsHotkeyService.NotifyGameStarted();
                     await CheckAndLaunchFpsOverlayAsync(logBuilder, gamePid);
                     await CheckAndLaunchScreenshotServiceAsync(logBuilder, gamePid);
@@ -329,12 +341,15 @@ public partial class GameLauncherService
                         });
                     }
 
+                    LocalDiagnostics.Mark(Probe.已检测到游戏进程);
+                    result.BetterGIStartup = _betterGI.LaunchBetterGIAsync(gamePid, cancellationToken);
                     result.Success = true;
                     result.ErrorMessage = "";
                 }
                 else
                 {
                     result.Success = false;
+                    LocalDiagnostics.Mark(Probe.等待进程超时);
                     result.ErrorMessage = "LaunchErr_LaunchTimeout".GetLocalized();
                 }
             }
@@ -354,6 +369,7 @@ public partial class GameLauncherService
         }
         catch (Exception ex)
         {
+            LocalDiagnostics.Trace.Add(Probe.游戏启动异常, ex);
             result.ErrorMessage = string.Format("LaunchErr_FatalError".GetLocalized(), ex.Message);
             result.DetailLog = $"[LaunchFlow] Unhandled exception: {ex}";
             DebugLog.Error(LaunchLogModule, "[LaunchFlow] Unhandled exception", ex);
@@ -363,6 +379,7 @@ public partial class GameLauncherService
 
     private LaunchResult BlockUnverifiedPlugin(PluginTrustInfo item, LaunchFlowLog logBuilder)
     {
+        LocalDiagnostics.Mark(Probe.插件信任拦截);
         logBuilder.AppendLine($"[LaunchFlow] Local plugin trust check blocked launch ({item.State})");
         RestoreLaunchSnapshot(logBuilder);
         return new LaunchResult { Success = false, ErrorMessage = item.Message, DetailLog = logBuilder.ToString() };
@@ -386,6 +403,7 @@ public partial class GameLauncherService
 
     private LaunchResult BuildCancelledResult(LaunchFlowLog logBuilder)
     {
+        LocalDiagnostics.Mark(Probe.启动取消);
         logBuilder.AppendLine("[LaunchFlow] Launch cancelled by user, launch flow terminated");
 
         RestoreLaunchSnapshot(logBuilder);

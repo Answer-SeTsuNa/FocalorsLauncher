@@ -74,6 +74,11 @@ public class AccountEntry
         set;
     }
 
+    // A local observation series, never a login credential. Switching accounts also
+    // updates LastLoginTime, so that field cannot identify a new sign-in.
+    [System.Text.Json.Serialization.JsonConverter(typeof(Helpers.CheckinSeriesConverter))]
+    public Guid CheckinSeries { get; set; }
+
 
     public int CookieVersion
     {

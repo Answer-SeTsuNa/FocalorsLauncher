@@ -2,14 +2,18 @@ from pathlib import Path
 import hashlib
 import json
 import shutil
-import subprocess
 import argparse
-from official_plugins import MODULES, PLUGIN_FILES, RETIRED_FILES, SIGNATURES, installer_entries, replacement_targets, verify_official_signatures
+from official_plugins import (MODULES, PLUGIN_FILES, RETIRED_FILES, SIGNATURES,
+                              installer_entries, replacement_targets, verify_official_signatures)
+from plugin_inputs import check_repository, copy_inputs, stage_from_sources
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--with-plugins', action='store_true')
 parser.add_argument('--release', type=Path)
+parser.add_argument('--plugin-inputs', type=Path)
 args = parser.parse_args()
+if args.plugin_inputs and not args.with_plugins:
+    parser.error('--plugin-inputs requires --with-plugins')
 extras = {name.lower() for name in PLUGIN_FILES} | {'nativepluginsource.zip'}
 
 
@@ -65,22 +69,17 @@ if not release_notes.is_file():
     raise RuntimeError('Missing ReleaseNotes.md in the main repository')
 shutil.copy2(release_notes, payload / f'README-V{local_version}.md')
 if args.with_plugins:
-    native = out.parent / 'FocalorsLauncher.UnlockerIsland'
     distribution = out.parent / 'FocalorsLauncher-Plugins'
     lock = json.loads((out / 'repositories.lock.json').read_text(encoding='utf-8'))
-    for repo in (native, distribution):
-        if not (repo / '.git').exists():
-            raise RuntimeError(f'Missing release repository: {repo.name}')
-        git = ['git', '-C', str(repo)]
-        version = subprocess.check_output(git + ['rev-parse', 'HEAD']).decode().strip()
-        if version != lock[repo.name] or subprocess.check_output(git + ['status', '--porcelain', '--untracked-files=no']):
-            raise RuntimeError(f'Release repository does not match repositories.lock.json: {repo.name}')
+    check_repository(distribution, lock)
     for name in MODULES:
         shutil.copy2(distribution / 'LocalV1.1' / name, payload / name)
     for name in SIGNATURES:
         shutil.copy2(out / 'artifacts/plugin-signing' / name, payload / name)
-    # Only the license is copied from the native source repository.
-    shutil.copy2(native / 'LICENSE', payload / 'LICENSE-NativePlugin.txt')
+    if args.plugin_inputs:
+        copy_inputs(args.plugin_inputs, lock, payload)
+    else:
+        stage_from_sources(out, payload, lock)
 
 entries = []
 manifest = []

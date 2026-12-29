@@ -4,9 +4,11 @@ param(
     [string]$Feed = '',
     [switch]$SkipRebuild,
     [switch]$WithPlugins,
+    [string]$PluginInputs = '',
     [string]$DesktopDirectory = (Join-Path $PSScriptRoot 'artifacts\desktop')
 )
 $ErrorActionPreference = 'Stop'
+if ($PluginInputs -and !$WithPlugins) { throw 'PluginInputs requires WithPlugins.' }
 if ($WithPlugins) {
     # The installer only verifies. Creating signatures requires a separate explicit maintainer action.
     & pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'SignOfficialPlugins.ps1') -Verify
@@ -35,6 +37,7 @@ $modeArgs = @()
 $variant = '主程序'
 if ($WithPlugins) {
     $modeArgs = @('--with-plugins')
+    if ($PluginInputs) { $modeArgs += @('--plugin-inputs', (Resolve-Path -LiteralPath $PluginInputs).Path) }
     $variant = '完整'
 }
 python (Join-Path $PSScriptRoot 'FufuLauncher.Installer\prepare.py') --release $DesktopDirectory @modeArgs

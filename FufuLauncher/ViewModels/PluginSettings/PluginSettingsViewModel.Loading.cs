@@ -21,6 +21,8 @@ public partial class PluginSettingsViewModel
     private bool _presentationActive;
     private bool _preferencesApplied;
 
+    private PluginSettingsFiles? _loadedFiles;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ConfigurationLoadingVisibility))]
     [NotifyPropertyChangedFor(nameof(CanUseConfigurationFunctions))]
@@ -78,8 +80,15 @@ public partial class PluginSettingsViewModel
         _presentationActive = true;
         try
         {
-            CheckPluginStates();
-            UpdatePaths();
+            CheckPluginStates(); // Refreshes paths and version restrictions even on a cached page.
+            if (IsConfigurationReady && _loadedFiles != null &&
+                _loadedFiles.Matches(PluginSettingsFiles.Capture(_iniPath, _dllPath, _presetsDir,
+                    SelectedPluginIndex == 0 && !IsLightweightMode ? LightweightPluginService.MainPluginFolderName : null)))
+            {
+                RefreshFilteredSettings();
+                return;
+            }
+
             LoadConfiguration();
         }
         catch (Exception ex)
@@ -108,19 +117,23 @@ public partial class PluginSettingsViewModel
 
     public void SuspendConfigurationLoading()
     {
-        if (!_deferConfigurationLoading)
-        {
-            return;
-        }
+        // OnNavigatedFrom and Unloaded can both run for a single departure.
+        if (!_deferConfigurationLoading || !_presentationActive) return;
 
         _presentationActive = false;
+        // Completed items use this token to authorize edits after the page resumes.
+        // While hidden, IsCurrentConfiguration already rejects writes.
+        if (IsConfigurationReady && !IsLoadingConfiguration && !HasConfigurationLoadError && _loadedFiles != null)
+            return;
+
         CancelConfigurationLoad();
-        IsLoadingConfiguration = false;
         IsConfigurationReady = false;
+        IsLoadingConfiguration = false;
     }
 
     private void CancelConfigurationLoad()
     {
+        _loadedFiles = null;
         var previous = _configurationCancellation;
         _configurationCancellation = null;
         if (previous != null)
@@ -243,6 +256,7 @@ public partial class PluginSettingsViewModel
                 PluginDescription = cachedDescription;
             }
 
+            _loadedFiles = snapshot.Files;
             _presetsDir = snapshot.PresetState!.Directory;
             CurrentPreset = snapshot.PresetState.CurrentPreset;
             foreach (var notification in snapshot.PresetState.Notifications)
@@ -477,7 +491,9 @@ public partial class PluginSettingsViewModel
                 : rawDescription,
             rawDescription,
             general.GetValueOrDefault("Developer", "PluginSettings_UnknownDeveloper".GetLocalized()),
-            File.GetLastWriteTime(request.IniPath).ToString("yyyy-MM-dd HH:mm:ss"), settings, presets);
+            File.GetLastWriteTime(request.IniPath).ToString("yyyy-MM-dd HH:mm:ss"), settings, presets,
+            PluginSettingsFiles.Capture(request.IniPath, request.DllPath, presets.Directory,
+                request.PluginIndex == 0 && !request.LightweightMode ? LightweightPluginService.MainPluginFolderName : null));
     }
 
     private sealed record ConfigurationPreferences(
@@ -511,5 +527,6 @@ public partial class PluginSettingsViewModel
         string Developer,
         string LastModified,
         IReadOnlyList<ConfigurationSetting> Settings,
-        PresetLoadResult? PresetState);
+        PresetLoadResult? PresetState,
+        PluginSettingsFiles? Files = null);
 }

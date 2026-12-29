@@ -17,7 +17,10 @@ internal static class MigrationRecovery
             try { locked = gate.WaitOne(TimeSpan.FromSeconds(3)); }
             catch (AbandonedMutexException) { locked = true; }
             if (!locked)
+            {
+                LocalDiagnostics.Mark(Probe.导入任务占用);
                 return new("正在处理旧数据", "正在导入或备份，请等待完成后再点「重试」，无需重复打开。", false);
+            }
             try
             {
                 if (fresh) LocalProfile.CreateFreshProfile();
@@ -28,6 +31,7 @@ internal static class MigrationRecovery
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
+            LocalDiagnostics.Remember(ex, Probe.旧数据导入);
             var advice = MigrationAdvice.Describe(ex);
             if (!locked)
                 return new("暂时无法开始导入", "请退出其他启动器，稍后再点「重试」。如果仍无法打开，请重新登录 Windows。", false);

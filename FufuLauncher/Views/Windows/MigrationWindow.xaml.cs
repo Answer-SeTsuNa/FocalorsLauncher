@@ -13,6 +13,7 @@ public sealed partial class MigrationWindow : Window
     private string? _selected;
     private bool _busy;
     private bool _fresh;
+    private string? _diagnostics;
 
     public MigrationWindow()
     {
@@ -45,9 +46,28 @@ public sealed partial class MigrationWindow : Window
         return _completion.Task;
     }
 
+    internal Task<bool> ShowProblemAsync(LocalIssue issue)
+    {
+        var tip = LocalDiagnostics.Advice(issue);
+        Title = "芙卡洛斯启动器 · 运行提示";
+        Reason.Text = tip.Reason;
+        Guide.Text = tip.Action;
+        SafetyTitle.Text = $"诊断编号　{tip.Code}";
+        Consequence.Text = "复制内容含故障步骤和调用位置，不含账号、路径和日志原文。";
+        Fresh.Visibility = Locate.Visibility = CopyImport.Visibility = Visibility.Collapsed;
+        _diagnostics = LocalDiagnostics.DeepFailure(issue);
+        Retry.Content = "复制诊断信息";
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(Retry, "复制诊断信息");
+        WindowManagerHelper.ResizeWithDpi(AppWindow, this, 552, 396);
+        WindowManagerHelper.CenterWindowOnScreen(AppWindow, 552, 396);
+        Activate();
+        return _completion.Task;
+    }
+
     private void Apply(MigrationAdvice advice)
     {
         _busy = false;
+        CopyImport.Content = "复制诊断信息";
         Reason.Text = advice.Reason;
         Guide.Text = advice.Action;
         Consequence.Text = advice.AllowFresh
@@ -79,7 +99,23 @@ public sealed partial class MigrationWindow : Window
         Close();
     }
 
-    private async void Retry_Click(object sender, RoutedEventArgs e) => await ContinueAsync();
+    private void CopyImport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || _diagnostics != null) return;
+        var report = LocalDiagnostics.Render(
+            $"芙卡洛斯启动器 V{LocalDiagnostics.Version}　旧数据导入未完成。请先保留旧数据，按当前窗口提示操作。",
+            LocalDiagnostics.Trace.Snapshot());
+        CopyImport.Content = DiagnosticClipboard.TryCopy(report) ? "已复制诊断信息" : "复制失败，点此重试";
+    }
+
+    private async void Retry_Click(object sender, RoutedEventArgs e)
+    {
+        if (_diagnostics == null) { await ContinueAsync(); return; }
+        Consequence.IsTextSelectionEnabled = true;
+        Consequence.Text = DiagnosticClipboard.TryCopy(_diagnostics)
+            ? "已复制诊断信息。反馈时请附上出错前的操作。"
+            : _diagnostics + "\n剪贴板不可用，可选中文字手动复制。";
+    }
     private async void Fresh_Click(object sender, RoutedEventArgs e)
     {
         _fresh = true;

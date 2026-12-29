@@ -43,6 +43,7 @@ public sealed partial class MainPage : Page
             LaunchButtonOverlayBorder.Opacity = ViewModel.IsGameRunning ? 0.0 : 1.0;
         };
 
+        Unloaded += (_, _) => SetPresentationVisible(false);
         ViewModel.InfoCardToggledRequested += OnInfoCardToggledRequested;
 
         OpenLinkCommand = new XamlUICommand();
@@ -66,17 +67,30 @@ public sealed partial class MainPage : Page
         }
     }
 
+    private bool _presentationVisible;
+
+    internal void SetPresentationVisible(bool visible)
+    {
+        if (_presentationVisible == visible) return;
+        _presentationVisible = visible;
+        ViewModel.SetBannerVisible(visible);
+        if (visible)
+        {
+            InitializeBannerDisplay();
+            InitializeNewsSkeleton();
+        }
+        else StopNewsSkeletonEffects();
+    }
+
     private async void Page_Loaded(object sender, RoutedEventArgs e)
     {
         EntranceStoryboard.Begin();
 
-        InitializeBannerDisplay();
-
+        var area = App.MainWindow.AppWindow;
+        SetPresentationVisible(area.IsVisible && area.Presenter is not
+            Microsoft.UI.Windowing.OverlappedPresenter { State: Microsoft.UI.Windowing.OverlappedPresenterState.Minimized });
         SyncDailyNoteState();
-
         SyncCheckinState();
-
-        InitializeNewsSkeleton();
 
         if (!_isInitialized)
         {
@@ -96,7 +110,7 @@ public sealed partial class MainPage : Page
         }
         else if (e.PropertyName == nameof(MainViewModel.CurrentBanner))
         {
-            _ = DispatcherQueue.TryEnqueue(() => TransitionToBanner(ViewModel.CurrentBanner));
+            _ = DispatcherQueue.TryEnqueue(() => { if (_presentationVisible) TransitionToBanner(ViewModel.CurrentBanner); });
         }
         else if (e.PropertyName == nameof(MainViewModel.IsDailyNoteLoaded))
         {
@@ -111,7 +125,7 @@ public sealed partial class MainPage : Page
         }
         else if (e.PropertyName == nameof(MainViewModel.IsNewsLoaded))
         {
-            _ = DispatcherQueue.TryEnqueue(OnNewsContentLoaded);
+            _ = DispatcherQueue.TryEnqueue(() => { if (_presentationVisible) OnNewsContentLoaded(); });
         }
     }
 

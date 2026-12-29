@@ -169,16 +169,16 @@ public sealed partial class MainPage
                 _newsSkeletonShimmerStoryboard.Children.Add(shimmer);
             }
 
-            _newsSkeletonShimmerStoryboard.Begin();
         }
+        _newsSkeletonShimmerStoryboard.Begin();
 
         if (_newsSkeletonTimer == null)
         {
             _newsSkeletonTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
             _newsSkeletonTimer.Interval = TimeSpan.FromSeconds(5);
             _newsSkeletonTimer.Tick += (_, _) => RotateNewsSkeleton();
-            _newsSkeletonTimer.Start();
         }
+        _newsSkeletonTimer.Start();
     }
 
     private void RotateNewsSkeleton()
