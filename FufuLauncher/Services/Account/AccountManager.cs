@@ -133,6 +133,12 @@ public partial class AccountManager
             if (changed)
                 metadataChanged = true;
 
+            if (account.CheckinSeries == Guid.Empty)
+            {
+                account.CheckinSeries = Guid.NewGuid();
+                metadataChanged = true;
+            }
+
             if (account.UpdatedAt == default)
             {
                 account.UpdatedAt = account.LastLoginTime == default ? DateTime.Now : account.LastLoginTime;
@@ -151,7 +157,7 @@ public partial class AccountManager
             {
                 await SaveAccountListAsync();
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
                 ReportStorageWarning(AccountsFilePath, ex);
                 DebugLog.Warn("AccountManager",
@@ -186,9 +192,12 @@ public partial class AccountManager
         await SetActiveAccountIdAsync(null);
     }
 
-    private async Task SaveAccountListAsync()
+    private Task SaveAccountListAsync()
     {
-        var json = JsonSerializer.Serialize(_accountList, new JsonSerializerOptions { WriteIndented = true });
-        await File.WriteAllTextAsync(AccountsFilePath, json);
+        // In particular, upgrading the observation metadata must never truncate the
+        // existing account list on an interrupted write or a full disk.
+        var path = AccountsFilePath;
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(_accountList, new JsonSerializerOptions { WriteIndented = true });
+        return Task.Run(() => LocalSnapshots.WriteAtomic(path, bytes));
     }
 }

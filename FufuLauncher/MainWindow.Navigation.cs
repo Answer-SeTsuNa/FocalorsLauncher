@@ -79,7 +79,7 @@ public sealed partial class MainWindow
             _ = Task.Run(async () =>
             {
                 await AccountAvatarPendantCache.PruneAsync();
-                await SyncAccountAvatarPendantAsync(forceRefreshUrl: false);
+                if (_showAccountAvatarPendant) await SyncAccountAvatarPendantAsync(forceRefreshUrl: false);
             });
 
             _ = Task.Run(async () =>
@@ -88,11 +88,11 @@ public sealed partial class MainWindow
                 await starService.CheckAndShowPromptAsync();
             });
 
-            _ = Task.Run(async () =>
+            var accountManager = App.GetService<AccountManager>();
+            if (!LocalProfile.Preview && accountManager.ActiveAccountId != null) _ = Task.Run(async () =>
             {
                 try
                 {
-                    var accountManager = App.GetService<AccountManager>();
                     var activeId = accountManager.ActiveAccountId;
                     if (activeId != null && !activeId.StartsWith("os", StringComparison.OrdinalIgnoreCase))
                     {

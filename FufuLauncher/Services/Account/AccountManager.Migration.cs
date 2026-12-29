@@ -298,6 +298,7 @@ public partial class AccountManager
                         Nickname = config.Display?.Nickname ?? "",
                         AvatarUrl = config.Display?.AvatarUrl ?? "",
                         GameUid = config.Display?.GameUid ?? "",
+                        CheckinSeries = Guid.NewGuid(),
                         LastLoginTime = DateTime.Now,
                         CookieVersion = CookieFileVersion,
                         UpdatedAt = DateTime.Now
@@ -402,6 +403,7 @@ public partial class AccountManager
                                     Nickname = config.Display?.Nickname ?? "",
                                     AvatarUrl = config.Display?.AvatarUrl ?? "",
                                     GameUid = config.Display?.GameUid ?? "",
+                                    CheckinSeries = Guid.NewGuid(),
                                     LastLoginTime = DateTime.Now,
                                     CookieVersion = CookieFileVersion,
                                     UpdatedAt = DateTime.Now

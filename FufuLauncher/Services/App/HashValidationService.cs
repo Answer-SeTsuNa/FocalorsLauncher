@@ -53,7 +53,7 @@ public class HashValidationService
         catch (Exception ex)
         {
             SendNotification("HashCheck_Exception".GetLocalized(),
-                string.Format("HashCheck_ExceptionMsg".GetLocalized(), ex.Message), NotificationType.Error);
+                LocalDiagnostics.Advice(LocalDiagnostics.Remember(ex, Probe.校验组件)).Action, NotificationType.Error);
             return false;
         }
     }

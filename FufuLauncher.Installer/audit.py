@@ -4,11 +4,17 @@ import json
 import re
 import zipfile
 import argparse
-from official_plugins import PLUGIN_FILES, RETIRED_FILES, SIGNATURES, installer_entries, replacement_targets, verify_official_signatures
+from official_plugins import (LITE_DEFAULTS, LITE_NAME, LITE_PLUGIN, PLUGIN_FILES, RETIRED_FILES,
+                              SIGNATURES, installer_entries, replacement_targets, verify_official_signatures)
+from lite_release import verify_lite_dll
+from plugin_inputs import check_inputs, check_payload
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--with-plugins', action='store_true')
+parser.add_argument('--plugin-inputs', type=Path)
 args = parser.parse_args()
+if args.plugin_inputs and not args.with_plugins:
+    parser.error('--plugin-inputs requires --with-plugins')
 if not __debug__:
     raise RuntimeError('Run the audit without Python optimization.')
 
@@ -74,6 +80,13 @@ if args.with_plugins:
     assert PLUGIN_FILES <= actual_paths, PLUGIN_FILES - actual_paths
     allowed_plugin_files.update(p for p in PLUGIN_FILES if p.startswith('Plugins/'))
     verify_official_signatures(payload=True)
+    verify_lite_dll(payload / LITE_PLUGIN)
+    if args.plugin_inputs:
+        pins = json.loads((out / 'repositories.lock.json').read_text(encoding='utf-8'))
+        check_payload(payload, check_inputs(args.plugin_inputs, pins))
+    else:
+        for destination, source in LITE_DEFAULTS.items():
+            assert (payload / destination).read_bytes() == (out.parent / LITE_NAME / source).read_bytes(), destination
 else:
     assert not PLUGIN_FILES.intersection(actual_paths)
 actual_plugin_files = {p for p in actual_paths if p.lower().startswith('plugins/')}
@@ -85,6 +98,7 @@ report = {
     'source': 'desktop publish and source-controlled defaults',
     'include_plugins': args.with_plugins,
     'plugin_source_included': False,
+    'lite_plugin_included': LITE_PLUGIN in actual_paths,
     'verified_plugin_signatures': len(SIGNATURES) if args.with_plugins else 0,
     'private_data_files': 0,
     'credential_pattern_findings': findings,

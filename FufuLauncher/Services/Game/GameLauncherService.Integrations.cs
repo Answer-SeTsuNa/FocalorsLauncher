@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using CommunityToolkit.Mvvm.Messaging;
 using FufuLauncher.Helpers;
+using FufuLauncher.Messages;
 
 namespace FufuLauncher.Services;
 
@@ -103,57 +105,13 @@ public partial class GameLauncherService
         }
     }
 
-    private async Task LaunchBetterGIAsync(CancellationToken cancellationToken = default)
+    private static void ReportBetterGI(Probe outcome)
     {
-        try
-        {
-            var enabled = await _localSettingsService.ReadSettingAsync("IsBetterGIIntegrationEnabled");
-            if (enabled != null && Convert.ToBoolean(enabled))
-            {
-                var delaySetting = await _localSettingsService.ReadSettingAsync("BetterGIStartupDelaySeconds");
-                var delaySeconds = delaySetting != null
-                    ? Math.Clamp(Convert.ToDouble(delaySetting), 0.0, 60.0)
-                    : 0.0;
-
-                DebugLog.Info("GameLauncherService.Integrations",
-                    $"[BetterGI] Config enabled, launching bettergi://start via URL scheme in {delaySeconds:0.#} seconds");
-
-                if (delaySeconds > 0)
-                {
-                    try
-                    {
-                        await Task.Delay(TimeSpan.FromSeconds(delaySeconds), cancellationToken);
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        DebugLog.Info("GameLauncherService.Integrations",
-                            "[BetterGI] Launch canceled, skipping BetterGI start");
-                        return;
-                    }
-                }
-
-                if (cancellationToken.IsCancellationRequested)
-                {
-                    DebugLog.Info("GameLauncherService.Integrations",
-                        "[BetterGI] Launch canceled, skipping BetterGI start");
-                    return;
-                }
-
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = "bettergi://start",
-                    UseShellExecute = true,
-                    CreateNoWindow = true
-                };
-
-                Process.Start(startInfo);
-                DebugLog.Info("GameLauncherService.Integrations", "[BetterGI] URL scheme launch command sent");
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("GameLauncherService.Integrations", $"[BetterGI] URL scheme launch failed: {ex.Message}");
-        }
+        LocalDiagnostics.Mark(outcome);
+        var advice = LocalDiagnostics.BetterGIAdvice(outcome);
+        if (advice == null) return;
+        WeakReferenceMessenger.Default.Send(new NotificationMessage(
+            "未能联动 BetterGI", advice, NotificationType.Warning, 8000));
     }
 
     public async Task StopBetterGIAsync()

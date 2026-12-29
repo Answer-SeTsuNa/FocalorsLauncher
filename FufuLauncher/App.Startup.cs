@@ -37,19 +37,24 @@ public partial class App
                     Exit();
                     return;
                 }
-                InitializeProfile();
             }
+            var snapshot = await InitializeProfileAsync();
 
-            GetService<ILocalSettingsService>().StartBackgroundLoad();
+            var settings = GetService<ILocalSettingsService>();
+            LocalDiagnostics.Mark(Probe.设置加载);
+            settings.StartBackgroundLoad();
+            if (await settings.ReadSettingAsync(LocalSettingsService.IsTelemetryEnabledKey) is not false)
+                await TelemetryOptIn.SaveUserChoiceAsync(settings, false);
 
-            await TelemetryOptIn.SaveUserChoiceAsync(GetService<ILocalSettingsService>(), false);
-
+            LocalDiagnostics.Mark(Probe.插件初始化);
             await GetService<LightweightPluginService>().InitializeAsync();
             await GetService<ConstraintService>().InitializeAsync();
             await GetService<QuickFpsHotkeyService>().InitializeAsync();
 
+            LocalDiagnostics.Mark(Probe.资源检查);
             await VerifyResourceFilesAsync();
 
+            LocalDiagnostics.Mark(Probe.语言和主题);
             await ApplyLanguageSettingAsync();
             await PluginContentTranslationService.Instance.InitializeAsync();
 
@@ -67,14 +72,16 @@ public partial class App
                     {
                         await SetDefaultThemeAsync();
                         await RefreshPluginConfigBaselineAsync();
-                        if (!LocalProfile.Preview) _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+                        StartAccountSyncIfNeeded();
                         // Imported redemption orders must not run automatically.
                     });
                 });
             }
 
             var accountManager = GetService<AccountManager>();
+            LocalDiagnostics.Mark(Probe.账号初始化);
             await accountManager.InitializeAsync();
+            LocalDiagnostics.Mark(Probe.主窗口);
             MainWindow = new MainWindow();
             _cpuUsageMonitor = new ProcessCpuUsageMonitor(_mainDispatcherQueue, GetService<ILocalSettingsService>());
             _cpuUsageMonitor.Start();
@@ -84,29 +91,21 @@ public partial class App
             }
 
             var activationService = GetService<IActivationService>();
+            LocalDiagnostics.Mark(Probe.激活窗口);
             await activationService.ActivateAsync(args);
             // Closing the only WinUI window would end the process. Hand off to the main window first.
             recovery?.Finish();
+            ReportSnapshotResult(snapshot);
 
             _ = GetService<PluginConfigGuardService>();
 
             DebugLog.Info("App.Startup", "App main window activated");
 
-            try
-            {
-                var mcpHost = GetService<FufuLauncher.Services.Mcp.McpHostService>();
-                // Do not expose a migrated MCP endpoint at startup.
-            }
-            catch (Exception ex)
-            {
-                DebugLog.Info("App.Startup", $"[App] MCP service start skipped: {ex.Message}");
-            }
-
             var shouldRunBackgroundTasks = !AppPaths.IsFirstRun &&
                                            !(MainWindow is MainWindow mw && mw.IsAgreementShowing);
             if (shouldRunBackgroundTasks)
             {
-                if (!LocalProfile.Preview) _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+                StartAccountSyncIfNeeded();
 
                 // Imported redemption orders must not run automatically.
 
@@ -118,7 +117,7 @@ public partial class App
 
                 _ = Task.Run(CheckStoragePathsAsync);
 
-                _ = Task.Run(ReportAccountStorageWarningAsync);
+                if (accountManager.StorageWarning != null) _ = ReportAccountStorageWarningAsync();
 
                 // Local edition: SyncStartupRegistrationAsync is not scheduled.
 
@@ -127,15 +126,34 @@ public partial class App
 
             if (LocalProfile.Preview)
                 File.WriteAllText(Path.Combine(LocalProfile.Root, "preview.ready"), "Ready");
+            LocalDiagnostics.Mark(Probe.启动完成);
             DebugLog.Info("App.Startup", "App startup complete");
         }
         catch (Exception ex)
         {
-            DebugLog.Info("App.Startup", $"Startup failed: {ex.Message}");
-            LogException(ex, "OnLaunched (启动流程异常)");
-            ShowCrashDialog("Crash_Source_AppStartup".GetLocalized(), ex);
-            Environment.Exit(-1);
+            await ReportFatalAsync(ex);
         }
+    }
+
+    private static void ReportSnapshotResult(SnapshotResult result)
+    {
+        var text = result switch
+        {
+            SnapshotResult.Restored => "已恢复选中的设置和记录。恢复前的数据也已备份。",
+            SnapshotResult.Recovered => "上次恢复被中断，已处理未完成的操作。请检查当前配置。",
+            SnapshotResult.RestoreFailed => "未能恢复，已保留原数据。请检查磁盘空间和文件占用，或选择另一份本机备份。",
+            SnapshotResult.BackupFailed => "升级前备份未完成。请检查数据盘、文件权限和剩余空间，再到「设置 → 本地状态」手动备份。",
+            _ => null
+        };
+        if (text == null) return;
+        GetService<INotificationService>().Show("本地备份", text, result == SnapshotResult.Restored
+            ? Messages.NotificationType.Success : Messages.NotificationType.Warning, 10000);
+    }
+
+    private static void StartAccountSyncIfNeeded()
+    {
+        if (!LocalProfile.Preview && GetService<AccountManager>().GetAllAccounts().Count > 0)
+            _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
     }
 
     private static async Task RegisterOrUpdateDeviceFingerprintAsync()
@@ -199,9 +217,10 @@ public partial class App
             DebugLog.Warn("App.Startup",
                 $"[AccountManager] Account storage unavailable: {warning.Path} ({warning.Reason})");
 
+            LocalDiagnostics.Mark(Probe.账号存储异常);
             var notification = new Messages.NotificationMessage(
                 "AccountStorage_UnavailableTitle".GetLocalized(),
-                string.Format("AccountStorage_UnavailableMessage".GetLocalized(), warning.Path),
+                "暂时无法打开账号数据。请确认数据盘已连接，并检查文件夹权限后重启。",
                 Messages.NotificationType.Warning,
                 0);
 

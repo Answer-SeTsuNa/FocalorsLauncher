@@ -223,7 +223,11 @@ public partial class PluginSettingsViewModel
 
         var previousName = preset.Name;
         preset.Name = newName;
-        if (SavePresetToFile(preset)) return true;
+        if (SavePresetToFile(preset))
+        {
+            _loadedFiles?.RecordSave(preset.FilePath);
+            return true;
+        }
 
         preset.Name = previousName;
         return false;
@@ -289,6 +293,8 @@ public partial class PluginSettingsViewModel
         try
         {
             PluginPresetFile.WriteJson(CurrentPreset.FilePath, CurrentPreset);
+            _loadedFiles?.RecordSave(_iniPath);
+            _loadedFiles?.RecordSave(CurrentPreset.FilePath);
         }
         catch
         {

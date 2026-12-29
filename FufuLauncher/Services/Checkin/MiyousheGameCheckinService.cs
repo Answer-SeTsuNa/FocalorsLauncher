@@ -186,12 +186,16 @@ public sealed class MiyousheGameCheckinService : IDisposable
         {
             string cookie = await session.GetCookieAsync();
             if (!await pacer.WaitAsync())
+            {
+                LocalDiagnostics.Mark(Probe.游戏本地限流);
                 return new(-500004, "Checkin_RequestTooFrequent".GetLocalized(), null, true);
+            }
             var result = await SendAsync<T>(session, cookie, url, game, body);
             if (MiyousheCheckinGame.IsLoginExpired(result.RetCode))
             {
                 if (authRetried || !await session.RefreshAsync(cookie))
                     return result with { Message = "Checkin_LoginExpired".GetLocalized() };
+                LocalDiagnostics.Mark(Probe.游戏刷新登录);
                 authRetried = true;
                 continue;
             }
@@ -206,6 +210,9 @@ public sealed class MiyousheGameCheckinService : IDisposable
     private async Task<CheckinResponse<T>> SendAsync<T>(CheckinSession session, string cookie, string url,
         MiyousheCheckinGame? game, string? body) where T : class
     {
+        var step = typeof(T) == typeof(AccountInfoData) ? Probe.游戏角色 :
+            typeof(T) == typeof(IsSignData) ? Probe.游戏状态 :
+            typeof(T) == typeof(SignResponseData) ? Probe.游戏提交 : Probe.游戏奖励;
         try
         {
             using var request = new HttpRequestMessage(body == null ? HttpMethod.Get : HttpMethod.Post, url);
@@ -228,6 +235,7 @@ public sealed class MiyousheGameCheckinService : IDisposable
             using var response = await _httpClient.SendAsync(request);
             if (!response.IsSuccessStatusCode)
             {
+                LocalDiagnostics.Mark(step, (int)response.StatusCode);
                 bool limited = response.StatusCode == HttpStatusCode.TooManyRequests;
                 var retryAfter = response.Headers.RetryAfter;
                 TimeSpan? wait = retryAfter?.Delta ?? (retryAfter?.Date - _clock.GetUtcNow());
@@ -241,6 +249,7 @@ public sealed class MiyousheGameCheckinService : IDisposable
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             if (!json.RootElement.TryGetProperty("retcode", out var code) || !code.TryGetInt32(out int retCode))
                 return new(-1, "Checkin_ParseResultFailed".GetLocalized(), null);
+            LocalDiagnostics.Mark(step, (int)response.StatusCode, retCode);
             string message = json.RootElement.TryGetProperty("message", out var msg) &&
                              msg.ValueKind == JsonValueKind.String
                 ? msg.GetString() ?? ""
@@ -255,6 +264,7 @@ public sealed class MiyousheGameCheckinService : IDisposable
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
+            LocalDiagnostics.Trace.Add(step, ex);
             return new(-1, string.Format("Checkin_NetworkRequestException".GetLocalized(), ex.Message), null);
         }
     }

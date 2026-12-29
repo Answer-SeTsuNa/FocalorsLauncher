@@ -1,6 +1,6 @@
 # 芙卡洛斯启动器
 
-本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.10。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
+本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.11。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
 
 日常本地修改保持当前版本号。准备推送修复版到 Git 时，递增第三段版本号，执行 `./ReleaseVersion.ps1 -SetVersion <新版本号>`，同步应用标题和本地更新信息，再更新 `ReleaseNotes.md` 正文。构建和安装脚本会检查版本一致性。芙芙原版基线与插件版本独立维护。中英文用户协议不随软件版本更新，修订条款时再更新协议正文和修订号。
 
@@ -22,9 +22,15 @@
 
 主程序可以在只有本仓库的工作区中独立构建。它需要 .NET 10 SDK、Windows SDK 和 .NET 8 桌面运行时，执行 `./build.ps1` 生成 `artifacts/desktop`。构建优先使用现有离线 NuGet 缓存，缺少缓存时使用 NuGet 官方源。
 
-安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland` 和 `FocalorsLauncher-Plugins` 两个私有仓库，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
+安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland`、`FocalorsLauncher-Plugins`、`YuanShen-UnlockerLite` 三个仓库和 Visual Studio 的 x64 C++ 工具链，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
 
-完整包仅携带已编译的主插件、配套运行文件、默认配置和许可证。不要把插件源码或源码压缩包放进安装程序。安装审计只允许经过校验的 WinUI 资源备份 ZIP。网络分发时，依据主插件 AGPL-3.0 第 6(d) 条，在下载处另行提供免费获取对应源码的明确入口。请勿直接分发开发目录。
+正式完整包必须同时包含主插件和轻量插件编译后的 DLL、配套运行文件、默认配置和许可声明。缺少任一插件时停止打包。禁止附带插件源码、源码压缩包、工程文件、调试符号或本机用户配置。
+
+主插件取自锁定的发行仓库并离线验签。轻量插件从锁定的源代码在临时目录编译 Release x64，只收录 DLL、正式 Config.ini 及两份许可声明。完整包首次安装默认使用标准模式，轻量 DLL 以 .dll.disabled 存放。覆盖安装保留已有的模式和配置。轻量插件仍遵循现有的本地信任规则。
+
+安装审计只允许经过校验的 WinUI 资源备份 ZIP。网络分发时，依据主插件 AGPL-3.0 第 6(d) 条，在下载处另行提供免费获取对应源码的明确入口。请勿直接分发开发目录。
+
+本仓库的桌面 CI 只编译独立主程序、运行测试并检查文件清单，使用只读权限。它不读取私有仓库，也不上传安装包或创建 Release。仓库维护者可在独立的私有构建环境使用经过签名与摘要检查的插件输入，运行完整包安装验收。
 
 上游自动发布工作流作为资料保存在 `upstream-ci`，不会随推送自动发布。项目沿用原有许可，详见 LICENSE 和 NOTICE.md。
 
@@ -37,3 +43,7 @@
 启动器内嵌主插件验签公钥。主插件与两个配套程序各自使用独立的离线签名，缺失或不匹配时停止加载，不提供手动信任选项。第三方插件按文件夹核对代码文件，首次使用和代码变更后需由用户确认，可在「插件管理」撤销。普通配置和日志不参与核对。信任记录仅用于当前 Windows 用户和当前安装位置。信任代表用户同意执行该版本的代码，无法保证第三方插件的行为安全。
 
 维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 生成三个签名。构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。`./build.ps1 -WithPlugins` 用于更新带主插件的本地预览。换机器时需带上与相应发行文件匹配的 `artifacts/plugin-signing` 签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。
+
+## 本地诊断和备份
+
+在「设置 → 本地状态」查看当前资源、插件和签到状态，复制脱敏诊断信息，或备份和恢复本机数据。恢复会重新启动程序并先保存当前状态。范围与限制见[数据与备份](FufuLauncher/LocalFiles/Help/profile.md)。

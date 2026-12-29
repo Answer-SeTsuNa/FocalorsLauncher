@@ -51,8 +51,9 @@ public class CloudGameCheckinService : ICloudGameCheckinService
             {
                 data = await RequestWalletAsync(comboToken);
             }
-            catch (Exception)
+            catch (Exception error)
             {
+                LocalDiagnostics.Trace.Add(Probe.云游戏签到, error);
                 result.Success = false;
                 result.Message = "Status_RequestFailed".GetLocalized();
                 return result;
@@ -65,6 +66,7 @@ public class CloudGameCheckinService : ICloudGameCheckinService
                 return result;
             }
 
+            LocalDiagnostics.Mark(Probe.云游戏签到, ret: retcode);
             if (retcode == -100)
             {
                 result.Success = false;

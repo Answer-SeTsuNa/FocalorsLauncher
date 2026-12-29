@@ -26,6 +26,7 @@ public partial class GameLauncherService : IGameLauncherService
     private readonly IAuthTicketService _authTicketService;
     private readonly AccountManager _accountManager;
     private readonly GameRegistrySnapshot _registrySnapshot = new();
+    private readonly BetterGIStartup _betterGI;
 
     private bool _lastUseInjection;
 
@@ -44,6 +45,7 @@ public partial class GameLauncherService : IGameLauncherService
         ConstraintService constraintService)
     {
         _localSettingsService = localSettingsService;
+        _betterGI = new BetterGIStartup(localSettingsService.ReadSettingAsync, ReportBetterGI);
         _gameConfigService = gameConfigService;
         _launcherService = launcherService;
         _controlPanelModel = controlPanelModel;

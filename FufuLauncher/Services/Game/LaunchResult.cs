@@ -4,6 +4,9 @@ namespace FufuLauncher.Services;
 
 public class LaunchResult
 {
+    // Only the launcher's explicit exit-after-launch behavior needs to wait.
+    internal Task BetterGIStartup { get; set; } = Task.CompletedTask;
+
     public bool Success
     {
         get;

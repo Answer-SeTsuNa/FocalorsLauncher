@@ -109,8 +109,11 @@ var
 begin
   Result := 0;
 #ifdef WithPlugins
+  { A new installation starts in standard mode. Preserve an existing active Lite DLL. }
+  LitePluginWasDisabled := not FileExists(ExpandConstant(LitePluginBase + '.dll'));
   MainPluginWasDisabled := not FileExists(ExpandConstant(MainPluginBase + '.dll')) and
-    (FileExists(ExpandConstant(MainPluginBase + '.dll.disabled')) or FileExists(ExpandConstant(MainPluginBase + '.disabled')));
+    ((not LitePluginWasDisabled) or FileExists(ExpandConstant(MainPluginBase + '.dll.disabled')) or
+      FileExists(ExpandConstant(MainPluginBase + '.disabled')));
 #endif
   Base := AddBackslash(ExpandConstant('{app}'));
   if not DirExists(Base) then Exit;
@@ -126,6 +129,8 @@ begin
     Path := Base + ReplaceTargets[I];
 #ifdef WithPlugins
     if MainPluginWasDisabled and (CompareText(Path, ExpandConstant(MainPluginBase + '.dll')) = 0) then
+      Path := Path + '.disabled';
+    if LitePluginWasDisabled and (CompareText(Path, ExpandConstant(LitePluginBase + '.dll')) = 0) then
       Path := Path + '.disabled';
 #endif
     { Request write + delete access with full sharing and OPEN_EXISTING.

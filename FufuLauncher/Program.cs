@@ -73,14 +73,23 @@ namespace FufuLauncher
 
             startApp:
             // WinUI resolves the PRI by executable name before App.InitializeComponent.
-            UiResourceRecovery.EnsureForProcess();
-            Application.Start((p) =>
+            try
             {
-                var context = new DispatcherQueueSynchronizationContext(
-                    DispatcherQueue.GetForCurrentThread());
-                SynchronizationContext.SetSynchronizationContext(context);
-                new App();
-            });
+                LocalDiagnostics.Mark(Probe.界面资源);
+                UiResourceRecovery.EnsureForProcess();
+                Application.Start((p) =>
+                {
+                    var context = new DispatcherQueueSynchronizationContext(
+                        DispatcherQueue.GetForCurrentThread());
+                    SynchronizationContext.SetSynchronizationContext(context);
+                    new App();
+                });
+            }
+            catch (Exception error)
+            {
+                App.ReportWithoutWindow(error);
+                Environment.ExitCode = -1;
+            }
         }
 
         private static void RunElevatedInjection(string[] args)

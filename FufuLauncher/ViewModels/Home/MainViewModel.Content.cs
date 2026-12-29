@@ -60,6 +60,24 @@ public partial class MainViewModel
     }
 
     private DispatcherQueueTimer _bannerTimer;
+    private bool _bannerVisible;
+
+    internal void SetBannerVisible(bool visible)
+    {
+        _bannerVisible = visible;
+        UpdateBannerTimer();
+    }
+
+    private void UpdateBannerTimer()
+    {
+        // A navigation-cached page stays alive. A late network response must not
+        // restart its carousel while another page is on screen or the app is hidden.
+        if (_bannerVisible && Banners is { Count: > 1 })
+        {
+            if (!_bannerTimer.IsRunning) _bannerTimer.Start();
+        }
+        else _bannerTimer.Stop();
+    }
 
     private BannerItem _currentBanner;
     public string CurrentDayText => DateTime.Now.Day.ToString();
@@ -82,7 +100,7 @@ public partial class MainViewModel
                 CurrentBanner = Banners[0];
             }
 
-            _bannerTimer?.Start();
+            UpdateBannerTimer();
 
             IsNewsLoaded = true;
             NotifyNewsEmptyStates();
@@ -145,7 +163,7 @@ public partial class MainViewModel
                                 if (Banners.Count > 0)
                                 {
                                     CurrentBanner = Banners[0];
-                                    _bannerTimer?.Start();
+                                    UpdateBannerTimer();
                                 }
                             }
                             catch (Exception ex)

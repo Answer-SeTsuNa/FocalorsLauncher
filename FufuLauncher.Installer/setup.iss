@@ -87,14 +87,21 @@ Filename: "{app}\FufuLauncher.exe"; Description: "启动{#AppTitle}"; Flags: now
 #ifdef WithPlugins
 const
   MainPluginBase = '{app}\Plugins\FuFuPlugin\FufuLauncher.UnlockerIsland';
+  LitePluginBase = '{app}\Plugins\YuanShen-UnlockerLite\YuanShen-UnlockerLite';
 #endif
 var
   PrerequisiteRestart: Boolean;
   MainPluginWasDisabled: Boolean;
+  LitePluginWasDisabled: Boolean;
 
 function KeepMainPluginDisabled: Boolean;
 begin
   Result := MainPluginWasDisabled;
+end;
+
+function KeepLitePluginDisabled: Boolean;
+begin
+  Result := LitePluginWasDisabled;
 end;
 
 #include "UpgradeGuard.iss"
@@ -107,10 +114,13 @@ begin
 #ifdef WithPlugins
   if CurStep = ssPostInstall then
   begin
-    { Only retire older copies after installing the signed replacement successfully. }
+    { Retire older names only after both replacements succeeded. }
     DeleteFile(ExpandConstant(MainPluginBase + '.disabled'));
     if not MainPluginWasDisabled then
       DeleteFile(ExpandConstant(MainPluginBase + '.dll.disabled'));
+    DeleteFile(ExpandConstant(LitePluginBase + '.disabled'));
+    if not LitePluginWasDisabled then
+      DeleteFile(ExpandConstant(LitePluginBase + '.dll.disabled'));
   end;
 #endif
 end;

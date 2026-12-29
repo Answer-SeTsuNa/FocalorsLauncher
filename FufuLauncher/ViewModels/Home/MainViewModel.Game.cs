@@ -182,7 +182,7 @@ public partial class MainViewModel
             if (result.Success)
             {
                 await ForceRefreshGameStateAsync();
-                await ApplyPostLaunchBehaviorAsync();
+                await ApplyPostLaunchBehaviorAsync(result.BetterGIStartup);
             }
             else if (result.PluginDllConflicts.Count > 0)
             {
@@ -207,7 +207,7 @@ public partial class MainViewModel
         }
     }
 
-    private async Task ApplyPostLaunchBehaviorAsync()
+    private async Task ApplyPostLaunchBehaviorAsync(Task betterGIStartup)
     {
         var obj = await _localSettingsService.ReadSettingAsync("PostLaunchBehavior");
         if (obj is not string s || !Enum.TryParse<PostLaunchBehavior>(s, out var behavior))
@@ -224,6 +224,11 @@ public partial class MainViewModel
 
             case PostLaunchBehavior.Exit:
                 await SaveStateBeforeExitAsync();
+                if (!betterGIStartup.IsCompleted)
+                {
+                    _dispatcherQueue.TryEnqueue(() => App.MainWindow.Hide());
+                    await betterGIStartup;
+                }
                 _dispatcherQueue.TryEnqueue(() =>
                 {
                     Application.Current.Exit();

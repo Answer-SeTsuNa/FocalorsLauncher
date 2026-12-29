@@ -3390,12 +3390,54 @@
                                         <TextBlock Style="{StaticResource RowTitleStyle}"
                                                    Text="本地运行状态" />
                                         <TextBlock Style="{StaticResource RowCaptionStyle}"
-                                                   Text="检查本地资源、签到开关和数据目录，无需访问服务器" />
+                                                   Text="检查本地资源、插件和签到状态，复制诊断信息" />
                                     </StackPanel>
                                     <Button Grid.Column="2"
                                             Style="{StaticResource RowButtonStyle}"
                                             Content="{helpers:Loc Key=LocalStatus_OpenButton}"
                                             Click="OnOpenLocalStatusClick" />
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE74E;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="本地备份" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="升级时自动备份设置、预设和记录，每类保留 3 份" />
+                                    </StackPanel>
+                                    <Button x:Name="BackupLocalButton" Grid.Column="2"
+                                            Style="{StaticResource RowButtonStyle}"
+                                            Content="立即备份"
+                                            Click="OnBackupLocalClick" />
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE81C;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="从备份恢复" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="恢复前自动备份当前数据，保留登录状态" />
+                                    </StackPanel>
+                                    <Button x:Name="RestoreLocalButton" Grid.Column="2"
+                                            Style="{StaticResource RowButtonStyle}"
+                                            Content="选择备份"
+                                            Click="OnRestoreLocalClick" />
                                 </Grid>
 
                                 <Rectangle Style="{StaticResource RowDividerStyle}" />

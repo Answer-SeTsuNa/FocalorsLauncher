@@ -9,5 +9,5 @@ namespace FufuLauncher.Contracts.Services;
 
 public interface IUnifiedCheckinService
 {
-    Task<UnifiedCheckinResult> ExecuteAllCheckinsAsync(IProgress<string>? progress = null);
+    Task<UnifiedCheckinResult> ExecuteAllCheckinsAsync(IProgress<string>? progress = null, bool automatic = false);
 }

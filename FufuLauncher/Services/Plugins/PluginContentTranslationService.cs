@@ -83,7 +83,7 @@ public sealed class PluginContentTranslationService
             _initialized = true;
         }
 
-        EnsureCacheLoaded();
+        // The first translation lookup loads the cache on demand.
     }
 
     public async Task SetEnabledAsync(bool enabled)

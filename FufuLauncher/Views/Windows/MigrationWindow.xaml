@@ -27,10 +27,13 @@
                         <FontIcon Glyph="&#xE72E;" FontSize="18" VerticalAlignment="Center"
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <StackPanel Grid.Column="1" Spacing="3">
-                            <TextBlock Text="旧版数据会保留" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock x:Name="SafetyTitle" Text="旧版数据会保留" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock x:Name="Consequence" TextWrapping="Wrap" TextTrimming="None"
                                        Style="{StaticResource CaptionTextBlockStyle}" LineHeight="19"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <HyperlinkButton x:Name="CopyImport" Content="复制诊断信息"
+                                             HorizontalAlignment="Left" Padding="0" FontSize="13"
+                                             Click="CopyImport_Click" />
                         </StackPanel>
                     </Grid>
                 </Border>
