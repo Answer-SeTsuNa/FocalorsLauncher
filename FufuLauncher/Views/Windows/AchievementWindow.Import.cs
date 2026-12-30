@@ -3,7 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.Diagnostics;
 using System.Net;
 using FufuLauncher.Helpers;
 using FufuLauncher.Models;
@@ -50,181 +49,169 @@ public sealed partial class AchievementWindow
         }
     }
 
+    private int _incomingPending;
+
     private async Task HandleIncomingFile(HttpListenerContext context)
     {
-        if (_isBatchProcessing)
+        if (context.Request.HttpMethod != "POST")
+        {
+            context.Response.StatusCode = 405;
+            context.Response.Close();
+            return;
+        }
+
+        if (!_keepRunning || _isBatchProcessing || Interlocked.Exchange(ref _incomingPending, 1) != 0)
         {
             context.Response.StatusCode = 503;
             context.Response.Close();
             return;
         }
 
+        string? tempFile = null;
+        bool queued = false;
         try
         {
-            if (context.Request.HttpMethod == "POST")
+            tempFile = Path.GetTempFileName();
+            using (var input = context.Request.InputStream)
+            using (var output = File.Create(tempFile))
+                await input.CopyToAsync(output);
+
+            queued = _keepRunning && DispatcherQueue.TryEnqueue(async () =>
             {
-                string tempFile = Path.GetTempFileName();
-
-                using (var input = context.Request.InputStream)
-                using (var output = File.Create(tempFile))
-                {
-                    await input.CopyToAsync(output);
-                }
-
-                DispatcherQueue.TryEnqueue(async () =>
-                {
-                    await RunImportLogic(tempFile);
-
-                    try
-                    {
-                        File.Delete(tempFile);
-                    }
-                    catch
-                    {
-                    }
-                });
-
-                byte[] b = "Import Started"u8.ToArray();
-                context.Response.StatusCode = 200;
-                context.Response.OutputStream.Write(b, 0, b.Length);
-            }
+                try { await RunImportLogic(tempFile); }
+                finally { FinishIncomingFile(tempFile); }
+            });
+            context.Response.StatusCode = queued ? 200 : 503;
+            if (queued)
+                await context.Response.OutputStream.WriteAsync("Import Started"u8.ToArray());
         }
         catch (Exception ex)
         {
-            DebugLog.Info("AchievementWindow.Import", ex);
+            LocalDiagnostics.Remember(ex);
             context.Response.StatusCode = 500;
         }
         finally
         {
+            if (!queued) FinishIncomingFile(tempFile);
             context.Response.Close();
         }
     }
 
+    private void FinishIncomingFile(string? path)
+    {
+        try { if (path is not null) File.Delete(path); }
+        catch (Exception ex) { LocalDiagnostics.Remember(ex); }
+        finally { Interlocked.Exchange(ref _incomingPending, 0); }
+    }
+
     private async void OnImportClick(object sender, RoutedEventArgs e)
     {
-        var path = await FilePickerService.PickOpenFileAsync(
-            this,
-            new[] { ("AchievementWindow_CsvTextFilter".GetLocalized(), new[] { ".csv", ".txt" }) },
-            Windows.Storage.Pickers.PickerLocationId.Desktop,
-            msg => _ = ShowDialogAsync("ErrorTitle".GetLocalized(), msg));
-
-        if (!string.IsNullOrEmpty(path))
+        if (!_keepRunning || _isBatchProcessing || !_isDataLoaded) return;
+        try
         {
-            await RunImportLogic(path);
+            var path = await FilePickerService.PickOpenFileAsync(
+                this,
+                new[] { ("AchievementWindow_CsvTextFilter".GetLocalized(), new[] { ".csv", ".txt" }) },
+                Windows.Storage.Pickers.PickerLocationId.Desktop,
+                message => _ = ShowImportReadErrorAsync());
+
+            if (!string.IsNullOrEmpty(path)) await RunImportLogic(path);
+        }
+        catch (Exception ex)
+        {
+            LocalDiagnostics.Remember(ex);
+            await ShowImportReadErrorAsync();
+        }
+    }
+
+    private Task ShowImportReadErrorAsync() => ShowImportResultAsync(
+        "AchievementWindow_ReadFailed".GetLocalized(), "AchievementWindow_CheckImportFile".GetLocalized());
+
+    private async Task ShowImportResultAsync(string title, string message)
+    {
+        if (!_keepRunning) return;
+        try
+        {
+            if (Content?.XamlRoot is not null)
+                await ShowDialogAsync(title, message);
+        }
+        catch (Exception ex)
+        {
+            // The window may be closing, or another dialog may already occupy this XamlRoot.
+            LocalDiagnostics.Remember(ex);
+            if (_keepRunning) ViewModel.StatusMessage = message;
         }
     }
 
     private async Task RunImportLogic(string filePath)
     {
-        if (_isBatchProcessing) return;
+        if (!_keepRunning || _isBatchProcessing || !_isDataLoaded) return;
         _isBatchProcessing = true;
-
-        var progressBar = new ProgressBar
-            { Value = 0, Maximum = 100, Height = 10, Margin = new Thickness(0, 15, 0, 5) };
-        var statusText = new TextBlock
-            { Text = "AchievementWindow_PreparingRead".GetLocalized(), FontSize = 13, Opacity = 0.8 };
-        var stackPanel = new StackPanel { Width = 380, Spacing = 5 };
-        stackPanel.Children.Add(statusText);
-        stackPanel.Children.Add(progressBar);
-
-        var progressDialog = new ContentDialog
-        {
-            Title = "AchievementWindow_Importing".GetLocalized(),
-            Content = stackPanel,
-            CloseButtonText = null,
-            XamlRoot = Content.XamlRoot
-        };
-
-        var dialogTask = progressDialog.ShowAsync();
-
         try
         {
-            var lines = new List<string>();
+            var root = Content?.XamlRoot;
+            if (root is null) return;
+            var progressBar = new ProgressBar
+                { IsIndeterminate = true, Height = 10, Margin = new Thickness(0, 15, 0, 5) };
+            var statusText = new TextBlock
+                { Text = "AchievementWindow_PreparingRead".GetLocalized(), FontSize = 13, Opacity = 0.8 };
+            var stackPanel = new StackPanel { MaxWidth = 380, Spacing = 5 };
+            stackPanel.Children.Add(statusText);
+            stackPanel.Children.Add(progressBar);
+            var dialog = new ContentDialog
+            {
+                Title = "AchievementWindow_Importing".GetLocalized(),
+                Content = stackPanel,
+                RequestedTheme = WindowTheme, XamlRoot = root
+            };
+
+            var items = ImportItems();
+            var batch = CreateImportBatch(items);
+            var active = dialog.ShowAsync();
             try
             {
-                using (var fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                using (var sr = new StreamReader(fs))
+                await Task.Run(() =>
                 {
-                    string line;
-                    while ((line = (await sr.ReadLineAsync())!) != null)
-                    {
-                        if (!string.IsNullOrWhiteSpace(line)) lines.Add(line);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                progressDialog.Hide();
-                await ShowDialogAsync("AchievementWindow_ReadFailed".GetLocalized(), string.Format("AchievementWindow_FileUnreadable_Format".GetLocalized(), ex.Message));
-                return;
-            }
-
-            if (lines.Count == 0)
-            {
-                progressDialog.Hide();
-                await ShowDialogAsync("AchievementWindow_EmptyFile".GetLocalized(), "AchievementWindow_EmptyContent".GetLocalized());
-                return;
-            }
-
-            var result = await Task.Run(() => ParseAndImport(lines, (percent, msg) =>
-            {
-                DispatcherQueue.TryEnqueue(() =>
-                {
-                    progressBar.Value = percent;
-                    statusText.Text = msg;
+                    using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+                    batch.ReadDelimited(stream);
                 });
-            }));
-
-            if (result.PendingUpdates.Count > 0)
-            {
-                statusText.Text = "AchievementWindow_ApplyingChanges".GetLocalized();
-
-                foreach (var update in result.PendingUpdates)
+                if (!_keepRunning) return;
+                if (batch.Changes.Count > 0)
                 {
-                    update.Item.CurrentProgress = update.Current;
-                    update.Item.MaxProgress = update.Max;
-
-                    if (update.ShouldComplete)
-                    {
-                        update.Item.IsCompleted = true;
-                        if (update.Item.CompletionTimestamp == 0)
-                        {
-                            update.Item.CompletionTimestamp = ((DateTimeOffset)DateTime.UtcNow).ToUnixTimeSeconds();
-                        }
-                    }
+                    statusText.Text = "AchievementWindow_ApplyingChanges".GetLocalized();
+                    CommitImport(items, batch);
                 }
-
-                foreach (var cat in ViewModel.Categories) cat.RefreshProgress();
-
-                CalculateGlobalStats();
-                SaveData();
-
-                ApplyFilters();
-
-                ViewModel.StatusMessage = string.Format("AchievementWindow_ImportSynced_Format".GetLocalized(), result.UpdatedCount);
             }
-            else
+            finally
             {
-                ViewModel.StatusMessage = "AchievementWindow_ImportNoChanges".GetLocalized();
+                // Do not open the result dialog until WinUI has released this XamlRoot.
+                if (_keepRunning) dialog.Hide();
+                await active;
             }
 
-            progressDialog.Hide();
-            await dialogTask;
+            if (!_keepRunning) return;
+            if (!batch.HasContent)
+            {
+                await ShowImportResultAsync("AchievementWindow_EmptyFile".GetLocalized(),
+                    "AchievementWindow_EmptyContent".GetLocalized());
+                return;
+            }
 
-            string resultMsg = string.Format("AchievementWindow_ImportStats_Format".GetLocalized(),
-                                   result.TotalScanned,
-                                   result.SkippedIncomplete,
-                                   result.UpdatedCount,
-                                   result.AlreadyDone,
-                                   result.FailedCount) +
-                               (result.Errors.Any() ? "\n\n" + "AchievementWindow_ImportPartialUnrecognizedHeader".GetLocalized() + "\n" + string.Join("\n", result.Errors.Take(3)) : "");
-
-            await ShowDialogAsync("AchievementWindow_ImportData".GetLocalized(), resultMsg);
+            ViewModel.StatusMessage = batch.Changes.Count == 0
+                ? "AchievementWindow_ImportNoChanges".GetLocalized()
+                : string.Format("AchievementWindow_ImportSynced_Format".GetLocalized(), batch.Changes.Count);
+            string message = string.Format("AchievementWindow_ImportStats_Format".GetLocalized(),
+                batch.Scanned, batch.Skipped, batch.Changes.Count, batch.Existing, batch.Failed);
+            if (batch.UnknownIds.Count != 0)
+                message += "\n\n" + "AchievementWindow_ImportPartialUnrecognizedHeader".GetLocalized() + "\n" +
+                    string.Join("\n", batch.UnknownIds.Select(id => string.Format(
+                        "AchievementWindow_IdNotFoundInDb_Format".GetLocalized(), id)));
+            await ShowImportResultAsync("AchievementWindow_ImportData".GetLocalized(), message);
         }
         catch (Exception ex)
         {
-            progressDialog.Hide();
-            await ShowDialogAsync("ErrorTitle".GetLocalized(), string.Format("AchievementWindow_ImportException_Format".GetLocalized(), ex.Message));
+            LocalDiagnostics.Remember(ex);
+            await ShowImportReadErrorAsync();
         }
         finally
         {
@@ -232,158 +219,44 @@ public sealed partial class AchievementWindow
         }
     }
 
-    private ImportStats ParseAndImport(List<string> lines, Action<double, string> reportProgress)
+    private Dictionary<int, AchievementItem> ImportItems()
     {
-        var stats = new ImportStats();
-        var total = lines.Count;
-
-        var idMap = new Dictionary<int, AchievementItem>();
-
-        foreach (var cat in ViewModel.Categories)
-        {
-            foreach (var item in cat.Achievements)
-            {
-                if (item.IsGroup)
-                {
-                    foreach (var child in item.Children)
-                    {
-                        idMap[child.Id] = child;
-                    }
-                }
-                else
-                {
-                    idMap[item.Id] = item;
-                }
-            }
-        }
-
-        reportProgress(10, "AchievementWindow_AnalyzingProgress".GetLocalized());
-
-        for (int i = 0; i < total; i++)
-        {
-            if (i % 100 == 0) reportProgress(10 + (double)i / total * 80, string.Format("AchievementWindow_ProcessingLine_Format".GetLocalized(), i, total));
-
-            string line = lines[i];
-            if (string.IsNullOrWhiteSpace(line)) continue;
-
-            string[] parts;
-            if (line.Contains('\t')) parts = line.Split('\t');
-            else parts = line.Split(',');
-
-            if (parts.Length < 7) continue;
-
-            if (!int.TryParse(parts[0], out int gameId)) continue;
-
-            stats.TotalScanned++;
-
-            int.TryParse(parts[5], out int currentVal);
-            int.TryParse(parts[6], out int maxVal);
-            bool isCompletedInCsv = parts[1].Trim() == "已完成";
-
-            if (idMap.TryGetValue(gameId, out var targetItem))
-            {
-                bool needUpdate = false;
-
-                if (currentVal > targetItem.CurrentProgress) needUpdate = true;
-                if (isCompletedInCsv && !targetItem.IsCompleted) needUpdate = true;
-
-                if (needUpdate)
-                {
-                    stats.PendingUpdates.Add(new AchievementUpdateData
-                    {
-                        Item = targetItem,
-                        ShouldComplete = isCompletedInCsv,
-                        Current = currentVal,
-                        Max = targetItem.MaxProgress > 0 ? targetItem.MaxProgress : maxVal
-                    });
-                    stats.UpdatedCount++;
-                }
-                else
-                {
-                    stats.AlreadyDone++;
-                }
-            }
-            else
-            {
-                stats.FailedCount++;
-                if (stats.Errors.Count < 5) stats.Errors.Add(string.Format("AchievementWindow_IdNotFoundInDb_Format".GetLocalized(), gameId));
-            }
-        }
-
-        reportProgress(95, "AchievementWindow_RefreshingUI".GetLocalized());
-
-        return stats;
+        if (!_isDataLoaded) throw new InvalidOperationException();
+        var items = new Dictionary<int, AchievementItem>();
+        foreach (var item in _itemUids.Keys)
+            items[item.Id] = item;
+        return items;
     }
 
-    private class ImportStats
+    private static AchievementImportBatch CreateImportBatch(Dictionary<int, AchievementItem> items) =>
+        new(items.ToDictionary(pair => pair.Key, pair => new AchievementProgress(
+                pair.Value.CurrentProgress, pair.Value.MaxProgress, pair.Value.IsCompleted,
+                pair.Value.CompletionTimestamp)), DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+
+    private void CommitImport(Dictionary<int, AchievementItem> items, AchievementImportBatch batch)
     {
-        public int TotalScanned
+        if (batch.Changes.Count == 0) return;
+        // Persist a single batch before showing any progress change. A locked database
+        // must not produce a false success message or a partial in-memory import.
+        var changes = batch.Changes.ToDictionary(pair => _itemUids[items[pair.Key]],
+            pair => (pair.Value.Completed, pair.Value.Current, pair.Value.Max, pair.Value.Timestamp));
+        _achievementRepo.UpdateAchievementsBatch(changes);
+        foreach (var (id, next) in batch.Changes)
         {
-            get;
-            set;
+            var item = items[id];
+            item.CurrentProgress = next.Current;
+            item.MaxProgress = next.Max;
+            item.IsCompleted = next.Completed;
+            item.CompletionTimestamp = next.Timestamp;
         }
 
-        public int SkippedIncomplete
+        foreach (var category in ViewModel.Categories)
         {
-            get;
-            set;
+            foreach (var item in category.Achievements)
+                if (item.IsGroup) item.RefreshGroupStatus();
+            category.RefreshProgress();
         }
-
-        public int UpdatedCount
-        {
-            get;
-            set;
-        }
-
-        public int AlreadyDone
-        {
-            get;
-            set;
-        }
-
-        public int FailedCount
-        {
-            get;
-            set;
-        }
-
-        public List<string> Errors
-        {
-            get;
-            set;
-        } = new();
-
-        public List<AchievementUpdateData> PendingUpdates
-        {
-            get;
-            set;
-        } = new();
-    }
-
-    private class AchievementUpdateData
-    {
-        public AchievementItem Item
-        {
-            get;
-            set;
-        }
-
-        public bool ShouldComplete
-        {
-            get;
-            set;
-        }
-
-        public int Current
-        {
-            get;
-            set;
-        }
-
-        public int Max
-        {
-            get;
-            set;
-        }
+        CalculateGlobalStats();
+        ApplyFilters();
     }
 }

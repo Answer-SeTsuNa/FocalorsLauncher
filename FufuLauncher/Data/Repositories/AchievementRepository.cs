@@ -69,7 +69,9 @@ public class AchievementRepository
             bool tableExists = false;
             try
             {
-                using var checkConn = new SqliteConnection(SqlitePaths.BuildConnectionString(dbPath));
+                // The schema probe must release its file handle just like AchievementDbContext.
+                // A pooled connection would keep the current or staged database locked on Windows.
+                using var checkConn = new SqliteConnection(SqlitePaths.BuildConnectionString(dbPath) + ";Pooling=False");
                 checkConn.Open();
                 using var checkCmd = checkConn.CreateCommand();
                 checkCmd.CommandText =

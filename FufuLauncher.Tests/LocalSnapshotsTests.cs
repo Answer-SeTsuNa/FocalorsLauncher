@@ -167,6 +167,7 @@ public sealed class LocalSnapshotsTests : IDisposable
     [InlineData("Plugins/FuFuPlugin/test.dll")]
     [InlineData("PluginPresets/../example.json")]
     [InlineData("game_accounts.json")]
+    [InlineData("current_profile.txt")]
     [InlineData("Plugins/FuFuPlugin/config.ini:alternate")]
     public void RejectsNonApplicationTargetsBeforeWriting(string key)
     {
@@ -186,6 +187,35 @@ public sealed class LocalSnapshotsTests : IDisposable
     }
 
     [Fact]
+    public void SettingsOnlySnapshotLeavesTheCurrentAchievementProfileAlone()
+    {
+        File.WriteAllText(Path.Combine(Data, "current_profile.txt"), "存档A");
+        var item = Store.Create();
+        File.WriteAllText(Path.Combine(Data, "current_profile.txt"), "存档B");
+
+        Store.Request(item.Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("x", false));
+        Assert.Equal("存档B", File.ReadAllText(Path.Combine(Data, "current_profile.txt")));
+    }
+
+    [Fact]
+    public void RestoringLegacySnapshotClearsCurrentProfileIdentity()
+    {
+        using (var db = Open(Path.Combine(Data, "achievements.db")))
+            Sql(db, "CREATE TABLE Achievements(Id INTEGER); INSERT INTO Achievements VALUES(1);");
+        var item = Store.Create();
+        var marker = Path.Combine(Data, "current_profile.txt");
+        File.WriteAllText(marker, "存档B");
+
+        Store.Request(item.Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("x", false));
+        Assert.False(File.Exists(marker));
+        Store.Request(Assert.Single(Store.List(), x => x.Kind == SnapshotKind.Safety).Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("x", false));
+        Assert.Equal("存档B", File.ReadAllText(marker));
+    }
+
+    [Fact]
     public void KeepsThreePerKindWithoutPruningOtherBackups()
     {
         for (int i = 0; i < 5; i++) Store.Create();
@@ -196,6 +226,30 @@ public sealed class LocalSnapshotsTests : IDisposable
         Assert.Equal(3, items.Count(item => item.Kind == SnapshotKind.Manual));
         Assert.Single(items, item => item.Kind == SnapshotKind.Upgrade);
         Assert.True(File.Exists(Path.Combine(Backups, "unrelated.dpapi")));
+    }
+
+    [Fact]
+    public void InterruptedLegacyRestoreRollsBackProfileNameAndDatabaseTogether()
+    {
+        var id = Guid.NewGuid();
+        var database = Path.Combine(Data, "achievements.db");
+        var marker = Path.Combine(Data, "current_profile.txt");
+        File.WriteAllText(database + $".{id:N}.old", "database-B");
+        File.WriteAllText(database, "database-A");
+        File.WriteAllText(marker + $".{id:N}.old", "B");
+        Directory.CreateDirectory(Backups);
+        var plan = new { Id = id, Files = new[] {
+            new { Key = "achievements.db", Existed = true, Remove = false },
+            new { Key = "current_profile.txt", Existed = true, Remove = true }
+        }, Stage = 1 };
+        var binding = SHA256.HashData(Encoding.UTF8.GetBytes($"Focalors local restore v1\n{Data}\n{Plugins}\n{Backups}"));
+        File.WriteAllBytes(Path.Combine(Backups, "restore.journal"),
+            ProtectedData.Protect(JsonSerializer.SerializeToUtf8Bytes(plan), binding, DataProtectionScope.CurrentUser));
+        Assert.Equal(SnapshotResult.Recovered, Store.Prepare("x", false));
+        Assert.Equal("B", File.ReadAllText(marker));
+        Assert.Equal("database-B", File.ReadAllText(database));
+        Assert.Empty(Directory.GetFiles(Data, "*.old"));
+        Assert.Empty(Directory.GetFiles(Backups));
     }
 
     [Fact]

@@ -4,6 +4,10 @@ Licensed under the MIT License.
 */
 
 using Microsoft.UI.Xaml;
+using FufuLauncher.Helpers;
+using Windows.System;
+using Microsoft.UI.Input;
+using CoreVirtualKeyStates = Windows.UI.Core.CoreVirtualKeyStates;
 
 namespace FufuLauncher.Views;
 
@@ -18,13 +22,42 @@ public sealed partial class SettingsPage
         HotkeyRecordingHint.Visibility = Visibility.Visible;
         ScreenshotHotkeyButton.Content = "...";
         ScreenshotHotkeyButton.KeyDown += OnHotkeyRecordKeyDown;
-        ScreenshotHotkeyButton.Focus(FocusState.Programmatic);
+        ScreenshotHotkeyButton.LostFocus += CancelRecording;
+        ScreenshotHotkeyButton.Unloaded += CancelRecording;
+        if (App.MainWindow is { } window) window.Activated += OnRecordingWindowActivated;
+        if (!ScreenshotHotkeyButton.Focus(FocusState.Programmatic)) FinishRecording();
+    }
+
+    private void OnRecordingWindowActivated(object sender, WindowActivatedEventArgs args)
+    {
+        if (args.WindowActivationState == WindowActivationState.Deactivated) FinishRecording();
+    }
+
+    private void CancelRecording(object sender, RoutedEventArgs args) => FinishRecording();
+
+    private void FinishRecording()
+    {
+        if (!_isRecordingHotkey) return;
+        _isRecordingHotkey = false;
+        ScreenshotHotkeyButton.KeyDown -= OnHotkeyRecordKeyDown;
+        ScreenshotHotkeyButton.LostFocus -= CancelRecording;
+        ScreenshotHotkeyButton.Unloaded -= CancelRecording;
+        if (App.MainWindow is { } window) window.Activated -= OnRecordingWindowActivated;
+        HotkeyRecordingHint.Visibility = Visibility.Collapsed;
+        ScreenshotHotkeyButton.Content = ViewModel.ScreenshotHotkey;
     }
 
     private void OnHotkeyRecordKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
     {
         var key = e.Key;
-
+        static bool Down(VirtualKey value) => InputKeyboardSource.GetKeyStateForCurrentThread(value)
+            .HasFlag(CoreVirtualKeyStates.Down);
+        if (key == VirtualKey.Escape || Down(VirtualKey.LeftWindows) || Down(VirtualKey.RightWindows) ||
+            ScreenshotKeyState.IsSystemShortcut((int)key, Down(VirtualKey.Control), Down(VirtualKey.Menu)))
+        {
+            FinishRecording();
+            return;
+        }
 
         if (key == Windows.System.VirtualKey.Control ||
             key == Windows.System.VirtualKey.Shift ||
@@ -59,11 +92,7 @@ public sealed partial class SettingsPage
 
         var hotkeyStr = string.Join("+", parts);
         ViewModel.ScreenshotHotkey = hotkeyStr;
-        ScreenshotHotkeyButton.Content = hotkeyStr;
-
-        _isRecordingHotkey = false;
-        HotkeyRecordingHint.Visibility = Visibility.Collapsed;
-        ScreenshotHotkeyButton.KeyDown -= OnHotkeyRecordKeyDown;
+        FinishRecording();
         e.Handled = true;
     }
 

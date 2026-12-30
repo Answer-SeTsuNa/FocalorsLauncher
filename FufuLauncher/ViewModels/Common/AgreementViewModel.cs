@@ -229,8 +229,9 @@ namespace FufuLauncher.ViewModels
             }
             catch (Exception ex)
             {
-                PathError = string.Format("StoragePath_Error_SaveFailed".GetLocalized(), ex.Message);
-                DebugLog.Info("AgreementViewModel", $"[Agreement] TryPrepareDataDirStep failed: {ex}");
+                Helpers.LocalDiagnostics.Remember(ex);
+                PathError = "StoragePath_Error_CannotChange".GetLocalized();
+                DebugLog.Info("AgreementViewModel", $"[Agreement] TryPrepareDataDirStep failed: {ex.GetType().Name}");
                 return false;
             }
         }
@@ -251,12 +252,12 @@ namespace FufuLauncher.ViewModels
                     return true;
                 }
 
-                PathError = string.Format("StoragePath_Error_SaveFailed".GetLocalized(), "UserAgreementAccepted");
+                PathError = "StoragePath_Error_SaveFailed".GetLocalized();
                 return false;
             }
             catch (Exception ex)
             {
-                PathError = string.Format("StoragePath_Error_SaveFailed".GetLocalized(), ex.Message);
+                PathError = "StoragePath_Error_SaveFailed".GetLocalized();
                 DebugLog.Info("AgreementViewModel", $"[Agreement] SaveAgreementAcceptedAsync failed: {ex}");
                 return false;
             }

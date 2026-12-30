@@ -93,7 +93,7 @@ namespace FufuLauncher.Views
             {
                 _chartController.SetFailed();
                 ProgressPanel.Visibility = Visibility.Collapsed;
-                await ShowMessageAsync(ex.Message, "VerifyGame_Failed".GetLocalized());
+                await ShowMessageAsync(GameOperationAdvice.Describe(ex), "VerifyGame_Failed".GetLocalized());
             }
             finally
             {

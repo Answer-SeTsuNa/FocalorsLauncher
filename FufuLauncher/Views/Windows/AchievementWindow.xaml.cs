@@ -28,12 +28,13 @@ public sealed partial class AchievementWindow : Window, INotifyPropertyChanged
     private readonly AchievementRepository _achievementRepo;
     private bool _isDataLoaded;
     private Dictionary<AchievementItem, int> _itemUids = new();
-    private HttpListener _listener;
-    private bool _keepRunning = true;
-    private bool _isBatchProcessing;
+    private HttpListener? _listener;
+    private volatile bool _keepRunning = true;
+    private volatile bool _isBatchProcessing;
     private readonly string _archivesDir;
     private readonly string _profileRecordPath;
     private string _currentProfileName = "AchievementWindow_DefaultProfile".GetLocalized();
+    private ElementTheme WindowTheme => (Content as FrameworkElement)?.ActualTheme ?? ElementTheme.Default;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -54,6 +55,8 @@ public sealed partial class AchievementWindow : Window, INotifyPropertyChanged
     public AchievementWindow()
     {
         InitializeComponent();
+        if (Content is FrameworkElement root && App.MainWindow?.Content is FrameworkElement owner)
+            root.RequestedTheme = owner.ActualTheme;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
@@ -61,30 +64,8 @@ public sealed partial class AchievementWindow : Window, INotifyPropertyChanged
         string docPath = Helpers.AppPaths.DataDir;
 
         _archivesDir = Path.Combine(docPath, "archives");
-        try
-        {
-            if (!Directory.Exists(_archivesDir))
-            {
-                Directory.CreateDirectory(_archivesDir);
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("AchievementWindow",
-                $"[ExceptionMarker] Failed to create archives save folder: {ex.Message}");
-            _archivesDir = docPath;
-        }
-
         _profileRecordPath = Path.Combine(docPath, "current_profile.txt");
-
-        if (File.Exists(_profileRecordPath))
-        {
-            CurrentProfileName = File.ReadAllText(_profileRecordPath).Trim();
-        }
-        else
-        {
-            CurrentProfileName = "AchievementWindow_UnnamedProfile".GetLocalized();
-        }
+        bool archiveReady = TryReadArchiveProfile();
 
         _workFilePath = Path.Combine(docPath, "achievements.db");
         _assetsFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets",
@@ -92,13 +73,41 @@ public sealed partial class AchievementWindow : Window, INotifyPropertyChanged
         _achievementRepo = App.GetService<AchievementRepository>();
 
         LoadData();
-        StartLocalServer();
+        if (!archiveReady) ViewModel.StatusMessage = "AchievementWindow_ArchiveUnavailable".GetLocalized();
+        if (!LocalProfile.Preview) StartLocalServer();
         Closed += (s, e) =>
         {
             _keepRunning = false;
             _listener?.Close();
         };
         ViewModel.PropertyChanged += ViewModel_PropertyChanged;
+    }
+
+    private bool TryReadArchiveProfile()
+    {
+        try
+        {
+            Directory.CreateDirectory(_archivesDir);
+            if (File.GetAttributes(_archivesDir).HasFlag(FileAttributes.ReparsePoint))
+                throw new InvalidDataException();
+            string name;
+            try { name = File.ReadAllText(_profileRecordPath).Trim(); }
+            catch (FileNotFoundException)
+            {
+                CurrentProfileName = "AchievementWindow_UnnamedProfile".GetLocalized();
+                return true;
+            }
+            if (name.Length == 0 || name is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+                throw new InvalidDataException();
+            CurrentProfileName = name;
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            LocalDiagnostics.Remember(ex);
+            CurrentProfileName = "AchievementWindow_ArchiveUnknown".GetLocalized();
+            return false;
+        }
     }
 
     [DllImport("user32.dll")]

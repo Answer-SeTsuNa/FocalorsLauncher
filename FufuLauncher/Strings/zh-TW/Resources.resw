@@ -144,7 +144,7 @@
     <value>使用外部程式啟動並注入</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.11（芙芙启动器1.7.3.0 · 离线本地版）</value>
+    <value>芙卡洛斯启动器 V1.2.12（芙芙启动器1.7.3.0 · 离线本地版）</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>顯示</value>
@@ -207,10 +207,10 @@
     <value>儲存路徑無法使用</value>
   </data>
   <data name="StoragePath_MissingDir" xml:space="preserve">
-    <value>{0}不存在：{1}</value>
+    <value>{0}暫時無法存取。</value>
   </data>
   <data name="StoragePath_MissingHint" xml:space="preserve">
-    <value>請在「{0} - {1}」中重新選擇路徑。</value>
+    <value>已暫時使用預設目錄。請接回原磁碟或還原原資料夾，然後重新啟動啟動器。</value>
   </data>
   <data name="SectionStoragePaths" xml:space="preserve">
     <value>儲存路徑</value>
@@ -224,32 +224,38 @@
   <data name="StoragePath_RestartTitle" xml:space="preserve">
     <value>儲存路徑已變更</value>
   </data>
+  <data name="StoragePath_Error_CannotChange" xml:space="preserve">
+    <value>請關閉使用檔案的程式，檢查可用空間，再選擇可寫入的空資料夾。原始檔案會保留。</value>
+  </data>
+  <data name="StoragePath_ChangeSkipped" xml:space="preserve">
+    <value>無法變更儲存目錄，已繼續使用原目錄</value>
+  </data>
   <data name="StoragePath_RestartMessage" xml:space="preserve">
-    <value>新的儲存路徑已寫入設定，需重新啟動軟體後才會完全生效。在重新啟動前，部分功能仍會使用原路徑。是否立即重新啟動？</value>
+    <value>下次啟動時將複製所選資料或快取，保留原始檔案。複製完成前仍使用原目錄。現在重新啟動嗎？</value>
   </data>
   <data name="StoragePath_Error_Empty" xml:space="preserve">
     <value>儲存路徑為空，無法建立{0}，設定未儲存。請選擇本機磁碟上已存在的資料夾。</value>
   </data>
   <data name="StoragePath_Error_Same" xml:space="preserve">
-    <value>{0}與{1}指向同一路徑（{2}）。兩個目錄會讀寫同名檔案並互相覆寫，設定未儲存。請將兩者改為不同的資料夾。</value>
+    <value>{0}和{1}不能使用相同資料夾，請分別選擇。</value>
   </data>
   <data name="StoragePath_Error_Nested" xml:space="preserve">
-    <value>{0}（{1}）與{2}（{3}）互為父層或子層目錄。資料搬移會在兩者之間遞迴處理同名檔案，可能導致搬移失敗或檔案重複，設定未儲存。請選擇兩個互不包含的資料夾。</value>
+    <value>請為{0}和{1}選擇兩個互不包含的資料夾。</value>
   </data>
   <data name="StoragePath_Error_UnderAppDir" xml:space="preserve">
-    <value>{0}（{1}）位於應用程式安裝目錄（{2}）內。軟體更新或解除安裝會覆寫、刪除該目錄下的檔案，可能導致資料遺失，設定未儲存。請選擇應用程式安裝目錄以外的資料夾。</value>
+    <value>更新或解除安裝時可能清理安裝目錄。請將{0}放在安裝目錄外。</value>
   </data>
   <data name="StoragePath_Error_ParentOfAppDir" xml:space="preserve">
-    <value>{0}（{1}）是應用程式安裝目錄（{2}）的上一層目錄。該目錄會包含軟體本身的檔案，與磁碟上的其他內容混在一起，設定未儲存。請選擇應用程式安裝目錄以外的資料夾。</value>
+    <value>{0}不能包含啟動器安裝目錄，請選擇其他資料夾。</value>
   </data>
   <data name="StoragePath_Error_DriveRoot" xml:space="preserve">
-    <value>{0}（{1}）是磁碟機根目錄。軟體會直接在該磁碟機下建立檔案，與磁碟機上的其他內容混在一起，設定未儲存。請選擇該磁碟機下的子資料夾。</value>
+    <value>請為{0}選擇磁碟中的一個資料夾。</value>
   </data>
   <data name="StoragePath_Error_Invalid" xml:space="preserve">
-    <value>{0}不是有效的資料夾路徑：{1}（{2}），設定未儲存。請選擇本機磁碟上已存在的資料夾。</value>
+    <value>{0}的路徑無效，請在本機選擇已有的資料夾。</value>
   </data>
   <data name="StoragePath_Error_SaveFailed" xml:space="preserve">
-    <value>儲存路徑設定未能儲存（{0}）。請確認目標資料夾存在，且目前帳戶對其具有寫入權限。</value>
+    <value>無法儲存協議確認。請檢查磁碟空間和資料夾寫入權限，然後重試。</value>
   </data>
   <data name="SectionScreenshotSettings" xml:space="preserve">
     <value>螢幕截圖設定</value>
@@ -1543,7 +1549,7 @@
     <value>忽略警告</value>
   </data>
   <data name="AppDisplayNameAdmin" xml:space="preserve">
-    <value>芙卡洛斯启动器 V1.2.11（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
+    <value>芙卡洛斯启动器 V1.2.12（芙芙启动器1.7.3.0 · 离线本地版）（管理员）</value>
   </data>
   <data name="HiddenFeatureTitle" xml:space="preserve">
     <value>無法存取</value>
@@ -3328,6 +3334,15 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="AchievementWindow_InvalidName" xml:space="preserve">
     <value>名稱無效</value>
+  </data>
+  <data name="AchievementWindow_CheckImportFile" xml:space="preserve">
+    <value>匯入未完成。請確認檔案格式正確、檔案及成就存檔未被其他程式佔用，然後重試。</value>
+  </data>
+  <data name="AchievementWindow_ArchiveUnavailable" xml:space="preserve">
+    <value>無法讀寫成就存檔。請關閉使用檔案的程式，檢查資料目錄的讀寫權限後重試。</value>
+  </data>
+  <data name="AchievementWindow_ArchiveUnknown" xml:space="preserve">
+    <value>暫時無法讀取</value>
   </data>
   <data name="AchievementWindow_ReadFailed" xml:space="preserve">
     <value>讀取失敗</value>
@@ -11237,6 +11252,21 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="GachaAnalysis_UrlPlaceholder" xml:space="preserve">
     <value>在此處貼上抽卡分析連結 (URL)...</value>
+  </data>
+  <data name="GameServer_IncompleteAssets" xml:space="preserve">
+    <value>下載的檔案不完整或驗證未通過。請檢查網路和剩餘空間，然後重試。</value>
+  </data>
+  <data name="GameServer_RestoreIncomplete" xml:space="preserve">
+    <value>部分檔案未能還原。請保留遊戲目錄及快取，關閉遊戲和其他啟動器，再執行「修復遊戲」。</value>
+  </data>
+  <data name="GameServer_FilesLocked" xml:space="preserve">
+    <value>遊戲檔案正在使用，或目前帳戶沒有寫入權限。請關閉遊戲及其他啟動器，確認遊戲和快取目錄可寫後重試。</value>
+  </data>
+  <data name="GameServer_NotEnoughSpace" xml:space="preserve">
+    <value>剩餘空間不足。請為遊戲和快取所在的磁碟騰出空間後重試。</value>
+  </data>
+  <data name="GameServer_RetryOperation" xml:space="preserve">
+    <value>操作未能完成。請確認遊戲已關閉、網路正常且遊戲目錄可用，再試一次。</value>
   </data>
   <data name="GameServer_UnexpectedEof" xml:space="preserve">
     <value>檔案結尾早於預期（檔案可能已被截斷）。</value>

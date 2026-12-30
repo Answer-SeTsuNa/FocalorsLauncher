@@ -7,7 +7,7 @@ namespace FufuLauncher.Helpers;
 internal sealed partial class LocalSnapshots
 {
     private static readonly string[] Sidecars = { "-wal", "-shm", "-journal" };
-    private sealed record Replacement(string Key, bool Existed);
+    private sealed record Replacement(string Key, bool Existed, bool Remove = false);
     private enum Stage { Writing, Swapping, Committed }
     private sealed record Plan(Guid Id, Replacement[] Files, Stage Stage);
     private static bool Database(string path) => path.EndsWith(".db", StringComparison.OrdinalIgnoreCase);
@@ -44,6 +44,17 @@ internal sealed partial class LocalSnapshots
             if (entry.FullName is MainIni or LiteIni && !Directory.Exists(Path.GetDirectoryName(target)))
                 throw new DirectoryNotFoundException();
             files.Add(new(entry.FullName, File.Exists(target)));
+        }
+
+        // Old and unnamed databases have no identity. Detach the former name in
+        // the same transaction. Unrelated backups must leave both files alone.
+        if (names.Contains(AchievementProfile) && !names.Contains(AchievementDatabase))
+            throw new InvalidDataException();
+        if (names.Contains(AchievementDatabase) && !names.Contains(AchievementProfile))
+        {
+            var marker = Target(AchievementProfile);
+            if (Directory.Exists(marker)) throw new InvalidDataException();
+            if (File.Exists(marker)) files.Add(new(AchievementProfile, true, Remove: true));
         }
 
         // No change is made to live files until the complete replacement set is ready.
@@ -99,6 +110,11 @@ internal sealed partial class LocalSnapshots
             {
                 var target = Target(item.Key);
                 var temp = Sibling(target, plan.Id, "new");
+                if (item.Remove)
+                {
+                    File.Move(target, Sibling(target, plan.Id, "old"));
+                    continue;
+                }
                 if (Database(target))
                     foreach (var suffix in Sidecars)
                     {

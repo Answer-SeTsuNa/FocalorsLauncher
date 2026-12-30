@@ -18,7 +18,7 @@ public sealed partial class AchievementWindow
             Title = title,
             Content = new TextBlock { Text = content, TextWrapping = TextWrapping.Wrap, MaxWidth = 400 },
             CloseButtonText = "OkBtn".GetLocalized(),
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
         await dialog.ShowAsync();
     }
@@ -41,7 +41,7 @@ public sealed partial class AchievementWindow
             PrimaryButtonText = "OkBtn".GetLocalized(),
             CloseButtonText = "CancelBtn".GetLocalized(),
             DefaultButton = ContentDialogButton.Primary,
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
 
         var result = await dialog.ShowAsync();

@@ -141,7 +141,7 @@ namespace FufuLauncher.Views
                 _chartController.SetFailed();
                 ProgressPanel.Visibility = Visibility.Collapsed;
                 await ShowMessageAsync(
-                    string.Format("AdvancedServerSwitch_FailedMsg".GetLocalized(), ex.Message),
+                    GameOperationAdvice.Describe(ex),
                     "AdvancedServerSwitch_FailedTitle".GetLocalized());
             }
             finally

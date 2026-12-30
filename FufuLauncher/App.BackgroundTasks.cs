@@ -34,6 +34,15 @@ public partial class App
     {
         try
         {
+            if (AppPaths.StorageChangeFailed)
+            {
+                await Task.Delay(1200);
+                await _mainDispatcherQueue.EnqueueAsync(() =>
+                    WeakReferenceMessenger.Default.Send(new Messages.NotificationMessage(
+                        "StoragePath_ChangeSkipped".GetLocalized(), "StoragePath_Error_CannotChange".GetLocalized(),
+                        Messages.NotificationType.Warning, 0)));
+                return;
+            }
             if (!AppPaths.HasMissingPaths)
             {
                 return;
@@ -45,22 +54,17 @@ public partial class App
             {
                 lines.Add(string.Format(
                     "StoragePath_MissingDir".GetLocalized(),
-                    "AgreementPage_UserDataDir".GetLocalized(),
-                    AppPaths.MissingDataDir));
+                    "AgreementPage_UserDataDir".GetLocalized()));
             }
 
             if (AppPaths.MissingCacheDir != null)
             {
                 lines.Add(string.Format(
                     "StoragePath_MissingDir".GetLocalized(),
-                    "AgreementPage_CacheDir".GetLocalized(),
-                    AppPaths.MissingCacheDir));
+                    "AgreementPage_CacheDir".GetLocalized()));
             }
 
-            lines.Add(string.Format(
-                "StoragePath_MissingHint".GetLocalized(),
-                "NavSettings".GetLocalized(),
-                "SectionStoragePaths".GetLocalized()));
+            lines.Add("StoragePath_MissingHint".GetLocalized());
 
             var notification = new Messages.NotificationMessage(
                 "StoragePath_MissingTitle".GetLocalized(),

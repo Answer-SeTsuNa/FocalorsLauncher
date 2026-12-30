@@ -1,6 +1,6 @@
 # 芙卡洛斯启动器
 
-本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.11。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
+本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.12。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
 
 日常本地修改保持当前版本号。准备推送修复版到 Git 时，递增第三段版本号，执行 `./ReleaseVersion.ps1 -SetVersion <新版本号>`，同步应用标题和本地更新信息，再更新 `ReleaseNotes.md` 正文。构建和安装脚本会检查版本一致性。芙芙原版基线与插件版本独立维护。中英文用户协议不随软件版本更新，修订条款时再更新协议正文和修订号。
 
@@ -22,6 +22,14 @@
 
 主程序可以在只有本仓库的工作区中独立构建。它需要 .NET 10 SDK、Windows SDK 和 .NET 8 桌面运行时，执行 `./build.ps1` 生成 `artifacts/desktop`。构建优先使用现有离线 NuGet 缓存，缺少缓存时使用 NuGet 官方源。
 
+### 维护者本地预览
+
+执行 `./build.ps1 -WithPlugins` 生成包含主插件和轻量插件的可运行预览。使用与完整包相同的文件清单及版本锁。首次使用默认标准模式，轻量 DLL 以 `.dll.disabled` 存放。后续构建补齐缺件，保留配置和启停状态，不写入信任记录。预览不生成安装包。
+
+如需复用已经核准的编译产物，将完整的插件构建输入放在本机 `.preview-plugins/inputs/`，将独立核对过的 `inputs.json` SHA-256 写入 `.preview-plugins/inputs.sha256`。此目录不提交。此后向 `artifacts/desktop` 发布会自动要求两套插件，漏写 `-WithPlugins` 也会检查。版本锁、签名、清单或文件校验不通过时构建失败。更新插件时需同时更新核准的构建输入和摘要。无此缓存时，显式指定 `-WithPlugins` 会从锁定版本构建轻量插件。只测试独立主程序可指定 `-Destination artifacts/standalone`。
+
+### 安装包
+
 安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland`、`FocalorsLauncher-Plugins`、`YuanShen-UnlockerLite` 三个仓库和 Visual Studio 的 x64 C++ 工具链，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
 
 正式完整包必须同时包含主插件和轻量插件编译后的 DLL、配套运行文件、默认配置和许可声明。缺少任一插件时停止打包。禁止附带插件源码、源码压缩包、工程文件、调试符号或本机用户配置。
@@ -42,7 +50,7 @@
 
 启动器内嵌主插件验签公钥。主插件与两个配套程序各自使用独立的离线签名，缺失或不匹配时停止加载，不提供手动信任选项。第三方插件按文件夹核对代码文件，首次使用和代码变更后需由用户确认，可在「插件管理」撤销。普通配置和日志不参与核对。信任记录仅用于当前 Windows 用户和当前安装位置。信任代表用户同意执行该版本的代码，无法保证第三方插件的行为安全。
 
-维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 生成三个签名。构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。`./build.ps1 -WithPlugins` 用于更新带主插件的本地预览。换机器时需带上与相应发行文件匹配的 `artifacts/plugin-signing` 签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。
+维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 生成三个签名。构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。换机器时需带上与相应发行文件匹配的 `artifacts/plugin-signing` 签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。
 
 ## 本地诊断和备份
 

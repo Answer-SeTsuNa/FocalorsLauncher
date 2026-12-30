@@ -133,7 +133,7 @@ public sealed partial class AchievementWindow
             CloseButtonText = "CloudSync_CloseBtn".GetLocalized(),
             DefaultButton = ContentDialogButton.Close,
             MaxWidth = dialogWidth,
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
         dialog.Resources["ContentDialogMinWidth"] = dialogMinWidth;
         dialog.Resources["ContentDialogMaxWidth"] = dialogWidth;

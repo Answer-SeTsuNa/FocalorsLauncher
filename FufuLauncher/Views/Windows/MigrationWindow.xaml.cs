@@ -14,6 +14,8 @@ public sealed partial class MigrationWindow : Window
     private bool _busy;
     private bool _fresh;
     private string? _diagnostics;
+    private bool _waitingForStorage;
+    internal SnapshotResult StorageResult { get; private set; } = SnapshotResult.MissingDisk;
 
     public MigrationWindow()
     {
@@ -46,6 +48,21 @@ public sealed partial class MigrationWindow : Window
         return _completion.Task;
     }
 
+    internal Task<bool> WaitForStorageAsync()
+    {
+        _waitingForStorage = true;
+        Title = "芙卡洛斯启动器 · 数据目录";
+        SafetyTitle.Text = "已保留原来的数据位置";
+        CopyImport.Visibility = Visibility.Collapsed;
+        return ResolveAsync(StorageAdvice(retry: false));
+    }
+
+    private static MigrationAdvice StorageAdvice(bool retry) => AppPaths.StorageConfigUnavailable
+        ? new("暂时无法读取数据位置", "请关闭占用配置文件的程序，或恢复原来的路径配置，再点「重试」。", false)
+        : new(retry ? "仍然无法访问数据目录" : "暂时无法访问数据目录",
+            retry ? "请检查磁盘连接、盘符和文件夹的读写权限，再点「重试」。"
+                : "请接回数据盘，确认原文件夹可以读写，再点「重试」。", false);
+
     internal Task<bool> ShowProblemAsync(LocalIssue issue)
     {
         var tip = LocalDiagnostics.Advice(issue);
@@ -70,7 +87,9 @@ public sealed partial class MigrationWindow : Window
         CopyImport.Content = "复制诊断信息";
         Reason.Text = advice.Reason;
         Guide.Text = advice.Action;
-        Consequence.Text = advice.AllowFresh
+        Consequence.Text = _waitingForStorage
+            ? "为避免用旧账号签到，启动器会等到数据目录恢复后再读取账号。"
+            : advice.AllowFresh
             ? "使用新配置后，需要重新登录，启动器也不会再自动导入旧数据。"
             : "可以先退出，处理好后再打开启动器。";
         Fresh.Visibility = advice.AllowFresh ? Visibility.Visible : Visibility.Collapsed;
@@ -86,6 +105,27 @@ public sealed partial class MigrationWindow : Window
         _busy = true;
         Actions.Visibility = Visibility.Collapsed;
         Progress.Visibility = Visibility.Visible;
+        if (_waitingForStorage)
+        {
+            ProgressText.Text = "正在检查数据目录…";
+            try
+            {
+                StorageResult = await Task.Run(AppPaths.PrepareForStartup);
+                if (StorageResult == SnapshotResult.MissingDisk)
+                {
+                    Apply(StorageAdvice(retry: true));
+                    return;
+                }
+                ProgressText.Text = "正在打开启动器…";
+                _completion.TrySetResult(true);
+            }
+            catch (Exception error)
+            {
+                LocalDiagnostics.Remember(error);
+                Apply(new("暂时无法打开数据目录", "请确认文件未被占用，磁盘空间充足，再点「重试」。", false));
+            }
+            return;
+        }
         ProgressText.Text = _fresh ? "正在创建新配置…" : "正在导入旧数据…";
         var advice = await Task.Run(() => MigrationRecovery.TryPrepare(selected: _selected, fresh: _fresh));
         if (advice != null) { Apply(advice); return; }

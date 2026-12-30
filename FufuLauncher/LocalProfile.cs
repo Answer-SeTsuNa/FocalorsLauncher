@@ -24,7 +24,7 @@ internal static class LocalProfile
         "accounts.json", "game_accounts.json", "game_play_time.json", "gacha_data.json",
         "gacha_config.json", "FufuConfig.cfg", "inventory_cache.json", "mihoyo_device.json",
         "browser_config.json", "user.config.json", "config.json", "config.lab.json",
-        "player_roles.json", "current_profile.txt", "miyoushe_library.json"
+        "player_roles.json", "current_profile.txt", "miyoushe_library.json", "achievements.json"
     };
 
     private static readonly HashSet<string> Databases = new(StringComparer.OrdinalIgnoreCase)
@@ -36,7 +36,7 @@ internal static class LocalProfile
         "Backgrounds", "RandomBackgroundPinned", "PersistentBackups"
     };
 
-    private static bool IsProfileFile(string folder, string file)
+    internal static bool IsProfileFile(string folder, string file)
     {
         var name = file.ToLowerInvariant();
         if (name.EndsWith(".bak", StringComparison.Ordinal)) name = name[..^4];
@@ -67,7 +67,7 @@ internal static class LocalProfile
             throw new InvalidDataException("数据中含有链接，已停止迁移以保护原始数据。");
     }
 
-    static bool IsProfileFolder(string folder, string child, int depth) => folder.ToLowerInvariant() switch
+    internal static bool IsProfileFolder(string folder, string child, int depth) => folder.ToLowerInvariant() switch
     {
         "" => Folders.Contains(child),
         "cookies" => true, // AccountManager also searches legacy nested cookies.
@@ -79,7 +79,7 @@ internal static class LocalProfile
         _ => false
     };
 
-    static void CopyTree(string from, string to, string folder = "", int depth = 0)
+    internal static void CopyTree(string from, string to, string folder = "", int depth = 0)
     {
         RejectLink(from);
         foreach (var file in Directory.EnumerateFiles(from))

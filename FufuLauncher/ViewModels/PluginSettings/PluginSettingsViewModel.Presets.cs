@@ -90,6 +90,22 @@ public partial class PluginSettingsViewModel
         if (CanManagePresets) CreateAndSwitch(name, CurrentPreset.ConfigData);
     }
 
+    internal void CompareCurrentPreset(CompatibilityCheck check)
+    {
+        if (!CanManagePresets || !HasLocalMainConfiguration || CurrentPreset.IsLocked ||
+            !check.AppliesTo(CurrentPreset.ConfigData)) return;
+        if (_loadedFiles == null || !_loadedFiles.Matches(PluginSettingsFiles.Capture(_iniPath, _dllPath,
+                _presetsDir, FufuLauncher.Services.LightweightPluginService.MainPluginFolderName)) ||
+            !check.MatchesInstallation(CurrentPreset.ConfigData, _iniFile.ReadAll()))
+        {
+            WeakReferenceMessenger.Default.Send(new NotificationMessage("配置已经变化",
+                "本次未创建副本。请重新打开插件设置，确认当前配置后再试。", NotificationType.Warning, 6000));
+            return;
+        }
+        CreateAndSwitch(SuggestPresetName("排查 · " + check.Name), check.Copy(CurrentPreset.ConfigData),
+            comparison: check);
+    }
+
     internal void ImportPreset(string name, PluginPresetFile.Import import)
     {
         if (HasLocalMainConfiguration && CanManagePresets) CreateAndSwitch(name, import.Settings);
@@ -187,7 +203,8 @@ public partial class PluginSettingsViewModel
         }
     }
 
-    private void CreateAndSwitch(string name, Dictionary<string, Dictionary<string, string>> data)
+    private void CreateAndSwitch(string name, Dictionary<string, Dictionary<string, string>> data,
+        CompatibilityCheck? comparison = null)
     {
         if (!CanManagePresets || !PluginPresetFile.IsValidName(name) || NameInUse(name)) return;
         var cleanData = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
@@ -210,7 +227,17 @@ public partial class PluginSettingsViewModel
         preset.FilePath = Path.Combine(_presetsDir, $"{preset.Id}.json");
         if (!SavePresetToFile(preset)) return;
         AvailablePresets.Add(preset);
-        SwitchPreset(preset);
+        if (SwitchPreset(preset, comparison) || comparison == null) return;
+        // Remove only the just-created comparison if the INI or active selection could not be saved.
+        try
+        {
+            File.Delete(preset.FilePath);
+            AvailablePresets.Remove(preset);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ReportPresetWriteFailure(ex, "排查副本未启用，仍保留在列表中");
+        }
     }
 
     public bool RenamePreset(PresetModel preset, string name)
@@ -341,7 +368,7 @@ public partial class PluginSettingsViewModel
         return SwitchPreset(targetPreset);
     }
 
-    private bool ActivatePreset(PresetModel target)
+    private bool ActivatePreset(PresetModel target, CompatibilityCheck? comparison = null)
     {
         if (target == null || target.IsLocked || !AvailablePresets.Contains(target) ||
             !CanManagePresets) return false;
@@ -354,7 +381,15 @@ public partial class PluginSettingsViewModel
         ConfigurationPreparationGate.Wait();
         try
         {
-            var updates = PluginPresetFile.ValuesForIni(target.ConfigData, _iniFile.ReadAll());
+            var installed = _iniFile.ReadAll();
+            var updates = PluginPresetFile.ValuesForIni(target.ConfigData, installed);
+            if (comparison != null && (updates.Count != 1 || !updates.ContainsKey(comparison.Key) ||
+                !comparison.MatchesInstallation(CurrentPreset.ConfigData, installed)))
+            {
+                WeakReferenceMessenger.Default.Send(new NotificationMessage("配置已经变化",
+                    "请重新打开插件设置，确认当前配置后再试。", NotificationType.Warning, 6000));
+                return false;
+            }
             PluginPresetFile.ApplyAndRecord(_iniPath, _presetsDir, target.Id, () =>
             {
                 if (updates.Count > 0) _iniFile.UpdateMultiple(updates);
@@ -370,11 +405,13 @@ public partial class PluginSettingsViewModel
         finally { ConfigurationPreparationGate.Release(); }
     }
 
-    public bool SwitchPreset(PresetModel targetPreset)
+    public bool SwitchPreset(PresetModel targetPreset) => SwitchPreset(targetPreset, null);
+
+    private bool SwitchPreset(PresetModel targetPreset, CompatibilityCheck? comparison)
     {
         if (targetPreset == null) return false;
         if (targetPreset == CurrentPreset) return true;
-        if (!ActivatePreset(targetPreset)) return false;
+        if (!ActivatePreset(targetPreset, comparison)) return false;
         LoadConfiguration();
         WeakReferenceMessenger.Default.Send(new NotificationMessage(
             "PluginSettings_PresetSwitchedTitle".GetLocalized(),

@@ -290,7 +290,7 @@ public partial class AchievementItem : ObservableObject
         get => _completionTimestamp;
         set
         {
-            if (SetProperty(ref _completionTimestamp, value))
+            if (SetProperty(ref _completionTimestamp, AchievementProgress.NormalizeTimestamp(value)))
             {
                 OnPropertyChanged(nameof(CompletionTimeText));
                 OnPropertyChanged(nameof(CompletionTimeVisibility));

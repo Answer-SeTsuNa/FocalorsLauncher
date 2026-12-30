@@ -9,6 +9,7 @@
 **/Debug/
 **/Release/
 artifacts/
+/.preview-plugins/
 *.user
 *.suo
 *.pdb

@@ -98,6 +98,7 @@ public sealed class GameServerConversionContext
         GameServerDownloadMonitor? downloadMonitor = null)
     {
         GameDir = gameDir;
+        CacheRoot = serverCacheDir;
         CurrentScheme = currentScheme;
         TargetScheme = targetScheme;
         Progress = progress;
@@ -164,6 +165,8 @@ public sealed class GameServerConversionContext
         get;
     }
 
+    public string CacheRoot { get; }
+
     public string ChunksFolder
     {
         get;
@@ -199,7 +202,7 @@ public sealed class GameServerConversionContext
         get;
     } = new();
 
-    public string GetGameFilePath(string assetName) => Path.Combine(GameDir, assetName);
-    public string GetBackupFilePath(string assetName) => Path.Combine(BackupFolder, assetName);
-    public string GetTargetFilePath(string assetName) => Path.Combine(TargetFolder, assetName);
+    public string GetGameFilePath(string assetName) => GameServerFileTransaction.ResolvePath(GameDir, assetName);
+    public string GetBackupFilePath(string assetName) => GameServerFileTransaction.ResolvePath(BackupFolder, assetName);
+    public string GetTargetFilePath(string assetName) => GameServerFileTransaction.ResolvePath(TargetFolder, assetName);
 }

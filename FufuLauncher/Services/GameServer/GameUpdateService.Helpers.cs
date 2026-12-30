@@ -129,9 +129,18 @@ public sealed partial class GameUpdateService
         return true;
     }
 
-    private async Task<List<GameUpdateAssetOperation>> BuildUpdateOperationsAsync(GameUpdateContext context,
-        string localVersion, SophonManifestProto targetManifest, SophonBranchInfo targetInfo)
+    private async Task<(bool UsesPatchBuild, List<SophonPatchAsset> Patches, List<GameUpdateAssetOperation> Operations)>
+        BuildDownloadPlanAsync(GameUpdateContext context, string localVersion, SophonManifestProto targetManifest,
+            SophonBranchInfo targetInfo, SophonDecodedPatchBuild? patchBuild)
     {
+        List<SophonPatchAsset> patches = patchBuild is null ? [] : EnumeratePatchAssets(patchBuild);
+        if (patches.Count > 0)
+        {
+            // Filter before grouping shared blocks. Even an empty result still uses the patch deletion list.
+            patches.RemoveAll(asset => context.ShouldPreserveCleanedAsset(asset.FileData.FileName));
+            return (true, patches, []);
+        }
+
         SophonManifestProto localManifest;
         try
         {
@@ -148,11 +157,12 @@ public sealed partial class GameUpdateService
         {
             context.Log(string.Format("GameUpdate_LocalManifestUnavailable".GetLocalized(), ex.Message));
             List<AssetProperty> brokenAssets = await VerifyAssetsAsync(context, targetManifest).ConfigureAwait(false);
-            return brokenAssets.Select(asset =>
-                GameUpdateAssetOperation.Add(targetInfo.ChunkPrefix, targetInfo.ChunkSuffix, asset)).ToList();
+            return (false, [], brokenAssets.Select(asset =>
+                GameUpdateAssetOperation.Add(targetInfo.ChunkPrefix, targetInfo.ChunkSuffix, asset)).ToList());
         }
 
-        return BuildDiffOperations(localManifest, targetManifest, targetInfo.ChunkPrefix, targetInfo.ChunkSuffix);
+        return (false, [], BuildDiffOperations(context, localManifest, targetManifest,
+            targetInfo.ChunkPrefix, targetInfo.ChunkSuffix));
     }
 
     private static void WriteGameVersion(string gameDir, string tag)
