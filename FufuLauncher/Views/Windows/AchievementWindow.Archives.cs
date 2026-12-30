@@ -3,7 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using Microsoft.Data.Sqlite;
 using FufuLauncher.Helpers;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -14,31 +13,52 @@ public sealed partial class AchievementWindow
 {
     private async void OnArchiveManageClick(object sender, RoutedEventArgs e)
     {
+        if (!_keepRunning || _isBatchProcessing) return;
+        try
+        {
+            if (_isDataLoaded && TryReadArchiveProfile())
+            {
+                await ManageArchivesAsync();
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            LocalDiagnostics.Remember(ex);
+        }
+        await ShowImportResultAsync("AchievementWindow_ReadFailed".GetLocalized(),
+            "AchievementWindow_ArchiveUnavailable".GetLocalized());
+    }
+
+    private async Task ManageArchivesAsync()
+    {
         if (!File.Exists(_profileRecordPath) || CurrentProfileName == "AchievementWindow_UnnamedProfile".GetLocalized())
         {
             var nameResult = await ShowInputAsync("AchievementWindow_SaveCurrent".GetLocalized(), "AchievementWindow_UnnamedSavePrompt".GetLocalized());
             if (string.IsNullOrWhiteSpace(nameResult)) return;
 
-            SaveData();
+            if (!SaveData()) return;
 
             _achievementRepo.ChangeDatabase(_workFilePath);
-            SqliteConnection.ClearAllPools();
 
             string targetPath = Path.Combine(_archivesDir, $"{nameResult}.db");
-            File.Copy(_workFilePath, targetPath, true);
-            File.WriteAllText(_profileRecordPath, nameResult);
+            if (File.Exists(targetPath))
+            {
+                await ShowDialogAsync("ErrorTitle".GetLocalized(), "AchievementWindow_DuplicateName".GetLocalized());
+                return;
+            }
+            LocalSnapshots.SaveAchievementArchive(_workFilePath, targetPath, _profileRecordPath);
             CurrentProfileName = nameResult;
             await ShowDialogAsync("AchievementWindow_SaveSuccess".GetLocalized(), string.Format("AchievementWindow_SavedAs_Format".GetLocalized(), nameResult));
         }
         else
         {
-            SaveData();
+            if (!SaveData()) return;
 
             _achievementRepo.ChangeDatabase(_workFilePath);
-            SqliteConnection.ClearAllPools();
 
             string currentBackupPath = Path.Combine(_archivesDir, $"{CurrentProfileName}.db");
-            File.Copy(_workFilePath, currentBackupPath, true);
+            LocalSnapshots.SaveAchievementArchive(_workFilePath, currentBackupPath);
         }
 
         var rootPanel = new StackPanel { Spacing = 12, MinWidth = 340 };
@@ -71,15 +91,18 @@ public sealed partial class AchievementWindow
             Title = "AchievementWindow_ArchiveManagement".GetLocalized(),
             Content = rootPanel,
             CloseButtonText = "CloseBtn".GetLocalized(),
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
 
+        string? selected = null;
+        bool create = false;
         void RefreshList()
         {
             listContainer.Children.Clear();
 
             var files = Directory.GetFiles(_archivesDir, "*.db")
                 .Select(Path.GetFileNameWithoutExtension)
+                .OfType<string>()
                 .OrderBy(x => x)
                 .ToList();
 
@@ -116,7 +139,7 @@ public sealed partial class AchievementWindow
                     Padding = new Thickness(10, 8, 10, 8)
                 };
 
-                bool isCurrent = file == CurrentProfileName;
+                bool isCurrent = string.Equals(file, CurrentProfileName, StringComparison.OrdinalIgnoreCase);
                 string displayText = isCurrent ? $"{file}{"AchievementWindow_CurrentSuffix".GetLocalized()}" : file;
 
                 var txtBlock = new TextBlock { Text = displayText, VerticalAlignment = VerticalAlignment.Center };
@@ -128,11 +151,11 @@ public sealed partial class AchievementWindow
                 }
 
                 switchBtn.Content = txtBlock;
-                switchBtn.Click += async (_, _) =>
+                switchBtn.Click += (_, _) =>
                 {
                     if (isCurrent) return;
+                    selected = file;
                     dialog.Hide();
-                    await SwitchToArchive(file, false);
                 };
 
                 var deleteBtn = new Button
@@ -211,9 +234,15 @@ public sealed partial class AchievementWindow
 
         RefreshList();
 
-        createBtn.Click += async (_, _) =>
+        createBtn.Click += (_, _) =>
         {
+            create = true;
             dialog.Hide();
+        };
+        await dialog.ShowAsync();
+        if (!_keepRunning) return;
+        if (create)
+        {
             var newName = await ShowInputAsync("AchievementWindow_NewProfile".GetLocalized(), "AchievementWindow_EnterNewProfilePrompt".GetLocalized());
             if (string.IsNullOrWhiteSpace(newName)) return;
 
@@ -224,58 +253,58 @@ public sealed partial class AchievementWindow
             }
 
             await SwitchToArchive(newName, true);
-        };
-
-        await dialog.ShowAsync();
+        }
+        else if (selected != null) await SwitchToArchive(selected, false);
     }
 
     private async Task SwitchToArchive(string profileName, bool isNew)
     {
+        if (!_keepRunning || _isBatchProcessing) return;
+        _isBatchProcessing = true;
         try
         {
             ViewModel.IsLoading = true;
             ViewModel.StatusMessage = "AchievementWindow_SwitchingProfile".GetLocalized();
-
-            _achievementRepo.ChangeDatabase(_workFilePath);
-
-
-            SqliteConnection.ClearAllPools();
-            _achievementRepo.InvalidateMigrationCache(_workFilePath);
-
-            if (isNew)
+            string archive = Path.Combine(_archivesDir, $"{profileName}.db");
+            if (!isNew && !File.Exists(archive))
             {
-                if (File.Exists(_workFilePath)) File.Delete(_workFilePath);
-                EnsureDatabaseExists(_workFilePath);
+                await ShowDialogAsync("ErrorTitle".GetLocalized(), "AchievementWindow_ProfileNotFound".GetLocalized());
+                return;
             }
-            else
+
+            void Initialize(string file)
             {
-                string sourceArchive = Path.Combine(_archivesDir, $"{profileName}.db");
-                if (!File.Exists(sourceArchive))
+                try { ImportJsonToDb(_assetsFilePath, file); }
+                finally
                 {
-                    await ShowDialogAsync("ErrorTitle".GetLocalized(), "AchievementWindow_ProfileNotFound".GetLocalized());
-                    return;
+                    _achievementRepo.ChangeDatabase(_workFilePath);
+                    _achievementRepo.InvalidateMigrationCache(file);
                 }
-
-                File.Copy(sourceArchive, _workFilePath, true);
             }
 
-            File.WriteAllText(_profileRecordPath, profileName);
+            LocalSnapshots.SwitchAchievementArchive(_workFilePath, archive, _profileRecordPath,
+                isNew ? Initialize : null, () =>
+                {
+                    _achievementRepo.InvalidateMigrationCache(_workFilePath);
+                    LoadData();
+                    if (!_isDataLoaded) throw new InvalidDataException();
+                });
+
             CurrentProfileName = profileName;
-
-            LoadData();
-
-            if (isNew)
-            {
-                string newBackupPath = Path.Combine(_archivesDir, $"{profileName}.db");
-                File.Copy(_workFilePath, newBackupPath, true);
-            }
-
             ViewModel.StatusMessage = string.Format("AchievementWindow_SwitchedTo_Format".GetLocalized(), profileName);
         }
         catch (Exception ex)
         {
-            await ShowDialogAsync("AchievementWindow_SwitchFailed".GetLocalized(), ex.Message);
+            LocalDiagnostics.Remember(ex);
+            _achievementRepo.InvalidateMigrationCache(_workFilePath);
             LoadData();
+            await ShowImportResultAsync("AchievementWindow_SwitchFailed".GetLocalized(),
+                "AchievementWindow_ArchiveUnavailable".GetLocalized());
+        }
+        finally
+        {
+            ViewModel.IsLoading = false;
+            _isBatchProcessing = false;
         }
     }
 }

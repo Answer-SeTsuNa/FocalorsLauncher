@@ -28,8 +28,10 @@ internal sealed partial class LocalSnapshots
     private const string Preferences = "preferences.json";
     private const string MainIni = "Plugins/FuFuPlugin/config.ini";
     private const string LiteIni = "Plugins/YuanShen-UnlockerLite/Config.ini";
+    private const string AchievementDatabase = "achievements.db";
+    private const string AchievementProfile = "current_profile.txt";
     private static readonly string[] Records =
-        { "game_play_time.json", "gacha_data.json", "achievements.db", "cycle_challenge.db" };
+        { "game_play_time.json", "gacha_data.json", AchievementDatabase, "cycle_challenge.db" };
     private static readonly string[] Presets = { "PluginPresets", "PluginPresets/FuFuPlugin", "PluginPresets/YuanShen-UnlockerLite" };
     private static readonly Regex Filename = new(@"\A(Manual|Upgrade|Safety)-[0-9]{17}-[a-f0-9]{32}\.dpapi\z", RegexOptions.CultureInvariant);
     private static readonly object Gate = new();
@@ -84,6 +86,7 @@ internal sealed partial class LocalSnapshots
     private string Target(string key) => key switch
     {
         Preferences => Under(_data, "LocalSettings.db"),
+        AchievementProfile => Under(_data, AchievementProfile),
         MainIni or LiteIni => Under(_plugins, key["Plugins/".Length..]),
         _ when Records.Contains(key) || IsPreset(key) => Under(_data, key),
         _ => throw new InvalidDataException()
@@ -120,7 +123,12 @@ internal sealed partial class LocalSnapshots
     private IEnumerable<string> Files()
     {
         foreach (var key in Records.Prepend(Preferences).Append(MainIni).Append(LiteIni))
-            if (File.Exists(Target(key))) yield return key;
+        {
+            if (!File.Exists(Target(key))) continue;
+            yield return key;
+            if (key == AchievementDatabase && File.Exists(Target(AchievementProfile)))
+                yield return AchievementProfile;
+        }
         foreach (string directory in Presets)
         {
             string path = Under(_data, directory);

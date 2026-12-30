@@ -7,6 +7,22 @@ param(
 $ErrorActionPreference = 'Stop'
 $localVersion = & (Join-Path $PSScriptRoot 'ReleaseVersion.ps1')
 $Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+$daily = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'artifacts\desktop'))
+$isDaily = $Destination.TrimEnd('\','/') -eq $daily
+$localInputs = Join-Path $PSScriptRoot '.preview-plugins'
+# Never silently downgrade an opted-in daily preview. A public checkout and
+# independent CI builds do not need the private plugin repositories.
+$fullPreview = $WithPlugins -or ($isDaily -and (
+    (Test-Path -LiteralPath $localInputs) -or
+    (Test-Path -LiteralPath (Join-Path $Destination 'Plugins\YuanShen-UnlockerLite'))
+))
+function Invoke-PreviewPlugins([switch]$Preflight) {
+    $arguments = @('-B', (Join-Path $PSScriptRoot 'FufuLauncher.Installer\preview_plugins.py'), $Destination)
+    if ($Preflight) { $arguments += '--preflight' }
+    & python @arguments
+    if ($LASTEXITCODE) { throw '本地预览未完成。请核对主插件和轻量插件的版本、文件与启停状态。' }
+}
+if ($fullPreview) { Invoke-PreviewPlugins -Preflight }
 $project = Join-Path $PSScriptRoot 'FufuLauncher\FufuLauncher.csproj'
 $restoreArgs = @()
 if ($Feed) { $restoreArgs = @('--source', $Feed) }
@@ -95,11 +111,6 @@ if ((Test-Path -LiteralPath $oldTrustDirectory -PathType Container) -and
     [IO.Directory]::Delete($oldTrustDirectory, $false)
 }
 Assert-CaptureBundle $Destination
-# A clean main-only build has no bundled binaries. Never erase an existing user's plugins.
-if ($WithPlugins) {
-    & pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'SignOfficialPlugins.ps1') -DeployTo $Destination
-    if ($LASTEXITCODE) { throw 'Verified plugin deployment failed.' }
-}
 } finally {
     foreach ($configPath in $preservedConfigs.Keys) {
         [IO.Directory]::CreateDirectory((Split-Path $configPath)) | Out-Null
@@ -110,5 +121,6 @@ $exeVersion = (Get-Item -LiteralPath (Join-Path $Destination 'FufuLauncher.exe')
 if ($exeVersion.ProductVersion.Split('+')[0] -ne $localVersion -or $exeVersion.FileVersion -ne "$localVersion.0") {
     throw "Published EXE version mismatch. Expected $localVersion."
 }
+if ($fullPreview) { Invoke-PreviewPlugins }
 Write-Output "Release V$localVersion ready at $Destination"
 

@@ -43,6 +43,19 @@ public sealed class QuickFpsKeyPressTracker
         }
     }
 
+    // Treat the key as held even when it belongs to another shortcut. Releasing
+    // Alt before Tab must not turn the tail end of Alt+Tab into a new press.
+    internal bool AcceptSingleKey(int vk, long tick, Func<int, bool> down)
+    {
+        if (!TryAcceptKeyDown(vk, tick)) return false;
+        // Do not interpret modified input as a standalone binding. Retain explicit
+        // bindings to a modifier itself when it is the only key being pressed.
+        return (vk == 0x5B || !down(0x5B)) && (vk == 0x5C || !down(0x5C)) &&
+               (vk is 0x12 or 0xA4 or 0xA5 || !down(0x12)) &&
+               (vk is 0x11 or 0xA2 or 0xA3 || !down(0x11)) &&
+               (vk is 0x10 or 0xA0 or 0xA1 || !down(0x10));
+    }
+
     public void Clear()
     {
         lock (_lock)

@@ -10,8 +10,8 @@ namespace FufuLauncher.Services.GameServer;
 
 public sealed partial class GameUpdateService
 {
-    private static List<GameUpdateAssetOperation> BuildDiffOperations(SophonManifestProto localManifest,
-        SophonManifestProto targetManifest,
+    private static List<GameUpdateAssetOperation> BuildDiffOperations(GameUpdateContext context,
+        SophonManifestProto localManifest, SophonManifestProto targetManifest,
         string urlPrefix, string urlSuffix)
     {
         var operations = new List<GameUpdateAssetOperation>();
@@ -19,15 +19,19 @@ public sealed partial class GameUpdateService
 
         foreach (var targetAsset in targetManifest.Assets)
         {
-            if (!localMap.TryGetValue(targetAsset.AssetName, out var localAsset))
+            localMap.TryGetValue(targetAsset.AssetName, out var localAsset);
+            if (localAsset is not null && (localAsset.AssetHashMd5 ?? string.Empty).Equals(
+                    targetAsset.AssetHashMd5 ?? string.Empty, StringComparison.OrdinalIgnoreCase))
             {
-                operations.Add(GameUpdateAssetOperation.Add(urlPrefix, urlSuffix, targetAsset));
                 continue;
             }
 
-            if ((localAsset.AssetHashMd5 ?? string.Empty).Equals(targetAsset.AssetHashMd5 ?? string.Empty,
-                    StringComparison.OrdinalIgnoreCase))
+            if (context.ShouldPreserveCleanedAsset(targetAsset.AssetName))
+                continue;
+
+            if (localAsset is null)
             {
+                operations.Add(GameUpdateAssetOperation.Add(urlPrefix, urlSuffix, targetAsset));
                 continue;
             }
 
@@ -39,7 +43,7 @@ public sealed partial class GameUpdateService
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var localAsset in localManifest.Assets)
         {
-            if (!targetNames.Contains(localAsset.AssetName))
+            if (!targetNames.Contains(localAsset.AssetName) && !context.ShouldPreserveCleanedAsset(localAsset.AssetName))
             {
                 operations.Add(GameUpdateAssetOperation.Delete(localAsset));
             }

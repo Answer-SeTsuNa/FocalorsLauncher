@@ -95,4 +95,10 @@ public sealed class GameUpdateContext
 
     public string GetGameFilePath(string assetName) => Path.Combine(GameDir, assetName);
     public string GetChunkFilePath(string name) => Path.Combine(ChunksDir, name);
+
+    internal bool ShouldPreserveCleanedAsset(string assetName)
+    {
+        Token.ThrowIfCancellationRequested();
+        return CutsceneProtectionService.ShouldPreserveCleanedAsset(GameDir, Scheme.IsOversea, assetName);
+    }
 }

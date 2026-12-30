@@ -10,6 +10,9 @@
     <ItemGroup>
         <Compile Include="..\FufuLauncher\Constants\ProjectRepositories.cs" Link="Constants\ProjectRepositories.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginPresetFile.cs" Link="PluginPresetFile.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\CompatibilityCheck.cs" Link="CompatibilityCheck.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\ScreenshotKeyState.cs" Link="ScreenshotKeyState.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\AchievementImportBatch.cs" Link="AchievementImportBatch.cs" />
         <None Include="..\FufuLauncher\LocalFiles\config.ini" Link="PluginDefaults.ini" CopyToOutputDirectory="PreserveNewest" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingLayout.cs" Link="PluginSettingLayout.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingFilter.cs" Link="PluginSettingFilter.cs" />
@@ -20,6 +23,8 @@
         <Compile Include="..\FufuLauncher\Services\PluginTrust\PluginTrustService.cs" Link="Services\PluginTrust\PluginTrustService.cs" />
         <EmbeddedResource Include="..\FufuLauncher\Services\PluginTrust\OfficialPluginPublicKey.txt" LogicalName="FocalorsLauncher.OfficialPluginPublicKey" />
         <Compile Include="..\FufuLauncher\LocalProfile.cs" Link="LocalProfile.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\StoragePathChange.cs" Link="StoragePathChange.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\AppPaths.cs" Link="AppPaths.cs" />
         <Compile Include="..\FufuLauncher\LocalNetworkPolicy.cs" Link="LocalNetworkPolicy.cs" />
         <Compile Include="..\FufuLauncher\Services\Plugins\PluginConfigEntry.cs" Link="PluginConfigEntry.cs" />
         <Compile Include="..\FufuLauncher\MigrationRecovery.cs" Link="MigrationRecovery.cs" />
@@ -69,8 +74,14 @@
         <Compile Include="..\FufuLauncher\Services\Game\BetterGIStartup.cs" Link="BetterGIStartup.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginInjectionResolver.cs" Link="PluginInjectionResolver.cs" />
         <Compile Include="..\FufuLauncher\Helpers\QuickFpsKeyPressTracker.cs" Link="QuickFpsKeyPressTracker.cs" />
+        <Compile Include="..\FufuLauncher\Models\CycleChallenge\CycleChallengeTime.cs" Link="CycleChallengeTime.cs" />
+        <Compile Include="..\FufuLauncher\Models\Genshin\TravelersDiarySummary.cs" Link="TravelersDiarySummary.cs" />
         <Compile Include="..\FufuLauncher\Services\App\MemoryOptimizationService.cs" Link="MemoryOptimizationService.cs" />
         <Compile Include="..\FufuLauncher\Services\GameServer\GameDirectoryLock.cs" Link="GameDirectoryLock.cs" />
+        <Compile Include="..\FufuLauncher\Services\GameServer\GameServerFileTransaction.cs" Link="GameServerFileTransaction.cs" />
+        <Compile Include="..\FufuLauncher\Services\GameServer\GameResourceTransaction.cs" Link="GameResourceTransaction.cs" />
+        <Compile Include="..\FufuLauncher\Constants\GameConstants.cs" Link="Constants\GameConstants.cs" />
+        <Compile Include="..\FufuLauncher\Services\GameServer\CutsceneProtectionService.Assets.cs" Link="Services\GameServer\CutsceneProtectionService.Assets.cs" />
         <Compile Include="..\FufuLauncher\Services\Mcp\McpAgentConfigService.cs" Link="McpAgentConfigService.cs" />
         <Compile Include="..\FufuLauncher\Services\Mcp\McpModels.cs" Link="McpModels.cs" />
         <Compile Include="..\FufuLauncher\Services\Mcp\McpToolCatalog.cs" Link="McpToolCatalog.cs" />

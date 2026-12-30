@@ -72,30 +72,29 @@ public static class AppPaths
         private set;
     }
 
-    public static bool HasMissingPaths => MissingDataDir != null || MissingCacheDir != null;
+    internal static bool StorageConfigUnavailable { get; private set; }
+    public static bool HasMissingPaths => StorageConfigUnavailable || MissingDataDir != null || MissingCacheDir != null;
+
+    private static string? _nextData;
+    private static string? _nextCache;
+    public static string SelectedDataDir => _nextData ?? DataDir;
+    public static string SelectedCacheDir => _nextCache ?? CacheDir;
+    public static bool StorageChangeFailed { get; private set; }
 
     public static void EnsureDirectories()
     {
         Directory.CreateDirectory(SettingsDir);
-        LoadCustomPaths();
-
-        var defaultData = Path.Combine(RootDir, "Data");
-        var defaultCache = Path.Combine(RootDir, "Cache");
-
-        if (!Directory.Exists(_dataDir) && !string.Equals(_dataDir, defaultData, StringComparison.OrdinalIgnoreCase))
-        {
-            MissingDataDir = _dataDir;
-            DebugLog.Info("AppPaths", $"[AppPaths] Data directory missing: {_dataDir}");
-        }
-
-        if (!Directory.Exists(_cacheDir) && !string.Equals(_cacheDir, defaultCache, StringComparison.OrdinalIgnoreCase))
-        {
-            MissingCacheDir = _cacheDir;
-            DebugLog.Info("AppPaths", $"[AppPaths] Cache directory missing: {_cacheDir}");
-        }
-
-        ValidateOrFallbackDataDir();
-        ValidateOrFallbackCacheDir();
+        MissingDataDir = MissingCacheDir = _nextData = _nextCache = null;
+        StorageChangeFailed = false;
+        StorageConfigUnavailable = !LoadCustomPaths();
+        if (StorageConfigUnavailable) return;
+        _dataDir = ResolveStorage(_dataDir, "Data", out var missingData);
+        MissingDataDir = missingData;
+        // The default directory may still hold accounts from before a migration.
+        // Leave both locations untouched and let startup offer a retry.
+        if (missingData != null) return;
+        _cacheDir = ResolveStorage(_cacheDir, "Cache", out var missingCache);
+        MissingCacheDir = missingCache;
 
         IsFirstRun = !File.Exists(PathsConfigFile) && !File.Exists(LocalSettingsDb);
 
@@ -112,27 +111,27 @@ public static class AppPaths
             {
                 DebugLog.Info("AppPaths", $"[AppPaths] Failed to create paths.json: {ex.Message}");
             }
-
-            return;
         }
+    }
 
-        if (!string.Equals(defaultData, _dataDir, StringComparison.OrdinalIgnoreCase)
-            && Directory.Exists(defaultData)
-            && !ArePathsOverlapping(defaultData, _dataDir))
+    internal static SnapshotResult PrepareForStartup()
+    {
+        LocalDiagnostics.Mark(Probe.数据目录);
+        EnsureDirectories();
+        if (StorageConfigUnavailable || MissingDataDir != null) return SnapshotResult.MissingDisk;
+
+        // Restore requests and interrupted transactions are bound to the old
+        // directory. Finish them before copying files or starting any services.
+        LocalDiagnostics.Mark(Probe.数据备份恢复);
+        var result = Snapshots.Prepare(LocalDiagnostics.Version, missingDisk: false);
+        if (result is SnapshotResult.RestoreFailed or SnapshotResult.Recovered)
         {
-            if (MoveDirectoryContents(defaultData, _dataDir))
-                TryDeleteEmptyDirectory(defaultData);
+            StorageChangeFailed = _nextData != null && !HasMissingPaths;
+            return result;
         }
-
-        if (!string.Equals(defaultCache, _cacheDir, StringComparison.OrdinalIgnoreCase)
-            && Directory.Exists(defaultCache)
-            && !ArePathsOverlapping(defaultCache, _cacheDir))
-        {
-            if (MoveDirectoryContents(defaultCache, _cacheDir))
-                TryDeleteEmptyDirectory(defaultCache);
-        }
-
-        MigrateOldFiles();
+        ApplyPendingStorage();
+        if (!IsFirstRun && !LocalProfile.Preview && !HasMissingPaths) MigrateOldFiles();
+        return result;
     }
 
     public static void FinalizeFirstRun()
@@ -142,65 +141,51 @@ public static class AppPaths
 
     public static void SaveCustomPaths(string newDataDir, string newCacheDir)
     {
-        var oldDataDir = _dataDir;
-        var oldCacheDir = _cacheDir;
+        if (HasMissingPaths || ValidateCustomPaths(newDataDir, newCacheDir) != null)
+            throw new InvalidDataException("StoragePath_Error_CannotChange".GetLocalized());
 
-        Directory.CreateDirectory(newDataDir);
-        Directory.CreateDirectory(newCacheDir);
-
-        bool dataMovedOk = true;
-        bool cacheMovedOk = true;
-
-        if (!string.Equals(oldDataDir, newDataDir, StringComparison.OrdinalIgnoreCase))
-        {
-            if (!ArePathsOverlapping(oldDataDir, newDataDir))
-                dataMovedOk = MoveDirectoryContents(oldDataDir, newDataDir);
-            else
-                DebugLog.Info("AppPaths",
-                    $"[AppPaths] Skipping data migration: source and target directories overlap {oldDataDir} <-> {newDataDir}");
-        }
-
-        if (!string.Equals(oldCacheDir, newCacheDir, StringComparison.OrdinalIgnoreCase))
-        {
-            if (!ArePathsOverlapping(oldCacheDir, newCacheDir))
-                cacheMovedOk = MoveDirectoryContents(oldCacheDir, newCacheDir);
-            else
-                DebugLog.Info("AppPaths",
-                    $"[AppPaths] Skipping cache migration: source and target directories overlap {oldCacheDir} <-> {newCacheDir}");
-        }
-
-        _dataDir = newDataDir;
-        _cacheDir = newCacheDir;
-
-        WritePathsConfig(newDataDir, newCacheDir);
-
-        Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER",
-            Path.Combine(newCacheDir, "WebView2Data"));
-
-        if (dataMovedOk && !string.Equals(oldDataDir, newDataDir, StringComparison.OrdinalIgnoreCase))
-        {
-            TryDeleteEmptyDirectory(oldDataDir);
-        }
-
-        if (cacheMovedOk && !string.Equals(oldCacheDir, newCacheDir, StringComparison.OrdinalIgnoreCase))
-        {
-            TryDeleteEmptyDirectory(oldCacheDir);
-        }
+        string data = Path.TrimEndingDirectorySeparator(Path.GetFullPath(newDataDir));
+        string cache = Path.TrimEndingDirectorySeparator(Path.GetFullPath(newCacheDir));
+        bool unchanged = data.Equals(Path.TrimEndingDirectorySeparator(DataDir), StringComparison.OrdinalIgnoreCase)
+                         && cache.Equals(Path.TrimEndingDirectorySeparator(CacheDir), StringComparison.OrdinalIgnoreCase);
+        if (!unchanged) StoragePathChange.Validate(DataDir, CacheDir, data, cache);
+        WritePathsConfig(DataDir, CacheDir, unchanged ? null : data, unchanged ? null : cache);
+        _nextData = unchanged ? null : data;
+        _nextCache = unchanged ? null : cache;
     }
 
-    private static void TryDeleteEmptyDirectory(string dir)
+    private static void ApplyPendingStorage()
     {
+        if (_nextData is not { } data || _nextCache is not { } cache || HasMissingPaths) return;
         try
         {
-            if (Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length == 0)
-                Directory.Delete(dir, false);
+            if (ValidateCustomPaths(data, cache) != null)
+                throw new InvalidDataException("StoragePath_Error_CannotChange".GetLocalized());
+
+            StoragePathChange.Apply(DataDir, CacheDir, data, cache, () => WritePathsConfig(data, cache));
+            _dataDir = data;
+            _cacheDir = cache;
         }
-        catch
+        catch (Exception ex)
         {
+            StorageChangeFailed = true;
+            DebugLog.Info("AppPaths", $"Pending location not applied: {ex.GetType().Name}");
+            // Drop just the rejected request. The previously published paths are still usable.
+            try { WritePathsConfig(DataDir, CacheDir); }
+            catch (Exception writeError)
+            {
+                DebugLog.Info("AppPaths", $"Pending location not cleared: {writeError.GetType().Name}");
+            }
+        }
+        finally
+        {
+            _nextData = null;
+            _nextCache = null;
         }
     }
 
-    private static void WritePathsConfig(string dataDir, string cacheDir)
+    private static void WritePathsConfig(string dataDir, string cacheDir,
+        string? nextData = null, string? nextCache = null)
     {
         Directory.CreateDirectory(SettingsDir);
         var config = new Dictionary<string, string>
@@ -208,7 +193,25 @@ public static class AppPaths
             ["DataDir"] = dataDir,
             ["CacheDir"] = cacheDir
         };
-        File.WriteAllText(PathsConfigFile, JsonSerializer.Serialize(config));
+        if (nextData != null && nextCache != null)
+        {
+            config["NextDataDir"] = nextData;
+            config["NextCacheDir"] = nextCache;
+        }
+        string temp = PathsConfigFile + $".{Guid.NewGuid():N}.tmp";
+        try
+        {
+            using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(output, config);
+                output.Flush(flushToDisk: true);
+            }
+            File.Move(temp, PathsConfigFile, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temp)) File.Delete(temp);
+        }
     }
 
     public static string? ValidateCustomPaths(string dataPath, string cachePath)
@@ -231,34 +234,31 @@ public static class AppPaths
             return cacheError;
 
         if (string.Equals(fullData, fullCache, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_Same".GetLocalized(), dataLabel, cacheLabel, dataPath);
+            return string.Format("StoragePath_Error_Same".GetLocalized(), dataLabel, cacheLabel);
 
         if (fullData.StartsWith(fullCache, StringComparison.OrdinalIgnoreCase)
             || fullCache.StartsWith(fullData, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_Nested".GetLocalized(), dataLabel, dataPath, cacheLabel, cachePath);
+            return string.Format("StoragePath_Error_Nested".GetLocalized(), dataLabel, cacheLabel);
 
         var appDir = NormalizeDirectory(AppContext.BaseDirectory);
-        var appDirDisplay =
-            AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
         if (fullData.StartsWith(appDir, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_UnderAppDir".GetLocalized(), dataLabel, dataPath, appDirDisplay);
+            return string.Format("StoragePath_Error_UnderAppDir".GetLocalized(), dataLabel);
 
         if (fullCache.StartsWith(appDir, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_UnderAppDir".GetLocalized(), cacheLabel, cachePath, appDirDisplay);
+            return string.Format("StoragePath_Error_UnderAppDir".GetLocalized(), cacheLabel);
 
         if (appDir.StartsWith(fullData, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_ParentOfAppDir".GetLocalized(), dataLabel, dataPath, appDirDisplay);
+            return string.Format("StoragePath_Error_ParentOfAppDir".GetLocalized(), dataLabel);
 
         if (appDir.StartsWith(fullCache, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_ParentOfAppDir".GetLocalized(), cacheLabel, cachePath,
-                appDirDisplay);
+            return string.Format("StoragePath_Error_ParentOfAppDir".GetLocalized(), cacheLabel);
 
         if (string.Equals(Path.GetPathRoot(dataPath), fullData, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_DriveRoot".GetLocalized(), dataLabel, dataPath);
+            return string.Format("StoragePath_Error_DriveRoot".GetLocalized(), dataLabel);
 
         if (string.Equals(Path.GetPathRoot(cachePath), fullCache, StringComparison.OrdinalIgnoreCase))
-            return string.Format("StoragePath_Error_DriveRoot".GetLocalized(), cacheLabel, cachePath);
+            return string.Format("StoragePath_Error_DriveRoot".GetLocalized(), cacheLabel);
 
         return null;
     }
@@ -267,13 +267,14 @@ public static class AppPaths
     {
         try
         {
+            if (!Path.IsPathFullyQualified(path)) throw new ArgumentException();
             normalized = NormalizeDirectory(path);
             return null;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
         {
             normalized = string.Empty;
-            return string.Format("StoragePath_Error_Invalid".GetLocalized(), label, path, ex.Message);
+            return string.Format("StoragePath_Error_Invalid".GetLocalized(), label);
         }
     }
 
@@ -283,185 +284,61 @@ public static class AppPaths
                + Path.DirectorySeparatorChar;
     }
 
-    private static bool ArePathsOverlapping(string path1, string path2)
+
+    private static bool LoadCustomPaths()
     {
         try
         {
-            var full1 = NormalizeDirectory(path1);
-            var full2 = NormalizeDirectory(path2);
-            return full1.StartsWith(full2, StringComparison.OrdinalIgnoreCase)
-                   || full2.StartsWith(full1, StringComparison.OrdinalIgnoreCase);
-        }
-        catch
-        {
-            return true;
-        }
-    }
-
-    private static bool IsSubdirectoryOf(string candidate, string parent)
-    {
-        var fullCandidate = NormalizeDirectory(candidate);
-        var fullParent = NormalizeDirectory(parent);
-        return fullCandidate.StartsWith(fullParent, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool MoveDirectoryContents(string sourceDir, string destDir)
-    {
-        bool allSuccess = true;
-        try
-        {
-            if (!Directory.Exists(sourceDir)) return true;
-
-            if (IsSubdirectoryOf(destDir, sourceDir))
-            {
-                DebugLog.Info("AppPaths",
-                    $"[AppPaths] Aborting migration: target is a subdirectory of source {sourceDir} -> {destDir}");
-                return false;
-            }
-
-            Directory.CreateDirectory(destDir);
-
-            foreach (var file in Directory.GetFiles(sourceDir, "*", SearchOption.TopDirectoryOnly))
-            {
-                var destFile = Path.Combine(destDir, Path.GetFileName(file));
-                try
-                {
-                    if (!File.Exists(destFile))
-                    {
-                        File.Copy(file, destFile, false);
-                    }
-
-                    if (File.Exists(destFile))
-                    {
-                        File.Delete(file);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    allSuccess = false;
-                    DebugLog.Info("AppPaths", $"[AppPaths] Failed to migrate file {file}: {ex.Message}");
-                }
-            }
-
-            foreach (var dir in Directory.GetDirectories(sourceDir, "*", SearchOption.TopDirectoryOnly))
-            {
-                var fullDir = Path.GetFullPath(dir);
-                var fullDest = Path.GetFullPath(destDir);
-                if (string.Equals(fullDir.TrimEnd(Path.DirectorySeparatorChar),
-                        fullDest.TrimEnd(Path.DirectorySeparatorChar),
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                var destSubDir = Path.Combine(destDir, Path.GetFileName(dir));
-                if (!MoveDirectoryContents(dir, destSubDir))
-                    allSuccess = false;
-            }
-
-            try
-            {
-                if (Directory.GetFileSystemEntries(sourceDir).Length == 0)
-                    Directory.Delete(sourceDir, false);
-            }
-            catch
-            {
-            }
-        }
-        catch (Exception ex)
-        {
-            allSuccess = false;
-            DebugLog.Info("AppPaths", $"[AppPaths] Failed to migrate directory {sourceDir} -> {destDir}: {ex.Message}");
-        }
-
-        return allSuccess;
-    }
-
-    private static void LoadCustomPaths()
-    {
-        try
-        {
-            if (!File.Exists(PathsConfigFile)) return;
             var json = File.ReadAllText(PathsConfigFile);
             var config = JsonSerializer.Deserialize<Dictionary<string, string>>(json);
-            if (config == null) return;
-            if (config.TryGetValue("DataDir", out var d) && !string.IsNullOrWhiteSpace(d))
-                _dataDir = d;
+            if (config == null || !config.TryGetValue("DataDir", out var d) || string.IsNullOrWhiteSpace(d))
+                throw new InvalidDataException();
+            _dataDir = d;
             if (config.TryGetValue("CacheDir", out var c) && !string.IsNullOrWhiteSpace(c))
                 _cacheDir = c;
+            if (config.TryGetValue("NextDataDir", out var nextData) &&
+                config.TryGetValue("NextCacheDir", out var nextCache))
+            {
+                _nextData = nextData;
+                _nextCache = nextCache;
+            }
+            return true;
         }
-        catch (Exception ex)
+        catch (FileNotFoundException)
         {
-            DebugLog.Info("AppPaths", $"[AppPaths] Failed to read custom paths: {ex.Message}");
+            // New installs and older profiles without custom paths use the defaults.
+            return true;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException or IOException or UnauthorizedAccessException)
+        {
+            LocalDiagnostics.Remember(ex, Probe.数据目录);
+            return false;
         }
     }
 
 
-    private static void ValidateOrFallbackDataDir()
+    private static string ResolveStorage(string selected, string folder, out string? missing)
     {
-        if (string.IsNullOrWhiteSpace(_dataDir))
-        {
-            _dataDir = Path.Combine(RootDir, "Data");
-        }
+        var fallback = Path.Combine(RootDir, folder);
+        missing = null;
+        if (string.IsNullOrWhiteSpace(selected) || selected.Equals(fallback, StringComparison.OrdinalIgnoreCase))
+            return fallback;
 
         try
         {
-            Directory.CreateDirectory(_dataDir);
-
-            var probe = Path.Combine(_dataDir, $".write_test_{Environment.ProcessId}.tmp");
-            File.WriteAllText(probe, "ok");
-            File.Delete(probe);
+            // Never recreate a missing custom source. Otherwise a second launch may publish
+            // an empty copy while the user's actual drive is still disconnected.
+            if (!Path.IsPathFullyQualified(selected) || !Directory.Exists(selected))
+                throw new DirectoryNotFoundException();
+            StoragePathChange.ProbeWriteAccess(selected);
+            return selected;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException
+                                   or UnauthorizedAccessException)
         {
-            var defaultData = Path.Combine(RootDir, "Data");
-            DebugLog.Info("AppPaths",
-                $"[AppPaths] Data directory unavailable, fell back to default: {_dataDir} -> {defaultData} ({ex.Message})");
-            MissingDataDir = _dataDir;
-            _dataDir = defaultData;
-
-            try
-            {
-                Directory.CreateDirectory(_dataDir);
-            }
-            catch (Exception fallbackEx)
-            {
-                DebugLog.Info("AppPaths", $"[AppPaths] Failed to create default data directory: {fallbackEx.Message}");
-            }
-        }
-    }
-
-    private static void ValidateOrFallbackCacheDir()
-    {
-        if (string.IsNullOrWhiteSpace(_cacheDir))
-        {
-            _cacheDir = Path.Combine(RootDir, "Cache");
-        }
-
-        try
-        {
-            Directory.CreateDirectory(_cacheDir);
-
-            var probe = Path.Combine(_cacheDir, $".write_test_{Environment.ProcessId}.tmp");
-            File.WriteAllText(probe, "ok");
-            File.Delete(probe);
-        }
-        catch (Exception ex)
-        {
-            var defaultCache = Path.Combine(RootDir, "Cache");
-            DebugLog.Info("AppPaths",
-                $"[AppPaths] Cache directory unavailable, fell back to default: {_cacheDir} -> {defaultCache} ({ex.Message})");
-            MissingCacheDir = _cacheDir;
-            _cacheDir = defaultCache;
-
-            try
-            {
-                Directory.CreateDirectory(_cacheDir);
-            }
-            catch (Exception fallbackEx)
-            {
-                DebugLog.Info("AppPaths", $"[AppPaths] Failed to create default cache directory: {fallbackEx.Message}");
-            }
+            missing = selected;
+            DebugLog.Info("AppPaths", $"{folder} temporarily unavailable: {ex.GetType().Name}");
+            return folder == "Data" ? selected : fallback;
         }
     }
 

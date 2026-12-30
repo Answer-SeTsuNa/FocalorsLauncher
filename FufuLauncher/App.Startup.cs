@@ -38,7 +38,21 @@ public partial class App
                     return;
                 }
             }
-            var snapshot = await InitializeProfileAsync();
+            var snapshot = await Task.Run(AppPaths.PrepareForStartup);
+            if (snapshot == SnapshotResult.MissingDisk)
+            {
+                var storage = new Views.MigrationWindow();
+                var decision = storage.WaitForStorageAsync();
+                recovery?.Finish();
+                recovery = storage;
+                if (!await decision)
+                {
+                    Exit();
+                    return;
+                }
+                snapshot = storage.StorageResult;
+            }
+            InitializeProfileServices();
 
             var settings = GetService<ILocalSettingsService>();
             LocalDiagnostics.Mark(Probe.设置加载);

@@ -28,93 +28,64 @@ public class ScreenshotService : IScreenshotService, IDisposable
     private const string ScreenshotHotkeyKey = "ScreenshotHotkey";
     private const string ScreenshotSavePathKey = "ScreenshotSavePath";
 
-    private const int WH_KEYBOARD_LL = 13;
-    private const int WM_KEYDOWN = 0x0100;
-    private const int WM_SYSKEYDOWN = 0x0104;
-
-    private IntPtr _keyboardHookId = IntPtr.Zero;
-    private readonly LowLevelKeyboardProc _keyboardHookCallback;
-    private Thread _hookThread;
-
+    private readonly SemaphoreSlim _lifecycle = new(1, 1);
+    private CancellationTokenSource? _cancellation;
+    private volatile Task _listener = Task.CompletedTask;
     private int _gamePid;
-    private IntPtr _gameWindowHandle = IntPtr.Zero;
-    private bool _isRunning;
-    private bool _isCapturing;
 
     private VirtualKey _hotkey = VirtualKey.F12;
     private bool _hotkeyCtrl;
     private bool _hotkeyAlt;
     private bool _hotkeyShift;
 
-    public bool IsRunning => _isRunning;
+    public bool IsRunning => !_listener.IsCompleted;
 
     public ScreenshotService(ILocalSettingsService settingsService, INotificationService notificationService)
     {
         _settingsService = settingsService;
         _notificationService = notificationService;
-        _keyboardHookCallback = KeyboardHookCallback;
     }
 
     public async Task StartAsync(int gamePid)
     {
-        if (_isRunning) return;
-
-        var enabledObj = await _settingsService.ReadSettingAsync(ScreenshotEnabledKey);
-        if (enabledObj == null || !Convert.ToBoolean(enabledObj))
-            return;
-
-        _gamePid = gamePid;
-        await LoadHotkeySettingsAsync();
-
-        _gameWindowHandle = FindMainWindowByPid(gamePid);
-        if (_gameWindowHandle == IntPtr.Zero)
-        {
-            DebugLog.Info("ScreenshotService", "[Screenshot] Game window handle not found, retrying after wait...");
-            await Task.Delay(3000);
-            _gameWindowHandle = FindMainWindowByPid(gamePid);
-        }
-
-        if (_gameWindowHandle == IntPtr.Zero)
-        {
-            DebugLog.Info("ScreenshotService",
-                "[Screenshot] Game window not found, screenshot service startup aborted");
-            return;
-        }
-
-        _hookThread = new Thread(HookThreadProc)
-        {
-            IsBackground = true,
-            Name = "ScreenshotHookThread"
-        };
-        _hookThread.Start();
-
-        _isRunning = true;
-        DebugLog.Info("ScreenshotService",
-            $"[Screenshot] Started, listening for hotkey, game PID: {gamePid}, window handle: {_gameWindowHandle}");
-    }
-
-    public Task StopAsync()
-    {
-        if (!_isRunning) return Task.CompletedTask;
-
+        await _lifecycle.WaitAsync().ConfigureAwait(false);
         try
         {
-            if (_hookThread != null && _hookThread.IsAlive)
-            {
-                PostThreadMessage((uint)_hookThread.ManagedThreadId, 0x0012, IntPtr.Zero, IntPtr.Zero);
-                _hookThread = null;
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("ScreenshotService", $"[Screenshot] Stop error: {ex.Message}");
-        }
+            if (IsRunning && _gamePid == gamePid) return;
+            await StopListenerAsync().ConfigureAwait(false);
+            var enabled = await _settingsService.ReadSettingAsync(ScreenshotEnabledKey).ConfigureAwait(false);
+            if (gamePid <= 0 || enabled == null || !Convert.ToBoolean(enabled)) return;
 
-        _isRunning = false;
-        _gameWindowHandle = IntPtr.Zero;
-        _gamePid = 0;
-        DebugLog.Info("ScreenshotService", "[Screenshot] Stopped");
-        return Task.CompletedTask;
+            await LoadHotkeySettingsAsync().ConfigureAwait(false);
+            _gamePid = gamePid;
+            _cancellation = new CancellationTokenSource();
+            var token = _cancellation.Token;
+            _listener = Task.Run(() => WatchGameWindowAsync(gamePid, token));
+        }
+        finally
+        {
+            _lifecycle.Release();
+        }
+    }
+
+    public async Task StopAsync()
+    {
+        await _lifecycle.WaitAsync().ConfigureAwait(false);
+        try { await StopListenerAsync().ConfigureAwait(false); }
+        finally { _lifecycle.Release(); }
+    }
+
+    private async Task StopListenerAsync()
+    {
+        if (_cancellation is null) return;
+        _cancellation.Cancel();
+        try { await _listener.ConfigureAwait(false); }
+        finally
+        {
+            _cancellation.Dispose();
+            _cancellation = null;
+            _gamePid = 0;
+        }
     }
 
     private async Task LoadHotkeySettingsAsync()
@@ -169,117 +140,67 @@ public class ScreenshotService : IScreenshotService, IDisposable
         }
     }
 
-    #region Keyboard Hook
+    #region Foreground shortcut
 
-    private void HookThreadProc()
+    // Only check the configured shortcut while the actual game window has focus.
+    // No global keyboard hook or exclusive hotkey registration is needed.
+    private async Task WatchGameWindowAsync(int pid, CancellationToken token)
     {
         try
         {
-            using var curProcess = Process.GetCurrentProcess();
-            using var curModule = curProcess.MainModule;
-            var moduleHandle = GetModuleHandle(curModule.ModuleName);
-            _keyboardHookId = SetWindowsHookEx(WH_KEYBOARD_LL, _keyboardHookCallback, moduleHandle, 0);
-
-            DebugLog.Info("ScreenshotService", _keyboardHookId == IntPtr.Zero
-                ? "[Screenshot] Keyboard hook install failed"
-                : "[Screenshot] Keyboard hook installed");
-
-            if (_keyboardHookId != IntPtr.Zero)
+            using var process = Process.GetProcessById(pid);
+            var key = new ScreenshotKeyState();
+            IntPtr window = IntPtr.Zero;
+            long nextCheck = 0;
+            while (!token.IsCancellationRequested)
             {
-                using var hookMemoryGuard = MemoryOptimizationService.RegisterActiveLowLevelHook();
-                MSG msg;
-                while (GetMessage(out msg, IntPtr.Zero, 0, 0) > 0)
+                if (Environment.TickCount64 >= nextCheck)
                 {
-                    TranslateMessage(ref msg);
-                    DispatchMessage(ref msg);
+                    if (process.HasExited) return;
+                    if (window == IntPtr.Zero || !IsWindow(window) || !IsWindowVisible(window))
+                        window = FindMainWindowByPid(pid);
+                    nextCheck = Environment.TickCount64 + 750;
                 }
 
-                UnhookWindowsHookEx(_keyboardHookId);
-                _keyboardHookId = IntPtr.Zero;
-                DebugLog.Info("ScreenshotService", "[Screenshot] Keyboard hook unloaded");
+                bool focused = IsForegroundGameWindow(window, pid);
+                bool pressed = focused && IsDown(_hotkey);
+                bool matches = pressed && IsDown(VirtualKey.Control) == _hotkeyCtrl &&
+                    IsDown(VirtualKey.Menu) == _hotkeyAlt && IsDown(VirtualKey.Shift) == _hotkeyShift;
+                bool systemShortcut = pressed && (IsDown(VirtualKey.LeftWindows) || IsDown(VirtualKey.RightWindows) ||
+                    ScreenshotKeyState.IsSystemShortcut((int)_hotkey, _hotkeyCtrl, _hotkeyAlt));
+                if (key.Update(focused, pressed, matches, systemShortcut))
+                    await CaptureScreenshotAsync(window, pid, token).ConfigureAwait(false);
+                await Task.Delay(focused ? 12 : 120, token).ConfigureAwait(false);
             }
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            DebugLog.Info("ScreenshotService", $"[Screenshot] HookThreadProc error: {ex.Message}");
+            DebugLog.Info("ScreenshotService", $"[Screenshot] Listener stopped: {ex.GetType().Name}");
         }
     }
 
-    private IntPtr KeyboardHookCallback(int nCode, IntPtr wParam, IntPtr lParam)
-    {
-        if (nCode >= 0 && _isRunning)
-        {
-            int vkCode = Marshal.ReadInt32(lParam);
-            int flags = Marshal.ReadInt32(lParam, 8);
-            bool isInjected = (flags & 0x10) != 0;
+    private static bool IsDown(VirtualKey key) => (GetAsyncKeyState((int)key) & 0x8000) != 0;
 
-            if (!isInjected)
-            {
-                int wp = wParam.ToInt32();
-                bool down = wp == WM_KEYDOWN || wp == WM_SYSKEYDOWN;
-
-                if (down && (VirtualKey)vkCode == _hotkey && CheckModifiers())
-                {
-                    Task.Run(CaptureScreenshotAsync);
-                }
-            }
-        }
-
-        return CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
-    }
-
-    private bool CheckModifiers()
-    {
-        bool ctrlPressed = (GetAsyncKeyState((int)VirtualKey.Control) & 0x8000) != 0;
-        bool altPressed = (GetAsyncKeyState((int)VirtualKey.Menu) & 0x8000) != 0;
-        bool shiftPressed = (GetAsyncKeyState((int)VirtualKey.Shift) & 0x8000) != 0;
-
-        return ctrlPressed == _hotkeyCtrl && altPressed == _hotkeyAlt && shiftPressed == _hotkeyShift;
-    }
+    private static bool IsForegroundGameWindow(IntPtr window, int pid) =>
+        window != IntPtr.Zero && window == GetForegroundWindow() &&
+        GetWindowThreadProcessId(window, out uint owner) != 0 && owner == pid;
 
     #endregion
 
     #region Screenshot Capture
 
-    private async Task CaptureScreenshotAsync()
+    private async Task CaptureScreenshotAsync(IntPtr window, int pid, CancellationToken token)
     {
-        if (_isCapturing) return;
-        _isCapturing = true;
-
         try
         {
-            try
-            {
-                var proc = Process.GetProcessById(_gamePid);
-                if (proc.HasExited)
-                {
-                    await StopAsync();
-                    return;
-                }
-            }
-            catch
-            {
-                await StopAsync();
-                return;
-            }
-
-            if (!IsWindow(_gameWindowHandle))
-            {
-                _gameWindowHandle = FindMainWindowByPid(_gamePid);
-                if (_gameWindowHandle == IntPtr.Zero)
-                {
-                    DebugLog.Info("ScreenshotService", "[Screenshot] Game window is no longer available");
-                    return;
-                }
-            }
-
-            var savePath = await GetSavePathAsync();
+            var savePath = await GetSavePathAsync().ConfigureAwait(false);
+            if (token.IsCancellationRequested || !IsForegroundGameWindow(window, pid)) return;
             Directory.CreateDirectory(savePath);
 
             var fileName = $"Screenshot_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
             var filePath = Path.Combine(savePath, fileName);
-
-            var success = await CaptureWindowAsync(_gameWindowHandle, filePath);
+            var success = await CaptureWindowAsync(window, filePath).ConfigureAwait(false);
 
             if (success)
             {
@@ -296,12 +217,9 @@ public class ScreenshotService : IScreenshotService, IDisposable
         }
         catch (Exception ex)
         {
-            DebugLog.Info("ScreenshotService", $"[Screenshot] Screenshot error: {ex.Message}");
-            WeakReferenceMessenger.Default.Send(new ScreenshotTakenMessage("", false, ex.Message));
-        }
-        finally
-        {
-            _isCapturing = false;
+            DebugLog.Info("ScreenshotService", $"[Screenshot] Screenshot error: {ex.GetType().Name}");
+            WeakReferenceMessenger.Default.Send(new ScreenshotTakenMessage("", false,
+                "Screenshot_CaptureFailed".GetLocalized()));
         }
     }
 
@@ -347,21 +265,22 @@ public class ScreenshotService : IScreenshotService, IDisposable
             {
             }
 
-            var tcs = new TaskCompletionSource<Direct3D11CaptureFrame>();
+            var tcs = new TaskCompletionSource<Direct3D11CaptureFrame>(TaskCreationOptions.RunContinuationsAsynchronously);
             framePool.FrameArrived += (pool, _) =>
             {
                 var f = pool.TryGetNextFrame();
-                tcs.TrySetResult(f);
+                if (f is not null && !tcs.TrySetResult(f)) f.Dispose();
             };
 
             session.StartCapture();
 
-            var completedTask = await Task.WhenAny(tcs.Task, Task.Delay(2000));
+            if (await Task.WhenAny(tcs.Task, Task.Delay(2000)) != tcs.Task)
+                tcs.TrySetCanceled();
 
             session.Dispose();
             session = null;
 
-            if (completedTask != tcs.Task)
+            if (!tcs.Task.IsCompletedSuccessfully)
             {
                 DebugLog.Info("ScreenshotService", "[Screenshot] Capture timed out");
                 return false;
@@ -422,7 +341,7 @@ public class ScreenshotService : IScreenshotService, IDisposable
     {
         try
         {
-            var softwareBitmap =
+            using var softwareBitmap =
                 await SoftwareBitmap.CreateCopyFromSurfaceAsync(frame.Surface, BitmapAlphaMode.Premultiplied);
 
             using var stream = new InMemoryRandomAccessStream();
@@ -444,7 +363,7 @@ public class ScreenshotService : IScreenshotService, IDisposable
 
             stream.Seek(0);
             var buffer = new byte[stream.Size];
-            var reader = new DataReader(stream);
+            using var reader = new DataReader(stream);
             await reader.LoadAsync((uint)stream.Size);
             reader.ReadBytes(buffer);
 
@@ -684,51 +603,10 @@ public class ScreenshotService : IScreenshotService, IDisposable
 
     #region P/Invoke
 
-    private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
-
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
-    [StructLayout(LayoutKind.Sequential)]
-    private struct POINT
-    {
-        public int x;
-        public int y;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct MSG
-    {
-        public IntPtr hwnd;
-        public uint message;
-        public IntPtr wParam;
-        public IntPtr lParam;
-        public uint time;
-        public POINT pt;
-    }
-
     [DllImport("user32.dll")]
-    private static extern int GetMessage(out MSG lpMsg, IntPtr hWnd, uint wMsgFilterMin, uint wMsgFilterMax);
-
-    [DllImport("user32.dll")]
-    private static extern bool TranslateMessage(ref MSG lpMsg);
-
-    [DllImport("user32.dll")]
-    private static extern IntPtr DispatchMessage(ref MSG lpMsg);
-
-    [DllImport("user32.dll")]
-    private static extern bool PostThreadMessage(uint idThread, uint Msg, IntPtr wParam, IntPtr lParam);
-
-    [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
-
-    [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern bool UnhookWindowsHookEx(IntPtr hhk);
-
-    [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
-
-    [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern IntPtr GetModuleHandle(string lpModuleName);
+    private static extern IntPtr GetForegroundWindow();
 
     [DllImport("user32.dll")]
     private static extern short GetAsyncKeyState(int vKey);

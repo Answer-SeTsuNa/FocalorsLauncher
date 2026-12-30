@@ -56,7 +56,6 @@ internal static partial class CutsceneProtectionService
     private const string BackupMarker = ".snapshot-v1";
     private const int FileRenameInfoClass = 3;
     private const FileSystemRights StubDenyRights = FileSystemRights.Write | FileSystemRights.Delete;
-    private static readonly SecurityIdentifier EveryoneSid = new(WellKnownSidType.WorldSid, null);
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
     private static readonly string[] PersistentRevisionFiles =
@@ -91,29 +90,6 @@ internal static partial class CutsceneProtectionService
             return CutsceneLocalState.StubbedLocked;
 
         return CutsceneLocalState.MissingOrPartial;
-    }
-
-    public static bool IsStubbedAndLocked(string path)
-    {
-        try
-        {
-            if (!File.Exists(path))
-                return false;
-
-            FileAttributes attrs = File.GetAttributes(path);
-            if ((attrs & (FileAttributes.ReparsePoint | FileAttributes.Directory)) != 0)
-                return false;
-
-            var info = new FileInfo(path);
-            if (info.Length != 0)
-                return false;
-
-            return attrs.HasFlag(FileAttributes.ReadOnly) || HasEveryoneDenyWriteRule(info);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException)
-        {
-            return false;
-        }
     }
 
     public static void LockCleanedAsset(string streamingPath, string? persistentPath, string? persistentRoot)
@@ -432,23 +408,6 @@ internal static partial class CutsceneProtectionService
         Directory.Move(backupDir, restoredDir);
         DeleteTemporaryBackup(restoredDir);
         return backupFiles.Length;
-    }
-
-    private static bool HasEveryoneDenyWriteRule(FileInfo info)
-    {
-        FileSecurity security = info.GetAccessControl();
-        AuthorizationRuleCollection rules = security.GetAccessRules(includeExplicit: true, includeInherited: false,
-            typeof(SecurityIdentifier));
-        foreach (FileSystemAccessRule rule in rules.OfType<FileSystemAccessRule>())
-        {
-            if (rule.AccessControlType == AccessControlType.Deny
-                && rule.IdentityReference.Equals(EveryoneSid)
-                && (rule.FileSystemRights & (FileSystemRights.WriteData | FileSystemRights.Write)) != 0)
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static IEnumerable<FileSystemAccessRule> GetStubDenyRules(FileSecurity security) =>

@@ -95,16 +95,8 @@ internal sealed record CutsceneVoicePack(string LanguageKey, IReadOnlyList<Cutsc
 
 public sealed partial class GameUpdateService
 {
-    internal static IReadOnlyList<(string Directory, string LabelKey, string MatchingField)> VoiceLanguages { get; } =
-    [
-        ("Chinese", "Cutscene_VoiceChinese", "zh-cn"),
-        ("English(US)", "Cutscene_VoiceEnglish", "en-us"),
-        ("Japanese", "Cutscene_VoiceJapanese", "ja-jp"),
-        ("Korean", "Cutscene_VoiceKorean", "ko-kr")
-    ];
-
-    private static readonly Dictionary<string, string> VoiceLanguageKeyMap =
-        VoiceLanguages.ToDictionary(item => item.Directory, item => item.LabelKey, StringComparer.OrdinalIgnoreCase);
+    internal static IReadOnlyList<(string Directory, string LabelKey, string MatchingField)> VoiceLanguages =>
+        CutsceneProtectionService.VoiceLanguages;
 
     internal async Task<CutsceneCatalog> ScanCutscenesAsync(
         string gameDir, CutsceneNameCatalog activeCatalog, CancellationToken token)
@@ -836,9 +828,7 @@ public sealed partial class GameUpdateService
             || !path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
             return false;
 
-        string name = path[prefix.Length..];
-        return name.EndsWith(".usm", StringComparison.OrdinalIgnoreCase)
-            && name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+        return CutsceneProtectionService.IsVideoFileName(path[prefix.Length..]);
     }
 
     private static bool IsPackagedVoiceAudio(AssetProperty asset, string audioPrefix,
@@ -854,22 +844,10 @@ public sealed partial class GameUpdateService
             return false;
 
         string rest = path[audioPrefix.Length..];
-        int slash = rest.IndexOf('/');
-        if (slash <= 0 || slash == rest.Length - 1)
+        if (!CutsceneProtectionService.TryParseVoicePath(rest, out languageFolder, out labelKey))
             return false;
 
-        string folder = rest[..slash];
-        string file = rest[(slash + 1)..];
-        if (!VoiceLanguageKeyMap.TryGetValue(folder, out string? key)
-            || !file.EndsWith(".pck", StringComparison.OrdinalIgnoreCase)
-            || file.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
-        {
-            return false;
-        }
-
-        languageFolder = folder;
-        relativePath = $"{folder}/{file}";
-        labelKey = key;
+        relativePath = rest;
         return true;
     }
 

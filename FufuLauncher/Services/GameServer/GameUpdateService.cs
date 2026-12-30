@@ -73,10 +73,8 @@ public sealed partial class GameUpdateService
         log("GameServer_StageDiff".GetLocalized());
         SophonDecodedPatchBuild? patchBuild =
             await TryDecodePatchBuildAsync(currentScheme, preBranch, localVersion, token).ConfigureAwait(false);
-        List<SophonPatchAsset> patchAssets = patchBuild is null ? [] : EnumeratePatchAssets(patchBuild);
-        List<GameUpdateAssetOperation> downloadOperations = patchAssets.Count > 0
-            ? []
-            : await BuildUpdateOperationsAsync(context, localVersion, preManifest, preInfo).ConfigureAwait(false);
+        var (usesPatchBuild, patchAssets, downloadOperations) = await BuildDownloadPlanAsync(
+            context, localVersion, preManifest, preInfo, patchBuild).ConfigureAwait(false);
 
         Dictionary<string, long> blocks = GetDownloadBlocks(patchAssets, downloadOperations);
         long downloadTotalBytes = blocks.Values.Sum();
@@ -98,7 +96,7 @@ public sealed partial class GameUpdateService
         }
 
         var plan = new GameUpdatePlan(GameUpdateOperationKind.Predownload, preBranch.Tag, scan.PendingBytes,
-            downloadTotalBytes, patchAssets.Count > 0);
+            downloadTotalBytes, usesPatchBuild);
         if (needsDownload && confirmAsync is not null && !await confirmAsync(plan).ConfigureAwait(false))
         {
             log("AdvancedServerSwitch_Cancelled".GetLocalized());
@@ -119,7 +117,7 @@ public sealed partial class GameUpdateService
 
         if (needsDownload)
         {
-            if (patchAssets.Count > 0)
+            if (usesPatchBuild)
             {
                 await PredownloadPatchesAsync(context, patchAssets, scan).ConfigureAwait(false);
             }
@@ -178,14 +176,12 @@ public sealed partial class GameUpdateService
         log("GameServer_StageDiff".GetLocalized());
         SophonDecodedPatchBuild? patchBuild =
             await TryDecodePatchBuildAsync(currentScheme, targetBranch, localVersion, token).ConfigureAwait(false);
-        List<SophonPatchAsset> patchAssets = patchBuild is null ? [] : EnumeratePatchAssets(patchBuild);
-        List<GameUpdateAssetOperation> operations = patchAssets.Count > 0
-            ? []
-            : await BuildUpdateOperationsAsync(context, localVersion, targetManifest, targetInfo).ConfigureAwait(false);
+        var (usesPatchBuild, patchAssets, operations) = await BuildDownloadPlanAsync(
+            context, localVersion, targetManifest, targetInfo, patchBuild).ConfigureAwait(false);
 
         Dictionary<string, long> blocks = GetDownloadBlocks(patchAssets, operations);
         long downloadTotalBytes = blocks.Values.Sum();
-        long installTotalBytes = patchAssets.Count > 0
+        long installTotalBytes = usesPatchBuild
             ? patchAssets.Sum(asset => asset.FileData.FileSize)
             : operations.Where(operation => operation.Kind != GameUpdateAssetOperationKind.Delete)
                 .Sum(operation => operation.NewAsset!.AssetSize);
@@ -193,7 +189,7 @@ public sealed partial class GameUpdateService
 
         var plan = new GameUpdatePlan(
             usePredownloadAsTarget ? GameUpdateOperationKind.ApplyPredownload : GameUpdateOperationKind.Update,
-            targetBranch.Tag, downloadTotalBytes, installTotalBytes, patchAssets.Count > 0);
+            targetBranch.Tag, downloadTotalBytes, installTotalBytes, usesPatchBuild);
         if (confirmAsync is not null && !await confirmAsync(plan).ConfigureAwait(false))
         {
             log("AdvancedServerSwitch_Cancelled".GetLocalized());
@@ -202,7 +198,7 @@ public sealed partial class GameUpdateService
 
         log(string.Format("GameUpdate_PlanSummary".GetLocalized(), ToSizeString(downloadTotalBytes), targetBranch.Tag));
 
-        if (patchAssets.Count > 0)
+        if (usesPatchBuild)
         {
             log("GameUpdate_StageApplyPatches".GetLocalized());
             await InstallOrPatchAssetsAsync(context, patchAssets).ConfigureAwait(false);

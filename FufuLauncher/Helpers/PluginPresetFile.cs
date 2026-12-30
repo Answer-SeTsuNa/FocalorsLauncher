@@ -193,6 +193,41 @@ internal static class PluginPresetFile
         }
     }
 
+    internal static string ReplaceIniValue(string line, string value)
+    {
+        int start = line.IndexOf('=') + 1;
+        while (start < line.Length && char.IsWhiteSpace(line[start])) start++;
+        int end = line.Length;
+        while (end > start && char.IsWhiteSpace(line[end - 1])) end--;
+        return line[..start] + value + line[end..];
+    }
+
+    // A preset round trip should not add a BOM, reformat unrelated lines or append a blank line.
+    internal static byte[] EncodeIni(byte[] original, IReadOnlyList<string> lines)
+    {
+        using var reader = new StreamReader(new MemoryStream(original), new UTF8Encoding(false), true);
+        var text = reader.ReadToEnd();
+        var encoding = reader.CurrentEncoding;
+        var result = new StringBuilder(text.Length);
+        var newline = Environment.NewLine;
+        int pos = 0;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            result.Append(lines[i]);
+            int next = text.AsSpan(pos).IndexOfAny('\r', '\n');
+            if (next >= 0)
+            {
+                pos += next;
+                int length = text[pos] == '\r' && pos + 1 < text.Length && text[pos + 1] == '\n' ? 2 : 1;
+                newline = text.Substring(pos, length);
+                pos += length;
+            }
+            if (i < lines.Count - 1 || text.EndsWith('\n') || text.EndsWith('\r'))
+                result.Append(newline);
+        }
+        return [.. encoding.GetPreamble(), .. encoding.GetBytes(result.ToString())];
+    }
+
     internal static void WriteAtomic(string path, byte[] content)
     {
         var fullPath = Path.GetFullPath(path);

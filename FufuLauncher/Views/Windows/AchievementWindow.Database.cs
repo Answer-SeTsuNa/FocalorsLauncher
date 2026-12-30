@@ -171,7 +171,7 @@ public sealed partial class AchievementWindow
             PrimaryButtonText = "AchievementWindow_StartUpdate".GetLocalized(),
             CloseButtonText = "CancelBtn".GetLocalized(),
             DefaultButton = ContentDialogButton.Primary,
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
 
         var result = await confirmDialog.ShowAsync();

@@ -7,6 +7,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FufuLauncher.Helpers;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace FufuLauncher.ViewModels;
@@ -15,8 +16,8 @@ public partial class SettingsViewModel
 {
     #region 存储路径
 
-    [ObservableProperty] private string _dataPath = AppPaths.DataDir;
-    [ObservableProperty] private string _cachePath = AppPaths.CacheDir;
+    [ObservableProperty] private string _dataPath = AppPaths.SelectedDataDir;
+    [ObservableProperty] private string _cachePath = AppPaths.SelectedCacheDir;
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasPathError))]
     private string _pathError = string.Empty;
@@ -64,8 +65,7 @@ public partial class SettingsViewModel
 
             AppPaths.SaveCustomPaths(newDataPath, newCachePath);
 
-            DataPath = AppPaths.DataDir;
-            CachePath = AppPaths.CacheDir;
+            RefreshStoragePaths();
 
             var dialog = new ContentDialog
             {
@@ -73,6 +73,7 @@ public partial class SettingsViewModel
                 Content = "StoragePath_RestartMessage".GetLocalized(),
                 PrimaryButtonText = "RestartNowBtn".GetLocalized(),
                 CloseButtonText = "RestartLaterBtn".GetLocalized(),
+                RequestedTheme = (App.MainWindow.Content as FrameworkElement)?.ActualTheme ?? ElementTheme.Default,
                 XamlRoot = App.MainWindow.Content.XamlRoot
             };
 
@@ -83,7 +84,9 @@ public partial class SettingsViewModel
         }
         catch (Exception ex)
         {
-            PathError = string.Format("StoragePath_Error_SaveFailed".GetLocalized(), ex.Message);
+            LocalDiagnostics.Remember(ex);
+            PathError = AppPaths.HasMissingPaths ? "StoragePath_MissingHint".GetLocalized()
+                : "StoragePath_Error_CannotChange".GetLocalized();
             DebugLog.Info("SettingsViewModel.StoragePaths", $"Failed to change storage path: {ex.Message}");
         }
     }
@@ -110,8 +113,8 @@ public partial class SettingsViewModel
 
     private void RefreshStoragePaths()
     {
-        DataPath = AppPaths.DataDir;
-        CachePath = AppPaths.CacheDir;
+        DataPath = AppPaths.SelectedDataDir;
+        CachePath = AppPaths.SelectedCacheDir;
         PathError = string.Empty;
     }
 

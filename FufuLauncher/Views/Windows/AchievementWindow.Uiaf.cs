@@ -88,6 +88,7 @@ public sealed partial class AchievementWindow
             set;
         } = new();
 
+        [JsonRequired]
         [JsonPropertyName("list")]
         public List<UiafItem> List
         {
@@ -110,7 +111,7 @@ public sealed partial class AchievementWindow
         {
             Text = "AchievementWindow_YaeGuideSteps".GetLocalized(),
             TextWrapping = TextWrapping.Wrap,
-            Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.LightGray)
+            Opacity = 0.8
         });
 
         var dialog = new ContentDialog
@@ -118,7 +119,7 @@ public sealed partial class AchievementWindow
             Title = "AchievementWindow_YaeGuideTitle".GetLocalized(),
             Content = contentPanel,
             CloseButtonText = "GotItBtn".GetLocalized(),
-            XamlRoot = Content.XamlRoot
+            RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
 
         await dialog.ShowAsync();
@@ -126,36 +127,36 @@ public sealed partial class AchievementWindow
 
     private async void OnUiafImportClick(object sender, RoutedEventArgs e)
     {
-        var path = await FilePickerService.PickOpenFileAsync(
-            this,
-            new[] { ("Common_JsonFile".GetLocalized(), new[] { ".json" }) },
-            Windows.Storage.Pickers.PickerLocationId.Desktop,
-            msg => _ = ShowDialogAsync("ErrorTitle".GetLocalized(), msg));
-        if (string.IsNullOrEmpty(path)) return;
-
-        if (_isBatchProcessing) return;
+        if (!_keepRunning || _isBatchProcessing || !_isDataLoaded) return;
         _isBatchProcessing = true;
-        ViewModel.StatusMessage = "AchievementWindow_ReadingUIAF".GetLocalized();
-
         try
         {
-            string jsonContent = await File.ReadAllTextAsync(path);
-            var uiafData = JsonSerializer.Deserialize<UiafData>(jsonContent);
+            var path = await FilePickerService.PickOpenFileAsync(this,
+                new[] { ("Common_JsonFile".GetLocalized(), new[] { ".json" }) },
+                Windows.Storage.Pickers.PickerLocationId.Desktop,
+                message => _ = ShowImportReadErrorAsync());
+            if (!_keepRunning || string.IsNullOrEmpty(path)) return;
 
-            if (uiafData == null || uiafData.List == null)
-            {
-                await ShowDialogAsync("ErrorTitle".GetLocalized(), "AchievementWindow_InvalidUiafFormat".GetLocalized());
-                return;
-            }
+            ViewModel.StatusMessage = "AchievementWindow_ReadingUIAF".GetLocalized();
+            UiafData? data;
+            using (var input = File.OpenRead(path))
+                data = await JsonSerializer.DeserializeAsync<UiafData>(input);
+            if (!_keepRunning) return;
+            if (data?.List is null || data.List.Any(item => item is null))
+                throw new JsonException();
 
-            int updatedCount = ApplyUiafData(uiafData);
-
-            ViewModel.StatusMessage = string.Format("AchievementWindow_UiafDoneStatus_Format".GetLocalized(), updatedCount);
-            await ShowDialogAsync("AchievementWindow_ImportData".GetLocalized(), string.Format("AchievementWindow_UiafSuccessDialog_Format".GetLocalized(), updatedCount));
+            int count = ApplyUiafData(data);
+            ViewModel.StatusMessage = string.Format("AchievementWindow_UiafDoneStatus_Format".GetLocalized(), count);
+            await ShowImportResultAsync("AchievementWindow_ImportData".GetLocalized(),
+                string.Format("AchievementWindow_UiafSuccessDialog_Format".GetLocalized(), count));
         }
         catch (Exception ex)
         {
-            await ShowDialogAsync("AchievementWindow_ImportFailed".GetLocalized(), string.Format("AchievementWindow_UiafParseException_Format".GetLocalized(), ex.Message));
+            LocalDiagnostics.Remember(ex);
+            if (!_keepRunning) return;
+            ViewModel.StatusMessage = "AchievementWindow_ImportFailed".GetLocalized();
+            await ShowImportResultAsync(ViewModel.StatusMessage, (ex is JsonException
+                ? "AchievementWindow_InvalidUiafFormat" : "AchievementWindow_CheckImportFile").GetLocalized());
         }
         finally
         {
@@ -165,66 +166,15 @@ public sealed partial class AchievementWindow
 
     private int ApplyUiafData(UiafData uiafData)
     {
-        var idMap = new Dictionary<int, AchievementItem>();
-        foreach (var cat in ViewModel.Categories)
+        var items = ImportItems();
+        var batch = CreateImportBatch(items);
+        foreach (var item in uiafData.List)
         {
-            foreach (var item in cat.Achievements)
-            {
-                if (item.IsGroup)
-                {
-                    foreach (var child in item.Children)
-                    {
-                        idMap[child.Id] = child;
-                    }
-                }
-                else
-                {
-                    idMap[item.Id] = item;
-                }
-            }
+            if (item is null) throw new JsonException();
+            batch.Add(item.Id, new(Math.Max(item.Current, 0), 0, item.Status is 2 or 3, item.Timestamp));
         }
-
-        int updatedCount = 0;
-
-        foreach (var uiafItem in uiafData.List)
-        {
-            if (!idMap.TryGetValue(uiafItem.Id, out var targetItem)) continue;
-
-            bool isCompleted = uiafItem.Status == 2 || uiafItem.Status == 3;
-            bool needUpdate = uiafItem.Current > targetItem.CurrentProgress
-                              || (isCompleted && !targetItem.IsCompleted);
-
-            if (!needUpdate) continue;
-
-            targetItem.CurrentProgress = uiafItem.Current;
-            if (isCompleted)
-            {
-                targetItem.IsCompleted = true;
-
-                if (uiafItem.Timestamp > 0)
-                {
-                    targetItem.CompletionTimestamp = uiafItem.Timestamp;
-                }
-                else if (targetItem.CompletionTimestamp == 0)
-                {
-                    targetItem.CompletionTimestamp = ((DateTimeOffset)DateTime.UtcNow).ToUnixTimeSeconds();
-                }
-            }
-
-            updatedCount++;
-        }
-
-        foreach (var cat in ViewModel.Categories)
-        {
-            cat.RefreshProgress();
-        }
-
-        CalculateGlobalStats();
-        SaveData();
-
-        ApplyFilters();
-
-        return updatedCount;
+        CommitImport(items, batch);
+        return batch.Changes.Count;
     }
 
     private async void OnYaeReadClick(object sender, RoutedEventArgs e)

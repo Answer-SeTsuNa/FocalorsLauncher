@@ -7,6 +7,30 @@ namespace FufuLauncher.Tests;
 
 public sealed class QuickFpsAndProcessTests
 {
+    [Theory]
+    [InlineData(0x09, 0x12)] // Alt+Tab
+    [InlineData(0x1B, 0x11)] // Ctrl+Esc
+    [InlineData(0x26, 0x5B)] // Win+Up
+    [InlineData(0x28, 0x5C)] // Win+Down
+    [InlineData(0x7B, 0x10)] // Shift+F12
+    [InlineData(0x2C, 0x12)] // Alt+PrintScreen
+    public void ModifierShortcutNeverFallsThroughWhenTheModifierIsReleasedFirst(int key, int mod)
+    {
+        var tracker = new QuickFpsKeyPressTracker();
+        Assert.False(tracker.AcceptSingleKey(key, 100, k => k == mod));
+        Assert.False(tracker.AcceptSingleKey(key, 110, _ => false));
+        tracker.ReleaseKey(key);
+        Assert.True(tracker.AcceptSingleKey(key, 120, _ => false));
+        Assert.False(tracker.AcceptSingleKey(key, 125, _ => false));
+    }
+
+    [Fact]
+    public void ExplicitModifierBindingStillWorks()
+    {
+        var tracker = new QuickFpsKeyPressTracker();
+        Assert.True(tracker.AcceptSingleKey(0xA0, 123, k => k == 0x10));
+    }
+
     [Fact]
     public void IsProcessAlive_TreatsAccessDeniedWin32ExceptionAsRunning()
     {

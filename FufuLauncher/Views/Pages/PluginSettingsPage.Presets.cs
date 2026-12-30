@@ -64,7 +64,7 @@ public sealed partial class PluginSettingsPage
                     PrimaryButtonText = "Preset_Locked_Continue".GetLocalized(),
                     CloseButtonText = "CancelBtn".GetLocalized(),
                     DefaultButton = ContentDialogButton.Close,
-                    XamlRoot = XamlRoot
+                    RequestedTheme = ActualTheme, XamlRoot = XamlRoot
                 };
                 if (await dialog.ShowAsync() != ContentDialogResult.Primary || !IsCurrentPreset(previous)) return;
                 ViewModel.ForceUnlockAndSwitchPreset(target);
@@ -94,7 +94,7 @@ public sealed partial class PluginSettingsPage
         var dialog = new ContentDialog
         {
             Title = title, Content = panel, PrimaryButtonText = confirm, CloseButtonText = "取消",
-            DefaultButton = ContentDialogButton.Primary, XamlRoot = XamlRoot
+            DefaultButton = ContentDialogButton.Primary, RequestedTheme = ActualTheme, XamlRoot = XamlRoot
         };
 
         void Validate()
@@ -115,6 +115,67 @@ public sealed partial class PluginSettingsPage
         Validate();
         return await dialog.ShowAsync() == ContentDialogResult.Primary ? input.Text.Trim() : null;
     }
+
+    private async void OnCompatibilityClick(object sender, RoutedEventArgs e) =>
+        await RunPresetActionAsync(async current =>
+        {
+            if (!ViewModel.HasLocalMainConfiguration || current.IsLocked) return;
+
+            var picker = new ComboBox
+            {
+                HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                PlaceholderText = "选择遇到的问题"
+            };
+            AutomationProperties.SetName(picker, "遇到的问题");
+            foreach (var option in CompatibilityCheck.Choices) picker.Items.Add(option.Label);
+            var action = new TextBlock { TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
+            var help = new TextBlock { TextWrapping = TextWrapping.Wrap };
+            var restore = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap, FontSize = 12,
+                Opacity = 0.75
+            };
+            AutomationProperties.SetLiveSetting(help, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+            var panel = new StackPanel { Spacing = 12, MinWidth = 300, MaxWidth = 430 };
+            panel.Children.Add(picker);
+            panel.Children.Add(action);
+            panel.Children.Add(help);
+            panel.Children.Add(restore);
+            var dialog = new ContentDialog
+            {
+                Title = "兼容性排查", Content = panel, PrimaryButtonText = "新建并切换",
+                CloseButtonText = "取消", IsPrimaryButtonEnabled = false,
+                DefaultButton = ContentDialogButton.Close, RequestedTheme = ActualTheme, XamlRoot = XamlRoot
+            };
+
+            void Update()
+            {
+                var check = CompatibilityCheck.Choices[picker.SelectedIndex];
+                bool applies = check.AppliesTo(current.ConfigData);
+                bool available = applies && CanChangeMode();
+                dialog.IsPrimaryButtonEnabled = available;
+                action.Text = applies ? $"副本仅关闭「{check.Setting}」"
+                    : check.Key == "" ? "先用普通启动作对照"
+                    : check.Requires != null ? "当前没有同时启用广角和镜头偏移" : $"「{check.Setting}」已关闭或不可用";
+                help.Text = applies || check.Key == "" ? check.Guidance :
+                    "无需创建副本。若问题仍存在，可在退出游戏后关闭「启用注入」，普通启动作对照。";
+                restore.Visibility = applies ? Visibility.Visible : Visibility.Collapsed;
+                restore.Text = available
+                    ? $"下次启动游戏时使用副本。选回「{current.Name}」即可恢复。"
+                    : MainVM.IsGameRunning ? "请先退出游戏，再创建排查副本。" : "当前暂时无法切换预设。";
+            }
+
+            picker.SelectionChanged += (_, _) => { if (picker.SelectedIndex >= 0) Update(); };
+            int index = 0;
+            for (int i = 0; i < CompatibilityCheck.Choices.Count; i++)
+                if (CompatibilityCheck.Choices[i].AppliesTo(current.ConfigData)) { index = i; break; }
+            picker.SelectedIndex = index;
+            Update();
+            dialog.Opened += (_, _) => picker.Focus(FocusState.Programmatic);
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary || !IsCurrentPreset(current) ||
+                !CanChangeMode() || picker.SelectedIndex < 0) return;
+            ViewModel.CompareCurrentPreset(CompatibilityCheck.Choices[picker.SelectedIndex]);
+        });
 
     private async void OnCreateNewPresetClick(object sender, RoutedEventArgs e) =>
         await RunPresetActionAsync(async current =>
@@ -147,7 +208,7 @@ public sealed partial class PluginSettingsPage
                 Title = $"删除「{current.Name}」？",
                 Content = $"删除前会自动备份，随后切换到「{next.Name}」。",
                 PrimaryButtonText = "删除", CloseButtonText = "取消",
-                DefaultButton = ContentDialogButton.Close, XamlRoot = XamlRoot
+                DefaultButton = ContentDialogButton.Close, RequestedTheme = ActualTheme, XamlRoot = XamlRoot
             };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary && IsCurrentPreset(current))
                 ViewModel.DeleteCurrentPreset(next);
@@ -186,7 +247,7 @@ public sealed partial class PluginSettingsPage
             var dialog = new ContentDialog
             {
                 Title = "从备份恢复", Content = panel, PrimaryButtonText = "恢复为新预设",
-                CloseButtonText = "取消", DefaultButton = ContentDialogButton.Primary, XamlRoot = XamlRoot
+                CloseButtonText = "取消", DefaultButton = ContentDialogButton.Primary, RequestedTheme = ActualTheme, XamlRoot = XamlRoot
             };
             if (await dialog.ShowAsync() != ContentDialogResult.Primary || !IsCurrentPreset(current) ||
                 list.SelectedIndex < 0) return;
@@ -229,7 +290,7 @@ public sealed partial class PluginSettingsPage
                 Title = "恢复本地默认值",
                 Content = "先备份当前预设，再用本地默认设置创建并切换到新预设。已有预设会保留。",
                 PrimaryButtonText = "恢复", CloseButtonText = "取消",
-                DefaultButton = ContentDialogButton.Close, XamlRoot = XamlRoot
+                DefaultButton = ContentDialogButton.Close, RequestedTheme = ActualTheme, XamlRoot = XamlRoot
             };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary && IsCurrentPreset(current))
                 ViewModel.RestoreLocalDefaults();

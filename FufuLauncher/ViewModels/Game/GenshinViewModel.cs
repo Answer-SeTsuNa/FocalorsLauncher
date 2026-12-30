@@ -199,7 +199,7 @@ public class GenshinViewModel : INotifyPropertyChanged, IDisposable
 
             StatusMessage = "GenshinData_AnalyzingDiary".GetLocalized();
             var diary = await _genshinService.GetTravelersDiarySummaryAsync(
-                Uid, cookie, role.region, DateTime.Now.Month);
+                Uid, cookie, role.region, TravelersDiarySummary.RequestMonth(role.region, DateTimeOffset.UtcNow));
             if (version != _loadVersion || _disposed || !_roles.IsCurrent(selected, RoleSelection)) return;
             if (diary.Retcode != 0)
                 throw new InvalidOperationException(

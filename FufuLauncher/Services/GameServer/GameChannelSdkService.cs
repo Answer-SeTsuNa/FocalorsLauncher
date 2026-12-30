@@ -74,6 +74,10 @@ public sealed class GameChannelSdkService
         Action<string>? print = null, CancellationToken token = default, Action<long>? onBytesTransferred = null)
         => PrepareAndInstallAsync(gameDir, scheme, true, null, print, token, onBytesTransferred);
 
+    internal Task CompleteConversionAsync(string gameDir, GameServerScheme scheme, Action applyConfiguration,
+        Action<string> print, CancellationToken token, Action<long>? onBytesTransferred)
+        => PrepareAndInstallAsync(gameDir, scheme, true, applyConfiguration, print, token, onBytesTransferred);
+
     public Task EnsureChannelSdkAsync(string gameDir, GameServerScheme scheme,
         Action<string>? print = null, CancellationToken token = default, Action<long>? onBytesTransferred = null)
         => PrepareAndInstallAsync(gameDir, scheme, false, null, print, token, onBytesTransferred);
@@ -96,7 +100,15 @@ public sealed class GameChannelSdkService
         SdkPackage? package = await sdkTask.ConfigureAwait(false);
         List<string> deprecated = await deprecatedTask.ConfigureAwait(false);
         bool sdkCurrent = await IsInstalledSdkCurrentAsync(gameDir, scheme, package, token).ConfigureAwait(false);
-        var deprecatedPaths = deprecated.Select(name => GameServerFileTransaction.ResolvePath(gameDir, name)).ToList();
+        var deprecatedPaths = new List<string>();
+        foreach (string name in deprecated)
+        {
+            token.ThrowIfCancellationRequested();
+            string path = GameServerFileTransaction.ResolvePath(gameDir, name);
+            if (!CutsceneProtectionService.ShouldPreserveCleanedAsset(
+                    gameDir, scheme.IsOversea, Path.GetRelativePath(gameDir, path)))
+                deprecatedPaths.Add(path);
+        }
         string installedStatePath = GameServerFileTransaction.ResolvePath(gameDir, InstalledSdkStateFileName);
         token.ThrowIfCancellationRequested();
         if (sdkCurrent && commitConfiguration is null && deprecatedPaths.All(path => !File.Exists(path)))
@@ -208,10 +220,13 @@ public sealed class GameChannelSdkService
                 transaction.BackupDeprecated(path);
             }
 
+            token.ThrowIfCancellationRequested();
             if (commitConfiguration is not null)
             {
                 string configPath = Path.Combine(gameDir, GameConstants.CONFIG_FILE_NAME);
                 transaction.Capture(configPath);
+                // ApplyScheme publishes a complete temporary file in one move. A denied
+                // move leaves the old config unchanged, including any read-only attributes.
                 commitConfiguration();
                 transaction.MarkChanged(configPath);
             }

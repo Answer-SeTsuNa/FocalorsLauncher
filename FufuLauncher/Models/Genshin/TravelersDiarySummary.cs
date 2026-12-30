@@ -4,11 +4,15 @@ Licensed under the MIT License.
 */
 
 using System.Text.Json.Serialization;
+using FufuLauncher.Models.CycleChallenge;
 
 namespace FufuLauncher.Models.Genshin;
 
 public class TravelersDiarySummary
 {
+    internal static int RequestMonth(string? region, DateTimeOffset now) =>
+        now.ToOffset(CycleChallengeTime.GetServerOffset(region)).Month;
+
     [JsonPropertyName("retcode")]
     public int Retcode
     {

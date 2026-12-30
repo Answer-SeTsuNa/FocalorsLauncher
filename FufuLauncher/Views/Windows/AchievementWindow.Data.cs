@@ -129,7 +129,7 @@ public sealed partial class AchievementWindow
         }
         catch (Exception ex)
         {
-            ViewModel.StatusMessage = string.Format("AchievementWindow_InitFailed_Format".GetLocalized(), ex.Message);
+            ViewModel.StatusMessage = "AchievementWindow_ArchiveUnavailable".GetLocalized();
             DebugLog.Info("AchievementWindow.Data", ex);
         }
         finally
@@ -186,9 +186,13 @@ public sealed partial class AchievementWindow
         }
     }
 
-    private void SaveData()
+    private bool SaveData()
     {
-        if (!_isDataLoaded) return;
+        if (!_isDataLoaded)
+        {
+            ViewModel.StatusMessage = "AchievementWindow_ArchiveUnavailable".GetLocalized();
+            return false;
+        }
         try
         {
             var updates =
@@ -217,11 +221,13 @@ public sealed partial class AchievementWindow
             }
 
             _achievementRepo.UpdateAchievementsBatch(updates);
+            return true;
         }
         catch (Exception ex)
         {
-            ViewModel.StatusMessage = "AchievementWindow_SaveException".GetLocalized();
+            ViewModel.StatusMessage = "AchievementWindow_ArchiveUnavailable".GetLocalized();
             DebugLog.Info("AchievementWindow.Data", ex);
+            return false;
         }
     }
 
@@ -276,7 +282,6 @@ public sealed partial class AchievementWindow
     private void OnExportClick(object sender, RoutedEventArgs e)
     {
         ViewModel.StatusMessage = "AchievementWindow_Saving".GetLocalized();
-        SaveData();
-        ViewModel.StatusMessage = "AchievementWindow_SavedToDocs".GetLocalized();
+        if (SaveData()) ViewModel.StatusMessage = "AchievementWindow_SavedToDocs".GetLocalized();
     }
 }

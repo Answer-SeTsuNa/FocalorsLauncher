@@ -710,7 +710,7 @@ public sealed class QuickFpsHotkeyService : IDisposable
 
                 if (isKeyDown)
                 {
-                    if (_keyTracker.TryAcceptKeyDown(matchedVk, Environment.TickCount64))
+                    if (_keyTracker.AcceptSingleKey(matchedVk, Environment.TickCount64, IsKeyDown))
                     {
                         _keyChannel.Writer.TryWrite(new KeyTrigger(matchedVk, "RawInput"));
                     }
@@ -748,6 +748,8 @@ public sealed class QuickFpsHotkeyService : IDisposable
         }
     }
 
+    private static bool IsKeyDown(int key) => (GetAsyncKeyState(key) & 0x8000) != 0;
+
     private void PollConfiguredKeys()
     {
         var settings = Volatile.Read(ref _activeSettings);
@@ -767,7 +769,7 @@ public sealed class QuickFpsHotkeyService : IDisposable
             var isDown = (GetAsyncKeyState(vk) & 0x8000) != 0;
             if (isDown)
             {
-                if (_keyTracker.TryAcceptKeyDown(vk, now))
+                if (_keyTracker.AcceptSingleKey(vk, now, IsKeyDown))
                 {
                     _keyChannel.Writer.TryWrite(new KeyTrigger(vk, "AsyncKeyState"));
                 }

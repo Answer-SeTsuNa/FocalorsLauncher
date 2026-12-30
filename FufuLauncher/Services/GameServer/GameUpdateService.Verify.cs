@@ -22,36 +22,12 @@ public sealed partial class GameUpdateService
         await Parallel.ForEachAsync(manifest.Assets, context.ParallelOptions, async (asset, token) =>
         {
             token.ThrowIfCancellationRequested();
-
-            string assetPath = context.GetGameFilePath(asset.AssetName);
-            if (IsSlimmableAssetPath(asset.AssetName) && CutsceneProtectionService.IsStubbedAndLocked(assetPath))
+            if (context.ShouldPreserveCleanedAsset(asset.AssetName))
             {
                 Interlocked.Increment(ref skippedSlimmed);
-                int skippedCurrent = Interlocked.Increment(ref doneAssets);
-                if (skippedCurrent % 100 == 0 || skippedCurrent == totalAssets)
-                {
-                    context.Progress.Report(new GameServerConversionProgress(
-                        string.Format("GameServer_VerifyProgress".GetLocalized(), skippedCurrent, totalAssets),
-                        totalAssets, skippedCurrent, 0, 0, null));
-                }
-                return;
             }
-
-            bool isBroken;
-            try
-            {
-                var info = new FileInfo(assetPath);
-                isBroken = !info.Exists || info.Length != asset.AssetSize ||
-                           !asset.AssetHashMd5.Equals(
-                               await HashUtility.Md5FileAsync(assetPath, token).ConfigureAwait(false),
-                               StringComparison.OrdinalIgnoreCase);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                isBroken = true;
-            }
-
-            if (isBroken)
+            else if (!await IsAssetIntactAsync(context.GetGameFilePath(asset.AssetName), asset, token)
+                         .ConfigureAwait(false))
             {
                 brokenAssets.Add(asset);
             }
@@ -73,10 +49,17 @@ public sealed partial class GameUpdateService
         return brokenAssets.ToList();
     }
 
-    private static bool IsSlimmableAssetPath(string assetName)
+    private static async Task<bool> IsAssetIntactAsync(string path, AssetProperty asset, CancellationToken token)
     {
-        string normalized = assetName.Replace('\\', '/');
-        return normalized.Contains("/StreamingAssets/VideoAssets/StandaloneWindows64/", StringComparison.OrdinalIgnoreCase)
-            || normalized.Contains("/StreamingAssets/AudioAssets/", StringComparison.OrdinalIgnoreCase);
+        try
+        {
+            var info = new FileInfo(path);
+            return info.Exists && info.Length == asset.AssetSize && asset.AssetHashMd5.Equals(
+                await HashUtility.Md5FileAsync(path, token).ConfigureAwait(false), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 }

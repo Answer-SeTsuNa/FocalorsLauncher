@@ -309,7 +309,7 @@ public sealed partial class GameUpdateService
             {
                 context.Token.ThrowIfCancellationRequested();
                 string path = context.GetGameFilePath(info.Name);
-                if (File.Exists(path))
+                if (File.Exists(path) && !context.ShouldPreserveCleanedAsset(info.Name))
                 {
                     TryDeleteFile(path);
                 }

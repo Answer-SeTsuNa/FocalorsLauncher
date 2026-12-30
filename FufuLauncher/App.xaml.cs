@@ -66,15 +66,8 @@ public partial class App : Application
         InitializeComponent();
     }
 
-    // Do not create the destination folder or open databases until the user decides.
-    private async Task<SnapshotResult> InitializeProfileAsync()
+    private void InitializeProfileServices()
     {
-        LocalDiagnostics.Mark(Probe.数据目录);
-        Helpers.AppPaths.EnsureDirectories();
-        LocalDiagnostics.Mark(Probe.数据备份恢复);
-        var snapshot = await Task.Run(() =>
-            AppPaths.Snapshots.Prepare(LocalDiagnostics.Version, AppPaths.MissingDataDir != null));
-
         string userDataFolder = Path.Combine(Helpers.AppPaths.CacheDir, "WebView2Data");
         Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER", userDataFolder);
 
@@ -98,7 +91,6 @@ public partial class App : Application
         Host = CreateHost();
         CleanupOldSettings();
         Services.GameServer.GameServerCacheMaintenance.CleanLegacyCaches();
-        return snapshot;
     }
 
     private void App_Activated(object sender, AppActivationArguments e)

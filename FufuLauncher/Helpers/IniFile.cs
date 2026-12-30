@@ -125,7 +125,7 @@ public class IniFile
             if (currentUpdates != null && separator >= 0 &&
                 currentUpdates.Remove(trimmed[..separator].Trim(), out var value))
             {
-                output.Add($"{trimmed[..separator].Trim()} = {value}");
+                output.Add(PluginPresetFile.ReplaceIniValue(line, value));
             }
             else
             {
@@ -168,7 +168,7 @@ public class IniFile
                     var currentKey = trimmed.Substring(0, separatorIndex).Trim();
                     if (currentKey.Equals(key, StringComparison.OrdinalIgnoreCase))
                     {
-                        lines[i] = $"{key} = {value}";
+                        lines[i] = PluginPresetFile.ReplaceIniValue(lines[i], value);
                         keyFound = true;
                         break;
                     }
@@ -197,10 +197,10 @@ public class IniFile
                 return;
             }
 
-            using var buffer = new MemoryStream();
-            using (var writer = new StreamWriter(buffer, Encoding.UTF8, leaveOpen: true))
-                foreach (var line in lines) writer.WriteLine(line);
-            PluginPresetFile.WriteAtomic(_path, buffer.ToArray());
+            var previous = File.ReadAllBytes(_path);
+            var updated = PluginPresetFile.EncodeIni(previous, lines);
+            if (!previous.AsSpan().SequenceEqual(updated))
+                PluginPresetFile.WriteAtomic(_path, updated);
         }
         catch (UnauthorizedAccessException)
         {
