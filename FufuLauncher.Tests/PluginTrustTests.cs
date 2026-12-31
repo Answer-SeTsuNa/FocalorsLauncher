@@ -19,7 +19,7 @@ public sealed class PluginTrustTests : IClassFixture<PluginTrustTests.SignedFile
         {
             using var rsa = RSA.Create(3072);
             PublicKey = rsa.ExportSubjectPublicKeyInfo();
-            foreach (var role in new[] { PluginTrustService.MainRole, PluginTrustService.LoaderRole, PluginTrustService.HelperRole })
+            foreach (var role in new[] { PluginTrustService.MainRole, PluginTrustService.LiteRole, PluginTrustService.LoaderRole, PluginTrustService.HelperRole })
             {
                 var data = Encoding.UTF8.GetBytes($"FocalorsLauncher.Plugin.v1\n{role}\n{Payload}");
                 Signatures.Add(role, rsa.SignData(data, HashAlgorithmName.SHA256, RSASignaturePadding.Pss));
@@ -40,12 +40,69 @@ public sealed class PluginTrustTests : IClassFixture<PluginTrustTests.SignedFile
         _service = new PluginTrustService(_root.FullName, Settings, signed.PublicKey);
         foreach (var (role, signature) in signed.Signatures)
         {
+            if (role == PluginTrustService.LiteRole) continue;
             var path = Write(role, SignedFiles.Payload);
             File.WriteAllBytes(path + ".sig", signature);
         }
     }
 
     public void Dispose() => _root.Delete(recursive: true);
+
+    private string InstallLite(string suffix = "")
+    {
+        var role = PluginTrustService.LiteRole;
+        File.WriteAllBytes(Write(role + ".sig"), _signed.Signatures[role]);
+        return Write(role + suffix, SignedFiles.Payload);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(".disabled")]
+    public void SignedLiteRetainsItsIdentityWhenToggled(string suffix)
+    {
+        var path = InstallLite(suffix);
+        var review = _service.Inspect(path);
+        Assert.Equal(PluginTrustState.Official, review.State);
+        Assert.Equal("轻量插件", review.OfficialName);
+        Assert.False(_service.Approve(review));
+        Assert.False(_service.Revoke(review));
+        var active = _service.SetEnabled(path, true);
+        using (var lease = _service.CheckActive(active, true))
+            Assert.Null(lease.Blocked);
+        var disabled = _service.SetEnabled(active, false);
+        Assert.Equal(PluginTrustState.Official, _service.Inspect(disabled).State);
+        var legacy = Path.ChangeExtension(active, "disabled");
+        File.Move(disabled, legacy);
+        Assert.Equal(PluginTrustState.Official, _service.Inspect(legacy).State);
+    }
+
+    [Theory]
+    [InlineData("missing")]
+    [InlineData("wrong-role")]
+    [InlineData("modified")]
+    [InlineData("extra")]
+    [InlineData("loader")]
+    [InlineData("helper")]
+    public void LiteCannotFallBackToManualTrust(string fault)
+    {
+        var path = InstallLite();
+        switch (fault)
+        {
+            case "missing": File.Delete(path + ".sig"); break;
+            case "wrong-role": File.Copy(Main + ".sig", path + ".sig", true); break;
+            case "modified": File.AppendAllText(path, "!"); break;
+            case "extra": Write("Plugins/YuanShen-UnlockerLite/extra.dll"); break;
+            case "loader": File.Delete(UnderRoot(PluginTrustService.LoaderRole) + ".sig"); break;
+            case "helper": File.Delete(UnderRoot(PluginTrustService.HelperRole) + ".sig"); break;
+        }
+        var review = _service.Inspect(path);
+        Assert.Equal(PluginTrustState.InvalidOfficial, review.State);
+        Assert.False(_service.Approve(review));
+        using (var lease = _service.CheckActive(path))
+            Assert.NotNull(lease.Blocked);
+        var disabled = _service.SetEnabled(path, false);
+        Assert.Throws<IOException>(() => _service.SetEnabled(disabled, true));
+    }
 
     private string Write(string relative, string content = "test plugin")
     {
@@ -113,6 +170,7 @@ public sealed class PluginTrustTests : IClassFixture<PluginTrustTests.SignedFile
 
     [Theory]
     [InlineData(PluginInjectionResolver.MainPluginDllName)]
+    [InlineData(PluginInjectionResolver.LitePluginDllName)]
     [InlineData(PluginTrustService.LoaderRole)]
     [InlineData(PluginTrustService.HelperRole)]
     public void ReservedNamesInThirdPartyFoldersCannotBeApproved(string fileName)

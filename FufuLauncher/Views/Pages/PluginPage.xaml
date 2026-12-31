@@ -130,7 +130,8 @@
                         <Grid Padding="16">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
+                                <!-- ItemsWrapGrid measures the first card. Reserve two lines even when its description is short. -->
+                                <RowDefinition Height="*" MinHeight="82" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
@@ -186,6 +187,7 @@
                                                   Margin="0,8,0,0" HorizontalContentAlignment="Stretch" />
                                 <TextBlock Text="{x:Bind Description, Mode=OneWay}"
                                            Visibility="{x:Bind DescriptionVisibility, Mode=OneWay}"
+                                           ToolTipService.ToolTip="{x:Bind Description, Mode=OneWay}"
                                            FontSize="12"
                                            LineHeight="17"
                                            Foreground="{ThemeResource SafeSecondaryTextBrush}"
@@ -324,7 +326,7 @@
                     <TextBlock Text="{helpers:Loc Key=EnableInjectionTitle}" FontWeight="SemiBold"
                                Foreground="{ThemeResource SafeTextBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
-                    <TextBlock Text="只加载已验证的主插件和你信任的第三方插件" FontSize="11"
+                    <TextBlock Text="只加载验签通过的内置插件和你信任的第三方插件" FontSize="11"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource AppGlobalFont}" />
                 </StackPanel>
@@ -426,7 +428,12 @@
                               ScrollViewer.VerticalScrollBarVisibility="Hidden">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="models:PluginItem">
-                                <Grid Style="{StaticResource SafePluginCardStyle}" Translation="0,0,32">
+                                <Grid Style="{StaticResource SafePluginCardStyle}" Translation="0,0,32"
+                                      SizeChanged="OnPluginCardSizeChanged">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
                                     <Grid.Shadow>
                                         <ThemeShadow />
                                     </Grid.Shadow>
@@ -462,11 +469,12 @@
 
                                         <TextBlock Text="{x:Bind Description, Mode=OneWay}"
                                                    Visibility="{x:Bind DescriptionVisibility, Mode=OneWay}"
+                                                   ToolTipService.ToolTip="{x:Bind Description, Mode=OneWay}"
                                                    Style="{StaticResource CaptionTextBlockStyle}"
                                                    Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
                                                    TextWrapping="Wrap"
                                                    TextTrimming="CharacterEllipsis"
-                                                   MaxLines="2"
+                                                   MaxLines="3"
                                                    Margin="0,0,8,4"
                                                    FontFamily="{StaticResource AppGlobalFont}" />
 
@@ -509,7 +517,7 @@
                                                    FontFamily="{StaticResource AppGlobalFont}" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,12,0" MaxWidth="200">
+                                    <StackPanel x:Name="ListTrustInfo" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,12,0" MaxWidth="200" HorizontalAlignment="Left">
                                         <ContentPresenter Content="{x:Bind}" ContentTemplate="{StaticResource PluginTrustTemplate}"
                                                           HorizontalContentAlignment="Stretch" />
                                         <TextBlock Text="{x:Bind GameVersionText, Mode=OneWay}"

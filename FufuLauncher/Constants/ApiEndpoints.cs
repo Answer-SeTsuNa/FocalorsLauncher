@@ -344,6 +344,7 @@ namespace FufuLauncher.Constants
 
         public const string RepositoryOwner = ProjectRepositories.Owner;
         public const string GithubRepoUrl = ProjectRepositories.Home;
+        public const string LauncherReleaseManifest = "https://focalors-update.pages.dev/update.json";
         public const string GithubIssuesUrl = GithubRepoUrl + "/issues";
         public const string IpCountryCodeUrl = "http://ip-api.com/line/?fields=countryCode";
 

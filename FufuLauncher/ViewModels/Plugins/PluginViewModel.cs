@@ -358,9 +358,10 @@ public class PluginViewModel : INotifyPropertyChanged
                 var folderName = Path.GetFileNameWithoutExtension(fileName);
                 if (!IsValidFolderName(folderName) || !fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
                     LightweightPluginService.IsMainPluginPackage(folderName, fileName) ||
+                    fileName.Equals(PluginInjectionResolver.LitePluginDllName, StringComparison.OrdinalIgnoreCase) ||
                     fileName.Equals(PluginTrustService.LoaderRole, StringComparison.OrdinalIgnoreCase))
                 {
-                    NotifyPluginOperationBlocked("请选择第三方插件的 DLL 文件。主插件及配套文件请通过完整安装包更新。");
+                    NotifyPluginOperationBlocked("请选择第三方插件的 DLL 文件。主插件、轻量插件及配套文件请通过完整安装包更新。");
                     return;
                 }
                 var destFolderPath = Path.Combine(_pluginsPath, folderName);
@@ -568,10 +569,12 @@ public class PluginViewModel : INotifyPropertyChanged
     {
         if (!item.CanManagePlugin || !Plugins.Contains(item)) return;
         if (!IsValidFolderName(newName) ||
+            newName.Equals(PluginInjectionResolver.LitePluginFolderName, StringComparison.OrdinalIgnoreCase) ||
+            Path.GetFileName(item.DirectoryPath).Equals(PluginInjectionResolver.LitePluginFolderName, StringComparison.OrdinalIgnoreCase) ||
             LightweightPluginService.IsMainPluginPackage(newName, item.FileName) ||
             LightweightPluginService.IsMainPluginPackage(Path.GetFileName(item.DirectoryPath), item.FileName))
         {
-            NotifyPluginOperationBlocked("请使用有效的文件夹名称，主插件的目录和文件名需要保留。");
+            NotifyPluginOperationBlocked("请使用有效的文件夹名称，主插件和轻量插件的目录和文件名需要保留。");
             return;
         }
 

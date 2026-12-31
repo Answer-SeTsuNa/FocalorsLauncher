@@ -1,6 +1,6 @@
 # 芙卡洛斯启动器
 
-本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.12。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
+本仓库维护 Windows 桌面端、更新程序、测试和安装工程。当前开发基线为离线本地版 V1.2.13。原有程序集名称、资源名称和用户数据路径保持不变。请保留 FufuLauncher.exe 与 FufuLauncher.pri 的配套文件名。
 
 日常本地修改保持当前版本号。准备推送修复版到 Git 时，递增第三段版本号，执行 `./ReleaseVersion.ps1 -SetVersion <新版本号>`，同步应用标题和本地更新信息，再更新 `ReleaseNotes.md` 正文。构建和安装脚本会检查版本一致性。芙芙原版基线与插件版本独立维护。中英文用户协议不随软件版本更新，修订条款时再更新协议正文和修订号。
 
@@ -26,15 +26,15 @@
 
 执行 `./build.ps1 -WithPlugins` 生成包含主插件和轻量插件的可运行预览。使用与完整包相同的文件清单及版本锁。首次使用默认标准模式，轻量 DLL 以 `.dll.disabled` 存放。后续构建补齐缺件，保留配置和启停状态，不写入信任记录。预览不生成安装包。
 
-如需复用已经核准的编译产物，将完整的插件构建输入放在本机 `.preview-plugins/inputs/`，将独立核对过的 `inputs.json` SHA-256 写入 `.preview-plugins/inputs.sha256`。此目录不提交。此后向 `artifacts/desktop` 发布会自动要求两套插件，漏写 `-WithPlugins` 也会检查。版本锁、签名、清单或文件校验不通过时构建失败。更新插件时需同时更新核准的构建输入和摘要。无此缓存时，显式指定 `-WithPlugins` 会从锁定版本构建轻量插件。只测试独立主程序可指定 `-Destination artifacts/standalone`。
+如需复用已经核准的编译产物，将完整的插件构建输入放在本机 `.preview-plugins/inputs/`，将独立核对过的 `inputs.json` SHA-256 写入 `.preview-plugins/inputs.sha256`。此目录不提交。此后向 `artifacts/desktop` 发布会自动要求两套插件，漏写 `-WithPlugins` 也会检查。版本锁、签名、清单或文件校验不通过时构建失败。更新插件时需同时更新核准的构建输入和摘要。无此缓存时，`-WithPlugins` 使用已签名的轻量插件及锁定仓库中的默认配置和许可。只测试独立主程序可指定 `-Destination artifacts/standalone`。
 
 ### 安装包
 
-安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland`、`FocalorsLauncher-Plugins`、`YuanShen-UnlockerLite` 三个仓库和 Visual Studio 的 x64 C++ 工具链，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
+安装工程使用 Python 3 和 Inno Setup 6，入口为 `BuildInstaller.ps1`。编译器位置可通过 `-Compiler` 指定。安装工程在 `artifacts/installer/downloads` 中查找微软 .NET 8 桌面运行时、VC++ 和 WebView2 安装程序，以及 dotnet-metadata.json。已有工作区可复用原下载缓存。默认主程序安装包可以只依赖本仓库。正式发布包必须使用 `BuildInstaller.ps1 -WithPlugins`，此模式需要同级的 `FocalorsLauncher.UnlockerIsland`、`FocalorsLauncher-Plugins`、`YuanShen-UnlockerLite` 三个仓库及已签名的插件构建输入，并按 `repositories.lock.json` 校验版本。保留签名和摘要校验。请勿将临时产物、个人配置、日志或凭据提交到仓库。
 
 正式完整包必须同时包含主插件和轻量插件编译后的 DLL、配套运行文件、默认配置和许可声明。缺少任一插件时停止打包。禁止附带插件源码、源码压缩包、工程文件、调试符号或本机用户配置。
 
-主插件取自锁定的发行仓库并离线验签。轻量插件从锁定的源代码在临时目录编译 Release x64，只收录 DLL、正式 Config.ini 及两份许可声明。完整包首次安装默认使用标准模式，轻量 DLL 以 .dll.disabled 存放。覆盖安装保留已有的模式和配置。轻量插件仍遵循现有的本地信任规则。
+主插件取自锁定的发行仓库并离线验签。轻量插件使用已核准并签名的 Release x64 DLL、独立签名、默认 Config.ini 及两份许可声明。打包时不重新编译已签名的 DLL。完整包首次安装默认使用标准模式，轻量 DLL 以 .dll.disabled 存放。覆盖安装保留已有的模式和配置。两种模式共用同一套离线验签规则。
 
 安装审计只允许经过校验的 WinUI 资源备份 ZIP。网络分发时，依据主插件 AGPL-3.0 第 6(d) 条，在下载处另行提供免费获取对应源码的明确入口。请勿直接分发开发目录。
 
@@ -48,9 +48,9 @@
 
 ## 插件信任
 
-启动器内嵌主插件验签公钥。主插件与两个配套程序各自使用独立的离线签名，缺失或不匹配时停止加载，不提供手动信任选项。第三方插件按文件夹核对代码文件，首次使用和代码变更后需由用户确认，可在「插件管理」撤销。普通配置和日志不参与核对。信任记录仅用于当前 Windows 用户和当前安装位置。信任代表用户同意执行该版本的代码，无法保证第三方插件的行为安全。
+启动器内嵌项目的验签公钥。主插件、轻量插件与两个配套程序各自使用独立的离线签名，缺失或不匹配时停止加载，不提供手动信任选项。第三方插件按文件夹核对代码文件，首次使用和代码变更后需由用户确认，可在「插件管理」撤销。普通配置和日志不参与核对。信任记录仅用于当前 Windows 用户和当前安装位置。信任代表用户同意执行该版本的代码，无法保证第三方插件的行为安全。
 
-维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 生成三个签名。构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。换机器时需带上与相应发行文件匹配的 `artifacts/plugin-signing` 签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。
+维护者在核对发行文件和版本锁后，使用 `./SignOfficialPlugins.ps1 -Sign` 为主插件和两个配套程序签名。单独更新轻量插件时，将锁定版本编译的 x64 DLL 纳入本机已核准的预览输入，确认清单、版本和独立记录的 DLL 摘要一致，再执行 `./SignOfficialPlugins.ps1 -SignLite -ExpectedLiteSha256 <SHA256>`。将生成的 `.dll.sig` 与原 DLL 一起纳入构建输入并更新清单和摘要。常规构建不会自动签名。`./SignOfficialPlugins.ps1 -Verify` 使用公钥检查发行文件和签名。换机器时需带上 `artifacts/plugin-signing` 中的轻量 DLL 及四个匹配的签名文件。签名私钥保存在维护者的 Windows 当前用户密钥存储中，不能导出。若密钥丢失，后续版本需要更换公钥并重新发布启动器。
 
 ## 本地诊断和备份
 

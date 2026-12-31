@@ -75,6 +75,7 @@ if args.with_plugins:
     for name in MODULES:
         shutil.copy2(distribution / 'LocalV1.1' / name, payload / name)
     for name in SIGNATURES:
+        (payload / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(out / 'artifacts/plugin-signing' / name, payload / name)
     if args.plugin_inputs:
         copy_inputs(args.plugin_inputs, lock, payload)

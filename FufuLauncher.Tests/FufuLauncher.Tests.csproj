@@ -9,6 +9,8 @@
 
     <ItemGroup>
         <Compile Include="..\FufuLauncher\Constants\ProjectRepositories.cs" Link="Constants\ProjectRepositories.cs" />
+        <Compile Include="..\FufuLauncher\Services\App\LauncherRelease.cs" Link="LauncherRelease.cs" />
+        <Compile Include="..\FufuLauncher\Services\App\ReleaseShare.cs" Link="ReleaseShare.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginPresetFile.cs" Link="PluginPresetFile.cs" />
         <Compile Include="..\FufuLauncher\Helpers\CompatibilityCheck.cs" Link="CompatibilityCheck.cs" />
         <Compile Include="..\FufuLauncher\Helpers\ScreenshotKeyState.cs" Link="ScreenshotKeyState.cs" />

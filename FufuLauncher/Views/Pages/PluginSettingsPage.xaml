@@ -402,8 +402,21 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBlock Text="启用注入后，启动游戏时加载本地插件并应用以下配置。目标帧率不代表游戏实测帧率。"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+                <Button x:Name="BackButton" Click="OnBackToPluginManagerClick" Visibility="Collapsed"
+                        Padding="10,4" Margin="0,0,12,0"
+                        ToolTipService.ToolTip="{helpers:Loc Key=GameAnnouncement_Back}"
+                        AutomationProperties.Name="{helpers:Loc Key=GameAnnouncement_Back}"
+                        AutomationProperties.HelpText="{helpers:Loc Key=PluginMgmtTitle}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE72B;" FontSize="12" />
+                        <TextBlock Text="{helpers:Loc Key=PluginMgmtTitle}" />
+                    </StackPanel>
+                </Button>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                           Text="启用注入后，启动游戏时加载本地插件并应用以下配置。目标帧率不代表游戏实测帧率。"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </Grid>
             <Grid Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
