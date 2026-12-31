@@ -24,6 +24,17 @@ public sealed partial class PluginPage
     private Task<bool>? _layoutPreferenceLoad;
     private Task _layoutPreferenceSave = Task.CompletedTask;
 
+    private void OnPluginCardSizeChanged(object sender, SizeChangedEventArgs args)
+    {
+        // Use the card's available width, including when the navigation pane is open.
+        if (sender is not Grid card || card.FindName("ListTrustInfo") is not StackPanel trust) return;
+        bool compact = args.NewSize.Width < 720;
+        if ((Grid.GetRow(trust) == 1) == compact) return;
+        Grid.SetRow(trust, compact ? 1 : 0);
+        Grid.SetColumn(trust, compact ? 1 : 2);
+        trust.Margin = compact ? new Thickness(0, 4, 0, 0) : new Thickness(0, 0, 12, 0);
+    }
+
     private async Task PrepareLayoutModeAsync()
     {
         SyncLayoutTabs();

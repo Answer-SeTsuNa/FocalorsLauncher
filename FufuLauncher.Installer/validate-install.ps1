@@ -63,6 +63,8 @@ if (!(Test-Path -LiteralPath $oldRoot) -or (Get-FileHash -LiteralPath $marker).H
 
 if ($WithPlugins) {
     $liteHash = (Get-FileHash -LiteralPath $liteDisabled).Hash
+    $liteSignatureHash = (Get-FileHash -LiteralPath "$liteDll.sig").Hash
+    [IO.File]::WriteAllText("$liteDll.sig", 'Synthetic previous Lite signature')
     [IO.File]::AppendAllText($liteConfig, "`r`n; Lite validation marker`r`n")
     $liteConfigHash = (Get-FileHash -LiteralPath $liteConfig).Hash
     [IO.File]::WriteAllText($liteDisabled, 'Synthetic disabled previous version')
@@ -89,13 +91,16 @@ if ($WithPlugins -and ((Test-Path -LiteralPath $mainDll) -or
 }
 if ($WithPlugins) {
     if ((Test-Path -LiteralPath $liteDll) -or (Get-FileHash -LiteralPath $liteDisabled).Hash -ne $liteHash -or
+            (Get-FileHash -LiteralPath "$liteDll.sig").Hash -ne $liteSignatureHash -or
             (Get-FileHash -LiteralPath $liteConfig).Hash -ne $liteConfigHash) {
         throw 'Upgrade did not preserve the disabled Lite plugin and its settings.'
     }
     Rename-Item -LiteralPath $liteDisabled -NewName ([IO.Path]::GetFileName($liteDll))
     [IO.File]::WriteAllText($liteDll, 'Synthetic enabled previous version')
+    [IO.File]::WriteAllText("$liteDll.sig", 'Synthetic enabled Lite signature')
     Invoke-ValidationInstall 'install-upgrade-lite.log'
     if ((Test-Path -LiteralPath $liteDisabled) -or (Get-FileHash -LiteralPath $liteDll).Hash -ne $liteHash -or
+            (Get-FileHash -LiteralPath "$liteDll.sig").Hash -ne $liteSignatureHash -or
             (Get-FileHash -LiteralPath $liteConfig).Hash -ne $liteConfigHash -or (Test-Path -LiteralPath $mainDll)) {
         throw 'Upgrade did not preserve Lite mode and its settings.'
     }

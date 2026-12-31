@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from lite_release import stage_lite, verify_lite_dll
+from lite_release import verify_lite_dll
 from official_plugins import LITE_DEFAULTS, LITE_NAME, LITE_PLUGIN, SIGNATURES, verify_official_signatures
 
 EXTRA = {LITE_PLUGIN, *LITE_DEFAULTS, 'LICENSE-NativePlugin.txt'}
@@ -31,7 +31,14 @@ def stage_from_sources(out, target, pins):
     lite = out.parent / LITE_NAME
     for repo in (lite, native):
         check_repository(repo, pins)
-    stage_lite(lite, target)
+    # Recompiling Lite can change its bytes, invalidating the detached signature.
+    # Use the reviewed DLL and only take defaults and licenses from the locked tree.
+    signed_lite = out / 'artifacts/plugin-signing' / LITE_PLUGIN
+    verify_lite_dll(signed_lite)
+    (target / LITE_PLUGIN).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(signed_lite, target / LITE_PLUGIN)
+    for destination, source in LITE_DEFAULTS.items():
+        shutil.copyfile(lite / source, target / destination)
     shutil.copyfile(native / 'LICENSE', target / 'LICENSE-NativePlugin.txt')
 
 
@@ -63,6 +70,10 @@ def check_inputs(directory, pins):
     for name in FILES:
         if digest(directory / name) != manifest['files'][name]:
             raise RuntimeError(f'Release input changed: {name}')
+    signed = Path(__file__).resolve().parents[1] / 'artifacts/plugin-signing'
+    for name in SIGNATURES | {LITE_PLUGIN}:
+        if digest(signed / name) != manifest['files'][name]:
+            raise RuntimeError(f'Input does not match the signed build: {name}')
     verify_lite_dll(directory / LITE_PLUGIN)
     return manifest['files']
 

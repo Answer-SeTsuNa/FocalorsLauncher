@@ -6,7 +6,10 @@ Licensed under the MIT License.
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Animation;
+using Microsoft.UI.Xaml.Navigation;
 using FufuLauncher.Messages;
+using FufuLauncher.Models;
 using FufuLauncher.ViewModels;
 using FufuLauncher.Helpers;
 
@@ -110,7 +113,35 @@ public sealed partial class PluginSettingsPage : Page
         _mainPluginWatcher = null;
     }
 
-    protected override void OnNavigatedFrom(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        // The cached page is also a top-level sidebar entry, which has no plugin parameter.
+        BackButton.Visibility = e.Parameter is PluginItem ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnBackToPluginManagerClick(object sender, RoutedEventArgs e)
+    {
+        var frame = Frame;
+        if (frame == null || !ReferenceEquals(frame.Content, this)) return;
+
+        var transition = new SuppressNavigationTransitionInfo();
+        if (frame.CanGoBack && frame.BackStack[^1].SourcePageType == typeof(PluginPage))
+        {
+            frame.GoBack(transition);
+        }
+        else
+        {
+            frame.NavigateToType(typeof(PluginPage), null, new FrameNavigationOptions
+            {
+                IsNavigationStackEnabled = false,
+                TransitionInfoOverride = transition
+            });
+        }
+        PluginPage.SyncPluginNavigation(frame);
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         StopConfigurationChrome();
         ViewModel.SuspendConfigurationLoading();

@@ -27,8 +27,8 @@ public class PluginItem : INotifyPropertyChanged
 
     public string TrustLabel => _isCheckingTrust ? "正在核验…" : TrustInfo?.State switch
     {
-        PluginTrustState.Official => "主插件 · 签名已验证",
-        PluginTrustState.InvalidOfficial => "主插件 · 签名无效",
+        PluginTrustState.Official => $"{TrustInfo.OfficialName} · 签名已验证",
+        PluginTrustState.InvalidOfficial => $"{TrustInfo.OfficialName} · 签名无效",
         PluginTrustState.Trusted => "第三方 · 已信任",
         PluginTrustState.Untrusted => "第三方 · 待确认",
         PluginTrustState.Changed => "文件有变动 · 待确认",
@@ -60,6 +60,9 @@ public class PluginItem : INotifyPropertyChanged
         _isCheckingTrust = checking;
         OnPropertyChanged(nameof(CanManagePlugin));
         OnPropertyChanged(nameof(TrustLabel));
+        OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(HasDescription));
+        OnPropertyChanged(nameof(DescriptionVisibility));
         OnPropertyChanged(nameof(TrustGlyph));
         OnPropertyChanged(nameof(TrustAction));
         OnPropertyChanged(nameof(TrustActionVisibility));
@@ -103,7 +106,9 @@ public class PluginItem : INotifyPropertyChanged
 
     public string Description
     {
-        get => _description;
+        get => TrustInfo is { State: PluginTrustState.Official, IsLite: true }
+            ? "临近《原神》版本更新，或使用主插件时游戏闪退，建议切换到轻量模式。"
+            : _description;
         set
         {
             _description = value;

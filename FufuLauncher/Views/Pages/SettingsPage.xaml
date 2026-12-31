@@ -3260,13 +3260,50 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Style="{StaticResource RowTextStyle}">
-                                        <TextBlock Style="{StaticResource RowTitleStyle}" Text="本地独立版 · 离线更新" />
+                                        <TextBlock Style="{StaticResource RowTitleStyle}" Text="芙卡洛斯启动器" />
                                         <TextBlock Style="{StaticResource RowCaptionStyle}" TextWrapping="Wrap"
-                                                   Text="启动器从本地发布包更新。游戏更新仍由游戏官方提供。" />
+                                                   Text="{x:Bind InstalledVersionLabel}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Style="{StaticResource RowButtonStyle}"
                                             x:Name="ReleaseNotesButton" Content="查看版本说明" Click="OnOpenUpdateAnnouncementClick" />
                                 </Grid>
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}" Text="启动器更新" />
+                                        <TextBlock x:Name="ReleaseCheckStatus" Style="{StaticResource RowCaptionStyle}"
+                                                   TextWrapping="Wrap" MaxLines="0" AutomationProperties.LiveSetting="Polite"
+                                                   Text="从 GitHub 或网盘下载正式版，手动安装。" />
+                                    </StackPanel>
+                                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                                        <Button x:Name="ReleaseCheckButton" Style="{StaticResource RowButtonStyle}"
+                                                Content="检查更新" Click="OnReleaseCheckClick"
+                                                EffectiveViewportChanged="OnReleaseViewportChanged" Unloaded="OnReleaseCheckUnloaded" />
+                                        <Ellipse x:Name="ReleaseUpdateDot" Width="8" Height="8" Margin="0,-2,-2,0"
+                                                 Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="Collapsed"
+                                                 IsHitTestVisible="False" VerticalAlignment="Top" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </Grid>
+                                <StackPanel x:Name="ReleaseDownloads" Visibility="Collapsed" Spacing="8">
+                                    <Rectangle Style="{StaticResource RowDividerStyle}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <HyperlinkButton x:Name="GithubReleaseLink" Content="GitHub 下载"
+                                                         Padding="0,4" FontFamily="{StaticResource AppGlobalFont}" />
+                                        <Button x:Name="ReleaseShareButton" Style="{StaticResource RowButtonStyle}"
+                                                Margin="0" Content="网盘下载" ToolTipService.ToolTip="获取并复制网盘链接"
+                                                Click="OnReleaseShareClick" Unloaded="OnReleaseShareUnloaded" />
+                                    </StackPanel>
+                                    <StackPanel x:Name="ReleaseShareDetails" Visibility="Collapsed">
+                                        <TextBlock x:Name="ReleaseShareStatus" Style="{StaticResource RowCaptionStyle}"
+                                                   TextWrapping="Wrap" MaxLines="0" AutomationProperties.LiveSetting="Polite" />
+                                        <HyperlinkButton x:Name="ReleaseShareLink" Visibility="Collapsed" Content="打开网盘"
+                                                         Padding="0,4" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>

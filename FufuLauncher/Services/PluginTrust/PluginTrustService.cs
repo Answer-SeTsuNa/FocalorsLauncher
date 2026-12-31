@@ -8,14 +8,17 @@ public enum PluginTrustState { Official, InvalidOfficial, Trusted, Untrusted, Ch
 
 public sealed record PluginTrustInfo(string FilePath, string Fingerprint, PluginTrustState State)
 {
+    internal bool IsLite => string.Equals(Path.GetFileName(Path.GetDirectoryName(FilePath)),
+        PluginInjectionResolver.LitePluginFolderName, StringComparison.OrdinalIgnoreCase);
+    internal string OfficialName => IsLite ? "轻量插件" : "主插件";
     public bool Allowed => State is PluginTrustState.Official or PluginTrustState.Trusted;
     public string Message => State switch
     {
-        PluginTrustState.InvalidOfficial => "主插件或配套文件的签名缺失或不匹配。请用可信的完整安装包修复后重试。",
+        PluginTrustState.InvalidOfficial => $"{OfficialName}或配套文件的签名缺失或不匹配。请用可信的完整安装包修复后重试。",
         PluginTrustState.Invalid => "无法核对插件文件。请在「插件管理」检查文件夹和读取权限，移除链接或重复文件后重试。",
         PluginTrustState.Untrusted => "发现尚未信任的第三方插件。请在「插件管理」确认来源或停用该插件。",
         PluginTrustState.Changed => "第三方插件文件已变化。请在「插件管理」重新确认来源或停用该插件。",
-        PluginTrustState.Official => "主插件本地签名验证通过",
+        PluginTrustState.Official => $"{OfficialName}本地签名验证通过",
         _ => "已信任此版本"
     };
 }
@@ -48,6 +51,10 @@ public sealed class PluginTrustService
     private const string CompanionSuffix = ".focalors-off";
     private const string MainDirectory = PluginInjectionResolver.MainPluginFolderName;
     private const string MainFile = PluginInjectionResolver.MainPluginDllName;
+    private const string LiteDirectory = PluginInjectionResolver.LitePluginFolderName;
+    private const string LiteFile = PluginInjectionResolver.LitePluginDllName;
+    internal const string LiteRole = "Plugins/" + LiteDirectory + "/" + LiteFile;
+    private static bool IsOfficialFolder(string folder) => Names.Equals(folder, MainDirectory) || Names.Equals(folder, LiteDirectory);
     internal const string MainRole = "Plugins/" + MainDirectory + "/" + MainFile;
     internal const string LoaderRole = "Launcher.dll";
     internal const string HelperRole = "Launcher_2.exe";
@@ -177,10 +184,11 @@ public sealed class PluginTrustService
     private PluginTrustInfo InspectFolder(string path, string folder, string[] files, PluginTrustLease lease)
     {
         if (!files.Contains(path, Names)) return Invalid(path);
-        if (Names.Equals(folder, MainDirectory))
+        if (IsOfficialFolder(folder))
         {
-            if (files.Length != 1 || Parked(path) || !Names.Equals(EnabledName(path), Path.Combine(_plugins, MainDirectory, MainFile)) ||
-                !VerifyOfficial(path, MainRole, lease) || !VerifyLoader(lease) ||
+            var role = Names.Equals(folder, LiteDirectory) ? LiteRole : MainRole;
+            if (files.Length != 1 || Parked(path) || !Names.Equals(EnabledName(path), Path.GetFullPath(Path.Combine(_base, role))) ||
+                !VerifyOfficial(path, role, lease) || !VerifyLoader(lease) ||
                 !VerifyOfficial(Path.Combine(_base, HelperRole), HelperRole, lease))
                 return Rejected(path);
             return new(path, "", PluginTrustState.Official);
@@ -191,7 +199,7 @@ public sealed class PluginTrustService
         foreach (var file in files)
         {
             var name = Path.GetFileName(EnabledName(file));
-            if (Names.Equals(name, MainFile) || Names.Equals(name, LoaderRole) || Names.Equals(name, HelperRole))
+            if (Names.Equals(name, MainFile) || Names.Equals(name, LiteFile) || Names.Equals(name, LoaderRole) || Names.Equals(name, HelperRole))
                 return Rejected(path);
             var relative = Path.GetRelativePath(_plugins, EnabledName(file)).Replace('\\', '/');
             if (!entries.TryAdd(relative.ToUpperInvariant(), file)) return Invalid(path);
@@ -268,7 +276,7 @@ public sealed class PluginTrustService
 
             var target = enable ? EnabledName(path) : active ? path + ".disabled" : path;
             var moves = new List<(string Source, string Target)>();
-            if (!Names.Equals(folder, MainDirectory))
+            if (!IsOfficialFolder(folder))
             {
                 foreach (var other in files.Where(file => !Names.Equals(file, path)))
                 {
@@ -367,7 +375,7 @@ public sealed class PluginTrustService
             try
             {
                 var folder = FolderFor(reviewed.FilePath);
-                if (Names.Equals(folder, MainDirectory)) return false;
+                if (IsOfficialFolder(folder)) return false;
                 if (!Directory.Exists(_records)) return true;
                 CheckEntry(_records);
                 File.Delete(RecordPath(folder));

@@ -144,7 +144,7 @@ public sealed partial class SettingsPage
 
         await Task.Delay(120);
 
-        ReleaseNotesButton?.Focus(FocusState.Programmatic);
+        ReleaseCheckButton?.Focus(FocusState.Programmatic);
     }
 
     public async Task NavigateToCheckinSettingsAsync()

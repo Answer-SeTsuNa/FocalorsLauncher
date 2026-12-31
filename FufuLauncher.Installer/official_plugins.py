@@ -10,9 +10,9 @@ LITE_DEFAULTS = {
     'LICENSE-UnlockerLite.txt': 'LICENSE',
     'LICENSE-UnlockerLite-MinHook.txt': 'src/MinHook/LICENSE.txt',
 }
-# Only the three pinned binaries from the distributor have detached signatures.
+# The distributor supplies three modules. Lite is a separately reviewed, signed build.
 MODULES = ('Launcher.dll', 'Launcher_2.exe', MAIN_PLUGIN)
-SIGNATURES = {name + '.sig' for name in MODULES}
+SIGNATURES = {name + '.sig' for name in (*MODULES, LITE_PLUGIN)}
 PLUGIN_FILES = {*MODULES, *SIGNATURES, 'LICENSE-NativePlugin.txt', LITE_PLUGIN, *LITE_DEFAULTS}
 PLUGIN_SWITCHES = {MAIN_PLUGIN: 'KeepMainPluginDisabled', LITE_PLUGIN: 'KeepLitePluginDisabled'}
 RETIRED_FILES = {

@@ -36,7 +36,6 @@ public sealed partial class PluginPage
             var folderName = new DirectoryInfo(item.DirectoryPath).Name;
             var hasDedicatedSettings = folderName.Equals(LightweightPluginService.MainPluginFolderName,
                                            StringComparison.OrdinalIgnoreCase);
-            var navView = hasDedicatedSettings ? FindParentNavigationView(this) : null;
             var pageType = hasDedicatedSettings ? typeof(PluginSettingsPage) : typeof(PluginConfigPage);
 
             ExitStoryboard.Begin();
@@ -54,17 +53,9 @@ public sealed partial class PluginPage
                 return;
             }
 
-            if (navView != null)
+            if (hasDedicatedSettings)
             {
-                foreach (var menuItem in navView.MenuItems)
-                {
-                    if (menuItem is NavigationViewItem navItem &&
-                        navItem.Tag?.ToString() == "FufuLauncher.ViewModels.PluginSettingsViewModel")
-                    {
-                        navView.SelectedItem = navItem;
-                        break;
-                    }
-                }
+                SyncPluginNavigation(frame);
             }
         }
         finally
@@ -73,7 +64,23 @@ public sealed partial class PluginPage
         }
     }
 
-    private NavigationView FindParentNavigationView(DependencyObject child)
+    // Sync the sidebar only after the frame has moved, so SelectionChanged won't navigate twice.
+    internal static void SyncPluginNavigation(Frame frame)
+    {
+        var tag = frame.Content switch
+        {
+            PluginSettingsPage => "FufuLauncher.ViewModels.PluginSettingsViewModel",
+            PluginPage => "FufuLauncher.ViewModels.PluginViewModel",
+            _ => null
+        };
+        if (tag == null || FindParentNavigationView(frame) is not { } navView) return;
+
+        var item = navView.MenuItems.OfType<NavigationViewItem>()
+            .FirstOrDefault(i => i.Tag as string == tag && i.Visibility == Visibility.Visible);
+        if (item != null) navView.SelectedItem = item;
+    }
+
+    private static NavigationView? FindParentNavigationView(DependencyObject child)
     {
         DependencyObject parentObject = VisualTreeHelper.GetParent(child);
         if (parentObject == null) return null;
