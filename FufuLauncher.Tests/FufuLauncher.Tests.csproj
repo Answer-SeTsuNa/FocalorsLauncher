@@ -8,6 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="..\FufuLauncher\Data\Entities\GachaLogEntity.cs" Link="GachaLogEntity.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\UigfImport.cs" Link="UigfImport.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\AchievementCatalog.cs" Link="AchievementCatalog.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\InventoryCache.cs" Link="InventoryCache.cs" />
+        <Compile Include="..\FufuLauncher\Models\Game\InventoryItemModel.cs" Link="InventoryItemModel.cs" />
         <Compile Include="..\FufuLauncher\Constants\ProjectRepositories.cs" Link="Constants\ProjectRepositories.cs" />
         <Compile Include="..\FufuLauncher\Services\App\LauncherRelease.cs" Link="LauncherRelease.cs" />
         <Compile Include="..\FufuLauncher\Services\App\ReleaseShare.cs" Link="ReleaseShare.cs" />

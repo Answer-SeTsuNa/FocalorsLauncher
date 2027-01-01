@@ -228,10 +228,7 @@ public class MetadataRepository
     {
         try
         {
-            using var context = CreateContext();
-            return context.GachaLogs
-                .Where(l => l.Uid == uid)
-                .ToList();
+            return ReadGachaLogs(uid);
         }
         catch (Exception ex)
         {
@@ -240,37 +237,54 @@ public class MetadataRepository
         }
     }
 
-    public void ReplaceGachaLogs(string uid, List<GachaLogEntity> logs)
+    internal List<GachaLogEntity> ReadGachaLogs(string uid)
     {
         using var context = CreateContext();
-        var existing = context.GachaLogs.Where(l => l.Uid == uid);
-        context.GachaLogs.RemoveRange(existing);
-        foreach (var log in logs)
-        {
-            log.Uid = uid;
-            context.GachaLogs.Add(log);
-        }
-
-        context.SaveChanges();
+        return context.GachaLogs.AsNoTracking().Where(l => l.Uid == uid).ToList();
     }
 
-    public void InsertOrIgnoreGachaLogs(List<GachaLogEntity> logs)
+    public List<GachaLogEntity> ImportGachaLogs(List<GachaLogEntity> rows)
     {
         using var context = CreateContext();
-        var existingIds = context.GachaLogs
-            .Where(l => logs.Select(x => x.Id).Contains(l.Id))
-            .Select(l => l.Id)
-            .ToHashSet();
+        using var transaction = context.Database.BeginTransaction();
+        var roles = rows.Select(x => x.Uid).Distinct().ToArray();
+        var existing = context.GachaLogs.AsNoTracking().Where(x => roles.Contains(x.Uid)).ToList();
+        var additions = UigfImport.NewRows(existing, rows);
+        context.GachaLogs.AddRange(additions);
+        if (context.SaveChanges() != additions.Count) throw new IOException();
+        transaction.Commit();
+        return additions;
+    }
 
-        foreach (var log in logs)
+    // A stale view or a failed read must never turn a routine save into a deletion.
+    // Deletion is handled only by the explicit archive removal command.
+    public void MergeGachaLogs(string uid, List<GachaLogEntity> logs)
+    {
+        if (string.IsNullOrWhiteSpace(uid)) throw new InvalidDataException();
+        if (logs.Count == 0) return;
+
+        using var context = CreateContext();
+        using var transaction = context.Database.BeginTransaction();
+        var stored = context.GachaLogs.Where(l => l.Uid == uid).ToDictionary(x => x.Id);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var row in logs)
         {
-            if (!existingIds.Contains(log.Id))
+            if (string.IsNullOrWhiteSpace(row.Id) || !seen.Add(row.Id) ||
+                (!string.IsNullOrEmpty(row.Uid) && row.Uid != uid)) throw new InvalidDataException();
+            row.Uid = uid;
+            if (!stored.TryGetValue(row.Id, out var current))
             {
-                context.GachaLogs.Add(log);
+                context.GachaLogs.Add(row);
+                continue;
             }
+            UigfImport.ValidateDuplicate(current, row);
+            if (string.IsNullOrEmpty(current.ItemId)) current.ItemId = row.ItemId;
+            if (string.IsNullOrEmpty(current.Name)) current.Name = row.Name;
+            if (string.IsNullOrEmpty(current.ItemType)) current.ItemType = row.ItemType;
+            if (string.IsNullOrEmpty(current.RankType)) current.RankType = row.RankType;
         }
-
         context.SaveChanges();
+        transaction.Commit();
     }
 
     public void DeleteGachaLogsByUid(string uid)

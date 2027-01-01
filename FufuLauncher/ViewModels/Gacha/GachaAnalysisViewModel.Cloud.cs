@@ -326,7 +326,7 @@ public partial class GachaAnalysisViewModel
                     }
                 }
 
-                _metadataRepo.ReplaceGachaLogs(uid, entitiesToSave);
+                _metadataRepo.MergeGachaLogs(uid, entitiesToSave);
                 totalImportedRecords += incoming.Count;
                 importedUids.Add(uid);
             }
@@ -346,8 +346,7 @@ public partial class GachaAnalysisViewModel
         RefreshKnownUidsUI(allKnownUids);
         SelectedUid = displayUid;
 
-        if (_cachedCharacterLogs.Count + _cachedWeaponLogs.Count + _cachedChronicledLogs.Count +
-            _cachedNoviceLogs.Count + _cachedStandardLogs.Count > 0)
+        if (CachedWishCount > 0)
         {
             RefreshUIFromCache();
             HasGachaData = true;

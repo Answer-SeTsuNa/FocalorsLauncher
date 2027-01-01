@@ -17,7 +17,7 @@ public sealed class GachaHistoryItemDisplayItem
     {
         get;
         init;
-    } = "ms-appx:///Assets/StoreLogo.png";
+    } = "ms-appx:///Assets/DefaultAvatar.png";
 
     public int Rank
     {
@@ -70,7 +70,7 @@ public sealed class GachaHistoryPoolDisplayItem
     {
         get;
         init;
-    } = "ms-appx:///Assets/StoreLogo.png";
+    } = "ms-appx:///Assets/DefaultAvatar.png";
 
     public IReadOnlyList<GachaHistoryItemDisplayItem> FeaturedItems
     {

@@ -120,6 +120,7 @@ public sealed partial class AchievementWindow
         catch (Exception ex)
         {
             LocalDiagnostics.Remember(ex);
+            LocalDiagnostics.RecordAchievement($"文件导入失败（{LocalDiagnostics.Identify(ex)}）");
             await ShowImportReadErrorAsync();
         }
     }
@@ -190,33 +191,44 @@ public sealed partial class AchievementWindow
             }
 
             if (!_keepRunning) return;
-            if (!batch.HasContent)
-            {
-                await ShowImportResultAsync("AchievementWindow_EmptyFile".GetLocalized(),
-                    "AchievementWindow_EmptyContent".GetLocalized());
-                return;
-            }
-
-            ViewModel.StatusMessage = batch.Changes.Count == 0
-                ? "AchievementWindow_ImportNoChanges".GetLocalized()
-                : string.Format("AchievementWindow_ImportSynced_Format".GetLocalized(), batch.Changes.Count);
-            string message = string.Format("AchievementWindow_ImportStats_Format".GetLocalized(),
-                batch.Scanned, batch.Skipped, batch.Changes.Count, batch.Existing, batch.Failed);
-            if (batch.UnknownIds.Count != 0)
-                message += "\n\n" + "AchievementWindow_ImportPartialUnrecognizedHeader".GetLocalized() + "\n" +
-                    string.Join("\n", batch.UnknownIds.Select(id => string.Format(
-                        "AchievementWindow_IdNotFoundInDb_Format".GetLocalized(), id)));
-            await ShowImportResultAsync("AchievementWindow_ImportData".GetLocalized(), message);
+            await ShowBatchResultAsync(batch);
         }
         catch (Exception ex)
         {
             LocalDiagnostics.Remember(ex);
+            LocalDiagnostics.RecordAchievement($"文件导入失败（{LocalDiagnostics.Identify(ex)}）");
             await ShowImportReadErrorAsync();
         }
         finally
         {
             _isBatchProcessing = false;
         }
+    }
+
+    private async Task ShowBatchResultAsync(AchievementImportBatch batch)
+    {
+        LocalDiagnostics.RecordAchievement($"文件读取 {batch.Scanned}，写入 {batch.Changes.Count}，未识别 {batch.Failed}");
+        if (batch.Scanned == 0)
+        {
+            ViewModel.StatusMessage = "AchievementWindow_EmptyFile".GetLocalized();
+            await ShowImportResultAsync("AchievementWindow_EmptyFile".GetLocalized(),
+                "AchievementWindow_EmptyContent".GetLocalized());
+            return;
+        }
+
+        ViewModel.StatusMessage = batch.Failed == batch.Scanned
+            ? "AchievementWindow_NoRecognizedRows".GetLocalized()
+            : batch.Changes.Count == 0
+            ? "AchievementWindow_ImportNoChanges".GetLocalized()
+            : string.Format("AchievementWindow_ImportSynced_Format".GetLocalized(), batch.Changes.Count);
+        string message = string.Format("AchievementWindow_ImportStats_Format".GetLocalized(),
+            batch.Scanned, batch.Skipped, batch.Changes.Count, batch.Existing, batch.Failed);
+        if (batch.UnknownIds.Count != 0)
+            message += "\n\n" + "AchievementWindow_ImportPartialUnrecognizedHeader".GetLocalized() + "\n" +
+                string.Join("\n", batch.UnknownIds.Select(id => string.Format(
+                    "AchievementWindow_IdNotFoundInDb_Format".GetLocalized(), id)));
+        if (batch.Failed > 0) message += "\n\n" + "AchievementWindow_KeepOriginal".GetLocalized();
+        await ShowImportResultAsync(ViewModel.StatusMessage, message);
     }
 
     private Dictionary<int, AchievementItem> ImportItems()

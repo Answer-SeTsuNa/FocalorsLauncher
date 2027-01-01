@@ -24,6 +24,20 @@ public sealed partial class AchievementWindow
         {
             EnsureDatabaseExists(_workFilePath);
             _achievementRepo.ChangeDatabase(_workFilePath);
+            var achEntities = _achievementRepo.ReadAchievements();
+            bool catalogProblem = false;
+            try
+            {
+                if (AddMissingCatalogEntries(achEntities))
+                    achEntities = _achievementRepo.ReadAchievements();
+            }
+            catch (Exception error)
+            {
+                // A missing/bad update must not block the previous archive.
+                catalogProblem = true;
+                LocalDiagnostics.Remember(error);
+                LocalDiagnostics.RecordAchievement("成就目录补齐失败，已继续使用原存档");
+            }
 
             var rawCategories = new List<AchievementCategory>();
             var categoryMap = new Dictionary<string, AchievementCategory>();
@@ -43,7 +57,6 @@ public sealed partial class AchievementWindow
 
             _itemUids.Clear();
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var achEntities = _achievementRepo.GetAllAchievements();
             foreach (var ach in achEntities)
             {
                 string catName = ach.CategoryName ?? "";
@@ -124,7 +137,8 @@ public sealed partial class AchievementWindow
             ViewModel.StatusMessage = string.Format("AchievementWindow_TotalAchievements".GetLocalized(), ViewModel.Categories.Sum(c => c.TotalCount));
             CalculateGlobalStats();
 
-            ViewModel.StatusMessage = "AchievementWindow_DataLoaded".GetLocalized();
+            ViewModel.StatusMessage = (catalogProblem ? "AchievementWindow_DbInvalidOrEmpty" :
+                "AchievementWindow_DataLoaded").GetLocalized();
             _isDataLoaded = true;
         }
         catch (Exception ex)
@@ -282,6 +296,6 @@ public sealed partial class AchievementWindow
     private void OnExportClick(object sender, RoutedEventArgs e)
     {
         ViewModel.StatusMessage = "AchievementWindow_Saving".GetLocalized();
-        if (SaveData()) ViewModel.StatusMessage = "AchievementWindow_SavedToDocs".GetLocalized();
+        if (SaveData()) ViewModel.StatusMessage = "AchievementWindow_SavedLocally".GetLocalized();
     }
 }

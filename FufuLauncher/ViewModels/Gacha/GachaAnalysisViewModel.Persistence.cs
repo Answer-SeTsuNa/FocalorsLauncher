@@ -103,19 +103,23 @@ public partial class GachaAnalysisViewModel
         IsUpdatingRoleList = false;
     }
 
-    private void LoadGachaLogsFromDb(string uid)
+    private int CachedWishCount => _cachedCharacterLogs.Count + _cachedWeaponLogs.Count +
+        _cachedChronicledLogs.Count + _cachedNoviceLogs.Count + _cachedStandardLogs.Count + _unclassifiedLogs.Count;
+
+    private bool LoadGachaLogsFromDb(string uid)
     {
         _cachedCharacterLogs.Clear();
         _cachedWeaponLogs.Clear();
         _cachedChronicledLogs.Clear();
         _cachedNoviceLogs.Clear();
         _cachedStandardLogs.Clear();
+        _unclassifiedLogs.Clear();
 
-        if (string.IsNullOrEmpty(uid)) return;
+        if (string.IsNullOrEmpty(uid)) return true;
 
         try
         {
-            var entities = _metadataRepo.GetGachaLogsByUid(uid);
+            var entities = _metadataRepo.ReadGachaLogs(uid);
             foreach (var entity in entities)
             {
                 var item = new GachaLogItem
@@ -136,31 +140,34 @@ public partial class GachaAnalysisViewModel
                 else if (gt == "302") _cachedWeaponLogs.Add(item);
                 else if (gt == "500") _cachedChronicledLogs.Add(item);
                 else if (gt == "100") _cachedNoviceLogs.Add(item);
-                else _cachedStandardLogs.Add(item);
+                else if (gt == "200") _cachedStandardLogs.Add(item);
+                else _unclassifiedLogs.Add(item);
             }
 
             DebugLog.Info("GachaAnalysisViewModel.Persistence",
                 $"[Gacha] Load complete UID={uid}: character {_cachedCharacterLogs.Count}, weapon {_cachedWeaponLogs.Count}, chronicled {_cachedChronicledLogs.Count}, novice {_cachedNoviceLogs.Count}, standard {_cachedStandardLogs.Count}");
+            return true;
         }
         catch (Exception ex)
         {
-            DebugLog.Info("GachaAnalysisViewModel.Persistence", $"[Gacha] Failed to load gacha data: {ex.Message}");
+            DebugLog.Info("GachaAnalysisViewModel.Persistence", $"[Gacha] Failed to load gacha data: {ex.GetType().Name}");
+            LocalDiagnostics.RecordWishes("本地记录读取失败");
+            return false;
         }
     }
 
-    private void SaveGachaLogsToDb()
+    private bool SaveGachaLogsToDb()
     {
         if (string.IsNullOrEmpty(_currentUid))
         {
             DebugLog.Info("GachaAnalysisViewModel.Persistence",
                 "[Gacha] SaveGachaLogsToDb: _currentUid is empty, skipping save");
-            return;
+            return false;
         }
 
         try
         {
-            var totalBefore = _cachedCharacterLogs.Count + _cachedWeaponLogs.Count + _cachedChronicledLogs.Count +
-                              _cachedNoviceLogs.Count + _cachedStandardLogs.Count;
+            var totalBefore = CachedWishCount;
             DebugLog.Info("GachaAnalysisViewModel.Persistence",
                 $"[Gacha] SaveGachaLogsToDb: saving UID={_currentUid}, {totalBefore} records total");
 
@@ -170,14 +177,15 @@ public partial class GachaAnalysisViewModel
             AddLogItems(allLogs, _cachedChronicledLogs);
             AddLogItems(allLogs, _cachedNoviceLogs);
             AddLogItems(allLogs, _cachedStandardLogs);
+            AddLogItems(allLogs, _unclassifiedLogs);
 
-            _metadataRepo.ReplaceGachaLogs(_currentUid, allLogs);
-            DebugLog.Info("GachaAnalysisViewModel.Persistence",
-                $"[Gacha] Save complete UID={_currentUid}: character {_cachedCharacterLogs.Count}, weapon {_cachedWeaponLogs.Count}, chronicled {_cachedChronicledLogs.Count}, novice {_cachedNoviceLogs.Count}, standard {_cachedStandardLogs.Count}");
+            _metadataRepo.MergeGachaLogs(_currentUid, allLogs);
+            return true;
         }
         catch (Exception ex)
         {
             DebugLog.Info("GachaAnalysisViewModel.Persistence", $"[Gacha] Failed to save gacha data: {ex.Message}");
+            return false;
         }
     }
 
@@ -188,6 +196,7 @@ public partial class GachaAnalysisViewModel
             target.Add(new GachaLogEntity
             {
                 Id = item.Id ?? "",
+                Uid = item.Uid ?? "",
                 GachaType = item.GachaType ?? "",
                 ItemId = item.ItemId,
                 Count = item.Count,
@@ -208,7 +217,7 @@ public partial class GachaAnalysisViewModel
 
         _currentUid = uid;
         ++_refreshVersion;
-        LoadGachaLogsFromDb(uid);
+        var loaded = LoadGachaLogsFromDb(uid);
 
         _ = _localSettingsService.SaveSettingAsync(LastSelectedUidKey, uid);
 
@@ -216,8 +225,7 @@ public partial class GachaAnalysisViewModel
         {
             if (_currentUid != uid) return;
             SelectedUid = uid;
-            if (_cachedCharacterLogs.Count + _cachedWeaponLogs.Count + _cachedChronicledLogs.Count +
-                _cachedStandardLogs.Count > 0)
+            if (loaded && CachedWishCount > 0)
             {
                 RefreshUIFromCache();
                 HasGachaData = true;
@@ -232,7 +240,7 @@ public partial class GachaAnalysisViewModel
                 StandardStats = new GachaStatistic { PoolName = "Gacha_Pool_Standard".GetLocalized() };
                 InvalidateAnalysisDashboard();
                 HasGachaData = false;
-                CrawlerStatus = "Gacha_AccountNoRecords".GetLocalized();
+                CrawlerStatus = (loaded ? "Gacha_AccountNoRecords" : "Gacha_ReadFailed").GetLocalized();
             }
         });
     }
@@ -288,6 +296,7 @@ public partial class GachaAnalysisViewModel
             _cachedChronicledLogs.Clear();
             _cachedNoviceLogs.Clear();
             _cachedStandardLogs.Clear();
+            _unclassifiedLogs.Clear();
             RefreshKnownUidsUI(remainingUids);
             ClearCollections();
             CharacterStats = new GachaStatistic { PoolName = "Gacha_Pool_Character".GetLocalized() };

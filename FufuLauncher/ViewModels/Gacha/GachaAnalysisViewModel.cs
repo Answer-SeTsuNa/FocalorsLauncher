@@ -74,6 +74,8 @@ public partial class GachaAnalysisViewModel : ObservableObject
     private List<GachaLogItem> _cachedChronicledLogs = new();
     private List<GachaLogItem> _cachedNoviceLogs = new();
     private List<GachaLogItem> _cachedStandardLogs = new();
+    private readonly List<GachaLogItem> _unclassifiedLogs = new();
+    public Func<IReadOnlyDictionary<string, int>, Task<string?>>? ChooseImportRoleAsync { get; set; }
     private List<ScrapedMetadata> _savedMetadata = new();
     private string _currentUid = "";
     private string _uidBeforeAddNew = "";

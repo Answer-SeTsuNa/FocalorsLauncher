@@ -2699,7 +2699,7 @@
     <value>庫存總覽</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>查看目前背包數量，並透過角標快速識別已達成目標的物品。</value>
+    <value>根據米遊社養成計算結果估算部分材料數量。「—」表示本次未取得數量。</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>達成目標後顯示勾選</value>
@@ -11293,7 +11293,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>上次更新: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>請先登入米遊社帳號</value>
+    <value>請先登入米遊社並選擇中國大陸伺服器角色。</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>正在請求米遊社...</value>
@@ -12331,5 +12331,92 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>複製設定片段到剪貼簿失敗。</value>
+  </data>
+  <data name="QuickFpsAdminWarningMessage" xml:space="preserve">
+    <value>啟用注入時，遊戲會以系統管理員權限執行。若要在遊戲中使用全域快速鍵，請以系統管理員身分重新啟動啟動器。</value>
+  </data>
+  <data name="QuickFpsAdminWarningTitle" xml:space="preserve">
+    <value>需要系統管理員權限</value>
+  </data>
+  <data name="QuickFpsRestartAsAdmin" xml:space="preserve">
+    <value>以系統管理員身分重新啟動</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>未取得材料，請稍後重新整理。已保留原有記錄。</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>米遊社傳回的資料不完整，請稍後重新整理。</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>米遊社暫時無法提供資料，請稍後重新整理。</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>請求逾時，請稍後重新整理。</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>無法連線至米遊社，請檢查網路後重新整理。</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>無法讀取本機記錄，請檢查檔案權限或還原備份。</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>儲存失敗，已保留原有記錄。請檢查磁碟空間及寫入權限。</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>部分數量未傳回，已保留材料目標。</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>祈願記錄未儲存。請檢查磁碟空間與寫入權限後重試。</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>無法讀取祈願檔案，請核對 UID、記錄編號、時間及卡池類型。</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>同一角色的記錄編號衝突，本次未匯入資料。請核對原檔。</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>已儲存祈願記錄，請重新開啟祈願分析以更新畫面。</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>選擇要匯入的角色</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>全部角色（依 UID 分別儲存）</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0}　{1} 筆</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0}　新增 {1} 筆，重複 {2} 筆</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>祈願匯入完成，新增 {0} 筆，重複 {1} 筆</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>已保留 {0} 筆未辨識的卡池記錄，不計入常駐祈願。</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>此版本暫不支援直接讀取遊戲內成就。請先確認目前的存檔，再選擇 UIAF（JSON）、CSV 或 TXT 檔案匯入。</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>如何匯入成就</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>已儲存到目前的本機存檔。如需檔案，請匯出 UIAF。</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>請保留原檔，核對格式或更新成就資料後重試。</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>未辨識到可匯入的成就，存檔未變更。</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub 暫時限制了存取。請稍後重試，現有成就目錄仍可使用。</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>未能完整更新成就目錄。請檢查網路與寫入權限後重試，已保留本機資料。</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>無法讀取本機祈願記錄，請檢查檔案權限後重新開啟祈願分析。</value>
   </data>
 </root>

@@ -84,7 +84,7 @@ if (!(Test-Path -LiteralPath $pluginConfig)) {
     New-Item -ItemType Directory -Path (Split-Path $pluginConfig) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $sourceDir 'Plugins\FuFuPlugin\config.ini') -Destination $pluginConfig
 }
-foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\Help\desktop.md','LocalFiles\CutsceneNames.json','LocalFiles\config.ini','Microsoft.UI.Xaml.dll')){
+foreach($n in @('FufuLauncher.exe','FufuLauncher.dll','FufuLauncher.pri','Assets\WindowIcon.ico','Assets\DefaultAvatar.png','Assets\achievements.json','Views\Windows\AchievementWindow.xbf','Views\Windows\InventoryWindow.xbf','Views\Windows\GachaAnalysisWindow.xbf','App.xbf','MainWindow.xbf','LocalFiles\CN-UserAgreement.txt','LocalFiles\EN-UserAgreement.txt','LocalFiles\Update.json','LocalFiles\Help\docs.json','LocalFiles\Help\signin.md','LocalFiles\Help\desktop.md','LocalFiles\CutsceneNames.json','LocalFiles\config.ini','Microsoft.UI.Xaml.dll')){
  if(!(Test-Path -LiteralPath (Join-Path $Destination $n) -PathType Leaf)){ throw "Missing $n" }
 }
 Copy-Item -LiteralPath (Join-Path $sourceDir 'CaptureApp.exe') -Destination $Destination -Force
@@ -121,6 +121,10 @@ $exeVersion = (Get-Item -LiteralPath (Join-Path $Destination 'FufuLauncher.exe')
 if ($exeVersion.ProductVersion.Split('+')[0] -ne $localVersion -or $exeVersion.FileVersion -ne "$localVersion.0") {
     throw "Published EXE version mismatch. Expected $localVersion."
 }
-if ($fullPreview) { Invoke-PreviewPlugins }
+if ($fullPreview) {
+    & python -B (Join-Path $PSScriptRoot 'FufuLauncher.Installer\feature_audit.py') $Destination
+    if ($LASTEXITCODE) { throw '本地预览未完成。请检查成就目录、界面资源和语言文件。' }
+    Invoke-PreviewPlugins
+}
 Write-Output "Release V$localVersion ready at $Destination"
 

@@ -362,6 +362,26 @@ namespace FufuLauncher.Views
             ViewModel.GetWindow = () => this;
             ViewModel.RequestMetadataScrapeAction = async () => await ViewModel.FetchMetadataFromApiAsync();
             this.Activated += OnWindowFirstActivated;
+            ViewModel.ChooseImportRoleAsync = async groups =>
+            {
+                var keys = groups.Keys.ToArray();
+                var roles = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+                roles.Items.Add("Gacha_AllRoles".GetLocalized());
+                foreach (var uid in keys)
+                    roles.Items.Add(string.Format("Gacha_RoleRows_Format".GetLocalized(), uid, groups[uid]));
+                roles.SelectedIndex = 0;
+                var dialog = new ContentDialog
+                {
+                    Title = "Gacha_SelectImport".GetLocalized(),
+                    Content = roles,
+                    PrimaryButtonText = "Common_Confirm".GetLocalized(),
+                    CloseButtonText = "CancelBtn".GetLocalized(),
+                    DefaultButton = ContentDialogButton.Primary,
+                    XamlRoot = Content.XamlRoot
+                };
+                if (await dialog.ShowAsync() != ContentDialogResult.Primary || roles.SelectedIndex < 0) return null;
+                return roles.SelectedIndex == 0 ? "" : keys[roles.SelectedIndex - 1];
+            };
             ViewModel.OnUidMismatchAsync = async (currentUid, incomingUid) =>
             {
                 var tcs = new TaskCompletionSource<bool>();
@@ -389,7 +409,11 @@ namespace FufuLauncher.Views
                     var dialog = new ContentDialog
                     {
                         Title = title,
-                        Content = content,
+                        Content = new ScrollViewer
+                        {
+                            MaxHeight = 300,
+                            Content = new TextBlock { Text = content, TextWrapping = TextWrapping.Wrap }
+                        },
                         PrimaryButtonText = buttonText ?? "Common_Confirm".GetLocalized(),
                         DefaultButton = ContentDialogButton.Primary,
                         XamlRoot = Content.XamlRoot

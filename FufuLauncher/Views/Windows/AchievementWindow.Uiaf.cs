@@ -5,11 +5,9 @@ Licensed under the MIT License.
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 using FufuLauncher.Models;
 using FufuLauncher.Services;
-using FufuLauncher.Services.Yae;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -97,32 +95,22 @@ public sealed partial class AchievementWindow
         } = new();
     }
 
-    private async void OnYaeImportClick(object sender, RoutedEventArgs e)
+    private async void OnImportHelpClick(object sender, RoutedEventArgs e)
     {
-        var contentPanel = new StackPanel { Spacing = 12, MaxWidth = 400 };
-
-        contentPanel.Children.Add(new TextBlock
-        {
-            Text = "AchievementWindow_FollowSteps".GetLocalized(),
-            TextWrapping = TextWrapping.Wrap
-        });
-
-        contentPanel.Children.Add(new TextBlock
-        {
-            Text = "AchievementWindow_YaeGuideSteps".GetLocalized(),
-            TextWrapping = TextWrapping.Wrap,
-            Opacity = 0.8
-        });
-
+        if (!_keepRunning || _isBatchProcessing || !_isDataLoaded) return;
         var dialog = new ContentDialog
         {
-            Title = "AchievementWindow_YaeGuideTitle".GetLocalized(),
-            Content = contentPanel,
-            CloseButtonText = "GotItBtn".GetLocalized(),
+            Title = "AchievementWindow_ImportHelp".GetLocalized(),
+            Content = "AchievementWindow_ImportOptions".GetLocalized(),
+            PrimaryButtonText = "AchievementWindow_UIAFImport".GetLocalized(),
+            SecondaryButtonText = "CSV / TXT",
+            CloseButtonText = "CancelBtn".GetLocalized(),
+            DefaultButton = ContentDialogButton.Primary,
             RequestedTheme = WindowTheme, XamlRoot = Content.XamlRoot
         };
-
-        await dialog.ShowAsync();
+        var result = await dialog.ShowAsync();
+        if (result == ContentDialogResult.Primary) OnUiafImportClick(sender, e);
+        if (result == ContentDialogResult.Secondary) OnImportClick(sender, e);
     }
 
     private async void OnUiafImportClick(object sender, RoutedEventArgs e)
@@ -145,14 +133,12 @@ public sealed partial class AchievementWindow
             if (data?.List is null || data.List.Any(item => item is null))
                 throw new JsonException();
 
-            int count = ApplyUiafData(data);
-            ViewModel.StatusMessage = string.Format("AchievementWindow_UiafDoneStatus_Format".GetLocalized(), count);
-            await ShowImportResultAsync("AchievementWindow_ImportData".GetLocalized(),
-                string.Format("AchievementWindow_UiafSuccessDialog_Format".GetLocalized(), count));
+            await ShowBatchResultAsync(ImportUiafBatch(data));
         }
         catch (Exception ex)
         {
             LocalDiagnostics.Remember(ex);
+            LocalDiagnostics.RecordAchievement($"UIAF 导入失败（{LocalDiagnostics.Identify(ex)}）");
             if (!_keepRunning) return;
             ViewModel.StatusMessage = "AchievementWindow_ImportFailed".GetLocalized();
             await ShowImportResultAsync(ViewModel.StatusMessage, (ex is JsonException
@@ -164,96 +150,19 @@ public sealed partial class AchievementWindow
         }
     }
 
-    private int ApplyUiafData(UiafData uiafData)
+    private int ApplyUiafData(UiafData uiafData) => ImportUiafBatch(uiafData).Changes.Count;
+
+    private AchievementImportBatch ImportUiafBatch(UiafData uiafData)
     {
         var items = ImportItems();
         var batch = CreateImportBatch(items);
         foreach (var item in uiafData.List)
         {
-            if (item is null) throw new JsonException();
+            if (item is null || item.Status is < 0 or > 3) throw new JsonException();
             batch.Add(item.Id, new(Math.Max(item.Current, 0), 0, item.Status is 2 or 3, item.Timestamp));
         }
         CommitImport(items, batch);
-        return batch.Changes.Count;
-    }
-
-    private async void OnYaeReadClick(object sender, RoutedEventArgs e)
-    {
-        if (_isBatchProcessing) return;
-
-        var localSettingsService = App.GetService<ILocalSettingsService>();
-        var configuredPath = await localSettingsService.ReadSettingAsync("GameInstallationPath") as string;
-        string? gameExe = null;
-        if (!string.IsNullOrWhiteSpace(configuredPath))
-        {
-            var directory = configuredPath.Trim().Trim('"');
-            if (Directory.Exists(directory))
-            {
-                foreach (var exeName in await GameExeManager.GetExeNamesAsync())
-                {
-                    var candidate = Path.Combine(directory, exeName);
-                    if (File.Exists(candidate))
-                    {
-                        gameExe = candidate;
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (string.IsNullOrEmpty(gameExe))
-        {
-            await ShowDialogAsync("ErrorTitle".GetLocalized(), "AchievementWindow_YaeNoGamePath".GetLocalized());
-            return;
-        }
-
-        _isBatchProcessing = true;
-        ViewModel.StatusMessage = "AchievementWindow_ReadingFromGame".GetLocalized();
-
-        try
-        {
-            var result = await YaeAchievementReader.ReadAchievementsAsync(gameExe);
-            if (result is null || result.List.Count == 0)
-            {
-                ViewModel.StatusMessage = "AchievementWindow_YaeEmptyResult".GetLocalized();
-                await ShowDialogAsync("AchievementWindow_ImportResultTitle".GetLocalized(), "AchievementWindow_YaeEmptyResult".GetLocalized());
-                return;
-            }
-
-            var uiafData = new UiafData
-            {
-                Info = new UiafInfo
-                {
-                    ExportApp = result.Info?.ExportApp ?? "FufuLauncher",
-                    ExportAppVersion = result.Info?.ExportAppVersion ?? "1.0.0",
-                    UiafVersion = "v1.1",
-                    ExportTimestamp = ((DateTimeOffset)DateTime.UtcNow).ToUnixTimeSeconds(),
-                },
-                List = result.List.Select(item => new UiafItem
-                {
-                    Id = item.Id,
-                    Current = item.Current,
-                    Status = item.Status,
-                    Timestamp = item.Timestamp,
-                }).ToList(),
-            };
-
-            int updatedCount = ApplyUiafData(uiafData);
-
-            ViewModel.StatusMessage = string.Format("AchievementWindow_YaeReadDone".GetLocalized(), result.List.Count,
-                updatedCount);
-            await ShowDialogAsync("AchievementWindow_ImportSuccessTitle".GetLocalized(),
-                string.Format("AchievementWindow_YaeReadDone".GetLocalized(), result.List.Count, updatedCount));
-        }
-        catch (Exception ex)
-        {
-            ViewModel.StatusMessage = "AchievementWindow_YaeReadFailed".GetLocalized();
-            await ShowDialogAsync("AchievementWindow_ImportFailed".GetLocalized(), ex.Message);
-        }
-        finally
-        {
-            _isBatchProcessing = false;
-        }
+        return batch;
     }
 
     private async void OnUiafExportClick(object sender, RoutedEventArgs e)
@@ -324,18 +233,9 @@ public sealed partial class AchievementWindow
         }
     }
 
-    private UiafItem CreateUiafItem(AchievementItem item, long defaultTimestamp)
+    private UiafItem? CreateUiafItem(AchievementItem item, long defaultTimestamp)
     {
-        int status = 1;
-
-        if (item.IsCompleted)
-        {
-            status = 3;
-        }
-        else if (item.CurrentProgress >= item.MaxProgress && item.MaxProgress > 0)
-        {
-            status = 2;
-        }
+        int status = AchievementProgress.UiafStatus(item.IsCompleted);
 
         if (status == 1 && item.CurrentProgress == 0)
         {
@@ -347,7 +247,7 @@ public sealed partial class AchievementWindow
             Id = item.Id,
             Current = item.CurrentProgress,
             Status = status,
-            Timestamp = item.CompletionTimestamp > 0 ? item.CompletionTimestamp : defaultTimestamp
+            Timestamp = !item.IsCompleted ? 0 : item.CompletionTimestamp > 0 ? item.CompletionTimestamp : defaultTimestamp
         };
     }
 }

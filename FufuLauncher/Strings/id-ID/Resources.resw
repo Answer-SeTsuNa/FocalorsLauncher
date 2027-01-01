@@ -2693,7 +2693,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Ringkasan Inventori</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>Lihat jumlah inventori saat ini dan cepat identifikasi item yang mencapai target melalui lencana.</value>
+    <value>Perkiraan jumlah beberapa material dari kalkulator Miyoushe. “—” berarti jumlah tidak tersedia.</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>Tanda centang ditampilkan saat target terpenuhi</value>
@@ -11263,7 +11263,7 @@ Pengguna Global tetap dapat mengimpor riwayat permohonan melalui "Ambil via URL"
     <value>Terakhir diperbarui: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>Silakan masuk ke akun Miyoushe terlebih dahulu</value>
+    <value>Masuk ke Miyoushe dan pilih karakter di server Tiongkok daratan.</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>Meminta data ke Miyoushe...</value>
@@ -11677,5 +11677,251 @@ Lanjutkan ke halaman proyek?</value>
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>Gagal menyalin cuplikan konfigurasi ke papan klip.</value>
+  </data>
+  <data name="Cutscene_AllLanguages" xml:space="preserve">
+    <value>Semua bahasa</value>
+  </data>
+  <data name="Cutscene_Apply" xml:space="preserve">
+    <value>Terapkan perubahan</value>
+  </data>
+  <data name="Cutscene_AudioLanguageFilter" xml:space="preserve">
+    <value>Bahasa sulih suara</value>
+  </data>
+  <data name="Cutscene_AutoSetupTools" xml:space="preserve">
+    <value>Pasang komponen pemutar dan konversi secara otomatis (Charlotte / FFmpeg)</value>
+  </data>
+  <data name="Cutscene_BatchMenu" xml:space="preserve">
+    <value>Pilih massal</value>
+  </data>
+  <data name="Cutscene_BypassCheck" xml:space="preserve">
+    <value>Lewati pemeriksaan klien (Persistent)</value>
+  </data>
+  <data name="Cutscene_CatalogFetch" xml:space="preserve">
+    <value>Ambil daring</value>
+  </data>
+  <data name="Cutscene_CatalogImport" xml:space="preserve">
+    <value>Impor daftar</value>
+  </data>
+  <data name="Cutscene_CatalogRequired" xml:space="preserve">
+    <value>Unduh daftar adegan dan suara untuk memulai. Daftar akan disimpan di perangkat ini.</value>
+  </data>
+  <data name="Cutscene_CatalogSetupTitle" xml:space="preserve">
+    <value>Ambil daftar sumber daya</value>
+  </data>
+  <data name="Cutscene_CatalogUpdate" xml:space="preserve">
+    <value>Perbarui daftar</value>
+  </data>
+  <data name="Cutscene_ChooseDecoder" xml:space="preserve">
+    <value>Atur konverter video</value>
+  </data>
+  <data name="Cutscene_ChooseFfmpeg" xml:space="preserve">
+    <value>Atur konverter MP4</value>
+  </data>
+  <data name="Cutscene_ClearPreviewCache" xml:space="preserve">
+    <value>Hapus cache pratinjau</value>
+  </data>
+  <data name="Cutscene_ClearTraveler" xml:space="preserve">
+    <value>Batalkan pilihan karakter utama</value>
+  </data>
+  <data name="Cutscene_ExpandAll" xml:space="preserve">
+    <value>Perluas semua</value>
+  </data>
+  <data name="Cutscene_ExportChapter" xml:space="preserve">
+    <value>Ekspor seluruh bab</value>
+  </data>
+  <data name="Cutscene_ExportLocal" xml:space="preserve">
+    <value>Ekspor video</value>
+  </data>
+  <data name="Cutscene_KeepHint" xml:space="preserve">
+    <value>Berkas yang dicentang akan disimpan atau diunduh. Sisanya akan ditandai untuk dihapus.</value>
+  </data>
+  <data name="Cutscene_KeepVisible" xml:space="preserve">
+    <value>Simpan berkas yang ditampilkan</value>
+  </data>
+  <data name="Cutscene_LockCleaned" xml:space="preserve">
+    <value>Kunci berkas yang dibersihkan</value>
+  </data>
+  <data name="Cutscene_PlayLocal" xml:space="preserve">
+    <value>Putar video</value>
+  </data>
+  <data name="Cutscene_PlayerAudioTrack" xml:space="preserve">
+    <value>Ganti trek suara</value>
+  </data>
+  <data name="Cutscene_PlayerFastForward" xml:space="preserve">
+    <value>Tahan Spasi untuk maju 3×</value>
+  </data>
+  <data name="Cutscene_PlayerFullscreen" xml:space="preserve">
+    <value>Layar penuh (F / F11)</value>
+  </data>
+  <data name="Cutscene_PlayerSpeed" xml:space="preserve">
+    <value>Kecepatan pemutaran</value>
+  </data>
+  <data name="Cutscene_PlayerSubtitleTrack" xml:space="preserve">
+    <value>Bahasa takarir</value>
+  </data>
+  <data name="Cutscene_QueueAudioByLang" xml:space="preserve">
+    <value>Pilih paket suara terkait berdasarkan bahasa</value>
+  </data>
+  <data name="Cutscene_QueueLinkedAudio" xml:space="preserve">
+    <value>Pilih semua paket suara terkait</value>
+  </data>
+  <data name="Cutscene_Refresh" xml:space="preserve">
+    <value>Segarkan daftar</value>
+  </data>
+  <data name="Cutscene_RemoveAether" xml:space="preserve">
+    <value>Tandai semua versi Aether untuk dihapus</value>
+  </data>
+  <data name="Cutscene_RemoveLumine" xml:space="preserve">
+    <value>Tandai semua versi Lumine untuk dihapus</value>
+  </data>
+  <data name="Cutscene_ResourceActions" xml:space="preserve">
+    <value>Tindakan</value>
+  </data>
+  <data name="Cutscene_ResourceScope" xml:space="preserve">
+    <value>Jenis sumber daya</value>
+  </data>
+  <data name="Cutscene_ScopeAll" xml:space="preserve">
+    <value>Semua sumber daya</value>
+  </data>
+  <data name="Cutscene_ScopeAudio" xml:space="preserve">
+    <value>Suara dialog</value>
+  </data>
+  <data name="Cutscene_ScopeVideo" xml:space="preserve">
+    <value>Adegan video</value>
+  </data>
+  <data name="Cutscene_Search" xml:space="preserve">
+    <value>Cari video, bab, karakter, atau berkas</value>
+  </data>
+  <data name="Cutscene_ShowClipCount" xml:space="preserve">
+    <value>Tampilkan jumlah</value>
+  </data>
+  <data name="Cutscene_ShowPlaybackExport" xml:space="preserve">
+    <value>Tampilkan pemutaran dan ekspor</value>
+  </data>
+  <data name="Cutscene_ShowReleaseVersion" xml:space="preserve">
+    <value>Tampilkan versi rilis</value>
+  </data>
+  <data name="Cutscene_SortAscending" xml:space="preserve">
+    <value>Terlama dahulu</value>
+  </data>
+  <data name="Cutscene_SortByRelease" xml:space="preserve">
+    <value>Waktu rilis</value>
+  </data>
+  <data name="Cutscene_SortDescending" xml:space="preserve">
+    <value>Terbaru dahulu</value>
+  </data>
+  <data name="Cutscene_StubLockOption" xml:space="preserve">
+    <value>Gunakan berkas kosong hanya baca</value>
+  </data>
+  <data name="Cutscene_StubLockOptionHint" xml:space="preserve">
+    <value>Berkas kosong terkunci di StreamingAssets dan Persistent mencegah unduhan ulang.</value>
+  </data>
+  <data name="Cutscene_TranscodeAndPlay" xml:space="preserve">
+    <value>Konversi ke MP4 dan putar</value>
+  </data>
+  <data name="Cutscene_UnlockCleaned" xml:space="preserve">
+    <value>Buka kunci dan hapus berkas kosong</value>
+  </data>
+  <data name="Cutscene_VoiceChinese" xml:space="preserve">
+    <value>Mandarin</value>
+  </data>
+  <data name="Cutscene_VoiceEnglish" xml:space="preserve">
+    <value>Inggris</value>
+  </data>
+  <data name="Cutscene_VoiceJapanese" xml:space="preserve">
+    <value>Jepang</value>
+  </data>
+  <data name="Cutscene_VoiceKorean" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="Cutscene_VoicePacks" xml:space="preserve">
+    <value>Paket suara</value>
+  </data>
+  <data name="QuickFpsAdminWarningMessage" xml:space="preserve">
+    <value>Saat injeksi aktif, gim berjalan sebagai administrator. Mulai ulang peluncur sebagai administrator agar pintasan global berfungsi saat bermain.</value>
+  </data>
+  <data name="QuickFpsAdminWarningTitle" xml:space="preserve">
+    <value>Hak administrator diperlukan</value>
+  </data>
+  <data name="QuickFpsRestartAsAdmin" xml:space="preserve">
+    <value>Mulai ulang sebagai administrator</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>Material tidak diterima. Data lama disimpan. Segarkan lagi nanti.</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>Data Miyoushe tidak lengkap. Segarkan lagi nanti.</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>Miyoushe sedang sibuk. Segarkan lagi nanti.</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>Waktu permintaan habis. Segarkan lagi nanti.</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>Miyoushe tidak dapat diakses. Periksa jaringan lalu segarkan.</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>Catatan lokal tidak dapat dibaca. Periksa izin atau pulihkan cadangan.</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>Gagal menyimpan. Data lama tetap ada. Periksa ruang disk dan izin tulis.</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>Beberapa jumlah tidak tersedia. Target material tetap disimpan.</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>Riwayat permohonan tidak tersimpan. Periksa ruang disk dan izin tulis.</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>Berkas tidak dapat dibaca. Periksa UID, ID catatan, waktu, dan jenis permohonan.</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>ID permohonan bertentangan untuk karakter yang sama. Tidak ada data yang diimpor. Periksa berkas asli.</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>Permohonan disimpan. Buka kembali analisis permohonan untuk menyegarkan.</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>Pilih karakter untuk diimpor</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>Semua karakter (dipisahkan menurut UID)</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0} · {1} catatan</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0} · {1} baru, {2} duplikat</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>Impor selesai. {0} baru, {1} duplikat.</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>{0} permohonan dengan jenis tak dikenal disimpan dan tidak dihitung sebagai permohonan standar.</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>Versi ini tidak dapat membaca pencapaian langsung dari gim. Periksa arsip aktif lalu impor berkas UIAF (JSON), CSV, atau TXT.</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>Cara mengimpor pencapaian</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>Disimpan di arsip lokal aktif. Ekspor UIAF untuk membuat berkas.</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>Simpan berkas asli. Periksa format atau perbarui katalog, lalu coba lagi.</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>Tidak ada pencapaian yang dikenali. Arsip tidak diubah.</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub membatasi akses. Coba lagi nanti. Katalog saat ini masih bisa digunakan.</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>Katalog gagal diperbarui sepenuhnya. Periksa koneksi dan izin tulis. Data lokal tetap disimpan.</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>Riwayat lokal tidak terbaca. Periksa izin dan buka kembali analisis.</value>
   </data>
 </root>

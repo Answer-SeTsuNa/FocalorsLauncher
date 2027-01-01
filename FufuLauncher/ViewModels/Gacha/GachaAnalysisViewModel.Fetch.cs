@@ -163,8 +163,7 @@ public partial class GachaAnalysisViewModel
         if (allFetched.Count == 0)
         {
             if (!string.IsNullOrEmpty(expectedUid) && _currentUid == expectedUid &&
-                _cachedCharacterLogs.Count + _cachedWeaponLogs.Count + _cachedChronicledLogs.Count +
-                _cachedNoviceLogs.Count + _cachedStandardLogs.Count > 0)
+                CachedWishCount > 0)
             {
                 CrawlerStatus = string.Format("Gacha_NoNewRecordsKeptExisting_Format".GetLocalized(), expectedUid);
                 return;

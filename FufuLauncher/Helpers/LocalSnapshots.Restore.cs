@@ -41,6 +41,8 @@ internal sealed partial class LocalSnapshots
             if (!names.Add(entry.FullName)) throw new InvalidDataException();
             var target = Target(entry.FullName);
             if (Directory.Exists(target)) throw new InvalidDataException();
+            if (entry.FullName == WishDatabase && File.Exists(target) && !IsWishDatabase(target))
+                throw new InvalidDataException();
             if (entry.FullName is MainIni or LiteIni && !Directory.Exists(Path.GetDirectoryName(target)))
                 throw new DirectoryNotFoundException();
             files.Add(new(entry.FullName, File.Exists(target)));
@@ -58,7 +60,8 @@ internal sealed partial class LocalSnapshots
         }
 
         // No change is made to live files until the complete replacement set is ready.
-        Create(SnapshotKind.Safety);
+        var preservedInventories = new HashSet<string>(StringComparer.Ordinal);
+        Create(SnapshotKind.Safety, preservedInventories);
         var plan = new Plan(Guid.NewGuid(), files.ToArray(), Stage.Writing);
         WriteBound(Journal, plan);
         try
@@ -73,6 +76,12 @@ internal sealed partial class LocalSnapshots
                 {
                     ApplyPreferences(target, temp, input);
                 }
+                else if (InventoryFile.IsMatch(entry.FullName))
+                {
+                    using var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                    InventoryCache.RestoreTargets(target, input, output, preservedInventories.Contains(entry.FullName));
+                    output.Flush(true);
+                }
                 else
                 {
                     using var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
@@ -82,6 +91,8 @@ internal sealed partial class LocalSnapshots
                 }
                 if (Database(target))
                 {
+                    if (entry.FullName == WishDatabase && !IsWishDatabase(temp))
+                        throw new InvalidDataException();
                     using var db = Connect(temp, SqliteOpenMode.ReadOnly);
                     CheckDatabase(db);
                 }

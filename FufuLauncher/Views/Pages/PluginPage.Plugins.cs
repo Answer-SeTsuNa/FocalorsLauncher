@@ -19,7 +19,8 @@ public sealed partial class PluginPage
     private async void OnPluginToggled(object sender, RoutedEventArgs e)
     {
         if (sender is not ToggleSwitch { Tag: PluginItem item } toggleSwitch ||
-            !toggleSwitch.IsLoaded || toggleSwitch.IsOn == item.IsEnabled) return;
+            !toggleSwitch.IsLoaded || toggleSwitch.IsOn == PluginSwitch.GetEnabled(toggleSwitch) ||
+            !ReferenceEquals(toggleSwitch.DataContext, item) || toggleSwitch.IsOn == item.IsEnabled) return;
 
         // Keep the switch on the real file state until a requested change succeeds.
         var enable = toggleSwitch.IsOn;

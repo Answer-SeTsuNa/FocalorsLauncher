@@ -96,6 +96,7 @@ public sealed partial class SettingsPage
                 $"启动文件名匹配={string.Equals(Path.GetFileName(Environment.ProcessPath), "FufuLauncher.exe", StringComparison.OrdinalIgnoreCase)}  对应 PRI 存在={File.Exists(Path.ChangeExtension(Environment.ProcessPath, ".pri"))}",
                 $"剩余空间　程序盘 {LocalDiagnostics.Disk(dir)}，数据盘 {LocalDiagnostics.Disk(data)}",
                 $"设置库　{db}　备份 {backups}",
+                LocalDiagnostics.ImportDetails(dir),
                 support, $"启用注入 {pluginSwitch}　启动组件存在={File.Exists(Path.Combine(dir, "Launcher.dll"))}",
                 $"DLL 版本　主 {VersionOf(main.Disabled ? disabledMain : mainFile)}，轻量 {VersionOf(lite.Disabled ? disabledLite : liteFile)}",
                 pluginSwitch == "关" ? "当前选择普通启动，游戏内插件不会随本次设置加载。" :
@@ -260,7 +261,7 @@ public sealed partial class SettingsPage
                     Children =
                     {
                         list,
-                        new TextBlock { Text = "将恢复备份中的界面与签到偏好、插件配置和预设，以及祈愿、游戏时长、成就与挑战记录。", TextWrapping = TextWrapping.Wrap },
+                        new TextBlock { Text = "将恢复备份中已有的界面与签到偏好、插件配置和预设、背包目标，以及祈愿、游戏时长、成就与挑战记录。背包库存以当前记录为准。", TextWrapping = TextWrapping.Wrap },
                         new TextBlock { Text = "请先结束正在进行的操作。启动器将重启，先备份当前数据，再覆盖同名记录。登录状态和插件信任设置会保留。", TextWrapping = TextWrapping.Wrap }
                     }
                 },

@@ -253,7 +253,7 @@
 
                                 <ToggleSwitch Grid.Column="2"
                                               IsEnabled="{x:Bind CanManagePlugin, Mode=OneWay}"
-                                              IsOn="{x:Bind IsEnabled, Mode=OneWay}"
+                                              helpers:PluginSwitch.Enabled="{Binding IsEnabled, Mode=OneWay}"
                                               Toggled="OnPluginToggled"
                                               Tag="{x:Bind}"
                                               OffContent="" OnContent=""
@@ -552,7 +552,7 @@
 
                                     <ToggleSwitch Grid.Column="4"
                                                   IsEnabled="{x:Bind CanManagePlugin, Mode=OneWay}"
-                                                  IsOn="{x:Bind IsEnabled, Mode=OneWay}"
+                                                  helpers:PluginSwitch.Enabled="{Binding IsEnabled, Mode=OneWay}"
                                                   Toggled="OnPluginToggled"
                                                   Tag="{x:Bind}"
                                                   OffContent="" OnContent=""

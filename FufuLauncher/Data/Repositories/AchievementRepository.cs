@@ -165,12 +165,17 @@ public class AchievementRepository
     }
 
 
+    internal List<AchievementEntity> ReadAchievements()
+    {
+        using var context = CreateContext();
+        return context.Achievements.AsNoTracking().ToList();
+    }
+
     public List<AchievementEntity> GetAllAchievements()
     {
         try
         {
-            using var context = CreateContext();
-            return context.Achievements.ToList();
+            return ReadAchievements();
         }
         catch (Exception ex)
         {
@@ -180,7 +185,8 @@ public class AchievementRepository
     }
 
     public (int AddedCategories, int AddedAchievements, int UpdatedAchievements) SynchronizeCatalog(
-        IEnumerable<(string Name, string? IconUrl)> categories, IReadOnlyCollection<AchievementEntity> achievements)
+        IEnumerable<(string Name, string? IconUrl)> categories, IReadOnlyCollection<AchievementEntity> achievements,
+        bool additionsOnly = false)
     {
         using var context = CreateContext();
         using var transaction = context.Database.BeginTransaction();
@@ -191,7 +197,7 @@ public class AchievementRepository
         {
             if (existingCategories.TryGetValue(name, out var category))
             {
-                category.IconUrl = iconUrl;
+                if (!additionsOnly) category.IconUrl = iconUrl;
             }
             else
             {
@@ -240,6 +246,7 @@ public class AchievementRepository
                 continue;
             }
 
+            if (additionsOnly) continue;
             matchedAchievements.Add(existing);
             var id = achievement.Id > 0 ? achievement.Id : existing.Id;
             var maxProgress = achievement.MaxProgress > 0 ? achievement.MaxProgress : existing.MaxProgress;

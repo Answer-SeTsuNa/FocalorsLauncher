@@ -41,6 +41,7 @@ public partial class GachaAnalysisViewModel
         _cachedChronicledLogs.Clear();
         _cachedNoviceLogs.Clear();
         _cachedStandardLogs.Clear();
+        _unclassifiedLogs.Clear();
 
         App.MainWindow.DispatcherQueue.TryEnqueue(() =>
         {

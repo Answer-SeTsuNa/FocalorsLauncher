@@ -29,11 +29,13 @@ internal sealed partial class LocalSnapshots
     private const string MainIni = "Plugins/FuFuPlugin/config.ini";
     private const string LiteIni = "Plugins/YuanShen-UnlockerLite/Config.ini";
     private const string AchievementDatabase = "achievements.db";
+    private const string WishDatabase = "metadata.db";
     private const string AchievementProfile = "current_profile.txt";
     private static readonly string[] Records =
-        { "game_play_time.json", "gacha_data.json", AchievementDatabase, "cycle_challenge.db" };
+        { "game_play_time.json", "gacha_data.json", WishDatabase, AchievementDatabase, "cycle_challenge.db" };
     private static readonly string[] Presets = { "PluginPresets", "PluginPresets/FuFuPlugin", "PluginPresets/YuanShen-UnlockerLite" };
     private static readonly Regex Filename = new(@"\A(Manual|Upgrade|Safety)-[0-9]{17}-[a-f0-9]{32}\.dpapi\z", RegexOptions.CultureInvariant);
+    private static readonly Regex InventoryFile = new(@"\Ainventory_cn_(gf|qd)[0-9]{2}_[0-9]{1,20}\.json\z", RegexOptions.CultureInvariant);
     private static readonly object Gate = new();
     private string Pending => Path.Combine(_folder, "restore.request");
     private string Journal => Path.Combine(_folder, "restore.journal");
@@ -88,7 +90,7 @@ internal sealed partial class LocalSnapshots
         Preferences => Under(_data, "LocalSettings.db"),
         AchievementProfile => Under(_data, AchievementProfile),
         MainIni or LiteIni => Under(_plugins, key["Plugins/".Length..]),
-        _ when Records.Contains(key) || IsPreset(key) => Under(_data, key),
+        _ when Records.Contains(key) || IsPreset(key) || InventoryFile.IsMatch(key) => Under(_data, key),
         _ => throw new InvalidDataException()
     };
 
@@ -125,9 +127,16 @@ internal sealed partial class LocalSnapshots
         foreach (var key in Records.Prepend(Preferences).Append(MainIni).Append(LiteIni))
         {
             if (!File.Exists(Target(key))) continue;
+            // This common filename may belong to a different application in a shared folder.
+            if (key == WishDatabase && !IsWishDatabase(Target(key))) continue;
             yield return key;
             if (key == AchievementDatabase && File.Exists(Target(AchievementProfile)))
                 yield return AchievementProfile;
+        }
+        foreach (var path in Directory.EnumerateFiles(_data, "inventory_cn_*.json", SearchOption.TopDirectoryOnly))
+        {
+            var key = Path.GetFileName(path);
+            if (InventoryFile.IsMatch(key)) yield return key;
         }
         foreach (string directory in Presets)
         {
@@ -141,7 +150,9 @@ internal sealed partial class LocalSnapshots
         }
     }
 
-    internal LocalSnapshot Create(SnapshotKind kind = SnapshotKind.Manual)
+    internal LocalSnapshot Create(SnapshotKind kind = SnapshotKind.Manual) => Create(kind, null);
+
+    private LocalSnapshot Create(SnapshotKind kind, HashSet<string>? preservedInventories)
     {
         lock (Gate)
         {
@@ -157,6 +168,19 @@ internal sealed partial class LocalSnapshots
                 foreach (var key in Files())
                 {
                     var source = Target(key);
+                    if (InventoryFile.IsMatch(key))
+                    {
+                        var contents = InventoryCache.ReadTargets(source, preservedInventories != null);
+                        if (contents == null)
+                        {
+                            preservedInventories!.Add(key);
+                            continue;
+                        }
+                        using var targets = archive.CreateEntry(key, CompressionLevel.Fastest).Open();
+                        targets.Write(contents);
+                        count++;
+                        continue;
+                    }
                     using var entry = archive.CreateEntry(key, CompressionLevel.Fastest).Open();
                     if (key == Preferences) SavePreferences(source, entry);
                     else if (key.EndsWith(".db", StringComparison.Ordinal)) SaveDatabase(source, entry);
@@ -277,7 +301,9 @@ internal sealed partial class LocalSnapshots
                 if (File.Exists(Marker) && new FileInfo(Marker).Length <= 80 && File.ReadAllText(Marker) == version)
                     return SnapshotResult.Unchanged;
                 bool existing = File.Exists(Target(Preferences)) || Records.Any(k => File.Exists(Target(k))) ||
-                    Directory.Exists(Under(_data, Presets[0]));
+                    Directory.Exists(Under(_data, Presets[0])) ||
+                    (Directory.Exists(_data) && Directory.EnumerateFiles(_data, "inventory_cn_*.json")
+                        .Any(file => InventoryFile.IsMatch(Path.GetFileName(file))));
                 if (existing) Create(SnapshotKind.Upgrade);
                 WriteAtomic(Marker, Encoding.UTF8.GetBytes(version));
                 return existing ? SnapshotResult.BackedUp : SnapshotResult.Unchanged;

@@ -45,13 +45,18 @@ namespace FufuLauncher.Models
             set;
         }
 
-        [JsonIgnore]
-        public string DisplayCount => OwnedCount >= 10000 ? $"{OwnedCount / 10000.0:F1}w" : OwnedCount.ToString("N0");
+        // A partial API response does not establish that the user has zero stock.
+        public bool StockUnknown { get; set; }
 
         [JsonIgnore]
-        public string ProgressText => TargetCount > 0 ? $"{OwnedCount} / {TargetCount}" : OwnedCount.ToString();
+        public string DisplayCount => StockUnknown ? "—" : OwnedCount >= 10000 ? $"{OwnedCount / 10000.0:F1}w" : OwnedCount.ToString("N0");
 
-        [JsonIgnore] public bool IsTargetMet => TargetCount > 0 && OwnedCount >= TargetCount;
+        [JsonIgnore]
+        public string ProgressText => TargetCount > 0
+            ? $"{(StockUnknown ? "—" : OwnedCount.ToString())} / {TargetCount}"
+            : StockUnknown ? "—" : OwnedCount.ToString();
+
+        [JsonIgnore] public bool IsTargetMet => !StockUnknown && TargetCount > 0 && OwnedCount >= TargetCount;
     }
 
     public class InventoryData

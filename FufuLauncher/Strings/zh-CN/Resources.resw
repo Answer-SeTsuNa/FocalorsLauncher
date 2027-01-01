@@ -3141,7 +3141,7 @@
     <value>库存档案</value>
   </data>
   <data name="InventoryWindow_SyncStatus" xml:space="preserve">
-    <value>当前库存同步状态</value>
+    <value>从米游社读取材料的状态</value>
   </data>
   <data name="InventoryWindow_RefreshData" xml:space="preserve">
     <value>更新数据</value>
@@ -3153,7 +3153,7 @@
     <value>库存总览</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>查看当前背包数量，并通过角标快速识别已达成目标的物品。</value>
+    <value>根据米游社养成计算结果估算部分材料数量。「—」表示本次未获取到数量。</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>达成目标后显示勾选</value>
@@ -10641,7 +10641,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>成就列表为空或格式无效</value>
   </data>
   <data name="AchievementWindow_DbSyncSuccess_Format" xml:space="preserve">
-    <value>同步成功！
+    <value>本地成就目录已更新
 新增分类: {0} 个
 新增成就: {1} 个
 更新成就信息: {2} 个</value>
@@ -10684,7 +10684,7 @@ UIGF v4.x/3.0/2.x</value>
   <data name="AchievementWindow_ImportStats_Format" xml:space="preserve">
     <value>扫描行数: {0}
 跳过未完成: {1}
-成功同步: {2}
+写入本机: {2}
 已存在: {3}
 无法识别: {4}</value>
   </data>
@@ -10692,7 +10692,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>导入成功</value>
   </data>
   <data name="AchievementWindow_ImportSynced_Format" xml:space="preserve">
-    <value>导入成功，同步 {0} 个成就进度</value>
+    <value>已将 {0} 条成就进度写入本地存档</value>
   </data>
   <data name="AchievementWindow_InitFailed_Format" xml:space="preserve">
     <value>初始化失败: {0}</value>
@@ -10717,7 +10717,7 @@ UIGF v4.x/3.0/2.x</value>
 {0}</value>
   </data>
   <data name="AchievementWindow_UiafDoneStatus_Format" xml:space="preserve">
-    <value>UIAF 导入完成，同步了 {0} 个成就</value>
+    <value>已从 UIAF 文件导入 {0} 条本地成就记录</value>
   </data>
   <data name="AchievementWindow_UiafExportError_Format" xml:space="preserve">
     <value>生成文件时发生异常：
@@ -11322,7 +11322,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>背包接口请求失败，请检查该角色的登录和授权状态。</value>
   </data>
   <data name="Inventory_CnOnly" xml:space="preserve">
-    <value>背包同步暂仅支持天空岛和世界树角色。</value>
+    <value>背包仅支持米游社的天空岛和世界树角色。</value>
   </data>
   <data name="Inventory_FetchingData" xml:space="preserve">
     <value>正在获取数据...</value>
@@ -11331,16 +11331,16 @@ UIGF v4.x/3.0/2.x</value>
     <value>上次更新: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>请先登录米游社账号</value>
+    <value>请先登录米游社并选择国服角色。</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>正在请求米游社...</value>
   </data>
   <data name="Inventory_SyncFailed_Format" xml:space="preserve">
-    <value>同步失败: {0}</value>
+    <value>材料读取失败　{0}</value>
   </data>
   <data name="Inventory_SyncSuccess_Format" xml:space="preserve">
-    <value>同步成功: {0}</value>
+    <value>已从米游社读取并保存到本机　{0}</value>
   </data>
   <data name="LoginQR_AppScanSuccessExchanging" xml:space="preserve">
     <value>APP 扫码成功，正在换取凭据...</value>
@@ -12369,5 +12369,83 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>复制配置片段到剪贴板失败。</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>未获取到材料，请稍后刷新。已保留原记录。</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>米游社返回的数据不完整，请稍后刷新。</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>米游社暂时无法提供数据，请稍后刷新。</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>请求超时，请稍后刷新。</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>无法连接米游社，请检查网络后刷新。</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>无法读取本地记录，请检查文件权限或恢复备份。</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>保存失败，已保留原记录。请检查磁盘空间和写入权限。</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>部分数量未返回，已保留材料目标。</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>祈愿记录未保存。请检查磁盘空间和目录权限后重试。</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>无法读取祈愿文件，请检查 UID、记录编号、时间和卡池类型后重试。</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>同一角色的记录编号存在冲突，未写入本次数据。请核对原文件。</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>祈愿记录已保存，暂时无法刷新。请重新打开祈愿分析。</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>选择要导入的角色</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>全部角色（按 UID 分别保存）</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0}　{1} 条</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0}　新增 {1} 条，重复 {2} 条</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>祈愿导入完成，新增 {0} 条，重复 {1} 条</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>含 {0} 条暂未识别的卡池记录，已保留，不计入常驻池。</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>当前版本暂不支持直接读取游戏内成就。已有成就文件可选择 UIAF（JSON）或 CSV / TXT 导入。请先确认当前存档。</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>如何导入成就</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>已保存到当前本地存档。如需文件，请使用 UIAF 导出。</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>请保留原文件，核对格式或更新成就数据后重试。</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>未识别到可导入的成就，存档未更改。</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub 暂时限制了访问。请稍后重试，现有成就目录仍可使用。</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>未能完整更新成就目录。请检查网络与写入权限后重试，已保留本地数据。</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>无法读取本地祈愿记录，请检查文件权限后重新打开祈愿分析。</value>
   </data>
 </root>

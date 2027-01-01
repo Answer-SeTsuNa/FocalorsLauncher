@@ -7,6 +7,7 @@ import argparse
 from official_plugins import (LITE_DEFAULTS, LITE_NAME, LITE_PLUGIN, PLUGIN_FILES, RETIRED_FILES,
                               SIGNATURES, installer_entries, replacement_targets, verify_official_signatures)
 from lite_release import verify_lite_dll
+from feature_audit import verify as verify_local_imports
 from plugin_inputs import check_inputs, check_payload
 
 parser = argparse.ArgumentParser()
@@ -68,6 +69,7 @@ required = {'FufuLauncher.exe', 'FufuLauncher.dll', 'FufuLauncher.pri', 'App.xbf
             'Plugins/FuFuPlugin/config.ini', 'CaptureApp.exe'}
 required.add('LocalFiles/WinUI.zip')
 assert required <= actual_paths, required - actual_paths
+verify_local_imports(payload)
 assert not RETIRED_FILES.intersection(
     path.lower() for path in actual_paths), 'Retired application files in payload'
 with zipfile.ZipFile(payload / 'LocalFiles/WinUI.zip') as archive:

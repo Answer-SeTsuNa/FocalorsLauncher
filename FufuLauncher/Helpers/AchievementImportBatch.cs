@@ -12,6 +12,9 @@ internal readonly record struct AchievementProgress(int Current, int Max, bool C
         return value <= DateTimeOffset.MaxValue.ToUnixTimeSeconds() ? value : 0;
     }
 
+    // Full progress can still be explicitly marked incomplete in the source.
+    internal static int UiafStatus(bool completed) => completed ? 3 : 1;
+
     internal AchievementProgress Merge(AchievementProgress incoming, long now)
     {
         bool completed = Completed || incoming.Completed;
@@ -94,7 +97,14 @@ internal sealed class AchievementImportBatch(IReadOnlyDictionary<int, Achievemen
                 continue;
             }
 
-            Add(id, new(current, max, fields[1] == "已完成", 0));
+            bool? completed = fields[1].Trim().ToLowerInvariant() switch
+            {
+                "已完成" or "completed" or "true" => true,
+                "未完成" or "incomplete" or "false" or "" => false,
+                _ => null
+            };
+            if (completed is null) { Scanned++; Failed++; continue; }
+            Add(id, new(current, max, completed.Value, 0));
         }
     }
 

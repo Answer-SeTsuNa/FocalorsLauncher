@@ -30,6 +30,7 @@ public partial class GachaAnalysisViewModel
                 .Concat(_cachedChronicledLogs)
                 .Concat(_cachedNoviceLogs)
                 .Concat(_cachedStandardLogs)
+                .Concat(_unclassifiedLogs)
                 .ToList();
 
             if (allLogs.Count == 0)
@@ -151,6 +152,7 @@ public partial class GachaAnalysisViewModel
     [RelayCommand]
     private async Task ImportUigfAsync()
     {
+        if (IsFetching || IsScraping) return;
         try
         {
             var path = await FilePickerService.PickOpenFileAsync(
@@ -158,176 +160,125 @@ public partial class GachaAnalysisViewModel
                 new[] { ("Common_JsonFile".GetLocalized(), new[] { ".json" }) },
                 Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary,
                 msg => OnErrorAction?.Invoke(msg));
-            if (string.IsNullOrEmpty(path)) return;
-
-            IsFetching = true;
-            CrawlerStatus = "Gacha_ReadingUigf".GetLocalized();
-
-            var json = await File.ReadAllTextAsync(path);
-            using var doc = JsonDocument.Parse(json);
-            var root = doc.RootElement;
-
-            string version = "";
-            if (root.TryGetProperty("info", out var infoNode))
-            {
-                if (infoNode.TryGetProperty("version", out var vNode)) version = vNode.GetString() ?? "";
-                else if (infoNode.TryGetProperty("uigf_version", out var uvNode)) version = uvNode.GetString() ?? "";
-            }
-
-            if (string.IsNullOrEmpty(version))
-            {
-                CrawlerStatus = "Gacha_UnrecognizedUigfVersion".GetLocalized();
-                IsFetching = false;
-                OnErrorAction?.Invoke(CrawlerStatus);
-                return;
-            }
-
-            List<JsonElement> items = new();
-            string importUid = "";
-            int entryTimezone = 8;
-            string entryLang = "zh-cn";
-
-            if (version.StartsWith("v4"))
-            {
-                if (!root.TryGetProperty("hk4e", out var hk4eList) || hk4eList.GetArrayLength() == 0)
-                {
-                    CrawlerStatus = "Gacha_NoValidRecordsInFile".GetLocalized();
-                    IsFetching = false;
-                    OnErrorAction?.Invoke(CrawlerStatus);
-                    return;
-                }
-
-                var entry = hk4eList.EnumerateArray().FirstOrDefault();
-                importUid = entry.TryGetProperty("uid", out var u) ? u.GetString() ?? "" : "";
-                entryTimezone = entry.TryGetProperty("timezone", out var tz) ? tz.GetInt32() : 8;
-                entryLang = entry.TryGetProperty("lang", out var lg) ? lg.GetString() ?? "zh-cn" : "zh-cn";
-                if (entry.TryGetProperty("list", out var listNode) && listNode.ValueKind == JsonValueKind.Array)
-                {
-                    items = listNode.EnumerateArray().ToList();
-                }
-            }
-            else if (version.StartsWith("v2") || version.StartsWith("v3"))
-            {
-                importUid = infoNode.TryGetProperty("uid", out var u) ? u.GetString() ?? "" : "";
-                entryLang = infoNode.TryGetProperty("lang", out var lg) ? lg.GetString() ?? "zh-cn" : "zh-cn";
-                if (root.TryGetProperty("list", out var listNode) && listNode.ValueKind == JsonValueKind.Array)
-                {
-                    items = listNode.EnumerateArray().ToList();
-                }
-            }
-            else
-            {
-                CrawlerStatus = string.Format("Gacha_UnsupportedUigfVersion_Format".GetLocalized(), version);
-                IsFetching = false;
-                OnErrorAction?.Invoke(CrawlerStatus);
-                return;
-            }
-
-            if (items.Count == 0)
-            {
-                CrawlerStatus = "Gacha_NoRecordsInFile".GetLocalized();
-                IsFetching = false;
-                OnErrorAction?.Invoke(CrawlerStatus);
-                return;
-            }
-
-            foreach (var x in items)
-            {
-                if (!x.TryGetProperty("id", out _) || !x.TryGetProperty("item_id", out _) ||
-                    !x.TryGetProperty("time", out _) || !x.TryGetProperty("gacha_type", out _))
-                {
-                    CrawlerStatus = "Gacha_IncompleteRecordsInFile".GetLocalized();
-                    IsFetching = false;
-                    OnErrorAction?.Invoke(CrawlerStatus);
-                    return;
-                }
-            }
-
-            if (!await HandleUidMismatchAsync(importUid))
-            {
-                IsFetching = false;
-                return;
-            }
-
-            _archiveSelectionOverride = true;
-            _currentUid = importUid;
-
-            if (_savedMetadata.Count == 0)
-            {
-                CrawlerStatus = "Gacha_FetchingMetadata".GetLocalized();
-                await FetchMetadataFromApiAsync();
-                IsFetching = true;
-            }
-
-            CrawlerStatus = string.Format("Gacha_ImportingProgress_Format".GetLocalized(), items.Count);
-
-            var newLogs = items.Select(uigfItem =>
-            {
-                var gachaType = uigfItem.GetProperty("gacha_type").GetString() ?? "";
-                var time = uigfItem.GetProperty("time").GetString() ?? "";
-
-                if (entryTimezone != 8 && !string.IsNullOrEmpty(time))
-                {
-                    try
-                    {
-                        if (DateTime.TryParse(time, out var dt))
-                        {
-                            dt = dt.AddHours(8 - entryTimezone);
-                            time = dt.ToString("yyyy-MM-dd HH:mm:ss");
-                        }
-                    }
-                    catch
-                    {
-                    }
-                }
-
-                return new GachaLogItem
-                {
-                    Id = uigfItem.GetProperty("id").GetString() ?? "",
-                    Uid = importUid,
-                    GachaType = gachaType,
-                    ItemId = uigfItem.GetProperty("item_id").GetString() ?? "",
-                    Time = time,
-                    Name = uigfItem.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "",
-                    RankType = uigfItem.TryGetProperty("rank_type", out var rt) ? rt.GetString() ?? "" : "",
-                    ItemType = uigfItem.TryGetProperty("item_type", out var it) ? it.GetString() ?? "" : "",
-                    Lang = entryLang
-                };
-            }).ToList();
-
-            FillMissingFieldsFromMetadata(newLogs);
-            _cachedCharacterLogs = MergeLogs(_cachedCharacterLogs,
-                newLogs.Where(x => GetNormalizedGachaType(x.GachaType) == "301").ToList());
-            _cachedWeaponLogs = MergeLogs(_cachedWeaponLogs,
-                newLogs.Where(x => GetNormalizedGachaType(x.GachaType) == "302").ToList());
-            _cachedChronicledLogs = MergeLogs(_cachedChronicledLogs,
-                newLogs.Where(x => GetNormalizedGachaType(x.GachaType) == "500").ToList());
-            _cachedNoviceLogs = MergeLogs(_cachedNoviceLogs,
-                newLogs.Where(x => GetNormalizedGachaType(x.GachaType) == "100").ToList());
-            _cachedStandardLogs = MergeLogs(_cachedStandardLogs,
-                newLogs.Where(x => GetNormalizedGachaType(x.GachaType) == "200").ToList());
-
-            HasGachaData = true;
-            SaveGachaDataAsync();
-
-            var total = _cachedCharacterLogs.Count + _cachedWeaponLogs.Count + _cachedChronicledLogs.Count +
-                        _cachedNoviceLogs.Count + _cachedStandardLogs.Count;
-            CrawlerStatus = string.Format("Gacha_ImportDone_Format".GetLocalized(), total);
-            IsScraping = true;
-            if (RequestMetadataScrapeAction != null)
-                RequestMetadataScrapeAction.Invoke();
-            else
-                RefreshUIFromCache();
+            if (!string.IsNullOrEmpty(path)) await ImportUigfFileAsync(path);
         }
         catch (Exception ex)
         {
-            DebugLog.Info("GachaAnalysisViewModel.Uigf", $"[Gacha] Import failed: {ex}");
-            CrawlerStatus = string.Format("Gacha_ImportFailed_Format".GetLocalized(), ex.GetType().Name, ex.Message);
-            IsFetching = false;
+            LocalDiagnostics.RecordWishes($"文件选择失败（{LocalDiagnostics.Identify(ex)}）");
+            OnErrorAction?.Invoke("Gacha_InvalidFile".GetLocalized());
+        }
+    }
+
+    private async Task ImportUigfFileAsync(string path)
+    {
+        if (IsFetching || IsScraping) return;
+        var saved = false;
+        var writing = false;
+        try
+        {
+            IsFetching = true;
+            CrawlerStatus = "Gacha_ReadingUigf".GetLocalized();
+
+            var rows = await Task.Run(() =>
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(path));
+                return UigfImport.Read(doc.RootElement);
+            });
+            if (rows.Count == 0)
+            {
+                LocalDiagnostics.RecordWishes("文件中没有祈愿记录");
+                CrawlerStatus = "Gacha_NoRecordsInFile".GetLocalized();
+                OnErrorAction?.Invoke(CrawlerStatus);
+                return;
+            }
+
+            var groups = rows.GroupBy(x => x.Uid).ToDictionary(g => g.Key, g => g.Count());
+            if (groups.Count > 1)
+            {
+                // null cancels, an empty selection explicitly imports all roles.
+                var choice = ChooseImportRoleAsync == null ? null : await ChooseImportRoleAsync(groups);
+                if (choice == null)
+                {
+                    CrawlerStatus = "Gacha_ImportCancelledExistingUnchanged".GetLocalized();
+                    return;
+                }
+                if (choice.Length > 0)
+                {
+                    if (!groups.ContainsKey(choice)) throw new InvalidDataException();
+                    rows.RemoveAll(x => x.Uid != choice);
+                }
+            }
+            else if (!string.IsNullOrEmpty(_currentUid) && _currentUid != rows[0].Uid &&
+                     (OnUidMismatchAsync == null || !await OnUidMismatchAsync(_currentUid, rows[0].Uid)))
+            {
+                CrawlerStatus = "Gacha_ImportCancelledExistingUnchanged".GetLocalized();
+                return;
+            }
+
+            CrawlerStatus = string.Format("Gacha_ImportingProgress_Format".GetLocalized(), rows.Count);
+            writing = true;
+            var added = await Task.Run(() => _metadataRepo.ImportGachaLogs(rows));
+            saved = true;
+            LocalDiagnostics.RecordWishes($"新增 {added.Count}，重复 {rows.Count - added.Count}");
+
+            // Switch the visible archive only once the database transaction has committed.
+            var displayUid = rows.Any(x => x.Uid == _currentUid) ? _currentUid : rows[0].Uid;
+            _archiveSelectionOverride = true;
+            _uidBeforeAddNew = "";
+            _currentUid = displayUid;
+            if (!LoadGachaLogsFromDb(displayUid) || CachedWishCount == 0)
+            {
+                ++_refreshVersion;
+                HasGachaData = false;
+                ClearCollections();
+                throw new IOException();
+            }
+
+            HasGachaData = true;
+            EnrichAndPersistCachedLogs(deferRefresh: true);
+            RefreshKnownUids();
+            RefreshUIFromCache();
+            _ = _localSettingsService.SaveSettingAsync(LastSelectedUidKey, displayUid);
+
+            var counts = added.GroupBy(x => x.Uid).ToDictionary(g => g.Key, g => g.Count());
+            var summary = string.Join(Environment.NewLine, rows.GroupBy(x => x.Uid).Select(group =>
+            {
+                int count = counts.GetValueOrDefault(group.Key);
+                return string.Format("Gacha_ImportedRole_Format".GetLocalized(), group.Key, count, group.Count() - count);
+            }));
+            int unknown = rows.Count(x => !UigfImport.KnownPool(x.GachaType));
+            if (unknown > 0) summary += Environment.NewLine + string.Format("Gacha_Unclassified_Format".GetLocalized(), unknown);
+            CrawlerStatus = string.Format("Gacha_ImportedCount_Format".GetLocalized(), added.Count, rows.Count - added.Count);
+            var needsMetadata = RequestMetadataScrapeAction != null &&
+                (_savedMetadata.Count == 0 || _cachedCharacterLogs.Concat(_cachedWeaponLogs)
+                    .Concat(_cachedChronicledLogs).Concat(_cachedStandardLogs).Concat(_cachedNoviceLogs)
+                    .Any(x => string.IsNullOrEmpty(x.Name) || string.IsNullOrEmpty(x.RankType)));
+            if ((groups.Count > 1 || unknown > 0 || needsMetadata) && OnShowConfirmDialogAsync != null)
+                await OnShowConfirmDialogAsync(CrawlerStatus, summary, "Common_GotIt".GetLocalized());
+
+            if (needsMetadata && RequestMetadataScrapeAction != null)
+            {
+                IsScraping = true;
+                RequestMetadataScrapeAction.Invoke();
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("GachaAnalysisViewModel.Uigf", $"[Gacha] Import failed: {ex.GetType().Name}");
+            LocalDiagnostics.RecordWishes(saved ? "已写入，显示失败" :
+                !writing ? "文件读取或格式错误" : ex is InvalidDataException ? "记录编号冲突" : "数据库写入失败");
+            IsScraping = false;
+            CrawlerStatus = (saved ? "Gacha_RefreshFailed" :
+                ex is InvalidDataException && writing ? "Gacha_Conflict" :
+                writing ? "Gacha_SaveFailed" :
+                ex is NotSupportedException ? "Gacha_UnrecognizedUigfVersion" :
+                "Gacha_InvalidFile").GetLocalized();
             OnErrorAction?.Invoke(CrawlerStatus);
         }
-
-        if (!IsScraping) IsFetching = false;
+        finally
+        {
+            if (!IsScraping) IsFetching = false;
+        }
     }
 
     #endregion

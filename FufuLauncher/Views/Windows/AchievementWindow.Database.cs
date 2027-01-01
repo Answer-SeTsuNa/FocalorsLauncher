@@ -107,6 +107,29 @@ public sealed partial class AchievementWindow
         return achievements;
     }
 
+    // Existing profiles may predate the bundled catalog. Only add unseen IDs;
+    // opening a profile must never reset progress or overwrite user metadata.
+    private bool AddMissingCatalogEntries(IReadOnlyList<AchievementEntity> existing)
+    {
+        if (!File.Exists(_assetsFilePath)) throw new FileNotFoundException();
+        var ids = existing.Select(entry => entry.Id).ToHashSet();
+        var categories = JsonSerializer.Deserialize<List<AchievementCategory>>(
+            File.ReadAllText(_assetsFilePath), _achievementReadOptions) ?? throw new JsonException();
+        var missing = new List<AchievementCategory>();
+        foreach (var category in categories)
+        {
+            if (category.Achievements == null) continue;
+            var additions = category.Achievements.Where(item => item.Id > 0 && ids.Add(item.Id)).ToList();
+            if (additions.Count == 0) continue;
+            category.Achievements = new(additions);
+            missing.Add(category);
+        }
+        if (missing.Count == 0) return false;
+        _achievementRepo.SynchronizeCatalog(missing.Select(cat => (GetCategoryName(cat), cat.IconUrl)),
+            CreateAchievementEntities(missing), additionsOnly: true);
+        return true;
+    }
+
     private async Task SyncWithAssetsDatabase()
     {
         if (_isBatchProcessing) return;
@@ -147,7 +170,10 @@ public sealed partial class AchievementWindow
         }
         catch (Exception ex)
         {
-            await ShowDialogAsync("AchievementWindow_UpdateFailedTitle".GetLocalized(), string.Format("AchievementWindow_SyncError_Format".GetLocalized(), ex.Message));
+            LocalDiagnostics.RecordAchievement($"本地目录更新失败（{LocalDiagnostics.Identify(ex)}）");
+            await ShowDialogAsync("AchievementWindow_UpdateFailedTitle".GetLocalized(),
+                (ex is JsonException or InvalidDataException ? "AchievementWindow_DbInvalidOrEmpty" :
+                 "AchievementWindow_ArchiveUnavailable").GetLocalized());
         }
         finally
         {

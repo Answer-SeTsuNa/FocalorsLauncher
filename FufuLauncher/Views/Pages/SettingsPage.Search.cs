@@ -112,12 +112,21 @@ public sealed partial class SettingsPage
             return;
         }
 
-        sender.ItemsSource = _searchIndex
-            .Where(item => item.Element is { Visibility: Visibility.Visible })
-            .Where(item => item.Title.Contains(query, StringComparison.OrdinalIgnoreCase)
-                           || item.Section.Contains(query, StringComparison.OrdinalIgnoreCase))
-            .Take(12)
-            .ToList();
+        sender.ItemsSource = SearchSettings(query).Take(12).ToList();
+    }
+
+    private IEnumerable<SettingsSearchResult> SearchSettings(string query)
+    {
+        const StringComparison comparison = StringComparison.OrdinalIgnoreCase;
+        var checkLabel = ReleaseCheckButton.Content as string ?? "检查更新";
+        return _searchIndex.Where(item => item.Element is { Visibility: Visibility.Visible })
+            .Select(item => (Item: item, Update: ReferenceEquals(item.Element, LauncherUpdateRow)))
+            .Where(row => row.Item.Title.Contains(query, comparison) || row.Item.Section.Contains(query, comparison)
+                || (row.Update && (checkLabel.Contains(query, comparison) || "检查更新".Contains(query, comparison))))
+            .OrderByDescending(row => row.Item.Title.Equals(query, comparison))
+            .ThenByDescending(row => row.Update && checkLabel.Contains(query, comparison))
+            .ThenByDescending(row => row.Item.Title.Contains(query, comparison))
+            .Select(row => row.Item);
     }
 
     private void SettingsSearchBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
@@ -151,9 +160,7 @@ public sealed partial class SettingsPage
             return;
         }
 
-        var first = _searchIndex.FirstOrDefault(item => item.Element is { Visibility: Visibility.Visible }
-                                                        && item.Title.Contains(query,
-                                                            StringComparison.OrdinalIgnoreCase));
+        var first = SearchSettings(query).FirstOrDefault();
 
         if (first != null)
         {

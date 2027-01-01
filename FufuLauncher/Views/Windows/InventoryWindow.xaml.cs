@@ -80,41 +80,89 @@ namespace FufuLauncher.Views
             _ = LoadInitialDataAsync();
         }
 
+        private long _lastUpdateTime;
+        private sealed class InventoryException(string key) : Exception(key.GetLocalized())
+        {
+            internal string Code { get; } = key;
+        }
+
+        private static string FailureCode(Exception error) => error switch
+        {
+            InventoryException known => known.Code switch
+            {
+                "Inventory_LoginRequired" => "未登录",
+                "Inventory_CnOnly" => "非国服",
+                "Inventory_EmptyResponse" => "未返回材料",
+                "Inventory_CacheError" => "本地记录读取失败",
+                "Inventory_SaveFailed" => "本地写入失败",
+                "Inventory_InvalidResponse" => "材料数据异常",
+                "Account_InvalidLoginRelogin" => "登录已失效",
+                _ => "米游社暂不可用"
+            },
+            InvalidOperationException when error.Message == "Account_RoleNotBoundPrompt".GetLocalized() => "未绑定角色",
+            InvalidOperationException when error.Message == "Account_InvalidLoginRelogin".GetLocalized() => "登录已失效",
+            OperationCanceledException => "超时",
+            JsonException or InvalidDataException or KeyNotFoundException => "数据格式",
+            HttpRequestException { StatusCode: { } code } => $"HTTP {(int)code}",
+            _ => LocalDiagnostics.Identify(error).ToString()
+        };
+
+        private static string Explain(Exception error) => error switch
+        {
+            InventoryException => error.Message,
+            InvalidOperationException when error.Message == "Account_RoleNotBoundPrompt".GetLocalized()
+                || error.Message == "Account_InvalidLoginRelogin".GetLocalized() => error.Message,
+            OperationCanceledException => "Inventory_Timeout".GetLocalized(),
+            HttpRequestException { StatusCode: null } => "Inventory_Offline".GetLocalized(),
+            HttpRequestException => "Inventory_Busy".GetLocalized(),
+            IOException or UnauthorizedAccessException => "Inventory_CacheError".GetLocalized(),
+            _ => "Inventory_InvalidResponse".GetLocalized()
+        };
+
         private async Task LoadInitialDataAsync()
         {
             if (_closed) return;
             var version = ++_loadVersion;
             _loadedRole = null;
-            RefreshButton.IsEnabled = true;
+            _cachePath = "";
+            _lastUpdateTime = 0;
+            StatusText.Text = "Inventory_FetchingData".GetLocalized();
+            RefreshButton.IsEnabled = false;
             _currentItems = new();
             RefreshUiBindings();
             try
             {
                 var selected = await _roles.GetCurrentAsync(RoleSelection);
-                if (version != _loadVersion || _closed || selected == null) return;
-                _cachePath = GetCachePath(selected);
-                if (File.Exists(_cachePath))
+                if (version != _loadVersion || _closed) return;
+                if (selected == null) throw new InventoryException("Inventory_LoginRequired");
+                if (selected.ServerType != "cn") throw new InventoryException("Inventory_CnOnly");
+                var path = GetCachePath(selected);
+                if (File.Exists(path))
                 {
-                    var json = await File.ReadAllTextAsync(_cachePath);
-                    var data = JsonSerializer.Deserialize<InventoryData>(json);
+                    var data = InventoryCache.Parse(await File.ReadAllTextAsync(path));
                     if (version != _loadVersion || _closed || !_roles.IsCurrent(selected, RoleSelection)) return;
-                    if (data != null)
-                    {
-                        _loadedRole = selected;
-                        _currentItems = data.Items;
-                        RefreshUiBindings();
-                        StatusText.Text = string.Format(
-                            "Inventory_LastUpdated_Format".GetLocalized(),
-                            DateTimeOffset.FromUnixTimeSeconds(data.LastUpdateTime).LocalDateTime.ToString("MM-dd HH:mm"));
-                        return;
-                    }
+                    LocalDiagnostics.RecordInventory("已读取本地记录");
+                    _cachePath = path;
+                    _loadedRole = selected;
+                    _currentItems = data.Items;
+                    _lastUpdateTime = data.LastUpdateTime;
+                    RefreshUiBindings();
+                    ShowCachedStatus();
+                    return;
                 }
 
                 await LoadInventoryDataAsync(false);
             }
             catch (Exception ex)
             {
-                if (version == _loadVersion && !_closed) StatusText.Text = ex.Message;
+                if (version != _loadVersion || _closed) return;
+                LocalDiagnostics.RecordInventory($"读取失败（{FailureCode(ex)}）");
+                StatusText.Text = ex is JsonException or InvalidDataException or ArgumentOutOfRangeException
+                        ? "Inventory_CacheError".GetLocalized() : Explain(ex);
+            }
+            finally
+            {
+                if (version == _loadVersion && !_closed) RefreshButton.IsEnabled = true;
             }
         }
 
@@ -133,31 +181,44 @@ namespace FufuLauncher.Views
             await LoadInventoryDataAsync(true);
         }
 
-        private async void OnTargetValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
+        private void OnTargetValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
         {
-            await SaveToCacheAsync();
-            var sortedList = _currentItems.OrderByDescending(x => x.OwnedCount).ToList();
-            InventoryGridView.ItemsSource = null;
-            InventoryGridView.ItemsSource = sortedList;
-        }
+            if (_closed || _loadedRole == null || sender.DataContext is not InventoryItemModel item ||
+                !_currentItems.Contains(item) || !_roles.IsCurrent(_loadedRole, RoleSelection) ||
+                item.TargetCount == args.NewValue) return;
+            if (!double.IsFinite(args.NewValue) || args.NewValue < 0 || args.NewValue > int.MaxValue ||
+                args.NewValue != Math.Truncate(args.NewValue))
+            {
+                sender.Value = item.TargetCount;
+                return;
+            }
 
-        private async Task SaveToCacheAsync()
-        {
-            if (_loadedRole == null || string.IsNullOrEmpty(_cachePath)) return;
-            var path = _cachePath;
+            // Commit only the edit; the timestamp always describes the last server response.
+            var oldTarget = item.TargetCount;
+            item.TargetCount = (int)args.NewValue;
             try
             {
-                var data = new InventoryData
-                {
-                    Items = _currentItems,
-                    LastUpdateTime = DateTimeOffset.Now.ToUnixTimeSeconds()
-                };
-                var json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = false });
-                await File.WriteAllTextAsync(path, json);
+                InventoryCache.Save(_cachePath, _currentItems, _lastUpdateTime);
             }
-            catch
+            catch (Exception)
             {
+                LocalDiagnostics.RecordInventory("目标保存失败，检查空间和目录权限");
+                item.TargetCount = oldTarget;
+                sender.Value = oldTarget;
+                StatusText.Text = "Inventory_SaveFailed".GetLocalized();
+                return;
             }
+            LocalDiagnostics.RecordInventory("目标已保存");
+            InventoryGridView.ItemsSource = _currentItems.OrderByDescending(x => x.OwnedCount).ToList();
+            ShowCachedStatus();
+        }
+
+        private void ShowCachedStatus()
+        {
+            StatusText.Text = _lastUpdateTime <= 0 || _currentItems.Any(item => item.StockUnknown)
+                ? "Inventory_Partial".GetLocalized()
+                : string.Format("Inventory_LastUpdated_Format".GetLocalized(),
+                    DateTimeOffset.FromUnixTimeSeconds(_lastUpdateTime).LocalDateTime.ToString("MM-dd HH:mm"));
         }
 
         private async Task LoadInventoryDataAsync(bool isManualRefresh)
@@ -165,38 +226,46 @@ namespace FufuLauncher.Views
             if (_closed) return;
             var version = ++_loadVersion;
             RefreshButton.IsEnabled = false;
-            var existingItems = _currentItems.ToList();
             try
             {
                 StatusText.Text = isManualRefresh ? "Inventory_RequestingMiyoushe".GetLocalized() : "Inventory_FetchingData".GetLocalized();
-                var selected = await _roles.GetCurrentAsync(RoleSelection)
-                               ?? throw new InvalidOperationException("Inventory_LoginRequired".GetLocalized());
-                if (selected.ServerType != "cn")
-                    throw new InvalidOperationException("Inventory_CnOnly".GetLocalized());
+                var selected = await _roles.GetCurrentAsync(RoleSelection);
                 if (version != _loadVersion || _closed) return;
-                if (_loadedRole == null || _loadedRole.Role.game_uid != selected.Role.game_uid ||
-                    _loadedRole.Role.region != selected.Role.region)
-                    existingItems.Clear();
+                if (selected == null) throw new InventoryException("Inventory_LoginRequired");
+                if (selected.ServerType != "cn") throw new InventoryException("Inventory_CnOnly");
+                var path = GetCachePath(selected);
                 var cookie = string.Join("; ", selected.Cookies.Select(x => $"{x.Key}={x.Value}"));
                 var newItems = await SyncInventoryFromApiAsync(cookie, selected.Role.game_uid, selected.Role.region);
                 if (version != _loadVersion || _closed || !_roles.IsCurrent(selected, RoleSelection)) return;
-                foreach (var newItem in newItems)
+                if (newItems.Count == 0) throw new InventoryException("Inventory_EmptyResponse");
+
+                // Never mix roles, or replace a cache we could not read with a blank set of targets.
+                var existing = path == _cachePath ? _currentItems : new List<InventoryItemModel>();
+                if (path != _cachePath && File.Exists(path))
                 {
-                    var existing = existingItems.FirstOrDefault(i => i.Id == newItem.Id);
-                    if (existing != null) newItem.TargetCount = existing.TargetCount;
+                    try { existing = InventoryCache.Parse(File.ReadAllText(path)).Items; }
+                    catch (Exception) { throw new InventoryException("Inventory_CacheError"); }
                 }
+                var merged = InventoryCache.Merge(existing, newItems);
+                var now = DateTimeOffset.Now;
+                try { InventoryCache.Save(path, merged, now.ToUnixTimeSeconds()); }
+                catch (Exception) { throw new InventoryException("Inventory_SaveFailed"); }
 
                 _loadedRole = selected;
-                _cachePath = GetCachePath(selected);
-                _currentItems = newItems;
-                await SaveToCacheAsync();
-                if (version != _loadVersion || _closed || !_roles.IsCurrent(selected, RoleSelection)) return;
+                _cachePath = path;
+                _currentItems = merged;
+                _lastUpdateTime = now.ToUnixTimeSeconds();
                 RefreshUiBindings();
-                StatusText.Text = string.Format("Inventory_SyncSuccess_Format".GetLocalized(), DateTime.Now.ToString("HH:mm:ss"));
+                LocalDiagnostics.RecordInventory($"刷新已保存，数量未知 {merged.Count(x => x.StockUnknown)} 项");
+                StatusText.Text = merged.Any(x => x.StockUnknown)
+                    ? "Inventory_Partial".GetLocalized()
+                    : string.Format("Inventory_SyncSuccess_Format".GetLocalized(), now.ToString("HH:mm:ss"));
             }
             catch (Exception ex)
             {
-                if (version == _loadVersion && !_closed) StatusText.Text = string.Format("Inventory_SyncFailed_Format".GetLocalized(), ex.Message);
+                if (version != _loadVersion || _closed) return;
+                LocalDiagnostics.RecordInventory($"刷新失败（{FailureCode(ex)}）");
+                StatusText.Text = Explain(ex);
             }
             finally
             {
@@ -228,6 +297,9 @@ namespace FufuLauncher.Views
             var weaponDict = weaponDoc.RootElement.GetProperty("data").GetProperty("list").EnumerateArray()
                 .GroupBy(w => w.GetProperty("weapon_cat_id").GetInt32()).ToDictionary(g => g.Key, g => g.First());
 
+            if (avatars.Count == 0 || avatars.Any(a => !weaponDict.ContainsKey(a.WeaponCatId)))
+                throw new InventoryException("Inventory_InvalidResponse");
+
             var deltas = avatars.Select(a => new
             {
                 avatar_id = a.Id,
@@ -250,8 +322,10 @@ namespace FufuLauncher.Views
             var overallConsume = computeDoc.RootElement.GetProperty("data").GetProperty("overall_consume");
             foreach (var item in overallConsume.EnumerateArray())
             {
-                var owned = item.GetProperty("num").GetInt32() - item.GetProperty("lack_num").GetInt32();
-                if (owned <= 0) continue;
+                var total = item.GetProperty("num").GetInt32();
+                var missing = item.GetProperty("lack_num").GetInt32();
+                if (missing < 0 || total < missing) throw new InventoryException("Inventory_InvalidResponse");
+                var owned = total - missing;
                 items.Add(new InventoryItemModel
                 {
                     Id = item.GetProperty("id").GetInt32(),
@@ -266,15 +340,17 @@ namespace FufuLauncher.Views
 
         private async Task<string> PostWithCookieAsync(string url, object payload, string cookie)
         {
-            var request = new HttpRequestMessage(HttpMethod.Post, url);
+            using var request = new HttpRequestMessage(HttpMethod.Post, url);
             request.Headers.Add("Cookie", cookie);
             request.Content = JsonContent.Create(payload);
             using var response = await _httpClient.SendAsync(request);
             response.EnsureSuccessStatusCode();
             var json = await response.Content.ReadAsStringAsync();
             using var document = JsonDocument.Parse(json);
-            if (!document.RootElement.TryGetProperty("retcode", out var code) || code.GetInt32() != 0)
-                throw new InvalidOperationException("Inventory_ApiRequestFailed".GetLocalized());
+            if (!document.RootElement.TryGetProperty("retcode", out var code))
+                throw new InventoryException("Inventory_InvalidResponse");
+            if (code.GetInt32() == -100) throw new InventoryException("Account_InvalidLoginRelogin");
+            if (code.GetInt32() != 0) throw new InventoryException("Inventory_Busy");
             return json;
         }
     }

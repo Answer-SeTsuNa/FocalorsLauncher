@@ -84,7 +84,7 @@ public partial class GachaAnalysisViewModel
         "200" => "200",
         "100" => "100",
         "500" => "500",
-        _ => "200"
+        _ => gachaType
     };
 
     private static string GameToUigfGachaType(string gameType) => gameType switch

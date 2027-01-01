@@ -3066,7 +3066,7 @@ Go to the Microsoft website to download and install it?</value>
     <value>Inventory Overview</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>View current inventory counts and quickly identify goal-completed items via badges.</value>
+    <value>Some material counts are estimated using the Miyoushe calculator. A dash (—) means no quantity was returned.</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>Checkmark shown when goal is met</value>
@@ -11331,7 +11331,7 @@ Global users can still import wish history via "Get via URL".</value>
     <value>Last updated: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>Please log into a Miyoushe account first</value>
+    <value>Sign in to Miyoushe and select a character on a mainland China server.</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>Querying Miyoushe...</value>
@@ -12369,5 +12369,83 @@ Continue to the project page?</value>
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>Failed to copy configuration snippet to clipboard.</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>No materials returned. Previous data kept. Try refreshing later.</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>Miyoushe returned incomplete data. Refresh later.</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>Miyoushe is busy. Refresh later.</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>Request timed out. Refresh later.</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>Cannot reach Miyoushe. Check your connection and refresh.</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>Cannot read local records. Check permissions or restore a backup.</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>Could not save. Previous data kept. Check disk space and write access.</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>Some quantities are unavailable. Material targets were kept.</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>Wish history was not saved. Check disk space and write access.</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>Cannot read the wish file. Check the UID, wish IDs, timestamps and banner types.</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>Conflicting wish IDs for the same character. Nothing was imported. Check the file.</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>Wish history saved. Reopen Wish Analysis to refresh it.</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>Select a character to import</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>All characters (saved separately by UID)</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0} · {1} wishes</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0} · {1} added, {2} duplicates</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>Import complete. {0} added, {1} duplicates.</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>{0} wishes from unknown banners were kept and excluded from the Standard Wish count.</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>This version cannot read achievements directly from the game. Check the selected save, then import a UIAF (JSON), CSV or TXT file.</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>How to import achievements</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>Saved to the current local archive. Use UIAF export to create a file.</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>Keep the original file. Check its format or update the catalog and try again.</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>No recognized achievements. The archive was left unchanged.</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub is rate limiting requests. Try again later. The current catalog is still available.</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>Could not update the entire catalog. Check your connection and write access. Local data was kept.</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>Cannot read local wishes. Check file permissions and reopen Wish Analysis.</value>
   </data>
 </root>

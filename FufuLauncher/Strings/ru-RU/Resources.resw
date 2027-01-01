@@ -2693,7 +2693,7 @@
     <value>Обзор инвентаря</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>Просмотр текущего количества и быстрый поиск выполненных целей по значкам.</value>
+    <value>Количество некоторых материалов оценено калькулятором Miyoushe. Знак «—» означает, что данных нет.</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>Галочка показывается при достижении цели</value>
@@ -11270,7 +11270,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>Последнее обновление: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>Сначала войдите в аккаунт Miyoushe</value>
+    <value>Войдите в Miyoushe и выберите персонажа на сервере материкового Китая.</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>Запрос к Miyoushe...</value>
@@ -11681,5 +11681,251 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>Не удалось скопировать фрагмент конфигурации в буфер обмена.</value>
+  </data>
+  <data name="Cutscene_AllLanguages" xml:space="preserve">
+    <value>Все языки</value>
+  </data>
+  <data name="Cutscene_Apply" xml:space="preserve">
+    <value>Применить изменения</value>
+  </data>
+  <data name="Cutscene_AudioLanguageFilter" xml:space="preserve">
+    <value>Язык озвучки</value>
+  </data>
+  <data name="Cutscene_AutoSetupTools" xml:space="preserve">
+    <value>Автоустановка компонентов воспроизведения и конвертации (Charlotte / FFmpeg)</value>
+  </data>
+  <data name="Cutscene_BatchMenu" xml:space="preserve">
+    <value>Групповой выбор</value>
+  </data>
+  <data name="Cutscene_BypassCheck" xml:space="preserve">
+    <value>Пропустить проверку клиента (Persistent)</value>
+  </data>
+  <data name="Cutscene_CatalogFetch" xml:space="preserve">
+    <value>Получить из сети</value>
+  </data>
+  <data name="Cutscene_CatalogImport" xml:space="preserve">
+    <value>Импорт списка</value>
+  </data>
+  <data name="Cutscene_CatalogRequired" xml:space="preserve">
+    <value>Сначала загрузите список роликов и озвучки. Он сохранится на этом устройстве.</value>
+  </data>
+  <data name="Cutscene_CatalogSetupTitle" xml:space="preserve">
+    <value>Получить список ресурсов</value>
+  </data>
+  <data name="Cutscene_CatalogUpdate" xml:space="preserve">
+    <value>Обновить список</value>
+  </data>
+  <data name="Cutscene_ChooseDecoder" xml:space="preserve">
+    <value>Настроить конвертер видео</value>
+  </data>
+  <data name="Cutscene_ChooseFfmpeg" xml:space="preserve">
+    <value>Настроить конвертер MP4</value>
+  </data>
+  <data name="Cutscene_ClearPreviewCache" xml:space="preserve">
+    <value>Очистить кэш предпросмотра</value>
+  </data>
+  <data name="Cutscene_ClearTraveler" xml:space="preserve">
+    <value>Отменить выбор главного героя</value>
+  </data>
+  <data name="Cutscene_ExpandAll" xml:space="preserve">
+    <value>Развернуть всё</value>
+  </data>
+  <data name="Cutscene_ExportChapter" xml:space="preserve">
+    <value>Экспорт всей главы</value>
+  </data>
+  <data name="Cutscene_ExportLocal" xml:space="preserve">
+    <value>Экспорт ролика</value>
+  </data>
+  <data name="Cutscene_KeepHint" xml:space="preserve">
+    <value>Отмеченные файлы будут сохранены или загружены. Остальные попадут в очередь на удаление.</value>
+  </data>
+  <data name="Cutscene_KeepVisible" xml:space="preserve">
+    <value>Оставить показанные ресурсы</value>
+  </data>
+  <data name="Cutscene_LockCleaned" xml:space="preserve">
+    <value>Заблокировать удалённые файлы</value>
+  </data>
+  <data name="Cutscene_PlayLocal" xml:space="preserve">
+    <value>Воспроизвести ролик</value>
+  </data>
+  <data name="Cutscene_PlayerAudioTrack" xml:space="preserve">
+    <value>Переключить звуковую дорожку</value>
+  </data>
+  <data name="Cutscene_PlayerFastForward" xml:space="preserve">
+    <value>Удерживайте пробел для ускорения в 3 раза</value>
+  </data>
+  <data name="Cutscene_PlayerFullscreen" xml:space="preserve">
+    <value>Полный экран (F / F11)</value>
+  </data>
+  <data name="Cutscene_PlayerSpeed" xml:space="preserve">
+    <value>Скорость воспроизведения</value>
+  </data>
+  <data name="Cutscene_PlayerSubtitleTrack" xml:space="preserve">
+    <value>Язык субтитров</value>
+  </data>
+  <data name="Cutscene_QueueAudioByLang" xml:space="preserve">
+    <value>Выбрать связанную озвучку по языку</value>
+  </data>
+  <data name="Cutscene_QueueLinkedAudio" xml:space="preserve">
+    <value>Выбрать всю связанную озвучку</value>
+  </data>
+  <data name="Cutscene_Refresh" xml:space="preserve">
+    <value>Обновить список ресурсов</value>
+  </data>
+  <data name="Cutscene_RemoveAether" xml:space="preserve">
+    <value>Отметить все версии с Итэром для удаления</value>
+  </data>
+  <data name="Cutscene_RemoveLumine" xml:space="preserve">
+    <value>Отметить все версии с Люмин для удаления</value>
+  </data>
+  <data name="Cutscene_ResourceActions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Cutscene_ResourceScope" xml:space="preserve">
+    <value>Тип ресурсов</value>
+  </data>
+  <data name="Cutscene_ScopeAll" xml:space="preserve">
+    <value>Все ресурсы</value>
+  </data>
+  <data name="Cutscene_ScopeAudio" xml:space="preserve">
+    <value>Озвучка сюжета</value>
+  </data>
+  <data name="Cutscene_ScopeVideo" xml:space="preserve">
+    <value>Видеоролики</value>
+  </data>
+  <data name="Cutscene_Search" xml:space="preserve">
+    <value>Поиск по ролику, главе, персонажу или имени файла</value>
+  </data>
+  <data name="Cutscene_ShowClipCount" xml:space="preserve">
+    <value>Показать количество</value>
+  </data>
+  <data name="Cutscene_ShowPlaybackExport" xml:space="preserve">
+    <value>Показать воспроизведение и экспорт</value>
+  </data>
+  <data name="Cutscene_ShowReleaseVersion" xml:space="preserve">
+    <value>Показать версию выхода</value>
+  </data>
+  <data name="Cutscene_SortAscending" xml:space="preserve">
+    <value>Сначала старые</value>
+  </data>
+  <data name="Cutscene_SortByRelease" xml:space="preserve">
+    <value>Дата выхода</value>
+  </data>
+  <data name="Cutscene_SortDescending" xml:space="preserve">
+    <value>Сначала новые</value>
+  </data>
+  <data name="Cutscene_StubLockOption" xml:space="preserve">
+    <value>Пустые файлы только для чтения</value>
+  </data>
+  <data name="Cutscene_StubLockOptionHint" xml:space="preserve">
+    <value>Заблокированные пустые файлы в StreamingAssets и Persistent предотвращают повторное скачивание.</value>
+  </data>
+  <data name="Cutscene_TranscodeAndPlay" xml:space="preserve">
+    <value>Преобразовать в MP4 и воспроизвести</value>
+  </data>
+  <data name="Cutscene_UnlockCleaned" xml:space="preserve">
+    <value>Разблокировать и удалить пустые файлы</value>
+  </data>
+  <data name="Cutscene_VoiceChinese" xml:space="preserve">
+    <value>Китайский</value>
+  </data>
+  <data name="Cutscene_VoiceEnglish" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="Cutscene_VoiceJapanese" xml:space="preserve">
+    <value>Японский</value>
+  </data>
+  <data name="Cutscene_VoiceKorean" xml:space="preserve">
+    <value>Корейский</value>
+  </data>
+  <data name="Cutscene_VoicePacks" xml:space="preserve">
+    <value>Пакеты озвучки</value>
+  </data>
+  <data name="QuickFpsAdminWarningMessage" xml:space="preserve">
+    <value>При включённой инъекции игра запускается с правами администратора. Чтобы глобальные сочетания клавиш работали в игре, перезапустите лаунчер от имени администратора.</value>
+  </data>
+  <data name="QuickFpsAdminWarningTitle" xml:space="preserve">
+    <value>Нужны права администратора</value>
+  </data>
+  <data name="QuickFpsRestartAsAdmin" xml:space="preserve">
+    <value>Перезапустить от имени администратора</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>Нет данных о материалах. Записи сохранены. Обновите позже.</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>Ответ Miyoushe неполный. Обновите позже.</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>Miyoushe временно недоступен. Обновите позже.</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>Время ожидания истекло. Обновите позже.</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>Нет связи с Miyoushe. Проверьте сеть и обновите.</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>Не удалось прочитать данные. Проверьте доступ или восстановите резервную копию.</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>Ошибка сохранения. Старые записи сохранены. Проверьте место на диске и права записи.</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>Часть количеств недоступна. Цели сбора сохранены.</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>История молитв не сохранена. Проверьте место на диске и права записи.</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>Не удалось прочитать файл. Проверьте UID, номера записей, время и типы молитв.</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>Конфликт ID молитв у одного персонажа. Ничего не импортировано. Проверьте файл.</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>История сохранена. Откройте анализ молитв заново.</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>Выберите персонажа для импорта</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>Все персонажи (отдельно по UID)</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0} · записей {1}</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0} · добавлено {1}, повторов {2}</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>Импорт завершён. Добавлено {0}, повторов {1}.</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>Сохранено молитв неизвестного типа — {0}. В стандартной молитве они не учитываются.</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>Эта версия не читает достижения напрямую из игры. Проверьте выбранное сохранение и импортируйте файл UIAF (JSON), CSV или TXT.</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>Как импортировать достижения</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>Сохранено в текущем локальном архиве. Для получения файла выберите экспорт UIAF.</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>Сохраните оригинал. Проверьте формат или обновите каталог и повторите попытку.</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>Достижения не распознаны. Сохранение не изменено.</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub ограничил доступ. Повторите попытку позже. Текущий каталог доступен.</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>Обновление неполное. Проверьте сеть и права записи. Локальные данные сохранены.</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать местную историю молитв. Проверьте права и заново откройте анализ.</value>
   </data>
 </root>

@@ -301,14 +301,14 @@ namespace FufuLauncher.Views
                 {
                     _progressDialog.Hide();
                     StartButton.IsEnabled = true;
-                    string errorMsg = root.GetProperty("msg").GetString();
+                    LocalDiagnostics.RecordAchievement("成就资料页读取失败，目录未更新");
 
                     if (_browserWindow != null) _browserWindow.Close();
 
                     var errorDialog = new ContentDialog
                     {
                         Title = "AchievementUpdater_ExecError".GetLocalized(),
-                        Content = string.Format("AchievementUpdater_ScriptError_Format".GetLocalized(), errorMsg),
+                        Content = "AchievementUpdater_Unavailable".GetLocalized(),
                         CloseButtonText = "CloseBtn".GetLocalized(),
                         XamlRoot = Content.XamlRoot
                     };
@@ -329,8 +329,8 @@ namespace FufuLauncher.Views
 
             try
             {
-                var response = await client.GetStringAsync(apiUrl);
-                var files = JsonNode.Parse(response).AsArray();
+                var response = await AchievementCatalog.DownloadAsync(client, new Uri(apiUrl));
+                var files = JsonNode.Parse(response) as JsonArray ?? throw new InvalidDataException();
 
                 var githubDict = new Dictionary<string, List<JsonNode>>();
                 int totalFiles = files.Count;
@@ -351,9 +351,13 @@ namespace FufuLauncher.Views
                         _dialogProgressBar.Value = ((double)currentIndex / totalFiles) * 100;
                         _currentAchievementText.Text = string.Format("AchievementUpdater_Progress_Format".GetLocalized(), currentIndex + 1, totalFiles);
 
-                        string fileContent = await client.GetStringAsync(downloadUrl);
+                        if (!Uri.TryCreate(downloadUrl, UriKind.Absolute, out var uri) ||
+                            uri.Scheme != Uri.UriSchemeHttps || uri.Host != "raw.githubusercontent.com" ||
+                            !uri.AbsolutePath.StartsWith("/dvaJi/genshin-data/", StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidDataException();
+                        string fileContent = await AchievementCatalog.DownloadAsync(client, uri);
                         var categoryData = JsonNode.Parse(fileContent);
-                        var achArray = categoryData["achievements"]?.AsArray();
+                        var achArray = categoryData?["achievements"]?.AsArray() ?? throw new InvalidDataException();
 
                         if (achArray != null)
                         {
@@ -435,19 +439,10 @@ namespace FufuLauncher.Views
                 _currentAchievementText.Text = "AchievementUpdater_Done".GetLocalized();
 
 
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string finalJsonData = _allCategoriesData.ToJsonString(options);
-
                 string assetsDir = Path.Combine(AppContext.BaseDirectory, "Assets");
-                if (!Directory.Exists(assetsDir)) Directory.CreateDirectory(assetsDir);
-
-
-                string filePath = Path.Combine(assetsDir, "achievements.json");
-                await File.WriteAllTextAsync(filePath, finalJsonData);
+                Directory.CreateDirectory(assetsDir);
+                AchievementCatalog.Save(Path.Combine(assetsDir, "achievements.json"), _allCategoriesData);
+                LocalDiagnostics.RecordAchievement("成就目录已完整更新");
 
                 _progressDialog.Hide();
                 StartButton.IsEnabled = true;
@@ -474,10 +469,15 @@ namespace FufuLauncher.Views
 
                     if (Content?.XamlRoot == null) return;
 
+                    LocalDiagnostics.RecordAchievement(ex is HttpRequestException { StatusCode: { } status }
+                        ? $"目录更新失败 HTTP {(int)status}" : $"目录更新失败（{LocalDiagnostics.Identify(ex)}）");
                     var errorDialog = new ContentDialog
                     {
                         Title = "AchievementUpdater_ExecError".GetLocalized(),
-                        Content = string.Format("AchievementUpdater_FetchMergeError_Format".GetLocalized(), ex.Message),
+                        Content = ex is AchievementCatalog.RateLimit limited
+                            ? "AchievementUpdater_Limited".GetLocalized() +
+                              (limited.RetryAfter is { } retry ? $"\n{retry.ToLocalTime():g}" : "")
+                            : "AchievementUpdater_Unavailable".GetLocalized(),
                         CloseButtonText = "CloseBtn".GetLocalized(),
                         XamlRoot = Content.XamlRoot
                     };

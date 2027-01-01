@@ -56,6 +56,75 @@ public sealed class LocalSnapshotsTests : IDisposable
     }
 
     [Fact]
+    public void InventorySnapshotRestoresOnlyRecognizedRoleFilesAndKeepsSafetyCopy()
+    {
+        var main = Path.Combine(Data, "inventory_cn_gf01_100000001.json");
+        var other = Path.Combine(Data, "inventory_cn_qd01_100000002.json");
+        var unrelated = Path.Combine(Data, "inventory_cn_gf01_login.json");
+        File.WriteAllText(main, """{"Items":[{"Id":1,"TargetCount":100}]}""");
+        File.WriteAllText(other, """{"Items":[{"Id":1,"TargetCount":5}]}""");
+        File.WriteAllText(unrelated, "private");
+        var item = Store.Create();
+        File.WriteAllText(main, """{"Items":[{"Id":1,"TargetCount":1,"OwnedCount":73}],"LastUpdateTime":321}""");
+        File.WriteAllText(other, "{}");
+        File.WriteAllText(unrelated, "leave");
+        Store.Request(item.Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("1", false));
+        var restored = InventoryCache.Parse(File.ReadAllText(main));
+        Assert.Equal(100, Assert.Single(restored.Items).TargetCount);
+        Assert.Equal(73, Assert.Single(restored.Items).OwnedCount);
+        Assert.Equal(321, restored.LastUpdateTime);
+        Assert.Equal(5, Assert.Single(InventoryCache.Parse(File.ReadAllText(other)).Items).TargetCount);
+        Assert.Equal("leave", File.ReadAllText(unrelated));
+        Assert.Contains(Store.List(), snapshot => snapshot.Kind == SnapshotKind.Safety);
+    }
+
+    [Fact]
+    public void CorruptInventoryCanBeRecoveredWithoutDiscardingItsOriginalBytes()
+    {
+        var path = Path.Combine(Data, "inventory_cn_gf01_100000001.json");
+        File.WriteAllText(path, """{"Items":[{"Id":1,"TargetCount":80,"OwnedCount":44}]}""");
+        var snapshot = Store.Create();
+        File.WriteAllText(path, "{bad-cache");
+        Store.Request(snapshot.Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("1", false));
+        var restored = Assert.Single(InventoryCache.Parse(File.ReadAllText(path)).Items);
+        Assert.True(restored.StockUnknown);
+        Assert.Equal(80, restored.TargetCount);
+        Assert.Equal("{bad-cache", File.ReadAllText(Assert.Single(Directory.GetFiles(Data, "*.unreadable"))));
+    }
+
+    [Fact]
+    public void CurrentWishDatabaseIsRestoredButUnrelatedDatabasesAreProtected()
+    {
+        var path = Path.Combine(Data, "metadata.db");
+        using (var db = Open(path))
+            Sql(db, """
+                CREATE TABLE Metadata(Name TEXT PRIMARY KEY,ItemId TEXT);
+                CREATE TABLE GachaLogs(Id TEXT,Uid TEXT,GachaType TEXT,ItemId TEXT,Count TEXT,Time TEXT,
+                    Name TEXT,Lang TEXT,ItemType TEXT,RankType TEXT,PRIMARY KEY(Id,Uid));
+                INSERT INTO GachaLogs(Id,Uid,GachaType) VALUES('99','10','901');
+                """);
+        var item = Store.Create();
+        using (var db = Open(path)) Sql(db, "INSERT INTO GachaLogs(Id,Uid,GachaType) VALUES('99','11','301')");
+        Store.Request(item.Name);
+        Assert.Equal(SnapshotResult.Restored, Store.Prepare("1", false));
+        using (var db = Open(path))
+        {
+            Assert.Equal(1L, Sql(db, "SELECT COUNT(*) FROM GachaLogs"));
+            Assert.Equal("901", Sql(db, "SELECT GachaType FROM GachaLogs"));
+            Sql(db, "CREATE TABLE OtherApp(PrivateData TEXT)");
+        }
+        var safe = Store.Create();
+        using (var zip = new ZipArchive(new MemoryStream(Plain(safe)), ZipArchiveMode.Read))
+            Assert.Null(zip.GetEntry("metadata.db"));
+        Store.Request(item.Name);
+        Assert.Equal(SnapshotResult.RestoreFailed, Store.Prepare("1", false));
+        using var check = Open(path);
+        Assert.Equal(0L, Sql(check, "SELECT COUNT(*) FROM OtherApp"));
+    }
+
+    [Fact]
     public void FirstUseDoesNotBackUpDefaultsAndEachUpgradeRunsOnce()
     {
         Assert.Equal(SnapshotResult.Unchanged, Store.Prepare("1", false));

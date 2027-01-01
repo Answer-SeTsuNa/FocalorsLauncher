@@ -18,6 +18,7 @@ public partial class GachaAnalysisViewModel
     public async Task LoadSavedGachaDataAsync()
     {
         DebugLog.Info("GachaAnalysisViewModel.Loading", "[Gacha] LoadSavedGachaDataAsync: loading data");
+        var loaded = true;
         var (uids, metadataCount) = await Task.Run(() =>
         {
             InitializeDatabase();
@@ -68,7 +69,7 @@ public partial class GachaAnalysisViewModel
                     _currentUid = lastUid;
                 else
                     _currentUid = uids[0];
-                LoadGachaLogsFromDb(_currentUid);
+                loaded = LoadGachaLogsFromDb(_currentUid);
                 _ = _localSettingsService.SaveSettingAsync(LastSelectedUidKey, _currentUid);
             }
 
@@ -80,7 +81,7 @@ public partial class GachaAnalysisViewModel
         if (account != null)
         {
             _currentUid = RoleSelection.Current(account)?.game_uid ?? "";
-            LoadGachaLogsFromDb(_currentUid);
+            loaded = LoadGachaLogsFromDb(_currentUid);
         }
 
         DebugLog.Info("GachaAnalysisViewModel.Loading",
@@ -91,12 +92,11 @@ public partial class GachaAnalysisViewModel
             {
                 RefreshKnownUidsUI(uids);
                 SelectedUid = _currentUid;
-                HasGachaData = _cachedCharacterLogs.Count + _cachedWeaponLogs.Count +
-                    _cachedChronicledLogs.Count + _cachedNoviceLogs.Count + _cachedStandardLogs.Count > 0;
+                HasGachaData = CachedWishCount > 0;
                 if (HasGachaData) RefreshUIFromCache();
                 else ClearCollections();
                 IsDataLoaded = true;
-                CrawlerStatus = HasGachaData
+                CrawlerStatus = !loaded ? "Gacha_ReadFailed".GetLocalized() : HasGachaData
                     ? metadataCount > 0
                         ? "Gacha_LocalDataLoaded".GetLocalized()
                         : "Gacha_LocalHistoryLoaded".GetLocalized()
@@ -135,7 +135,7 @@ public partial class GachaAnalysisViewModel
             RankType = item.RankType
         }).ToList();
 
-        _metadataRepo.InsertOrIgnoreGachaLogs(entities);
+        _metadataRepo.ImportGachaLogs(entities);
         DebugLog.Info("GachaAnalysisViewModel.Loading", $"[Gacha] Migrated {logs.Count} records from JSON to database");
     }
 
@@ -143,7 +143,13 @@ public partial class GachaAnalysisViewModel
     {
         DebugLog.Info("GachaAnalysisViewModel.Loading",
             $"[Gacha] SaveGachaDataAsync: start, _currentUid={_currentUid}");
-        SaveGachaLogsToDb();
+        if (!SaveGachaLogsToDb())
+        {
+            LoadGachaLogsFromDb(_currentUid);
+            HasGachaData = CachedWishCount > 0;
+            RefreshUIFromCache();
+            throw new InvalidOperationException("Gacha_SaveFailed".GetLocalized());
+        }
         RefreshKnownUids();
         DebugLog.Info("GachaAnalysisViewModel.Loading", "[Gacha] SaveGachaDataAsync: done");
 

@@ -2883,7 +2883,7 @@
     <value>इन्वेंटरी अवलोकन</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>वर्तमान इन्वेंटरी संख्या देखें और बैज के माध्यम से लक्ष्य-पूर्ण आइटम तुरंत पहचानें।</value>
+    <value>Miyoushe कैलकुलेटर कुछ सामग्रियों की मात्रा का अनुमान लगाता है। “—” का अर्थ है कि मात्रा नहीं मिली।</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>लक्ष्य पूर्ण होने पर चेकमार्क दिखता है</value>
@@ -11261,7 +11261,7 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
     <value>अंतिम अपडेट: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>कृपया पहले किसी Miyoushe खाते में लॉग इन करें</value>
+    <value>Miyoushe में लॉग इन करें और मुख्यभूमि चीन के सर्वर का पात्र चुनें।</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>Miyoushe से अनुरोध किया जा रहा है...</value>
@@ -11675,5 +11675,251 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>कॉन्फ़िगरेशन स्निपेट क्लिपबोर्ड पर कॉपी करने में विफल।</value>
+  </data>
+  <data name="Cutscene_AllLanguages" xml:space="preserve">
+    <value>सभी भाषाएँ</value>
+  </data>
+  <data name="Cutscene_Apply" xml:space="preserve">
+    <value>बदलाव लागू करें</value>
+  </data>
+  <data name="Cutscene_AudioLanguageFilter" xml:space="preserve">
+    <value>ऑडियो भाषा</value>
+  </data>
+  <data name="Cutscene_AutoSetupTools" xml:space="preserve">
+    <value>प्लेबैक और रूपांतरण टूल अपने आप इंस्टॉल करें (Charlotte / FFmpeg)</value>
+  </data>
+  <data name="Cutscene_BatchMenu" xml:space="preserve">
+    <value>एक साथ चुनें</value>
+  </data>
+  <data name="Cutscene_BypassCheck" xml:space="preserve">
+    <value>क्लाइंट जाँच छोड़ें (Persistent)</value>
+  </data>
+  <data name="Cutscene_CatalogFetch" xml:space="preserve">
+    <value>ऑनलाइन प्राप्त करें</value>
+  </data>
+  <data name="Cutscene_CatalogImport" xml:space="preserve">
+    <value>सूची आयात करें</value>
+  </data>
+  <data name="Cutscene_CatalogRequired" xml:space="preserve">
+    <value>शुरू करने के लिए वीडियो और आवाज़ों की सूची डाउनलोड करें। यह इसी डिवाइस पर सहेजी जाएगी।</value>
+  </data>
+  <data name="Cutscene_CatalogSetupTitle" xml:space="preserve">
+    <value>संसाधन सूची प्राप्त करें</value>
+  </data>
+  <data name="Cutscene_CatalogUpdate" xml:space="preserve">
+    <value>सूची अपडेट करें</value>
+  </data>
+  <data name="Cutscene_ChooseDecoder" xml:space="preserve">
+    <value>वीडियो कन्वर्टर चुनें</value>
+  </data>
+  <data name="Cutscene_ChooseFfmpeg" xml:space="preserve">
+    <value>MP4 कन्वर्टर चुनें</value>
+  </data>
+  <data name="Cutscene_ClearPreviewCache" xml:space="preserve">
+    <value>प्रीव्यू कैश हटाएँ</value>
+  </data>
+  <data name="Cutscene_ClearTraveler" xml:space="preserve">
+    <value>मुख्य पात्र का सामूहिक चयन हटाएँ</value>
+  </data>
+  <data name="Cutscene_ExpandAll" xml:space="preserve">
+    <value>सभी खोलें</value>
+  </data>
+  <data name="Cutscene_ExportChapter" xml:space="preserve">
+    <value>पूरा अध्याय निर्यात करें</value>
+  </data>
+  <data name="Cutscene_ExportLocal" xml:space="preserve">
+    <value>वीडियो निर्यात करें</value>
+  </data>
+  <data name="Cutscene_KeepHint" xml:space="preserve">
+    <value>चुनी गई फ़ाइलें रखी या डाउनलोड की जाएँगी। बाकी फ़ाइलें हटाने के लिए चिह्नित होंगी।</value>
+  </data>
+  <data name="Cutscene_KeepVisible" xml:space="preserve">
+    <value>दिख रही फ़ाइलें रखें</value>
+  </data>
+  <data name="Cutscene_LockCleaned" xml:space="preserve">
+    <value>हटाई गई फ़ाइलें लॉक करें</value>
+  </data>
+  <data name="Cutscene_PlayLocal" xml:space="preserve">
+    <value>वीडियो चलाएँ</value>
+  </data>
+  <data name="Cutscene_PlayerAudioTrack" xml:space="preserve">
+    <value>ऑडियो ट्रैक बदलें</value>
+  </data>
+  <data name="Cutscene_PlayerFastForward" xml:space="preserve">
+    <value>3× गति के लिए स्पेस दबाए रखें</value>
+  </data>
+  <data name="Cutscene_PlayerFullscreen" xml:space="preserve">
+    <value>फ़ुल स्क्रीन (F / F11)</value>
+  </data>
+  <data name="Cutscene_PlayerSpeed" xml:space="preserve">
+    <value>प्लेबैक की गति</value>
+  </data>
+  <data name="Cutscene_PlayerSubtitleTrack" xml:space="preserve">
+    <value>सबटाइटल भाषा</value>
+  </data>
+  <data name="Cutscene_QueueAudioByLang" xml:space="preserve">
+    <value>भाषा के अनुसार संबंधित आवाज़ पैक चुनें</value>
+  </data>
+  <data name="Cutscene_QueueLinkedAudio" xml:space="preserve">
+    <value>सभी संबंधित आवाज़ पैक चुनें</value>
+  </data>
+  <data name="Cutscene_Refresh" xml:space="preserve">
+    <value>सूची रीफ़्रेश करें</value>
+  </data>
+  <data name="Cutscene_RemoveAether" xml:space="preserve">
+    <value>Aether के सभी संस्करण हटाने के लिए चुनें</value>
+  </data>
+  <data name="Cutscene_RemoveLumine" xml:space="preserve">
+    <value>Lumine के सभी संस्करण हटाने के लिए चुनें</value>
+  </data>
+  <data name="Cutscene_ResourceActions" xml:space="preserve">
+    <value>संसाधन विकल्प</value>
+  </data>
+  <data name="Cutscene_ResourceScope" xml:space="preserve">
+    <value>संसाधन का प्रकार</value>
+  </data>
+  <data name="Cutscene_ScopeAll" xml:space="preserve">
+    <value>सभी संसाधन</value>
+  </data>
+  <data name="Cutscene_ScopeAudio" xml:space="preserve">
+    <value>कहानी के संवाद</value>
+  </data>
+  <data name="Cutscene_ScopeVideo" xml:space="preserve">
+    <value>कटसीन</value>
+  </data>
+  <data name="Cutscene_Search" xml:space="preserve">
+    <value>वीडियो, अध्याय, पात्र या फ़ाइल खोजें</value>
+  </data>
+  <data name="Cutscene_ShowClipCount" xml:space="preserve">
+    <value>संख्या दिखाएँ</value>
+  </data>
+  <data name="Cutscene_ShowPlaybackExport" xml:space="preserve">
+    <value>प्लेबैक और निर्यात दिखाएँ</value>
+  </data>
+  <data name="Cutscene_ShowReleaseVersion" xml:space="preserve">
+    <value>रिलीज़ संस्करण दिखाएँ</value>
+  </data>
+  <data name="Cutscene_SortAscending" xml:space="preserve">
+    <value>सबसे पुराने पहले</value>
+  </data>
+  <data name="Cutscene_SortByRelease" xml:space="preserve">
+    <value>रिलीज़ की तारीख</value>
+  </data>
+  <data name="Cutscene_SortDescending" xml:space="preserve">
+    <value>नवीनतम पहले</value>
+  </data>
+  <data name="Cutscene_StubLockOption" xml:space="preserve">
+    <value>खाली रीड-ओनली फ़ाइलें रखें</value>
+  </data>
+  <data name="Cutscene_StubLockOptionHint" xml:space="preserve">
+    <value>StreamingAssets और Persistent में लॉक की गई खाली फ़ाइलें दोबारा डाउनलोड होने से रोकती हैं।</value>
+  </data>
+  <data name="Cutscene_TranscodeAndPlay" xml:space="preserve">
+    <value>MP4 में बदलकर चलाएँ</value>
+  </data>
+  <data name="Cutscene_UnlockCleaned" xml:space="preserve">
+    <value>खाली फ़ाइलें अनलॉक करके हटाएँ</value>
+  </data>
+  <data name="Cutscene_VoiceChinese" xml:space="preserve">
+    <value>चीनी</value>
+  </data>
+  <data name="Cutscene_VoiceEnglish" xml:space="preserve">
+    <value>अंग्रेज़ी</value>
+  </data>
+  <data name="Cutscene_VoiceJapanese" xml:space="preserve">
+    <value>जापानी</value>
+  </data>
+  <data name="Cutscene_VoiceKorean" xml:space="preserve">
+    <value>कोरियाई</value>
+  </data>
+  <data name="Cutscene_VoicePacks" xml:space="preserve">
+    <value>आवाज़ पैक</value>
+  </data>
+  <data name="QuickFpsAdminWarningMessage" xml:space="preserve">
+    <value>इंजेक्शन चालू होने पर गेम व्यवस्थापक के रूप में चलता है। गेम में ग्लोबल शॉर्टकट इस्तेमाल करने के लिए लॉन्चर को व्यवस्थापक के रूप में दोबारा शुरू करें।</value>
+  </data>
+  <data name="QuickFpsAdminWarningTitle" xml:space="preserve">
+    <value>व्यवस्थापक अधिकार चाहिए</value>
+  </data>
+  <data name="QuickFpsRestartAsAdmin" xml:space="preserve">
+    <value>व्यवस्थापक के रूप में दोबारा शुरू करें</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>सामग्री नहीं मिली। पुराने रिकॉर्ड सुरक्षित हैं। बाद में रीफ़्रेश करें।</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>Miyoushe से अधूरा डेटा मिला। बाद में रीफ़्रेश करें।</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>Miyoushe अभी उपलब्ध नहीं है। बाद में रीफ़्रेश करें।</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>अनुरोध का समय समाप्त हो गया। बाद में रीफ़्रेश करें।</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>Miyoushe से जुड़ नहीं सके। नेटवर्क जाँचें और रीफ़्रेश करें।</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>स्थानीय रिकॉर्ड पढ़ नहीं सके। अनुमति जाँचें या बैकअप बहाल करें।</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>सहेजना विफल रहा। पुराने रिकॉर्ड सुरक्षित हैं। खाली जगह और लिखने की अनुमति जाँचें।</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>कुछ मात्राएँ उपलब्ध नहीं हैं। सामग्री के लक्ष्य सुरक्षित हैं।</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>विश रिकॉर्ड सहेजे नहीं गए। खाली जगह और लिखने की अनुमति जाँचें।</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>फ़ाइल पढ़ नहीं सके। UID, रिकॉर्ड आईडी, समय और बैनर के प्रकार जाँचें।</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>एक ही पात्र के विश आईडी में टकराव है। कुछ भी आयात नहीं हुआ। फ़ाइल जाँचें।</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>विश इतिहास सहेजा गया। रीफ़्रेश करने के लिए विश विश्लेषण फिर खोलें।</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>आयात के लिए पात्र चुनें</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>सभी पात्र (UID के अनुसार अलग-अलग)</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0} · {1} रिकॉर्ड</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0} · {1} नए, {2} दोहराए गए</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>आयात पूरा हुआ। {0} नए, {1} दोहराए गए।</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>अज्ञात प्रकार के {0} विश सुरक्षित हैं। उन्हें मानक विश में नहीं गिना गया।</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>यह संस्करण सीधे गेम से उपलब्धियाँ नहीं पढ़ सकता। चुना हुआ सेव जाँचें और UIAF (JSON), CSV या TXT फ़ाइल आयात करें।</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>उपलब्धियाँ कैसे आयात करें</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>वर्तमान स्थानीय सेव में सहेजा गया। फ़ाइल बनाने के लिए UIAF निर्यात करें।</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>मूल फ़ाइल रखें। प्रारूप जाँचें या सूची अपडेट करें और फिर कोशिश करें।</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>कोई उपलब्धि पहचानी नहीं गई। सेव में बदलाव नहीं हुआ।</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub ने अनुरोध सीमित कर दिए हैं। बाद में कोशिश करें। मौजूदा सूची उपलब्ध है।</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>पूरी सूची अपडेट नहीं हुई। नेटवर्क और लिखने की अनुमति जाँचें। स्थानीय डेटा सुरक्षित है।</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>स्थानीय विश रिकॉर्ड नहीं पढ़ सके। अनुमतियाँ जाँचें और विश विश्लेषण फिर खोलें।</value>
   </data>
 </root>

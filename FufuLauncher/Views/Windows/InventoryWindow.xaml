@@ -88,7 +88,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="12">
+                <Grid Grid.Column="0" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12" VerticalAlignment="Center" Margin="0,0,8,0">
                     <Border Background="{ThemeResource BadgeBackgroundBrush}" CornerRadius="4" Padding="8,4"
                             VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" Spacing="6">
@@ -100,16 +100,18 @@
                         </StackPanel>
                     </Border>
 
-                    <Rectangle Width="1" Height="16" Fill="{ThemeResource SeparatorBrush}" VerticalAlignment="Center" />
+                    <Rectangle Grid.Column="1" Width="1" Height="16" Fill="{ThemeResource SeparatorBrush}" VerticalAlignment="Center" />
 
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                    <Grid Grid.Column="2" ColumnDefinitions="Auto,*" ColumnSpacing="6" VerticalAlignment="Center"
                                 ToolTipService.ToolTip="{helpers:Loc Key=InventoryWindow_SyncStatus}">
                         <FontIcon Glyph="&#xE946;" FontFamily="Segoe Fluent Icons" FontSize="13"
                                   Foreground="{ThemeResource SubTextColor}" />
-                        <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="12"
+                        <TextBlock x:Name="StatusText" Grid.Column="1" VerticalAlignment="Center" FontSize="12"
+                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                   ToolTipService.ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                    Foreground="{ThemeResource SubTextColor}" />
-                    </StackPanel>
-                </StackPanel>
+                    </Grid>
+                </Grid>
 
                 <Button x:Name="RefreshButton" Grid.Column="1" VerticalAlignment="Center" Click="OnRefreshClick"
                         Style="{StaticResource ToolbarButtonStyle}"
@@ -142,7 +144,7 @@
                                     <TextBlock Text="{helpers:Loc Key=InventoryWindow_InventoryOverview}"
                                                Foreground="{ThemeResource HighlightColor}" FontSize="14"
                                                FontWeight="SemiBold" />
-                                    <TextBlock Text="{helpers:Loc Key=InventoryWindow_OverviewDesc}"
+                                    <TextBlock Text="{helpers:Loc Key=InventoryWindow_OverviewDesc}" TextWrapping="Wrap"
                                                Foreground="{ThemeResource SubTextColor}" FontSize="12" />
                                 </StackPanel>
                                 <Border Grid.Column="1" Background="{ThemeResource ImageBackgroundBrush}"
@@ -296,7 +298,7 @@
                                         <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"
                                                    Margin="0,0,12,0" Foreground="{ThemeResource HighlightColor}"
                                                    FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                        <NumberBox Grid.Column="2" Value="{Binding TargetCount, Mode=TwoWay}"
+                                        <NumberBox Grid.Column="2" Value="{Binding TargetCount, Mode=OneWay}" Minimum="0" Maximum="2147483647"
                                                    SpinButtonPlacementMode="Compact" SmallChange="1"
                                                    ValueChanged="OnTargetValueChanged" HorizontalAlignment="Stretch" />
                                     </Grid>

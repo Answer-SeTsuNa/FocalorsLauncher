@@ -68,7 +68,7 @@ public partial class GachaAnalysisViewModel
                 Rank = record.Rank,
                 Type = typeHint,
                 PoolType = poolType,
-                ImageUrl = "ms-appx:///Assets/StoreLogo.png",
+                ImageUrl = "ms-appx:///Assets/DefaultAvatar.png",
                 PityStatus = pityStatuses[i]
             };
         }

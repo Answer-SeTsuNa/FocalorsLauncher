@@ -2693,7 +2693,7 @@ Por favor, confirma que seleccionaste el directorio de instalación que contiene
     <value>Resumen de inventario</value>
   </data>
   <data name="InventoryWindow_OverviewDesc" xml:space="preserve">
-    <value>Consulta las cantidades actuales del inventario e identifica rápidamente los objetos con objetivos cumplidos mediante insignias.</value>
+    <value>La calculadora de Miyoushe estima algunas cantidades. «—» indica que no se recibió el dato.</value>
   </data>
   <data name="InventoryWindow_GoalCheckHint" xml:space="preserve">
     <value>Se muestra una marca cuando se alcanza el objetivo</value>
@@ -11267,7 +11267,7 @@ Los usuarios del servidor global pueden importar registros mediante «Obtener po
     <value>Última actualización: {0}</value>
   </data>
   <data name="Inventory_LoginRequired" xml:space="preserve">
-    <value>Inicia sesión primero en una cuenta de Miyoushe</value>
+    <value>Inicia sesión en Miyoushe y elige un personaje de un servidor de China continental.</value>
   </data>
   <data name="Inventory_RequestingMiyoushe" xml:space="preserve">
     <value>Consultando Miyoushe...</value>
@@ -11681,5 +11681,251 @@ Los usuarios del servidor global pueden importar registros mediante «Obtener po
   </data>
   <data name="Mcp_ClientCopyFailed" xml:space="preserve">
     <value>No se pudo copiar el fragmento de configuración al portapapeles.</value>
+  </data>
+  <data name="Cutscene_AllLanguages" xml:space="preserve">
+    <value>Todos los idiomas</value>
+  </data>
+  <data name="Cutscene_Apply" xml:space="preserve">
+    <value>Aplicar cambios</value>
+  </data>
+  <data name="Cutscene_AudioLanguageFilter" xml:space="preserve">
+    <value>Idioma de las voces</value>
+  </data>
+  <data name="Cutscene_AutoSetupTools" xml:space="preserve">
+    <value>Instalar automáticamente los componentes de reproducción y conversión (Charlotte / FFmpeg)</value>
+  </data>
+  <data name="Cutscene_BatchMenu" xml:space="preserve">
+    <value>Selección múltiple</value>
+  </data>
+  <data name="Cutscene_BypassCheck" xml:space="preserve">
+    <value>Omitir verificación del cliente (Persistent)</value>
+  </data>
+  <data name="Cutscene_CatalogFetch" xml:space="preserve">
+    <value>Obtener en línea</value>
+  </data>
+  <data name="Cutscene_CatalogImport" xml:space="preserve">
+    <value>Importar lista</value>
+  </data>
+  <data name="Cutscene_CatalogRequired" xml:space="preserve">
+    <value>Descarga la lista de cinemáticas y voces para empezar. Se guardará en este dispositivo.</value>
+  </data>
+  <data name="Cutscene_CatalogSetupTitle" xml:space="preserve">
+    <value>Obtener lista de recursos</value>
+  </data>
+  <data name="Cutscene_CatalogUpdate" xml:space="preserve">
+    <value>Actualizar lista</value>
+  </data>
+  <data name="Cutscene_ChooseDecoder" xml:space="preserve">
+    <value>Configurar conversor de video</value>
+  </data>
+  <data name="Cutscene_ChooseFfmpeg" xml:space="preserve">
+    <value>Configurar conversor MP4</value>
+  </data>
+  <data name="Cutscene_ClearPreviewCache" xml:space="preserve">
+    <value>Borrar caché de vistas previas</value>
+  </data>
+  <data name="Cutscene_ClearTraveler" xml:space="preserve">
+    <value>Deshacer selección del protagonista</value>
+  </data>
+  <data name="Cutscene_ExpandAll" xml:space="preserve">
+    <value>Expandir todo</value>
+  </data>
+  <data name="Cutscene_ExportChapter" xml:space="preserve">
+    <value>Exportar capítulo</value>
+  </data>
+  <data name="Cutscene_ExportLocal" xml:space="preserve">
+    <value>Exportar video</value>
+  </data>
+  <data name="Cutscene_KeepHint" xml:space="preserve">
+    <value>Los archivos marcados se conservan o se descargan. Los demás quedan pendientes de eliminación.</value>
+  </data>
+  <data name="Cutscene_KeepVisible" xml:space="preserve">
+    <value>Conservar archivos visibles</value>
+  </data>
+  <data name="Cutscene_LockCleaned" xml:space="preserve">
+    <value>Bloquear archivos eliminados</value>
+  </data>
+  <data name="Cutscene_PlayLocal" xml:space="preserve">
+    <value>Reproducir video</value>
+  </data>
+  <data name="Cutscene_PlayerAudioTrack" xml:space="preserve">
+    <value>Cambiar pista de audio</value>
+  </data>
+  <data name="Cutscene_PlayerFastForward" xml:space="preserve">
+    <value>Mantén pulsada la barra espaciadora para avanzar a 3×</value>
+  </data>
+  <data name="Cutscene_PlayerFullscreen" xml:space="preserve">
+    <value>Pantalla completa (F / F11)</value>
+  </data>
+  <data name="Cutscene_PlayerSpeed" xml:space="preserve">
+    <value>Velocidad de reproducción</value>
+  </data>
+  <data name="Cutscene_PlayerSubtitleTrack" xml:space="preserve">
+    <value>Idioma de subtítulos</value>
+  </data>
+  <data name="Cutscene_QueueAudioByLang" xml:space="preserve">
+    <value>Seleccionar voces asociadas por idioma</value>
+  </data>
+  <data name="Cutscene_QueueLinkedAudio" xml:space="preserve">
+    <value>Seleccionar todas las voces asociadas</value>
+  </data>
+  <data name="Cutscene_Refresh" xml:space="preserve">
+    <value>Actualizar lista</value>
+  </data>
+  <data name="Cutscene_RemoveAether" xml:space="preserve">
+    <value>Marcar todas las versiones de Aether para eliminar</value>
+  </data>
+  <data name="Cutscene_RemoveLumine" xml:space="preserve">
+    <value>Marcar todas las versiones de Lumine para eliminar</value>
+  </data>
+  <data name="Cutscene_ResourceActions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Cutscene_ResourceScope" xml:space="preserve">
+    <value>Tipo de recurso</value>
+  </data>
+  <data name="Cutscene_ScopeAll" xml:space="preserve">
+    <value>Todos los recursos</value>
+  </data>
+  <data name="Cutscene_ScopeAudio" xml:space="preserve">
+    <value>Diálogos</value>
+  </data>
+  <data name="Cutscene_ScopeVideo" xml:space="preserve">
+    <value>Cinemáticas</value>
+  </data>
+  <data name="Cutscene_Search" xml:space="preserve">
+    <value>Buscar video, capítulo, personaje o archivo</value>
+  </data>
+  <data name="Cutscene_ShowClipCount" xml:space="preserve">
+    <value>Mostrar cantidad</value>
+  </data>
+  <data name="Cutscene_ShowPlaybackExport" xml:space="preserve">
+    <value>Mostrar reproducción y exportación</value>
+  </data>
+  <data name="Cutscene_ShowReleaseVersion" xml:space="preserve">
+    <value>Mostrar versión de lanzamiento</value>
+  </data>
+  <data name="Cutscene_SortAscending" xml:space="preserve">
+    <value>Más antiguos primero</value>
+  </data>
+  <data name="Cutscene_SortByRelease" xml:space="preserve">
+    <value>Fecha de lanzamiento</value>
+  </data>
+  <data name="Cutscene_SortDescending" xml:space="preserve">
+    <value>Más recientes primero</value>
+  </data>
+  <data name="Cutscene_StubLockOption" xml:space="preserve">
+    <value>Usar archivos vacíos de solo lectura</value>
+  </data>
+  <data name="Cutscene_StubLockOptionHint" xml:space="preserve">
+    <value>Los archivos vacíos bloqueados en StreamingAssets y Persistent evitan que los recursos se descarguen de nuevo.</value>
+  </data>
+  <data name="Cutscene_TranscodeAndPlay" xml:space="preserve">
+    <value>Convertir a MP4 y reproducir</value>
+  </data>
+  <data name="Cutscene_UnlockCleaned" xml:space="preserve">
+    <value>Desbloquear y quitar archivos vacíos</value>
+  </data>
+  <data name="Cutscene_VoiceChinese" xml:space="preserve">
+    <value>Chino</value>
+  </data>
+  <data name="Cutscene_VoiceEnglish" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="Cutscene_VoiceJapanese" xml:space="preserve">
+    <value>Japonés</value>
+  </data>
+  <data name="Cutscene_VoiceKorean" xml:space="preserve">
+    <value>Coreano</value>
+  </data>
+  <data name="Cutscene_VoicePacks" xml:space="preserve">
+    <value>Paquetes de voces</value>
+  </data>
+  <data name="QuickFpsAdminWarningMessage" xml:space="preserve">
+    <value>Al activar la inyección, el juego se ejecuta como administrador. Reinicia el lanzador como administrador para usar los atajos globales durante el juego.</value>
+  </data>
+  <data name="QuickFpsAdminWarningTitle" xml:space="preserve">
+    <value>Se requieren permisos de administrador</value>
+  </data>
+  <data name="QuickFpsRestartAsAdmin" xml:space="preserve">
+    <value>Reiniciar como administrador</value>
+  </data>
+  <data name="Inventory_EmptyResponse" xml:space="preserve">
+    <value>Sin materiales. Se conservaron los datos. Actualiza más tarde.</value>
+  </data>
+  <data name="Inventory_InvalidResponse" xml:space="preserve">
+    <value>Miyoushe devolvió datos incompletos. Actualiza más tarde.</value>
+  </data>
+  <data name="Inventory_Busy" xml:space="preserve">
+    <value>Miyoushe no está disponible. Actualiza más tarde.</value>
+  </data>
+  <data name="Inventory_Timeout" xml:space="preserve">
+    <value>Se agotó el tiempo. Actualiza más tarde.</value>
+  </data>
+  <data name="Inventory_Offline" xml:space="preserve">
+    <value>No se pudo conectar a Miyoushe. Revisa la conexión y actualiza.</value>
+  </data>
+  <data name="Inventory_CacheError" xml:space="preserve">
+    <value>No se pueden leer los datos locales. Revisa los permisos o restaura una copia.</value>
+  </data>
+  <data name="Inventory_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar. Se conservaron los datos. Revisa el espacio y los permisos de escritura.</value>
+  </data>
+  <data name="Inventory_Partial" xml:space="preserve">
+    <value>Faltan algunas cantidades. Se mantuvieron las metas.</value>
+  </data>
+  <data name="Gacha_SaveFailed" xml:space="preserve">
+    <value>No se guardaron los deseos. Revisa el espacio y los permisos de escritura.</value>
+  </data>
+  <data name="Gacha_InvalidFile" xml:space="preserve">
+    <value>Archivo no válido. Revisa el UID, los ID, las fechas y los tipos de gachapón.</value>
+  </data>
+  <data name="Gacha_Conflict" xml:space="preserve">
+    <value>Hay ID de deseos en conflicto para el mismo personaje. No se importó nada. Revisa el archivo.</value>
+  </data>
+  <data name="Gacha_RefreshFailed" xml:space="preserve">
+    <value>Deseos guardados. Vuelve a abrir el análisis para actualizarlo.</value>
+  </data>
+  <data name="Gacha_SelectImport" xml:space="preserve">
+    <value>Elige el personaje que quieres importar</value>
+  </data>
+  <data name="Gacha_AllRoles" xml:space="preserve">
+    <value>Todos los personajes (separados por UID)</value>
+  </data>
+  <data name="Gacha_RoleRows_Format" xml:space="preserve">
+    <value>UID {0} · {1} deseos</value>
+  </data>
+  <data name="Gacha_ImportedRole_Format" xml:space="preserve">
+    <value>UID {0} · {1} nuevos, {2} repetidos</value>
+  </data>
+  <data name="Gacha_ImportedCount_Format" xml:space="preserve">
+    <value>Importación completada. {0} nuevos, {1} repetidos.</value>
+  </data>
+  <data name="Gacha_Unclassified_Format" xml:space="preserve">
+    <value>Se guardaron {0} deseos de tipos desconocidos sin sumarlos al gachapón permanente.</value>
+  </data>
+  <data name="AchievementWindow_ImportOptions" xml:space="preserve">
+    <value>Esta versión no puede leer los logros directamente del juego. Comprueba la partida seleccionada e importa un archivo UIAF (JSON), CSV o TXT.</value>
+  </data>
+  <data name="AchievementWindow_ImportHelp" xml:space="preserve">
+    <value>Cómo importar logros</value>
+  </data>
+  <data name="AchievementWindow_SavedLocally" xml:space="preserve">
+    <value>Guardado en el archivo local actual. Para obtener una copia, exporta en UIAF.</value>
+  </data>
+  <data name="AchievementWindow_KeepOriginal" xml:space="preserve">
+    <value>Conserva el archivo original. Revisa el formato o actualiza el catálogo y vuelve a intentarlo.</value>
+  </data>
+  <data name="AchievementWindow_NoRecognizedRows" xml:space="preserve">
+    <value>No se reconocieron logros. Los datos no cambiaron.</value>
+  </data>
+  <data name="AchievementUpdater_Limited" xml:space="preserve">
+    <value>GitHub ha limitado el acceso. Inténtalo más tarde. Puedes seguir usando el catálogo actual.</value>
+  </data>
+  <data name="AchievementUpdater_Unavailable" xml:space="preserve">
+    <value>No se pudo actualizar todo el catálogo. Revisa la conexión y los permisos de escritura. Se conservaron los datos locales.</value>
+  </data>
+  <data name="Gacha_ReadFailed" xml:space="preserve">
+    <value>No se puede leer el historial local. Revisa los permisos y vuelve a abrir el análisis.</value>
   </data>
 </root>

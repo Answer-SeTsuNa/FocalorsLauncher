@@ -316,7 +316,7 @@ public partial class GachaAnalysisViewModel
 
     private static string ResolveImageUrl(string? imageUrl) =>
         string.IsNullOrWhiteSpace(imageUrl)
-            ? "ms-appx:///Assets/StoreLogo.png"
+            ? "ms-appx:///Assets/DefaultAvatar.png"
             : imageUrl;
 
     private static string BuildFallbackPoolName(

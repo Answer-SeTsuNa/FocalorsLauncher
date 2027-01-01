@@ -84,6 +84,38 @@ internal sealed partial class LocalSnapshots
         if (command.ExecuteScalar() as string != "ok") throw new InvalidDataException();
     }
 
+    // Current wish history lives in metadata.db. Only accept the launcher schema,
+    // never an arbitrary database with this generic filename.
+    private static bool IsWishDatabase(string file)
+    {
+        try { return HasWishSchema(file); }
+        catch (SqliteException e) when (e.SqliteErrorCode == 26) { return false; }
+    }
+
+    private static bool HasWishSchema(string file)
+    {
+        foreach (var suffix in Sidecars) RejectLink(file + suffix);
+        using var db = Connect(file, SqliteOpenMode.ReadOnly);
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = """
+            SELECT EXISTS (SELECT 1 FROM sqlite_master WHERE type='table' AND name='GachaLogs')
+              AND EXISTS (SELECT 1 FROM sqlite_master WHERE type='table' AND name='Metadata')
+              AND NOT EXISTS (
+                SELECT 1 FROM sqlite_master WHERE type IN ('table','trigger','view')
+                  AND name NOT IN ('Metadata','GachaLogs','GachaPoolMetadata','__EFMigrationsHistory','sqlite_sequence','sqlite_stat1','sqlite_stat4'))
+              AND (SELECT count(*) FROM pragma_table_info('GachaLogs')
+                   WHERE name IN ('Id','Uid','GachaType','ItemId','Count','Time','Name','Lang','ItemType','RankType'))=10
+              AND (SELECT count(*) FROM pragma_table_info('GachaLogs'))=10
+              AND NOT EXISTS (SELECT 1 FROM pragma_table_info('Metadata')
+                              WHERE name NOT IN ('Name','ImgSrc','ElementSrc','Type','Rank','ItemId'))
+              AND NOT EXISTS (SELECT 1 FROM pragma_table_info('GachaPoolMetadata')
+                              WHERE name NOT IN ('Version','PoolType','PoolName','BannerImageUrl','StartTime','EndTime','UpItems','UpItemNames'))
+              AND NOT EXISTS (SELECT 1 FROM pragma_table_info('__EFMigrationsHistory')
+                              WHERE name NOT IN ('MigrationId','ProductVersion'))
+            """;
+        return cmd.ExecuteScalar() is 1L;
+    }
+
     private static void CopyDatabase(string path, string temporary)
     {
         foreach (var suffix in Sidecars) RejectLink(path + suffix);
@@ -103,6 +135,8 @@ internal sealed partial class LocalSnapshots
         try
         {
             CopyDatabase(source, temporary);
+            if (Path.GetFileName(source) == WishDatabase && !IsWishDatabase(temporary))
+                throw new InvalidDataException();
             using var input = File.OpenRead(temporary);
             input.CopyTo(output);
         }

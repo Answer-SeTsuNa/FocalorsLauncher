@@ -43,6 +43,34 @@ internal static partial class LocalDiagnostics
     private static string EnvironmentLine => $"芙卡洛斯启动器 V{Version}　Windows {Environment.OSVersion.Version} {RuntimeInformation.ProcessArchitecture}";
     private static volatile string _checkin = "本次启动后未执行";
     private static volatile LocalIssue _lastIssue;
+    private static volatile string _achievement = "本次尚未导入";
+    private static volatile string _inventory = "本次尚未刷新";
+    private static volatile string _wishes = "本次尚未导入";
+
+    // Only fixed stage labels, error categories and counts. Never include account or file names.
+    internal static void RecordAchievement(string stage) => _achievement = stage;
+    internal static void RecordInventory(string stage) => _inventory = stage;
+    internal static void RecordWishes(string stage) => _wishes = stage;
+
+    internal static string ImportDetails(string directory)
+    {
+        string Check(string path) => File.Exists(Path.Combine(directory, path)) ? "存在" : "缺失";
+        var file = Path.Combine(directory, "Assets", "achievements.json");
+        string catalog = "缺失";
+        if (File.Exists(file))
+        {
+            try
+            {
+                var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file))!.AsArray();
+                int count = AchievementCatalog.Ids(json).Count;
+                catalog = count < AchievementCatalog.BundledCount ? $"不完整（{count} 项）" : $"存在（{count} 项）";
+            }
+            catch (Exception) { catalog = "不可读或内容无效"; }
+        }
+        var reader = Check("YaeAchievementLib.dll");
+        return $"成就　目录{catalog}，读取组件{reader}，本版未启用游戏内读取。请用 UIAF 或 CSV/TXT。\n" +
+               $"成就导入　{_achievement}\n背包　{_inventory}（国服米游社部分养成材料）\n祈愿导入　{_wishes}";
+    }
 
     internal static LocalIssue Identify(Exception? error)
     {
