@@ -4,7 +4,7 @@ Licensed under the MIT License.
 */
 
 using FufuLauncher.Models;
-using FufuLauncher.Services;
+using FufuLauncher.Views.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -34,8 +34,7 @@ public sealed partial class PluginPage
         try
         {
             var folderName = new DirectoryInfo(item.DirectoryPath).Name;
-            var hasDedicatedSettings = folderName.Equals(LightweightPluginService.MainPluginFolderName,
-                                           StringComparison.OrdinalIgnoreCase);
+            var hasDedicatedSettings = folderName.Equals(PluginTargetPicker.ActiveFolder, StringComparison.OrdinalIgnoreCase);
             var pageType = hasDedicatedSettings ? typeof(PluginSettingsPage) : typeof(PluginConfigPage);
 
             ExitStoryboard.Begin();

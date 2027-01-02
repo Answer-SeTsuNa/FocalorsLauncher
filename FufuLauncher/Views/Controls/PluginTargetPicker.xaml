@@ -1,0 +1,51 @@
+<UserControl
+    x:Class="FufuLauncher.Views.Controls.PluginTargetPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:FufuLauncher.Views.Controls"
+    xmlns:helpers="using:FufuLauncher.Helpers">
+    <DropDownButton x:Name="TargetButton" Width="216" HorizontalContentAlignment="Stretch"
+                    AutomationProperties.Name="{helpers:Loc Key=ConfigTargetLabel}">
+        <TextBlock x:Name="TargetLabel" TextTrimming="CharacterEllipsis" />
+        <DropDownButton.Flyout>
+            <Flyout x:Name="TargetFlyout" Placement="BottomEdgeAlignedLeft" Opening="OnOpening" Closed="OnClosed">
+                <Flyout.FlyoutPresenterStyle>
+                    <Style TargetType="FlyoutPresenter">
+                        <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                        <Setter Property="MaxWidth" Value="480" />
+                        <Setter Property="Padding" Value="12" />
+                        <Setter Property="CornerRadius" Value="8" />
+                    </Style>
+                </Flyout.FlyoutPresenterStyle>
+                <Grid x:Name="PanelRoot" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsRepeater x:Name="Targets">
+                            <ItemsRepeater.Layout>
+                                <UniformGridLayout MinItemWidth="200" MinRowSpacing="6" MinColumnSpacing="8"
+                                                   ItemsStretch="Fill" MaximumRowsOrColumns="2" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="controls:PluginTargetChoice">
+                                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                            MinHeight="36" Tag="{x:Bind}" Click="OnChoiceClick"
+                                            AutomationProperties.Name="{x:Bind Label}"
+                                            AutomationProperties.ItemStatus="{x:Bind Status}">
+                                        <Grid ColumnDefinitions="16,*" ColumnSpacing="6">
+                                            <FontIcon FontSize="12" Glyph="&#xE73E;" Visibility="{x:Bind CheckVisibility}"
+                                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind Label}" VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </ScrollViewer>
+                    <TextBlock x:Name="Hint" Grid.Row="1" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
+                </Grid>
+            </Flyout>
+        </DropDownButton.Flyout>
+    </DropDownButton>
+</UserControl>

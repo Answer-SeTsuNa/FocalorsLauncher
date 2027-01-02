@@ -7,6 +7,7 @@ using System.Diagnostics;
 using FufuLauncher.Helpers;
 using FufuLauncher.Models;
 using FufuLauncher.Services;
+using FufuLauncher.Views.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
@@ -20,6 +21,7 @@ public sealed partial class PluginConfigPage
     private void UpdateBackButtonState()
     {
         BackButton.IsEnabled = _isActive && !_isNavigatingBack && Frame != null;
+        TargetPicker.IsEnabled = BackButton.IsEnabled;
     }
 
     private bool IsCurrentPage(Frame frame)
@@ -81,6 +83,7 @@ public sealed partial class PluginConfigPage
         if (e.Parameter is PluginItem item)
         {
             _pluginItem = item;
+            TargetPicker.SetTarget(Path.GetFileName(item.DirectoryPath), item.DisplayName);
             UpdatePluginHeader();
         }
 
@@ -104,12 +107,11 @@ public sealed partial class PluginConfigPage
         base.OnNavigatedFrom(e);
     }
 
-    private async void OnBackClick(object sender, RoutedEventArgs e)
-    {
-        await NavigateBackAsync();
-    }
+    private async void OnBackClick(object sender, RoutedEventArgs e) => await LeaveConfigAsync(null);
 
-    private async Task NavigateBackAsync()
+    private async void OnTargetSelected(object? sender, PluginItem item) => await LeaveConfigAsync(item);
+
+    private async Task LeaveConfigAsync(PluginItem? target)
     {
         var frame = Frame;
         if (_isNavigatingBack || frame == null || !IsCurrentPage(frame))
@@ -132,32 +134,31 @@ public sealed partial class PluginConfigPage
                 return;
             }
 
-            while (frame.BackStack.Count > 0 &&
-                   frame.BackStack[frame.BackStack.Count - 1].SourcePageType == typeof(PluginConfigPage))
-            {
-                frame.BackStack.RemoveAt(frame.BackStack.Count - 1);
-            }
-
             var transition = new SuppressNavigationTransitionInfo();
-            if (frame.CanGoBack)
+            var dedicated = target != null && Path.GetFileName(target.DirectoryPath)
+                .Equals(PluginTargetPicker.ActiveFolder, StringComparison.OrdinalIgnoreCase);
+            if (frame.CanGoBack && (target == null ||
+                (dedicated && frame.BackStack[^1].SourcePageType == typeof(PluginSettingsPage))))
             {
                 frame.GoBack(transition);
             }
             else
             {
-                frame.NavigateToType(typeof(PluginPage), null, new FrameNavigationOptions
-                {
-                    IsNavigationStackEnabled = false,
-                    TransitionInfoOverride = transition
-                });
+                // Keep CurrentSourcePageType in sync with the sidebar, but don't stack sibling editors.
+                var destination = target == null ? typeof(PluginPage)
+                    : dedicated ? typeof(PluginSettingsPage) : typeof(PluginConfigPage);
+                if (!frame.Navigate(destination, target, transition)) return;
+                while (frame.BackStack.Count > 0 && frame.BackStack[^1].SourcePageType == typeof(PluginConfigPage))
+                    frame.BackStack.RemoveAt(frame.BackStack.Count - 1);
             }
+            PluginPage.SyncPluginNavigation(frame);
         }
         catch (Exception ex)
         {
             DebugLog.Info("PluginConfigPage.Navigation", $"[PluginConfig] Back navigation failed: {ex}");
             if (IsCurrentPage(frame))
             {
-                ShowError("GameAnnouncement_Back".GetLocalized(), ex.Message, NavigateBackAsync);
+                ShowError("GameAnnouncement_Back".GetLocalized(), ex.Message, () => LeaveConfigAsync(target));
             }
         }
         finally

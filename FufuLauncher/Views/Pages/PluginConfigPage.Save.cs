@@ -84,7 +84,7 @@ public sealed partial class PluginConfigPage
                     SetSaveStatus("PluginConfigPage_Saving".GetLocalized(), "\uE895");
                 }
 
-                await configuration.SaveAsync(path);
+                await configuration.SaveAsync(path, PluginPresetStorage.SaveEditorConfigAsync);
             }
 
             if (_isActive && ReferenceEquals(_configuration, configuration))

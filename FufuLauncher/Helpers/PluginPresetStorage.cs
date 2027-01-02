@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using FufuLauncher.Services;
 using FufuLauncher.ViewModels;
@@ -70,6 +72,61 @@ public static class PluginPresetStorage
             names.Add(name);
             preset.Name = name;
         }
+    }
+
+    // Opening the dedicated settings page later reapplies the active preset over the INI.
+    // For an inactive built-in, persist the user's edits to that same preset before reporting success.
+    internal static Task SaveEditorConfigAsync(string path, string text, Encoding encoding)
+    {
+        bool main = PluginConfigGuard.IsMainPluginConfigPath(path);
+        if (!main && !Path.GetFullPath(path).Equals(LightweightPluginService.LitePluginConfigPath,
+                StringComparison.OrdinalIgnoreCase))
+            return File.WriteAllTextAsync(path, text, encoding);
+
+        return Task.Run(() =>
+        {
+            var preset = GetCompatiblePreset(main);
+            byte[] bytes = [.. encoding.GetPreamble(), .. encoding.GetBytes(text)];
+            if (preset == null)
+            {
+                PluginPresetFile.WriteAtomic(path, bytes);
+                return;
+            }
+
+            var ini = new IniFile(path);
+            var before = ini.ReadAll();
+            PluginPresetFile.WithIniRollback(path, () =>
+            {
+                PluginPresetFile.WriteAtomic(path, bytes);
+                if (PluginPresetFile.MergeEditedValues(preset.ConfigData, before, ini.ReadAll()))
+                    PluginPresetFile.WriteJson(preset.FilePath, preset);
+            });
+        });
+    }
+
+    private static PresetModel? GetCompatiblePreset(bool main)
+    {
+        var folder = main ? LightweightPluginService.MainPluginFolderName : LightweightPluginService.LitePluginFolderName;
+        var directory = GetDirectory(folder);
+        var id = ReadActivePresetId(directory, main);
+        if (string.IsNullOrEmpty(id))
+        {
+            directory = GetFallbackDirectory(folder);
+            id = ReadActivePresetId(directory, main);
+        }
+        if (string.IsNullOrEmpty(id)) return null;
+
+        var preset = ReadPresets(directory, main).FirstOrDefault(p => p.Id == id);
+        if (preset == null) return null;
+
+        // Never update a preset locked to an older plugin build.
+        var binary = main
+            ? LightweightPluginService.FindMainPluginDisabledPath() ?? LightweightPluginService.MainPluginDllPath
+            : LightweightPluginService.FindLitePluginDisabledPath() ?? LightweightPluginService.LitePluginDllPath;
+        if (!File.Exists(binary)) return null;
+        using var stream = File.OpenRead(binary);
+        return string.Equals(preset.DllHash, Convert.ToHexString(SHA256.HashData(stream)), StringComparison.OrdinalIgnoreCase)
+            ? preset : null;
     }
 
     public static string ReadActivePresetId(string directory, bool includeLegacyMain = true)

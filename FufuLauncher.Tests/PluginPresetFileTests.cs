@@ -25,6 +25,23 @@ public sealed class PluginPresetFileTests
         return sections;
     }
 
+    [Fact]
+    public void EditOfInactivePluginSurvivesPresetReloadWithoutReplacingUnrelatedValues()
+    {
+        var before = Template();
+        var after = Template();
+        var preset = Template();
+        after["TargetFps"]["Value"] = "153";
+        preset["TargetFps"]["Name"] = "Saved label";
+        preset["FpsUnlock"]["Value"] = "0";
+        Assert.True(PluginPresetFile.MergeEditedValues(preset, before, after));
+        Assert.Equal("153", preset["TargetFps"]["Value"]);
+        Assert.Equal("Saved label", preset["TargetFps"]["Name"]);
+        Assert.Equal("0", preset["FpsUnlock"]["Value"]);
+        Assert.DoesNotContain("TargetFps", PluginPresetFile.ValuesForIni(preset, after).Keys);
+        Assert.False(PluginPresetFile.MergeEditedValues(preset, before, after));
+    }
+
     private static byte[] Payload(string fields) => Encoding.UTF8.GetBytes(
         """{"format":"FocalorsLauncher.Preset","version":1,"plugin":"FuFuPlugin","name":"A","settings":{""" +
         fields + "}}");

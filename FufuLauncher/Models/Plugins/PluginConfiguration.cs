@@ -415,7 +415,10 @@ public sealed class PluginConfiguration
             PluginConfigGuard.IsMainPluginConfigPath(path));
     }
 
-    public async Task SaveAsync(string path)
+    public Task SaveAsync(string path) =>
+        SaveAsync(path, (file, text, encoding) => File.WriteAllTextAsync(file, text, encoding));
+
+    internal async Task SaveAsync(string path, Func<string, string, Encoding, Task> write)
     {
         await _saveLock.WaitAsync();
         try
@@ -429,7 +432,7 @@ public sealed class PluginConfiguration
                     content = repairedContent;
                 }
 
-                await File.WriteAllTextAsync(path, content, _encoding);
+                await write(path, content, _encoding);
                 _savedVersion = version;
             }
         }

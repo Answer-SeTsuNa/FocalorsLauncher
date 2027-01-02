@@ -122,52 +122,6 @@ public class PluginViewModel : INotifyPropertyChanged
         IsEmpty = Plugins == null || Plugins.Count == 0;
     }
 
-    private (string? Name, string? Developer, string? Description) GetPluginInfoFromConfig(string? configPath)
-    {
-        if (string.IsNullOrEmpty(configPath) || !File.Exists(configPath)) return (null, null, null);
-
-        string? name = null;
-        string? dev = null;
-        string? desc = null;
-
-        try
-        {
-            var lines = File.ReadAllLines(configPath);
-            bool inGeneralSection = false;
-
-            foreach (var line in lines)
-            {
-                var trimmed = line.Trim();
-                if (string.IsNullOrWhiteSpace(trimmed)) continue;
-
-                if (trimmed.StartsWith("[") && trimmed.EndsWith("]"))
-                {
-                    inGeneralSection = trimmed.Equals("[General]", StringComparison.OrdinalIgnoreCase);
-                    continue;
-                }
-
-                if (inGeneralSection)
-                {
-                    var parts = trimmed.Split('=', 2);
-                    if (parts.Length == 2)
-                    {
-                        var key = parts[0].Trim();
-                        var val = parts[1].Trim();
-
-                        if (key.Equals("Name", StringComparison.OrdinalIgnoreCase)) name = val;
-                        else if (key.Equals("Developer", StringComparison.OrdinalIgnoreCase)) dev = val;
-                        else if (key.Equals("Description", StringComparison.OrdinalIgnoreCase)) desc = val;
-                    }
-                }
-            }
-        }
-        catch
-        {
-        }
-
-        return (name, dev, desc);
-    }
-
     public void LoadPlugins() => LoadPlugins(null);
 
     private void LoadPlugins(string? importedPath)
@@ -186,8 +140,7 @@ public class PluginViewModel : INotifyPropertyChanged
             foreach (var dir in subDirs)
             {
                 if (dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
-                var iniFile = dir.GetFiles("config.ini").FirstOrDefault()
-                              ?? dir.GetFiles("*.ini").FirstOrDefault();
+                var iniFile = PluginConfigCatalog.FindConfig(dir);
                 if (iniFile?.Attributes.HasFlag(FileAttributes.ReparsePoint) == true) continue;
 
                 var versionStatus = versionGuard.Inspect(dir.FullName, iniFile?.FullName);
@@ -196,14 +149,11 @@ public class PluginViewModel : INotifyPropertyChanged
                     versionGuard.TryDisablePlugin(dir.FullName, iniFile?.FullName, out _);
                 }
 
-                var dllFile = dir.GetFiles("*.dll").FirstOrDefault();
-                var disabledFile = dir.GetFiles("*.dll.disabled").FirstOrDefault()
-                                   ?? dir.GetFiles("*.disabled").FirstOrDefault();
-
-                FileInfo? targetFile = dllFile ?? disabledFile;
+                var targetFile = PluginConfigCatalog.FindBinary(dir);
                 if (targetFile == null) continue;
 
-                bool isEnabled = dllFile != null && !versionStatus.IsBlocked;
+                bool isEnabled = targetFile.Extension.Equals(".dll", StringComparison.OrdinalIgnoreCase)
+                                 && !versionStatus.IsBlocked;
 
                 if (iniFile == null)
                 {
@@ -220,7 +170,7 @@ public class PluginViewModel : INotifyPropertyChanged
 
                 if (iniFile != null)
                 {
-                    var info = GetPluginInfoFromConfig(iniFile.FullName);
+                    var info = PluginConfigCatalog.ReadInfo(iniFile.FullName);
                     if (!string.IsNullOrEmpty(info.Name)) displayName = info.Name;
                     if (!string.IsNullOrEmpty(info.Developer)) developer = info.Developer;
                     if (!string.IsNullOrEmpty(info.Description)) description = info.Description;

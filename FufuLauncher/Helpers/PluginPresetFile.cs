@@ -170,6 +170,21 @@ internal static class PluginPresetFile
         return updates;
     }
 
+    internal static bool MergeEditedValues(Sections preset, Sections before, Sections after)
+    {
+        bool changed = false;
+        foreach (var (key, update) in ValuesForIni(after, before))
+        {
+            var value = update["Value"];
+            if (!preset.TryGetValue(key, out var section) || section == null)
+                preset[key] = section = new(StringComparer.OrdinalIgnoreCase);
+            if (section.GetValueOrDefault("Value") == value) continue;
+            section["Value"] = value;
+            changed = true;
+        }
+        return changed;
+    }
+
     internal static void ApplyAndRecord(string iniPath, string directory, string id, Action apply)
         => WithIniRollback(iniPath, () =>
         {

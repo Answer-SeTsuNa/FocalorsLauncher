@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:FufuLauncher.Models"
+    xmlns:controls="using:FufuLauncher.Views.Controls"
     xmlns:selectors="using:FufuLauncher.Selectors"
     xmlns:helpers="using:FufuLauncher.Helpers"
     mc:Ignorable="d"
@@ -212,8 +213,10 @@
                         AutomationProperties.Name="{helpers:Loc Key=GameAnnouncement_Back}">
                     <FontIcon Glyph="&#xE72B;" FontSize="14" />
                 </Button>
-                <TextBlock Text="{helpers:Loc Key=PluginConfigPage_Title}"
+                <TextBlock Text="{helpers:Loc Key=ConfigTargetLabel}"
                            FontWeight="SemiBold" VerticalAlignment="Center" />
+                <controls:PluginTargetPicker x:Name="TargetPicker" VerticalAlignment="Center"
+                                             TargetSelected="OnTargetSelected" />
             </StackPanel>
 
             <Grid Margin="0,0,0,24">

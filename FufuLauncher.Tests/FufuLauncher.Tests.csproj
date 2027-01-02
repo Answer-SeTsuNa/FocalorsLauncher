@@ -23,6 +23,7 @@
         <None Include="..\FufuLauncher\LocalFiles\config.ini" Link="PluginDefaults.ini" CopyToOutputDirectory="PreserveNewest" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingLayout.cs" Link="PluginSettingLayout.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingFilter.cs" Link="PluginSettingFilter.cs" />
+        <Compile Include="..\FufuLauncher\Helpers\PluginConfigCatalog.cs" Link="PluginConfigCatalog.cs" />
         <Compile Include="..\FufuLauncher\Helpers\PluginSettingsFiles.cs" Link="PluginSettingsFiles.cs" />
         <Compile Include="..\FufuLauncher\Helpers\UiResourceRecovery.cs" Link="UiResourceRecovery.cs" />
         <Compile Include="..\FufuLauncher\Helpers\LocalAgreementConsent.cs" Link="LocalAgreementConsent.cs" />

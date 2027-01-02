@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using FufuLauncher.Messages;
+using FufuLauncher.Views.Controls;
 using FufuLauncher.Models;
 using FufuLauncher.ViewModels;
 using FufuLauncher.Helpers;
@@ -74,6 +75,7 @@ public sealed partial class PluginSettingsPage : Page
         ExitStoryboard.Stop();
         EntranceStoryboard.Begin();
         ResetSettingEntranceAnimations(true);
+        TargetPicker.SetTarget(PluginTargetPicker.ActiveFolder, ViewModel.SelectedPluginComboLabel);
         InitializeConfigurationChrome();
         ViewModel.ActivateConfigurationLoading();
         StartMainPluginWatcher();
@@ -120,6 +122,13 @@ public sealed partial class PluginSettingsPage : Page
         BackButton.Visibility = e.Parameter is PluginItem ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    private void OnTargetSelected(object? sender, PluginItem item)
+    {
+        var frame = Frame;
+        if (_switchingMode || !IsLoaded || frame == null || !ReferenceEquals(frame.Content, this)) return;
+        frame.Navigate(typeof(PluginConfigPage), item, new SuppressNavigationTransitionInfo());
+    }
+
     private void OnBackToPluginManagerClick(object sender, RoutedEventArgs e)
     {
         var frame = Frame;
@@ -151,6 +160,9 @@ public sealed partial class PluginSettingsPage : Page
 
     private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(ViewModel.SelectedPluginComboLabel))
+            TargetPicker.SetTarget(PluginTargetPicker.ActiveFolder, ViewModel.SelectedPluginComboLabel);
+
         if (e.PropertyName == nameof(ViewModel.IsLoadingConfiguration))
         {
             UpdateConfigurationLoadingPresentation();
