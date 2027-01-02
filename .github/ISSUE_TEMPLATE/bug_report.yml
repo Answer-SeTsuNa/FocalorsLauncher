@@ -1,100 +1,82 @@
-name: 软件缺陷报告 (Bug Report)
-description: 提交软件运行过程中出现的异常、崩溃或错误
-title: "[Bug]: "
-labels: ["bug", "triage"]
+name: 反馈 Bug
+description: 反馈闪退、界面异常、签到失败、导入错误或其他功能故障
+title: "[Bug] "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### 提交须知
-        在提交缺陷报告前，请务必检索现有的 [Issues](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues) 列表，以避免提交重复的问题。
-        反馈是公开的。请遮挡账号、UID、个人路径和登录凭据，不要上传完整配置或数据库。
+        提交前可以先[搜索已有反馈](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues?q=is%3Aissue)。同一问题可直接补充信息，旧版和偶发问题也欢迎反馈。
 
-  - type: checkboxes
-    id: pre_checks
-    attributes:
-      label: 前置确认 (Prerequisites)
-      description: 提交前请确认以下各项均已满足
-      options:
-        - label: 已检索现有 Issues，确认此问题未被报告过
-          required: true
-        - label: 当前使用的 芙卡洛斯启动器 为最新版本
-          required: true
+        **这里的内容会公开。** 请遮挡账号、UID、个人路径和二维码。不要上传登录凭据、完整祈愿链接、配置文件、数据库或备份。涉及安全风险请[私下报告](https://github.com/Answer-SeTsuNa/FocalorsLauncher/blob/main/SECURITY.md)。
 
   - type: textarea
     id: bug_description
     attributes:
-      label: 问题描述 (Description)
-      description: 请准确客观地描述发生的异常情况
-      placeholder: 例如：点击“启动游戏”按钮后，程序主界面无响应，约 5 分钟后进程自动终止，未产生任何错误提示
+      label: 遇到了什么问题？
+      description: 写明所在页面、实际现象和预期结果。如有报错，请附上脱敏后的提示原文。
+      placeholder: 打开插件设置后只看到预设和搜索框，下面的设置项全部消失。把窗口最大化后又能看见。
     validations:
       required: true
 
   - type: textarea
     id: steps_to_reproduce
     attributes:
-      label: 操作过程 (Steps to Reproduce)
-      description: |
-        **重要提示：请提供详尽的步骤说明**
-        **开发者必须能够根据提供的步骤稳定复现此问题，方可进行有效的排查与修复。若问题无法复现，该报告可能被标记为无法处理**
+      label: 问题出现前做了哪些操作？
+      description: 如果只是偶尔发生，写下当时的操作和大致频率即可。
       placeholder: |
-        1. 启动 芙卡洛斯启动器。
-        2. 导航至 [...] 页面。
-        3. 执行 [...] 操作。
-        4. 观察到 [...] 异常现象。
-    validations:
-      required: true
-
-  - type: textarea
-    id: expected_behavior
-    attributes:
-      label: 预期行为 (Expected Behavior)
-      description: 描述在此操作下程序应有的正常表现
-      placeholder: 例如：点击按钮后应正常启动游戏进程，而非进程终止
-    validations:
-      required: false
-
-  - type: input
-    id: game_server
-    attributes:
-      label: 游戏服务器 (Game Server)
-      description: 指定发生问题时连接的游戏服务器
-      placeholder: 例如：国服官方服务器 / Bilibili 渠道服 / 国际服
+        1. 在插件管理中打开主插件设置。
+        2. 拖动窗口右下角缩小窗口。
+        3. 每次缩到相近大小时都会出现。
     validations:
       required: true
 
   - type: input
     id: software_version
     attributes:
-      label: 软件版本 (Software Version)
-      description: 提供触发此问题时的芙卡洛斯启动器完整版本号
-      placeholder: 例如：v1.1.0.0
+      label: 启动器版本
+      description: 可查看窗口标题或「设置中心 → 版本说明」。自行构建时请附分支和提交号。无法确认时可填「未知」。
+      placeholder: 芙卡洛斯 1.2.13，GitHub 完整安装包
     validations:
       required: true
 
   - type: input
     id: system_os
     attributes:
-      label: 操作系统 (Operating System)
-      description: 提供运行该程序的操作系统版本及构建号
-      placeholder: 例如：Windows 11 23H2 (OS Build 22631)
+      label: Windows 版本
+      description: 可按 Win + R，输入 winver 查看。无法确认时可填「未知」。
+      placeholder: Windows 11 23H2，系统版本 22631
     validations:
       required: true
+
+  - type: input
+    id: display
+    attributes:
+      label: 显示与窗口环境
+      description: 界面异常时请补充启动器语言、分辨率、显示缩放、窗口大小，以及最大化后是否恢复。
+      placeholder: 繁体中文，2560 × 1440，175%，窗口约 1110 × 635，最大化后恢复
+
+  - type: dropdown
+    id: plugin_mode
+    attributes:
+      label: 插件使用情况
+      description: 插件设置或游戏启动异常时，请选择出问题时的状态。
+      options:
+        - 标准模式（主插件）
+        - 轻量模式（轻量插件）
+        - 已关闭注入
+        - 不确定或与插件无关
+
+  - type: input
+    id: game_server
+    attributes:
+      label: 游戏、签到或数据导入环境
+      description: 按问题补充相关信息即可。可注明区服、签到类型、导入来源或文件格式，无需填写账号。
+      placeholder: 国服，游戏签到已完成，社区自动签到失败
 
   - type: textarea
     id: logs_and_screenshots
     attributes:
-      label: "附加文件 (Attachments: Logs & Screenshots)"
-      description: |
-        请在此处上传相关错误截图及崩溃日志以协助定位问题
-        可直接拖拽文件至此区域。崩溃日志文件名“CrashLog.txt”，通常位于程序exe同目录下存放
-    validations:
-      required: false
-
-  - type: textarea
-    id: additional_context
-    attributes:
-      label: 补充信息 (Additional Context)
-      description: 提供任何有助于排查该问题的额外环境信息（如：复现概率、杀毒软件拦截记录、系统网络环境等）
-    validations:
-      required: false
+      label: 脱敏截图或诊断片段
+      description: 可在「设置中心 → 本地状态 → 查看」预览诊断报告，只复制相关片段。截图请先裁剪或遮挡个人信息。
+      placeholder: 可补充错误代码、已尝试的操作、是否安装其他插件等信息。

@@ -1,24 +1,42 @@
-name: 启动时提示拒绝访问
-description: 排查本地版启动路径、权限和旧版本快捷方式问题
+name: 启动时提示「拒绝访问」
+description: 排查打开芙卡洛斯启动器时出现的路径、权限或旧快捷方式问题
 title: "[启动] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        本地版无法受理原版服务的账号申诉。请先核对打开的启动器名称和版本。
-        这里的报告会公开显示，请勿提供 UID、账号、令牌或含个人信息的文件。
-        其他问题可使用[缺陷报告](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues/new?template=bug_report.yml)。
+        请先确认打开的是芙卡洛斯启动器，可对照[安装与迁移指南](https://github.com/Answer-SeTsuNa/FocalorsLauncher/blob/main/docs/installation.md)检查快捷方式。项目无法受理原版服务或游戏账号申诉。
+
+        **这里的内容会公开。** 请隐去账号、UID、Windows 用户名和个人路径。无需上传完整日志、配置文件或账号资料。
+
   - type: input
     id: version
     attributes:
-      label: 启动器名称和版本
+      label: 启动器名称与版本
+      description: 无法打开时可填安装包文件名或「版本未知」。
+      placeholder: 芙卡洛斯 1.2.13，覆盖安装
     validations:
       required: true
+
   - type: textarea
     id: description
     attributes:
-      label: 问题描述
-      description: 请说明是从快捷方式还是安装目录启动、屏幕提示和已尝试的操作。
+      label: 从哪里启动，出现了什么提示？
+      description: 请写明从快捷方式还是安装目录启动、出错时机和提示原文。若已尝试其他入口，可一并说明结果。
+      placeholder: 更新后从旧快捷方式启动提示「拒绝访问」，直接打开安装目录中的程序可以启动。
     validations:
       required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 系统与安装环境
+      description: 可以补充 Windows 版本、首次安装或覆盖更新，以及是否收到安全软件提示。请勿粘贴完整路径。
+      placeholder: Windows 10 22H2，从原版迁移后首次启动
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 脱敏后的提示截图
+      description: 只保留错误提示区域，上传前请确认没有个人信息。

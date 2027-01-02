@@ -1,2 +1,8 @@
-# .github/ISSUE_TEMPLATE/config.yml
 blank_issues_enabled: false
+contact_links:
+  - name: 安装、覆盖更新与原版迁移
+    url: https://github.com/Answer-SeTsuNa/FocalorsLauncher/blob/main/docs/installation.md
+    about: 查看安装包选择、迁移步骤和常见安装问题。
+  - name: 私下报告安全问题
+    url: https://github.com/Answer-SeTsuNa/FocalorsLauncher/blob/main/SECURITY.md
+    about: 涉及账号凭据、数据泄露或文件安全时，请按指南联系维护者，避免公开细节。

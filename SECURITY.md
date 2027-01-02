@@ -1,58 +1,57 @@
-# Security Policy
+# 安全问题报告指南
 
-## Supported Versions
+如果发现启动器可能泄露账号凭据、错误信任插件，或在更新、导入、恢复过程中意外覆盖文件，请先私下联系维护者。**请勿在公开 Issue、PR、群聊或评论区发布漏洞细节。**
 
-The desktop launcher uses local version information. Confirm your installed version before reporting a problem.
+普通闪退、界面显示异常和使用问题可通过 [Bug 反馈](https://github.com/Answer-SeTsuNa/FocalorsLauncher/issues/new?template=bug_report.yml) 提交。对是否涉及安全风险拿不准时，建议先私下联系。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| latest  | :white_check_mark: |
-| older   | :x:                |
+## 如何私下报告
 
-## Reporting a Vulnerability
+1. 加入芙卡洛斯启动器 QQ 反馈交流群 **553285099**，从群成员列表中找到群主或管理员，发起私聊。
+2. 首条消息只需说明「我想向芙卡洛斯维护者私下报告一个安全问题，请帮忙确认接收方式」。无需在群里描述问题或上传文件。
+3. 确认维护者和接收方式后，再发送脱敏报告。请保留原始材料在本机，只分享必要的部分。
 
-**Do NOT open a public GitHub issue for security problems.**
+如果暂时无法私聊，请勿将报告改发到公开渠道。可以在群内仅询问如何联系维护者。
 
-Contact the maintainer privately. If private vulnerability reporting is enabled, use
-[Security](https://github.com/Answer-SeTsuNa/FocalorsLauncher/security) → Report a vulnerability.
-Keep credentials, account identifiers and personal paths out of reports.
+## 报告中可以包含什么
 
-### What to Include
+可以复制下面的提纲，按已知情况填写。
 
-- The FocalorsLauncher version you are running
-- Your Windows version and build number (e.g. Windows 11 23H2, Build 22631)
-- Detailed steps to reproduce the issue, or a proof of concept
-- The potential impact (e.g. credential disclosure, arbitrary code
-  execution, privilege escalation)
+```text
+受影响的版本和来源（正式版、开发分支或自行构建）
+Windows 版本和涉及的功能
+触发条件及最少操作步骤
+预期结果和实际结果
+可能影响的数据、文件或用户范围
+能否使用虚构数据复现
+是否愿意在修复说明中署名
+```
 
-### What to Expect
+请使用测试数据。截图和文字中请遮挡账号、UID、邮箱、个人路径及二维码。**即使是私聊，也请勿发送密码、验证码、Cookie、令牌、完整祈愿链接、私钥、数据库或整份备份。** 诊断信息可在「设置中心 → 本地状态 → 查看」预览后按需摘录。
 
-- Reports are reviewed on a **best-effort** basis. Whether a report is
-  accepted, declined, or deferred — and whether a fix is released — is
-  decided case by case, based on the severity and scope of the impact.
-  No guarantee of action or remediation is made.
-- There is no guaranteed response time.
-- Coordinated disclosure is appreciated: please refrain from making a
-  report public until it has been reviewed.
-- Credit in the release notes is possible but not guaranteed, and only if
-  you wish to be credited.
+## 处理范围
 
-## Scope
+| 涉及的内容 | 反馈方式 |
+| --- | --- |
+| 启动器、安装与更新流程、文件校验、插件信任与加载、本地数据和登录凭据的处理 | 按本页方式私下报告 |
+| 游戏客户端或游戏账号服务 | 联系相应服务的提供方 |
+| 第三方组件或独立插件内部问题 | 联系对应维护者。若影响启动器集成，也欢迎告知我们 |
 
-In scope:
+安全修复面向[最新正式版](https://github.com/Answer-SeTsuNa/FocalorsLauncher/releases/latest)。如果只在旧版遇到问题，请注明版本。无需为验证问题而在真实账号或重要数据上重复操作。
 
-- The FocalorsLauncher desktop application in this repository
-- The local release and plugin integrity checks
-- Local storage and handling of account credentials and other sensitive data
+## 提交之后
 
-Out of scope:
+维护者会根据影响范围和严重程度评估报告，必要时会请你补充信息。处理时间取决于问题本身，暂不承诺固定的响应时间或修复日期。请在公开细节前与维护者协调披露时间。只有在你同意的情况下，才会考虑在修复说明中署名。
 
-- Vulnerabilities in the game client itself — report them to the game vendor
-- Vulnerabilities in third-party dependencies — report them upstream, but
-  feel free to notify us as well
-- Private plugin internals. For issues in the launcher integration, use the private reporting channel above.
+## 核对安装包
 
-## Verifying Releases
+在[对应版本的发布页](https://github.com/Answer-SeTsuNa/FocalorsLauncher/releases)找到安装包和同名的 `.sha256` 校验文件。通过网盘下载时，也请与 GitHub 上同版本的校验值核对。
 
-Check release information in the [launcher repository](https://github.com/Answer-SeTsuNa/FocalorsLauncher/releases).
-The launcher verifies its bundled plugin locally. This does not establish a Windows code signature on the installer.
+在下载目录打开 PowerShell，将下方文件名替换为实际下载的安装包名称。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\FocalorsLauncher-1.2.13-win-x64-setup.exe"
+```
+
+将输出的 `Hash` 与校验文件里的 64 位十六进制值逐位比较，字母大小写不影响结果。如果不一致，请暂停安装，核对版本并重新下载。
+
+文件哈希用于核对下载内容。启动器内置的插件验签用于检查插件文件，这两项检查均不能说明安装包具有 Windows 代码签名。有关数据存储及联网范围，见[隐私说明](PRIVACY.md)。
