@@ -1,83 +1,48 @@
-# Contributor Covenant Code of Conduct
+# 社区行为准则
 
-## Our Pledge
+芙卡洛斯启动器欢迎使用者、测试者、翻译者、文档作者和开发者共同参与。无论你是第一次反馈问题，还是长期维护代码，都应当受到尊重。
 
-We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
+我们致力于让每个人都能免受骚扰地参与社区。年龄、体型、外貌、可见或不可见的残障、族裔、种族、肤色、种姓、国籍、宗教、性征、性别认同与表达、性取向、经验、教育背景和社会经济状况，都不应成为区别对待他人的理由。
 
-We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
+## 讨论与协作
 
-## Our Standards
+- **讨论具体问题。** 说明你观察到的现象、尝试过的方法和判断依据。不同设备上的结果可能不同，暂时无法复现时也请尊重反馈者的经历。
+- **欢迎不同意见。** 可以质疑技术方案、指出错误或提出替代建议。请围绕行为和改动本身讨论，避免给参与者贴标签。
+- **尊重彼此的时间。** 提交建议不代表项目承诺开发。维护者可以说明取舍、暂缓处理或关闭讨论。参与者可以在有新信息时继续补充。
+- **保护他人的隐私。** 转发截图、诊断片段或聊天记录前，请取得必要的同意并遮挡个人信息。发现敏感内容时，请提醒发布者并联系管理员，避免二次传播。
+- **对自己的行为负责。** 如果言行给他人造成伤害，请及时纠正、道歉并避免再次发生。
 
-Examples of behavior that contributes to a positive environment for our community include:
+## 不可接受的行为
 
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience
-* Focusing on what is best not just for us as individuals, but for the overall community
+- 侮辱、歧视、恶意嘲讽、引战、人身攻击或针对个人的政治攻击。
+- 发表性暗示言论或图像，进行不受欢迎的性关注或接触。
+- 威胁、跟踪、公开或私下骚扰他人，包括在对方表示拒绝后继续联系。
+- 未经允许公开他人的真实身份、联系方式、账号信息、私人通信或其他个人资料。
+- 冒充维护者、散布恶意文件、诱导他人交出凭据，以及其他危害参与者安全或严重扰乱协作的行为。
 
-Examples of unacceptable behavior include:
+## 适用范围与反馈
 
-* The use of sexualized language or imagery, and sexual attention or advances of any kind
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email address, without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+本准则适用于项目的 Issues、Pull Requests、代码评审、QQ 反馈交流群等社区空间，也适用于以项目代表身份参与的公开活动。
 
-## Enforcement Responsibilities
+如遇不当行为，请在 QQ 反馈交流群 **553285099** 私聊群主或管理员。若反馈涉及某位管理人员，请联系另一位未涉事的管理人员。无需在公开讨论中与对方对质。
 
-Community leaders are responsible for clarifying and enforcing our standards of acceptable behavior and will take appropriate and fair corrective action in response to any behavior that they deem inappropriate, threatening, offensive, or harmful.
+请尽量提供事件发生的时间、所在讨论的链接、相关行为及必要的脱敏截图。维护者应保护反馈者的隐私，仅在处理事件所需的范围内分享材料。涉及软件漏洞时，请按[安全问题报告指南](SECURITY.md)私下联系。
 
-Community leaders have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, and will communicate reasons for moderation decisions when appropriate.
+## 处理方式
 
-## Scope
+维护者负责解释和执行本准则，及时、公平地核实反馈。对违反准则的评论、Issue、提交及其他内容，维护者可视情况编辑、移除或拒绝，并在适当时说明原因。
 
-This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public spaces. Examples of representing our community include using an official e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
+处理措施依据事件的严重程度、造成的影响和是否反复发生决定。严重事件可以直接采取限制措施。
 
-## Enforcement
+| 措施 | 适用情况与处理 |
+| --- | --- |
+| 提醒与纠正 | 对不当措辞或令人不适的行为，私下书面说明问题并要求纠正。必要时可要求公开道歉。 |
+| 正式警告 | 对已造成伤害或反复出现的行为，说明再次违规的后果。可要求在指定期限内停止与相关人员接触，包括通过其他平台联系。 |
+| 暂时禁止参与 | 对严重或持续的违规行为，在指定期限内限制社区互动。期间不得私下骚扰相关人员或绕过限制，违反限制可能导致永久禁止参与。 |
+| 永久禁止参与 | 对持续骚扰、反复严重违规、针对群体的攻击等行为，永久限制其参与项目社区。 |
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement through the private reporting options in [SECURITY.md](SECURITY.md). All complaints will be reviewed and investigated promptly and fairly.
+## 来源
 
-All community leaders are obligated to respect the privacy and security of the reporter of any incident.
+本准则根据 [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html) 改编，处理措施参考了 [Mozilla 社区行为准则执行机制](https://github.com/mozilla/diversity)。
 
-## Enforcement Guidelines
-
-Community leaders will follow these Community Impact Guidelines in determining the consequences for any action they deem in violation of this Code of Conduct:
-
-### 1. Correction
-
-**Community Impact**: Use of inappropriate language or other behavior deemed unprofessional or unwelcome in the community.
-
-**Consequence**: A private, written warning from community leaders, providing clarity around the nature of the violation and an explanation of why the behavior was inappropriate. A public apology may be requested.
-
-### 2. Warning
-
-**Community Impact**: A violation through a single incident or series of actions.
-
-**Consequence**: A warning with consequences for continued behavior. No interaction with the people involved, including unsolicited interaction with those enforcing the Code of Conduct, for a specified period of time. This includes avoiding interactions in community spaces as well as external channels like social media. Violating these terms may lead to a temporary or permanent ban.
-
-### 3. Temporary Ban
-
-**Community Impact**: A serious violation of community standards, including sustained inappropriate behavior.
-
-**Consequence**: A temporary ban from any sort of interaction or public communication with the community for a specified period of time. No public or private interaction with the people involved, including unsolicited interaction with those enforcing the Code of Conduct, is allowed during this period. Violating these terms may lead to a permanent ban.
-
-### 4. Permanent Ban
-
-**Community Impact**: Demonstrating a pattern of violation of community standards, including sustained inappropriate behavior, harassment of an individual, or aggression toward or disparagement of classes of individuals.
-
-**Consequence**: A permanent ban from any sort of public interaction within the community.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 2.1, available at [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
-
-Community Impact Guidelines were inspired by [Mozilla's code of conduct enforcement ladder][Mozilla CoC].
-
-For answers to common questions about this code of conduct, see the FAQ at [https://www.contributor-covenant.org/faq][FAQ]. Translations are available at [https://www.contributor-covenant.org/translations][translations].
-
-[homepage]: https://www.contributor-covenant.org
-[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
-[Mozilla CoC]: https://github.com/mozilla/diversity
-[FAQ]: https://www.contributor-covenant.org/faq
-[translations]: https://www.contributor-covenant.org/translations
+[常见问题](https://www.contributor-covenant.org/faq/) · [其他语言版本](https://www.contributor-covenant.org/translations/)
